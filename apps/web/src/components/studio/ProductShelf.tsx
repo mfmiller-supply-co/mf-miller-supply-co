@@ -1,12 +1,13 @@
 "use client";
 
 import type { ProductFrontmatter } from "@studio/contracts";
-import { ArrowRight, ArrowUpRight, Check, FlaskConical, PackageOpen } from "lucide-react";
+import { ArrowRight, Check, FlaskConical, PackageOpen } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
+import { ProductArtifact } from "@/components/studio/ProductArtifact";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
-import { SoftwareCarton } from "@/components/studio/SoftwareCarton";
+import { ProductQrPlate } from "@/components/studio/QrCode";
 import { Badge, Button } from "@/components/ui/primitives";
 
 function formatStatus(status: ProductFrontmatter["lifecycleStatus"]): string {
@@ -96,14 +97,14 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                 </div>
 
                                 <div className="relative my-3 flex w-full flex-col items-center sm:my-4">
-                                    <SoftwareCarton
+                                    <ProductArtifact
                                         accentTheme={p.accentTheme}
+                                        website={p.website}
                                         active={selected}
-                                        size="shelf"
                                     />
                                     <div
                                         aria-hidden="true"
-                                        className="shelf-ledge -mt-2 h-2.5 w-full rounded-sm border-t border-border/80"
+                                        className="shelf-ledge -mt-1 h-2.5 w-full rounded-sm border-t border-border/80"
                                     />
                                 </div>
                             </button>
@@ -200,6 +201,15 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                             </ul>
                         </div>
 
+                        {/* Real Scannable & Clickable QR Plate (omitted when product has no marketing site) */}
+                        {activeProduct.website ? (
+                            <ProductQrPlate
+                                url={activeProduct.website}
+                                productName={activeProduct.name}
+                                sku={activeMeta.sku}
+                            />
+                        ) : null}
+
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                             <Button asChild variant="primary" size="md">
                                 <Link href={`/products/${activeProduct.slug}`}>
@@ -207,15 +217,6 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </Link>
                             </Button>
-
-                            {activeProduct.website ? (
-                                <Button asChild variant="secondary" size="md">
-                                    <a href={activeProduct.website} target="_blank" rel="noopener noreferrer">
-                                        {activeProduct.website.replace(/^https?:\/\//, "")}
-                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                    </a>
-                                </Button>
-                            ) : null}
 
                             {activeProduct.relatedExperiments[0] ? (
                                 <Link

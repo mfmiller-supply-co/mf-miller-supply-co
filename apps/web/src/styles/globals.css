@@ -148,82 +148,59 @@ textarea,
     );
 }
 
-/* 3D Physical Software Carton — tactile matte rigid box standing on a display shelf */
-.carton-scene {
-    perspective: 1150px;
+/* Bespoke physical hardware artifacts (data cartridge, field rangefinder, LAN control deck) */
+.artifact-stage {
+    perspective: 1000px;
 }
 
-.carton-3d {
-    position: relative;
-    width: var(--box-w, 176px);
-    height: var(--box-h, 232px);
-    transform-style: preserve-3d;
-    transform: rotateY(24deg) rotateX(-5deg);
-    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+.artifact-object {
+    transform: rotateX(4deg) rotateY(-5deg);
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
 }
 
-.group:hover .carton-3d {
-    transform: rotateY(12deg) rotateX(-2deg) translateY(-8px);
+.group:hover .artifact-object {
+    transform: rotateX(0deg) rotateY(0deg) translateY(-7px);
 }
 
-.carton-3d[data-active="true"] {
-    transform: rotateY(10deg) rotateX(-1deg) translateY(-6px) scale(1.02);
+.artifact-stage[data-active="true"] .artifact-object {
+    transform: rotateX(0deg) rotateY(0deg) translateY(-5px) scale(1.02);
 }
 
-.carton-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    transform: translateZ(calc(var(--box-d, 34px) / 2));
+.artifact-reel-left,
+.artifact-reel-right,
+.artifact-reticle {
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.carton-spine {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: var(--box-d, 34px);
-    transform-origin: left center;
-    transform: translateZ(calc(var(--box-d, 34px) / -2)) rotateY(-90deg);
-    backface-visibility: hidden;
+.group:hover .artifact-reel-left,
+.artifact-stage[data-active="true"] .artifact-reel-left {
+    transform: translate(78px, 63px) rotate(45deg);
 }
 
-.carton-top {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--box-d, 34px);
-    transform-origin: top center;
-    transform: translateZ(calc(var(--box-d, 34px) / -2)) rotateX(90deg);
-    backface-visibility: hidden;
+.group:hover .artifact-reel-right,
+.artifact-stage[data-active="true"] .artifact-reel-right {
+    transform: translate(188px, 63px) rotate(45deg);
 }
 
-.carton-sheen {
-    background: linear-gradient(
-        118deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.03) 34%,
-        transparent 58%,
-        rgba(0, 0, 0, 0.24) 100%
-    );
-    transition: opacity 320ms ease;
+.group:hover .artifact-reticle,
+.artifact-stage[data-active="true"] .artifact-reticle {
+    transform: scale(1.06);
 }
 
-.carton-shadow {
+.artifact-shadow {
     transition:
-        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 320ms ease;
 }
 
-.group:hover .carton-shadow,
-.carton-scene[data-active="true"] .carton-shadow {
-    transform: scale(1.08) translateY(3px);
-    opacity: 0.9;
+.group:hover .artifact-shadow,
+.artifact-stage[data-active="true"] .artifact-shadow {
+    transform: scale(1.06) translateY(3px);
+    opacity: 0.92;
 }
 
-/* Tactile shelf ledge under standing software boxes */
+/* Tactile display plinth ledge under artifacts */
 .shelf-ledge {
     background: linear-gradient(
         180deg,

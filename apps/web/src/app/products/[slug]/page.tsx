@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
+import { ProductArtifact } from "@/components/studio/ProductArtifact";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
-import { SoftwareCarton } from "@/components/studio/SoftwareCarton";
+import { ProductQrPlate } from "@/components/studio/QrCode";
 import {
     buildProductJsonLd,
     formatDateLong,
@@ -136,12 +137,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 </div>
 
                 <aside className="space-y-6 border-t border-border pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                    <div className="heritage-cell group flex flex-col items-center overflow-hidden rounded-xl border border-border px-4 pt-5 pb-4">
-                        <SoftwareCarton accentTheme={p.accentTheme} active size="dossier" />
-                        <div
-                            aria-hidden="true"
-                            className="shelf-ledge -mt-2 h-2.5 w-full rounded-sm border-t border-border/80"
-                        />
+                    <div className="heritage-cell group flex flex-col items-center gap-4 overflow-hidden rounded-xl border border-border px-4 pt-5 pb-4">
+                        <ProductArtifact accentTheme={p.accentTheme} website={p.website} active />
+                        {p.website ? (
+                            <ProductQrPlate url={p.website} productName={p.name} sku={pkgMeta.sku} />
+                        ) : null}
                     </div>
                     <dl className="divide-y divide-border text-sm">
                         <div className="py-3 first:pt-0">
