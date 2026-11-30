@@ -47,10 +47,10 @@ export default function OpenWorksPage() {
                                 <p className="font-mono text-xs uppercase text-ink-muted">
                                     {w.kind} · {w.license} · {w.languages.join(", ")}
                                 </p>
-                                <div className="flex items-center gap-4 pt-1 text-xs">
+                                <div className="flex items-center gap-5 pt-1 text-sm sm:text-xs">
                                     <Link
                                         href={`/open-works/${w.slug}`}
-                                        className="font-medium text-ink underline underline-offset-4 hover:text-accent"
+                                        className="inline-flex min-h-[44px] items-center font-medium text-ink underline underline-offset-4 hover:text-accent sm:min-h-0"
                                     >
                                         Notes →
                                     </Link>
@@ -58,17 +58,22 @@ export default function OpenWorksPage() {
                                         href={w.repositoryUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 font-mono text-accent hover:underline"
+                                        className="inline-flex min-h-[44px] items-center gap-1 font-mono text-accent hover:underline sm:min-h-0"
                                     >
                                         GitHub
-                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <ArrowUpRight
+                                            className="h-4 w-4 sm:h-3.5 sm:w-3.5"
+                                            aria-hidden="true"
+                                        />
                                     </a>
                                 </div>
                             </div>
 
-                            <div className="lg:col-span-8 space-y-3">
-                                <p className="text-sm leading-relaxed text-ink-secondary">{w.summary}</p>
-                                <ul className="space-y-1.5 text-xs leading-relaxed text-ink-muted list-disc pl-4">
+                            <div className="space-y-3 lg:col-span-8">
+                                <p className="text-base leading-relaxed text-ink-secondary sm:text-sm">
+                                    {w.summary}
+                                </p>
+                                <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted sm:space-y-1.5 sm:text-xs">
                                     {w.highlights.map((h) => (
                                         <li key={h}>{h}</li>
                                     ))}

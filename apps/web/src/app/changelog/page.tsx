@@ -43,11 +43,11 @@ export default function ChangelogPage() {
                                 <h2 className="font-editorial text-2xl font-normal text-ink sm:text-3xl">
                                     {r.title}
                                 </h2>
-                                <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+                                <p className="max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-sm">
                                     {r.summary}
                                 </p>
 
-                                <ul className="space-y-1.5 text-sm text-ink-secondary list-disc pl-5">
+                                <ul className="list-disc space-y-2 pl-5 text-base text-ink-secondary sm:space-y-1.5 sm:text-sm">
                                     {r.highlights.map((item) => (
                                         <li key={item}>{item}</li>
                                     ))}

@@ -1,0 +1,291 @@
+"use client";
+
+import * as Dialog from "@radix-ui/react-dialog";
+import type { ThemePreference } from "@studio/commands";
+import {
+    ArrowRight,
+    BookOpen,
+    Boxes,
+    Code2,
+    Compass,
+    FlaskConical,
+    History,
+    Home,
+    Landmark,
+    Mail,
+    Menu,
+    Search,
+    X,
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { useStudioCommands } from "@/providers/AppProviders";
+import { type FontScalePreference, usePreferencesStore } from "@/stores/preferences-store";
+
+const PRIMARY_TABS = [
+    { href: "/", label: "Studio", icon: Home, exact: true },
+    { href: "/products", label: "Products", icon: Boxes, exact: false },
+    { href: "/lab", label: "Lab", icon: FlaskConical, exact: false },
+    { href: "/field-notes", label: "Notes", icon: BookOpen, exact: false },
+] as const;
+
+const MORE_LINKS = [
+    {
+        href: "/open-works",
+        label: "Open Works",
+        description: "MIT libraries, specs, and relays",
+        icon: Code2,
+    },
+    {
+        href: "/principles",
+        label: "Operating Principles",
+        description: "How we design and build software",
+        icon: Compass,
+    },
+    {
+        href: "/about",
+        label: "About the Studio",
+        description: "Founder, mission, Lehigh Valley",
+        icon: Landmark,
+    },
+    {
+        href: "/changelog",
+        label: "Changelog",
+        description: "Published releases and milestones",
+        icon: History,
+    },
+    {
+        href: "/contact",
+        label: "Contact",
+        description: "Write directly to Matt Miller",
+        icon: Mail,
+    },
+] as const;
+
+export function MobileBottomNav() {
+    const pathname = usePathname() || "/";
+    const [sheetOpen, setSheetOpen] = useState(false);
+    const { executeCommand } = useStudioCommands();
+    const theme = usePreferencesStore((s) => s.theme);
+    const fontScale = usePreferencesStore((s) => s.fontScale);
+    const setFontScale = usePreferencesStore((s) => s.setFontScale);
+
+    const isMoreActive = MORE_LINKS.some(
+        (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
+    );
+
+    const setThemeOption = (next: ThemePreference) => {
+        void executeCommand("theme.set", { theme: next });
+    };
+
+    return (
+        <>
+            <nav
+                aria-label="Mobile bottom navigation"
+                data-testid="mobile-bottom-nav"
+                className="fixed inset-x-0 bottom-0 z-40 border-t border-border-strong bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+            >
+                <div className="grid grid-cols-5">
+                    {PRIMARY_TABS.map((tab) => {
+                        const Icon = tab.icon;
+                        const active = tab.exact
+                            ? pathname === tab.href
+                            : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
+                        return (
+                            <Link
+                                key={tab.href}
+                                href={tab.href}
+                                aria-current={active ? "page" : undefined}
+                                className={`relative flex min-h-[62px] flex-col items-center justify-center gap-1 px-1 py-2 text-[0.76rem] font-medium transition-colors ${
+                                    active ? "text-accent" : "text-ink-muted hover:text-ink"
+                                }`}
+                            >
+                                {active ? (
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute inset-x-3 top-0 h-[2.5px] bg-accent"
+                                    />
+                                ) : null}
+                                <Icon className="h-[21px] w-[21px]" aria-hidden="true" />
+                                <span className="leading-none">{tab.label}</span>
+                            </Link>
+                        );
+                    })}
+
+                    <button
+                        type="button"
+                        onClick={() => setSheetOpen(true)}
+                        aria-expanded={sheetOpen}
+                        aria-haspopup="dialog"
+                        data-testid="mobile-more-nav-btn"
+                        className={`relative flex min-h-[62px] flex-col items-center justify-center gap-1 px-1 py-2 text-[0.76rem] font-medium transition-colors cursor-pointer ${
+                            isMoreActive || sheetOpen ? "text-accent" : "text-ink-muted hover:text-ink"
+                        }`}
+                    >
+                        {isMoreActive ? (
+                            <span
+                                aria-hidden="true"
+                                className="absolute inset-x-3 top-0 h-[2.5px] bg-accent"
+                            />
+                        ) : null}
+                        <Menu className="h-[21px] w-[21px]" aria-hidden="true" />
+                        <span className="leading-none">More</span>
+                    </button>
+                </div>
+            </nav>
+
+            <Dialog.Root open={sheetOpen} onOpenChange={setSheetOpen}>
+                <Dialog.Portal>
+                    <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] md:hidden" />
+                    <Dialog.Content
+                        data-testid="mobile-more-sheet"
+                        className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[16px] border-t border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
+                    >
+                        <div className="flex justify-center pt-2.5 pb-1" aria-hidden="true">
+                            <span className="h-1 w-10 rounded-full bg-border-strong" />
+                        </div>
+
+                        <div className="flex items-center justify-between border-b border-border px-5 py-3">
+                            <div>
+                                <Dialog.Title className="font-editorial text-xl font-medium text-ink">
+                                    M.F. Miller Supply Co.
+                                </Dialog.Title>
+                                <Dialog.Description className="text-xs text-ink-muted">
+                                    Sections, search, and display settings
+                                </Dialog.Description>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setSheetOpen(false)}
+                                aria-label="Close navigation menu"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
+                            >
+                                <X className="h-5 w-5" />
+                            </button>
+                        </div>
+
+                        <div className="overflow-y-auto px-5 py-4 space-y-5">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setSheetOpen(false);
+                                    void executeCommand("search.open");
+                                }}
+                                className="flex min-h-[52px] w-full items-center justify-between border border-border-strong bg-bg px-4 text-base font-medium text-ink cursor-pointer"
+                            >
+                                <span className="inline-flex items-center gap-3">
+                                    <Search className="h-5 w-5 text-accent" aria-hidden="true" />
+                                    Search &amp; Commands
+                                </span>
+                                <ArrowRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                            </button>
+
+                            <ul className="divide-y divide-border border-y border-border">
+                                {MORE_LINKS.map((item) => {
+                                    const Icon = item.icon;
+                                    const active =
+                                        pathname === item.href || pathname.startsWith(`${item.href}/`);
+                                    return (
+                                        <li key={item.href}>
+                                            <Link
+                                                href={item.href}
+                                                onClick={() => setSheetOpen(false)}
+                                                className={`flex min-h-[50px] items-center justify-between gap-3 py-2 ${
+                                                    active ? "text-accent" : "text-ink"
+                                                }`}
+                                            >
+                                                <div className="flex items-center gap-3.5">
+                                                    <Icon
+                                                        className={`h-5 w-5 shrink-0 ${
+                                                            active ? "text-accent" : "text-ink-muted"
+                                                        }`}
+                                                        aria-hidden="true"
+                                                    />
+                                                    <div>
+                                                        <div className="text-base font-medium leading-tight">
+                                                            {item.label}
+                                                        </div>
+                                                        <div className="mt-0.5 text-xs text-ink-muted">
+                                                            {item.description}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <ArrowRight
+                                                    className="h-4 w-4 shrink-0 text-ink-muted"
+                                                    aria-hidden="true"
+                                                />
+                                            </Link>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+
+                            <div className="space-y-4 pt-1">
+                                <div className="space-y-2">
+                                    <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                                        Appearance
+                                    </p>
+                                    <div
+                                        className="grid grid-cols-3 gap-2"
+                                        role="group"
+                                        aria-label="Appearance theme"
+                                    >
+                                        {(["light", "dark", "system"] as const).map((option) => (
+                                            <button
+                                                key={option}
+                                                type="button"
+                                                onClick={() => setThemeOption(option)}
+                                                aria-pressed={theme === option}
+                                                className={`min-h-[46px] border font-mono text-sm capitalize transition-colors cursor-pointer ${
+                                                    theme === option
+                                                        ? "border-ink bg-ink text-bg"
+                                                        : "border-border-strong bg-bg text-ink-secondary"
+                                                }`}
+                                            >
+                                                {option}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                                        Text Size
+                                    </p>
+                                    <div
+                                        className="grid grid-cols-3 gap-2"
+                                        role="group"
+                                        aria-label="Text size"
+                                    >
+                                        {(
+                                            [
+                                                ["default", "100%"],
+                                                ["comfortable", "106%"],
+                                                ["large", "112%"],
+                                            ] as Array<[FontScalePreference, string]>
+                                        ).map(([value, label]) => (
+                                            <button
+                                                key={value}
+                                                type="button"
+                                                onClick={() => setFontScale(value)}
+                                                aria-pressed={fontScale === value}
+                                                className={`min-h-[46px] border font-mono text-sm transition-colors cursor-pointer ${
+                                                    fontScale === value
+                                                        ? "border-ink bg-ink text-bg"
+                                                        : "border-border-strong bg-bg text-ink-secondary"
+                                                }`}
+                                            >
+                                                {label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </Dialog.Content>
+                </Dialog.Portal>
+            </Dialog.Root>
+        </>
+    );
+}

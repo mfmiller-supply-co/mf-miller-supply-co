@@ -5,6 +5,7 @@ import "@/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CommandPalette } from "@/features/command-palette/CommandPalette";
@@ -95,6 +96,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                         {children}
                     </main>
                     <SiteFooter company={company} />
+                    <MobileBottomNav />
                     <CommandPalette />
                     <ShortcutsDialog />
                 </AppProviders>

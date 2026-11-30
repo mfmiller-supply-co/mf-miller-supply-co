@@ -205,33 +205,36 @@ export function CommandPalette() {
                 <Dialog.Content
                     aria-label="Studio Command Palette"
                     data-testid="command-palette-dialog"
-                    className="fixed left-1/2 top-3 z-50 w-[calc(100vw-1.5rem)] max-w-[40rem] -translate-x-1/2 overflow-hidden rounded-[var(--radius-md)] border border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] sm:top-[12vh]"
+                    className="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col overflow-hidden bg-surface text-ink pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-[var(--radius-md)] sm:border sm:border-border-strong sm:p-0 sm:shadow-[var(--shadow-panel)]"
                 >
                     <Dialog.Title className="sr-only">M.F. Miller Supply Co. Command Palette</Dialog.Title>
                     <Dialog.Description className="sr-only">
                         Search commands, products, open works, interactive demonstrations, and Field Notes.
                     </Dialog.Description>
-                    <Command shouldFilter={false} loop className="flex flex-col">
-                        <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-2.5">
-                            <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+                    <Command shouldFilter={false} loop className="flex min-h-0 flex-1 flex-col">
+                        <div className="flex items-center gap-2.5 border-b border-border px-4 py-2 sm:px-3.5 sm:py-2.5">
+                            <Search
+                                className="h-5 w-5 shrink-0 text-ink-muted sm:h-4 sm:w-4"
+                                aria-hidden="true"
+                            />
                             <Command.Input
                                 value={rawQuery}
                                 onValueChange={setRawQuery}
                                 placeholder="Search products, notes, or commands..."
                                 data-testid="command-palette-input"
-                                className="min-h-[44px] w-full bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none sm:min-h-0 sm:text-sm"
+                                className="min-h-[48px] w-full bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none sm:min-h-0 sm:text-sm"
                             />
                             <button
                                 type="button"
                                 onClick={closeAndReset}
                                 aria-label="Close command palette"
-                                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
+                                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
                             >
-                                <X className="h-4 w-4" />
+                                <X className="h-5 w-5 sm:h-4 sm:w-4" />
                             </button>
                         </div>
 
-                        <Command.List className="max-h-[min(68dvh,28rem)] overflow-y-auto p-2">
+                        <Command.List className="flex-1 overflow-y-auto p-3 sm:max-h-[min(60dvh,28rem)] sm:p-2">
                             <Command.Empty className="px-3 py-8 text-center text-sm text-ink-muted">
                                 No matching commands or studio records found.
                             </Command.Empty>
@@ -250,7 +253,7 @@ export function CommandPalette() {
                                                 onSelect={() => {
                                                     void runCommand(cmd.id);
                                                 }}
-                                                className="flex cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm aria-selected:bg-surface-subtle"
+                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base aria-selected:bg-surface-subtle sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
                                             >
                                                 <div className="flex min-w-0 items-center gap-2.5">
                                                     <CommandIcon name={cmd.icon} />
@@ -291,7 +294,7 @@ export function CommandPalette() {
                                                 key={doc.id}
                                                 value={`${doc.id}-${doc.title}`}
                                                 onSelect={() => openDocument(doc)}
-                                                className="flex cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm aria-selected:bg-surface-subtle"
+                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base aria-selected:bg-surface-subtle sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
                                             >
                                                 <div className="min-w-0">
                                                     <div className="truncate font-medium text-ink">
@@ -324,7 +327,7 @@ export function CommandPalette() {
                                                 onSelect={() => {
                                                     void runCommand(cmd.id);
                                                 }}
-                                                className="flex cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm aria-selected:bg-surface-subtle"
+                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base aria-selected:bg-surface-subtle sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
                                             >
                                                 <div className="flex min-w-0 items-center gap-2.5">
                                                     <CommandIcon name={cmd.icon} />

@@ -44,18 +44,18 @@ export default function HomePage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 sm:px-6">
             {/* Broadsheet Masthead Hero */}
-            <section className="pt-12 pb-14 sm:pt-20 sm:pb-20">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+            <section className="pt-8 pb-12 sm:pt-20 sm:pb-20">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted sm:tracking-[0.14em]">
                     {company.location.display} · Independent Software Studio
                 </p>
 
-                <h1 className="mt-5 max-w-[16ch] font-editorial text-[clamp(2.85rem,7vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.03em] text-ink">
+                <h1 className="mt-4 max-w-[16ch] font-editorial text-[clamp(2.65rem,11vw,5.4rem)] font-normal leading-[1.02] tracking-[-0.03em] text-ink sm:mt-5 sm:leading-[0.98]">
                     {company.tagline}
                 </h1>
 
-                <div className="mt-10 grid gap-8 border-t border-border pt-7 lg:grid-cols-12">
-                    <div className="lg:col-span-7 space-y-3">
-                        <p className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-[1.08rem]">
+                <div className="mt-8 grid gap-7 border-t border-border pt-6 sm:mt-10 sm:gap-8 sm:pt-7 lg:grid-cols-12">
+                    <div className="space-y-3 lg:col-span-7">
+                        <p className="max-w-xl text-[1.0625rem] leading-relaxed text-ink-secondary sm:text-[1.08rem]">
                             {company.positioning} Founded and operated by{" "}
                             <Link
                                 href="/about"
@@ -65,19 +65,21 @@ export default function HomePage() {
                             </Link>{" "}
                             in Pennsylvania&rsquo;s Lehigh Valley.
                         </p>
-                        <p className="font-mono text-xs text-ink-muted">{company.secondaryPositioning}</p>
+                        <p className="font-mono text-[0.82rem] text-ink-muted sm:text-xs">
+                            {company.secondaryPositioning}
+                        </p>
                     </div>
 
                     <div className="lg:col-span-5 lg:pl-6">
-                        <ul className="divide-y divide-border border-y border-border text-sm">
+                        <ul className="divide-y divide-border border-y border-border text-base sm:text-sm">
                             <li>
                                 <Link
                                     href="/products"
-                                    className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-ink hover:text-accent"
+                                    className="group flex min-h-[54px] items-center justify-between gap-3 py-3 text-ink hover:text-accent sm:min-h-[44px] sm:py-2.5"
                                 >
                                     <span>Products — Homeberry, Dispersion, Sentinel</span>
                                     <ArrowRight
-                                        className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent sm:h-3.5 sm:w-3.5"
                                         aria-hidden="true"
                                     />
                                 </Link>
@@ -85,11 +87,11 @@ export default function HomePage() {
                             <li>
                                 <Link
                                     href="/lab"
-                                    className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-ink hover:text-accent"
+                                    className="group flex min-h-[54px] items-center justify-between gap-3 py-3 text-ink hover:text-accent sm:min-h-[44px] sm:py-2.5"
                                 >
                                     <span>Interactive Lab — Rust / WASM Workbenches</span>
                                     <ArrowRight
-                                        className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent sm:h-3.5 sm:w-3.5"
                                         aria-hidden="true"
                                     />
                                 </Link>
@@ -97,11 +99,11 @@ export default function HomePage() {
                             <li>
                                 <Link
                                     href="/principles"
-                                    className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-ink hover:text-accent"
+                                    className="group flex min-h-[54px] items-center justify-between gap-3 py-3 text-ink hover:text-accent sm:min-h-[44px] sm:py-2.5"
                                 >
                                     <span>Operating Principles</span>
                                     <ArrowRight
-                                        className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent sm:h-3.5 sm:w-3.5"
                                         aria-hidden="true"
                                     />
                                 </Link>
@@ -153,21 +155,24 @@ export default function HomePage() {
                                         </p>
                                     </div>
 
-                                    <p className="text-[0.95rem] leading-relaxed text-ink-secondary">
+                                    <p className="text-base leading-relaxed text-ink-secondary sm:text-[0.95rem]">
                                         {p.description}
                                     </p>
 
-                                    <p className="font-mono text-xs text-ink-muted">
+                                    <p className="font-mono text-[0.82rem] text-ink-muted sm:text-xs">
                                         {p.platforms.join(" · ")}
                                     </p>
 
-                                    <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
+                                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-base sm:text-sm">
                                         <Link
                                             href={`/products/${p.slug}`}
-                                            className="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                                            className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-ink underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent sm:min-h-0"
                                         >
                                             Read dossier
-                                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                            <ArrowRight
+                                                className="h-4 w-4 sm:h-3.5 sm:w-3.5"
+                                                aria-hidden="true"
+                                            />
                                         </Link>
 
                                         {p.website ? (
@@ -175,17 +180,20 @@ export default function HomePage() {
                                                 href={p.website}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-ink"
+                                                className="inline-flex min-h-[44px] items-center gap-1 font-mono text-sm text-ink-muted hover:text-ink sm:min-h-0 sm:text-xs"
                                             >
                                                 {p.website.replace(/^https?:\/\//, "")}
-                                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                                <ArrowUpRight
+                                                    className="h-4 w-4 sm:h-3.5 sm:w-3.5"
+                                                    aria-hidden="true"
+                                                />
                                             </a>
                                         ) : null}
 
                                         {p.relatedExperiments[0] ? (
                                             <Link
                                                 href={`/lab/${p.relatedExperiments[0]}`}
-                                                className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                                                className="inline-flex min-h-[44px] items-center gap-1 font-mono text-sm text-accent hover:underline sm:min-h-0 sm:text-xs"
                                             >
                                                 Open Lab →
                                             </Link>

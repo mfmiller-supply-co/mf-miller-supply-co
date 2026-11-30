@@ -346,7 +346,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                     </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-1.5">
                     {output && Math.abs(output.optimalAimLateralYards - scenario.aimLateralYards) >= 1 ? (
                         <Button
                             type="button"
@@ -354,8 +354,9 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                             size="sm"
                             onClick={handleApplyOptimalAim}
                             data-testid="apply-optimal-aim-btn"
+                            className="w-full sm:w-auto"
                         >
-                            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                            <Sparkles className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                             Aim Optimal ({output.optimalAimLateralYards > 0 ? "+" : ""}
                             {output.optimalAimLateralYards} yd)
                         </Button>
@@ -743,14 +744,14 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                         <label htmlFor="lab-preset-select" className="section-kicker block mb-1.5">
                             Hole &amp; Hazard Layout
                         </label>
-                        <div className="grid grid-cols-2 gap-1.5" id="lab-preset-select">
+                        <div className="grid grid-cols-2 gap-2 sm:gap-1.5" id="lab-preset-select">
                             {PRESET_OPTIONS.map((preset) => (
                                 <button
                                     key={preset.id}
                                     type="button"
                                     onClick={() => updateField("preset", preset.id)}
                                     aria-pressed={scenario.preset === preset.id}
-                                    className={`min-h-[44px] rounded-[var(--radius-sm)] border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer sm:min-h-0 ${
+                                    className={`min-h-[52px] rounded-[var(--radius-sm)] border px-3 py-2.5 text-left text-sm leading-snug transition-colors cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-xs ${
                                         scenario.preset === preset.id
                                             ? "border-accent bg-accent-soft font-medium text-ink"
                                             : "border-border bg-bg/50 text-ink-secondary hover:border-border-strong"
@@ -1121,12 +1122,14 @@ function SliderControl({
     onChange: (next: number) => void;
 }) {
     return (
-        <div className="space-y-1">
-            <div className="flex items-center justify-between gap-2 text-xs">
+        <div className="space-y-1.5 sm:space-y-1">
+            <div className="flex items-center justify-between gap-2 text-sm sm:text-xs">
                 <label htmlFor={id} className="font-medium text-ink">
                     {label}
                 </label>
-                <span className="font-mono text-[0.72rem] tabular-nums text-ink-secondary">{display}</span>
+                <span className="font-mono text-sm tabular-nums text-ink-secondary sm:text-[0.72rem]">
+                    {display}
+                </span>
             </div>
             <input
                 id={id}
@@ -1136,7 +1139,7 @@ function SliderControl({
                 step={step}
                 value={value}
                 onChange={(e) => onChange(Number(e.target.value))}
-                className="h-9 w-full cursor-pointer accent-[var(--accent)] sm:h-6"
+                className="h-12 w-full cursor-pointer accent-[var(--accent)] sm:h-6"
             />
         </div>
     );

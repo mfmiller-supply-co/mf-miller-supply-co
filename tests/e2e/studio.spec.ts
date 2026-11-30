@@ -205,5 +205,19 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
             expect(audit.docOverflow, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(1);
             expect(audit.proseOverflow, `Prose clipping on ${route}`).toBeLessThanOrEqual(1);
         }
+
+        // Verify bottom thumb nav & More sheet work on mobile viewports
+        const viewport = page.viewportSize();
+        if (viewport && viewport.width < 768) {
+            await page.goto("/");
+            await expect(page.getByTestId("mobile-bottom-nav")).toBeVisible();
+            await page.getByTestId("mobile-more-nav-btn").click();
+            await expect(page.getByTestId("mobile-more-sheet")).toBeVisible();
+            await page
+                .getByTestId("mobile-more-sheet")
+                .getByRole("link", { name: /Open Works/i })
+                .click();
+            await expect(page).toHaveURL(/\/open-works$/);
+        }
     });
 });

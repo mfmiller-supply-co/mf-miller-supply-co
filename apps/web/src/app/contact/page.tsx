@@ -49,18 +49,24 @@ export default function ContactPage() {
 
                     <div className="space-y-3 border-t border-border pt-6">
                         <h2 className="section-kicker">Verified Public Links</h2>
-                        <ul className="divide-y divide-border border-y border-border text-sm">
+                        <ul className="divide-y divide-border border-y border-border text-base sm:text-sm">
                             {company.links.map((link) => (
-                                <li key={link.url} className="flex items-center justify-between py-3">
+                                <li
+                                    key={link.url}
+                                    className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                                >
                                     <span className="text-ink">{link.label}</span>
                                     <a
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                                        className="inline-flex min-h-[40px] items-center gap-1 font-mono text-sm text-accent hover:underline sm:min-h-0 sm:text-xs"
                                     >
                                         {link.url.replace(/^https?:\/\//, "")}
-                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <ArrowUpRight
+                                            className="h-4 w-4 sm:h-3.5 sm:w-3.5"
+                                            aria-hidden="true"
+                                        />
                                     </a>
                                 </li>
                             ))}

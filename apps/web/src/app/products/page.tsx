@@ -49,29 +49,39 @@ export default function ProductsPage() {
                                     </p>
                                 </div>
 
-                                <p className="text-sm leading-relaxed text-ink-secondary">{p.description}</p>
+                                <p className="text-base leading-relaxed text-ink-secondary sm:text-sm">
+                                    {p.description}
+                                </p>
 
-                                <p className="text-xs leading-relaxed text-ink-muted">{p.lifecycleNote}</p>
+                                <p className="text-sm leading-relaxed text-ink-muted sm:text-xs">
+                                    {p.lifecycleNote}
+                                </p>
 
                                 <p className="font-mono text-xs text-ink-muted">{p.platforms.join(" · ")}</p>
 
-                                <div className="flex flex-wrap items-center gap-5 pt-2 text-sm">
+                                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-base sm:text-sm">
                                     <Link
                                         href={`/products/${p.slug}`}
-                                        className="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                                        className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-ink underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent sm:min-h-0"
                                     >
                                         Read dossier
-                                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <ArrowRight
+                                            className="h-4 w-4 sm:h-3.5 sm:w-3.5"
+                                            aria-hidden="true"
+                                        />
                                     </Link>
                                     {p.website ? (
                                         <a
                                             href={p.website}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-ink"
+                                            className="inline-flex min-h-[44px] items-center gap-1 font-mono text-sm text-ink-muted hover:text-ink sm:min-h-0 sm:text-xs"
                                         >
                                             {p.website.replace(/^https?:\/\//, "")}
-                                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                            <ArrowUpRight
+                                                className="h-4 w-4 sm:h-3.5 sm:w-3.5"
+                                                aria-hidden="true"
+                                            />
                                         </a>
                                     ) : null}
                                 </div>
@@ -82,8 +92,10 @@ export default function ProductsPage() {
                                 <dl className="grid gap-6 border-t border-border pt-4 sm:grid-cols-2">
                                     {p.features.slice(0, 2).map((feat) => (
                                         <div key={feat.title}>
-                                            <dt className="text-xs font-semibold text-ink">{feat.title}</dt>
-                                            <dd className="mt-1 text-xs leading-relaxed text-ink-muted">
+                                            <dt className="text-sm font-semibold text-ink sm:text-xs">
+                                                {feat.title}
+                                            </dt>
+                                            <dd className="mt-1 text-sm leading-relaxed text-ink-muted sm:text-xs">
                                                 {feat.summary}
                                             </dd>
                                         </div>

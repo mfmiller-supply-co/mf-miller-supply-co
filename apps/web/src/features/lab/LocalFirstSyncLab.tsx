@@ -438,6 +438,7 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
 export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
     const { setActiveDemoHandlers } = useStudioCommands();
     const [syncState, setSyncState] = useState<LocalSyncState | null>(null);
+    const [mobileView, setMobileView] = useState<"both" | "mac" | "iphone">("both");
     const [runtimeLabel, setRuntimeLabel] = useState<string>("Initializing Rust/WASM…");
     const [busy, setBusy] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -606,27 +607,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                         ) : null}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                        <Button
-                            type="button"
-                            size="sm"
-                            variant="secondary"
-                            disabled={busy || !syncState}
-                            onClick={() => void dispatchAction({ type: "toggle_link", online: !allOnline })}
-                            data-testid="sync-toggle-link-btn"
-                        >
-                            {allOnline ? (
-                                <>
-                                    <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-                                    Partition Offline
-                                </>
-                            ) : (
-                                <>
-                                    <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
-                                    Restore Link
-                                </>
-                            )}
-                        </Button>
+                    <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                         <Button
                             type="button"
                             size="sm"
@@ -634,9 +615,31 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                             disabled={busy || !syncState}
                             onClick={() => void handleReconnectAndReconcile()}
                             data-testid="sync-reconcile-btn"
+                            className="w-full sm:order-2 sm:w-auto"
                         >
-                            <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ArrowLeftRight className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                             {allOnline ? "Reconcile Devices" : "Reconnect & Reconcile"}
+                        </Button>
+                        <Button
+                            type="button"
+                            size="sm"
+                            variant="secondary"
+                            disabled={busy || !syncState}
+                            onClick={() => void dispatchAction({ type: "toggle_link", online: !allOnline })}
+                            data-testid="sync-toggle-link-btn"
+                            className="flex-1 sm:order-1 sm:flex-none"
+                        >
+                            {allOnline ? (
+                                <>
+                                    <WifiOff className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                                    Partition Offline
+                                </>
+                            ) : (
+                                <>
+                                    <Wifi className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                                    Restore Link
+                                </>
+                            )}
                         </Button>
                         {!compact ? (
                             <>
@@ -647,8 +650,9 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                     disabled={busy}
                                     onClick={() => void loadPreset(DEFAULT_LOCAL_SYNC_PRESET)}
                                     data-testid="sync-reset-btn"
+                                    className="sm:order-3"
                                 >
-                                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                                     Reset
                                 </Button>
                                 <Button
@@ -657,8 +661,9 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                     variant="ghost"
                                     disabled={!syncState}
                                     onClick={handleExportJson}
+                                    className="sm:order-4"
                                 >
-                                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <Download className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                                     Export JSON
                                 </Button>
                             </>
@@ -707,15 +712,52 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
             {/* Two-replica workbench */}
             {syncState ? (
                 <div className="p-4 sm:p-5 space-y-5">
+                    {/* Mobile thumb replica focus switcher */}
+                    <div
+                        className="grid grid-cols-3 border border-border-strong bg-surface lg:hidden"
+                        role="group"
+                        aria-label="Filter visible devices"
+                    >
+                        {(
+                            [
+                                ["both", "Both Devices"],
+                                ["mac", "Kitchen Mac"],
+                                ["iphone", "Pocket iPhone"],
+                            ] as const
+                        ).map(([viewKey, label]) => (
+                            <button
+                                key={viewKey}
+                                type="button"
+                                onClick={() => setMobileView(viewKey)}
+                                aria-pressed={mobileView === viewKey}
+                                className={`min-h-[46px] px-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
+                                    mobileView === viewKey
+                                        ? "bg-ink text-bg"
+                                        : "text-ink-secondary hover:text-ink"
+                                }`}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+
                     <div className="grid gap-5 lg:grid-cols-2">
                         {syncState.devices.map((device) => (
-                            <DevicePane
+                            <div
                                 key={device.id}
-                                device={device}
-                                convergedFingerprint={fingerprintsMatch}
-                                busy={busy}
-                                onAction={(action) => void dispatchAction(action)}
-                            />
+                                className={
+                                    mobileView === "both" || mobileView === device.id
+                                        ? "min-w-0"
+                                        : "hidden min-w-0 lg:block"
+                                }
+                            >
+                                <DevicePane
+                                    device={device}
+                                    convergedFingerprint={fingerprintsMatch}
+                                    busy={busy}
+                                    onAction={(action) => void dispatchAction(action)}
+                                />
+                            </div>
                         ))}
                     </div>
 

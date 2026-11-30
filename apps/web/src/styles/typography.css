@@ -1,15 +1,21 @@
 html {
-    font-size: calc(16px * var(--font-scale));
+    font-size: calc(17px * var(--font-scale));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: calc(16px * var(--font-scale));
+    }
 }
 
 body {
     font-family: var(--font-sans);
     background-color: var(--bg);
     color: var(--ink);
-    line-height: 1.6;
+    line-height: 1.62;
 }
 
 .font-editorial {
@@ -29,10 +35,17 @@ body {
 
 .section-kicker {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.11em;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+    .section-kicker {
+        font-size: 0.72rem;
+        letter-spacing: 0.11em;
+    }
 }
 
 .studio-rule {

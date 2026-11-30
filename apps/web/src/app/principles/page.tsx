@@ -75,7 +75,7 @@ export default function PrinciplesPage() {
                         </div>
                         <div className="lg:col-span-8 space-y-3">
                             <p className="text-base leading-relaxed text-ink">{item.thesis}</p>
-                            <p className="text-sm leading-relaxed text-ink-secondary">
+                            <p className="text-base leading-relaxed text-ink-secondary sm:text-sm">
                                 <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                                     In practice —{" "}
                                 </span>
