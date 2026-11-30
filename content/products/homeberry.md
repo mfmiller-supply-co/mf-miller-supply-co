@@ -41,7 +41,8 @@ assetSlots:
     path: "/products/homeberry/mac-light.webp"
 relatedArticles:
   - "software-for-the-things-that-matter"
-relatedExperiments: []
+relatedExperiments:
+  - "local-first-sync"
 relatedOpenWorks:
   - "homeberry-relay"
 licensing: "Proprietary native Apple applications and core workspace; homeberry-relay transport is published under the MIT License."

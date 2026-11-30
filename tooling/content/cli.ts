@@ -4,6 +4,7 @@ import { createStudioCommandRegistry } from "@studio/commands";
 import { loadStudioContent, validateStudioContent } from "@studio/content";
 import { SCHEMA_VERSION, type SearchDocument } from "@studio/contracts";
 import { buildSearchIndex } from "@studio/search";
+import { generateOpenGraphImages } from "./og";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 const CONTENT_DIR = path.join(REPO_ROOT, "content");
@@ -51,7 +52,7 @@ function cmdValidate(): number {
     return 1;
 }
 
-function cmdBuild(): number {
+async function cmdBuild(): Promise<number> {
     const validationCode = cmdValidate();
     if (validationCode !== 0) {
         return validationCode;
@@ -369,8 +370,11 @@ ${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes
 `;
     fs.writeFileSync(path.join(PUBLIC_DIR, "llms.txt"), llmsTxt, "utf8");
 
+    // 7. Build-time editorial Open Graph social preview PNGs (1200x630)
+    const ogCount = await generateOpenGraphImages(content, PUBLIC_DIR, siteUrl);
+
     console.log(
-        `Generated deterministic public manifests, search index (${searchDocs.length} records), feeds, sitemap, robots.txt, and llms.txt.`,
+        `Generated deterministic public manifests, search index (${searchDocs.length} records), ${ogCount} Open Graph PNG cards, feeds, sitemap, robots.txt, and llms.txt.`,
     );
     return 0;
 }
@@ -625,36 +629,35 @@ Document the mathematical or systems model behind this demonstration.
     return 0;
 }
 
-const [command, ...rest] = process.argv.slice(2);
+async function main(): Promise<number> {
+    const [command, ...rest] = process.argv.slice(2);
 
-let exitCode = 0;
-switch (command) {
-    case "validate":
-        exitCode = cmdValidate();
-        break;
-    case "build":
-        exitCode = cmdBuild();
-        break;
-    case "audit":
-        exitCode = cmdAudit();
-        break;
-    case "new-article":
-        exitCode = cmdScaffold("article", rest);
-        break;
-    case "new-release":
-        exitCode = cmdScaffold("release", rest);
-        break;
-    case "new-product":
-        exitCode = cmdScaffold("product", rest);
-        break;
-    case "new-experiment":
-        exitCode = cmdScaffold("experiment", rest);
-        break;
-    default:
-        console.error(
-            "Unknown content command. Supported: validate, build, audit, new-article, new-release, new-product, new-experiment",
-        );
-        exitCode = 1;
+    switch (command) {
+        case "validate":
+            return cmdValidate();
+        case "build":
+            return await cmdBuild();
+        case "audit":
+            return cmdAudit();
+        case "new-article":
+            return cmdScaffold("article", rest);
+        case "new-release":
+            return cmdScaffold("release", rest);
+        case "new-product":
+            return cmdScaffold("product", rest);
+        case "new-experiment":
+            return cmdScaffold("experiment", rest);
+        default:
+            console.error(
+                "Unknown content command. Supported: validate, build, audit, new-article, new-release, new-product, new-experiment",
+            );
+            return 1;
+    }
 }
 
-process.exit(exitCode);
+void main()
+    .then((code) => process.exit(code))
+    .catch((err) => {
+        console.error(err);
+        process.exit(1);
+    });

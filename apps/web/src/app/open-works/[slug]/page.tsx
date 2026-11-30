@@ -17,9 +17,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!doc) {
         return { title: "Open Work Not Found" };
     }
+    const ogImage = `/og/open-works-${doc.frontmatter.slug}.png`;
     return {
         title: doc.frontmatter.name,
         description: doc.frontmatter.summary,
+        openGraph: {
+            type: "website",
+            title: `${doc.frontmatter.name} — Open Works`,
+            description: doc.frontmatter.summary,
+            images: [
+                {
+                    url: ogImage,
+                    width: 1200,
+                    height: 630,
+                    alt: `${doc.frontmatter.name} — Open Works`,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: `${doc.frontmatter.name} — Open Works`,
+            description: doc.frontmatter.summary,
+            images: [ogImage],
+        },
     };
 }
 

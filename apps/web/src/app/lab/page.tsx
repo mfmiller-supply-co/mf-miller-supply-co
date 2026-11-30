@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge, Button } from "@/components/ui/primitives";
+import { LocalFirstSyncLab } from "@/features/lab/LocalFirstSyncLab";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
 import { getStudioContent } from "@/lib/studio-data";
 
@@ -61,6 +62,8 @@ export default function LabPage() {
 
                             {e.demoKey === "shot-dispersion-explorer" ? (
                                 <ShotDispersionExplorer compact />
+                            ) : e.demoKey === "local-first-sync" ? (
+                                <LocalFirstSyncLab compact />
                             ) : null}
                         </section>
                     );

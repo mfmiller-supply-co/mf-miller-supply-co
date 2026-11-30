@@ -1,3 +1,5 @@
+import "katex/dist/katex.min.css";
+
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!doc) {
         return { title: "Article Not Found" };
     }
+    const ogImage = `/og/field-notes-${doc.frontmatter.slug}.png`;
     return {
         title: doc.frontmatter.title,
         description: doc.frontmatter.summary,
@@ -27,6 +30,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             description: doc.frontmatter.summary,
             publishedTime: doc.frontmatter.publishedAt,
             authors: [doc.frontmatter.author],
+            images: [
+                {
+                    url: ogImage,
+                    width: 1200,
+                    height: 630,
+                    alt: doc.frontmatter.title,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: doc.frontmatter.title,
+            description: doc.frontmatter.summary,
+            images: [ogImage],
         },
     };
 }

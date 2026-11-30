@@ -10,6 +10,7 @@ dist/
 
 # Generated public artifacts (rebuilt deterministically by pnpm content:build & pnpm wasm:build)
 apps/web/public/data/
+apps/web/public/og/
 apps/web/public/wasm/
 apps/web/public/feed.xml
 apps/web/public/atom.xml

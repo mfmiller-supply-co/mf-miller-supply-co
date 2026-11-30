@@ -139,7 +139,7 @@ export const ExperimentFrontmatterSchema = z.object({
     summary: z.string().min(1),
     status: ContentStatusSchema.default("published"),
     runtime: z.enum(["rust-wasm", "typescript"]),
-    demoKey: z.enum(["shot-dispersion-explorer"]),
+    demoKey: z.enum(["shot-dispersion-explorer", "local-first-sync"]),
     featured: z.boolean().default(false),
     relatedProduct: z.string().optional(),
     relatedOpenWorks: z.array(z.string()).default([]),
@@ -359,6 +359,100 @@ export interface ClubComparisonRow {
     expectedStrokes: number;
     optimalAimLateralYards: number;
 }
+
+export type SyncReplicaId = "mac" | "iphone";
+
+export const SyncPresetSchema = z.enum([
+    "fresh_baseline",
+    "clean_offline_merge",
+    "orthogonal_field_merge",
+    "concurrent_same_block_conflict",
+]);
+export type SyncPreset = z.infer<typeof SyncPresetSchema>;
+
+export interface SyncDocumentBlock {
+    id: string;
+    text: string;
+    checked: boolean;
+    createdLamport: number;
+    textLamport: number;
+    textBy: SyncReplicaId;
+    textRevision: number;
+    checkedLamport: number;
+    checkedBy: SyncReplicaId;
+    conflictOf: string | null;
+    dismissed: boolean;
+}
+
+export type SyncOperationKind =
+    | { type: "update_text"; blockId: string; text: string; baseRevision: number }
+    | { type: "toggle_checked"; blockId: string; checked: boolean }
+    | { type: "add_block"; blockId: string; text: string }
+    | {
+          type: "adopt_conflict";
+          conflictBlockId: string;
+          parentBlockId: string;
+          text: string;
+          baseRevision: number;
+      }
+    | { type: "dismiss_conflict"; conflictBlockId: string };
+
+export interface SyncOperation {
+    opId: string;
+    replica: SyncReplicaId;
+    lamport: number;
+    kind: SyncOperationKind;
+}
+
+export interface SyncDeviceReplica {
+    id: SyncReplicaId;
+    label: string;
+    online: boolean;
+    lamportClock: number;
+    blocks: SyncDocumentBlock[];
+    outbox: SyncOperation[];
+    appliedOpIds: string[];
+    stateFingerprint: string;
+}
+
+export type SyncLogSeverity = "info" | "auto_merge" | "conflict_preserved" | "warning";
+
+export interface SyncLogEntry {
+    seq: number;
+    lamport: number;
+    actor: string;
+    severity: SyncLogSeverity;
+    summary: string;
+    detail: string;
+}
+
+export interface SyncMetrics {
+    converged: boolean;
+    pendingOpsTotal: number;
+    activeConflicts: number;
+    autoMerges: number;
+    conflictCopiesCreated: number;
+    reconciliations: number;
+}
+
+export interface LocalSyncState {
+    preset: SyncPreset;
+    devices: SyncDeviceReplica[];
+    mergeLog: SyncLogEntry[];
+    metrics: SyncMetrics;
+    modelDisclaimer: string;
+}
+
+export type LocalSyncAction =
+    | { type: "load_preset"; preset: SyncPreset }
+    | { type: "set_online"; replica: SyncReplicaId; online: boolean }
+    | { type: "toggle_link"; online: boolean }
+    | { type: "edit_block"; replica: SyncReplicaId; blockId: string; text: string }
+    | { type: "toggle_checked"; replica: SyncReplicaId; blockId: string }
+    | { type: "add_block"; replica: SyncReplicaId; text: string }
+    | { type: "reconcile" }
+    | { type: "adopt_conflict"; replica: SyncReplicaId; conflictBlockId: string }
+    | { type: "dismiss_conflict"; replica: SyncReplicaId; conflictBlockId: string };
 
 export const CommandCategorySchema = z.enum(["navigation", "content", "appearance", "lab", "system"]);
 export type CommandCategory = z.infer<typeof CommandCategorySchema>;

@@ -16,6 +16,7 @@ const REQUIRED_FILES = [
     "open-works/homeberry-relay.html",
     "lab.html",
     "lab/shot-dispersion-explorer.html",
+    "lab/local-first-sync.html",
     "field-notes.html",
     "field-notes/software-for-the-things-that-matter.html",
     "field-notes/canonical-commands-as-application-architecture.html",
@@ -41,6 +42,14 @@ const REQUIRED_FILES = [
     "data/search-index.json",
     "wasm/studio_wasm.js",
     "wasm/studio_wasm_bg.wasm",
+    "og/home.png",
+    "og/products-homeberry.png",
+    "og/products-dispersion.png",
+    "og/products-sentinel.png",
+    "og/lab-shot-dispersion-explorer.png",
+    "og/lab-local-first-sync.png",
+    "og/field-notes-why-golf-averages-lie.png",
+    "og/open-works-homeberry-relay.png",
 ];
 
 function walkBytes(dir: string): { totalFiles: number; totalBytes: number } {
@@ -80,6 +89,10 @@ function main(): number {
     const draftHtml = path.join(OUT_DIR, "field-notes", `${forbiddenDraftMarker}.html`);
     if (fs.existsSync(draftHtml)) {
         errors.push(`Draft article leaked into static export: ${draftHtml}`);
+    }
+    const draftOg = path.join(OUT_DIR, "og", `field-notes-${forbiddenDraftMarker}.png`);
+    if (fs.existsSync(draftOg)) {
+        errors.push(`Draft OG image leaked into static export: ${draftOg}`);
     }
 
     for (const manifest of ["data/search-index.json", "feed.xml", "atom.xml", "sitemap.xml", "llms.txt"]) {

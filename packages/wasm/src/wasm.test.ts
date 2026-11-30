@@ -1,5 +1,7 @@
+import { SyncPresetSchema } from "@studio/contracts";
 import { describe, expect, it } from "vitest";
 import {
+    DEFAULT_LOCAL_SYNC_PRESET,
     DEFAULT_SHOT_DISPERSION_INPUT,
     parseShotDispersionParams,
     serializeShotDispersionParams,
@@ -26,5 +28,9 @@ describe("@studio/wasm parameter serialization", () => {
         expect(parsed.correlation).toBe(-0.85);
         expect(parsed.preset).toBe(DEFAULT_SHOT_DISPERSION_INPUT.preset);
         expect(parsed.sampleCount).toBe(1200);
+    });
+
+    it("validates the default local-first sync preset against contracts", () => {
+        expect(SyncPresetSchema.parse(DEFAULT_LOCAL_SYNC_PRESET)).toBe("concurrent_same_block_conflict");
     });
 });

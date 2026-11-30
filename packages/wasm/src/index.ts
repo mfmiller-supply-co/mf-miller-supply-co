@@ -1,9 +1,14 @@
 import type {
     ClubComparisonRow,
     ClubOption,
+    LocalSyncAction,
+    LocalSyncState,
     ShotDispersionInput,
     ShotDispersionOutput,
+    SyncPreset,
 } from "@studio/contracts";
+
+export const DEFAULT_LOCAL_SYNC_PRESET: SyncPreset = "concurrent_same_block_conflict";
 
 export const DEFAULT_SHOT_DISPERSION_INPUT: ShotDispersionInput = {
     expectedCarryYards: 162,
@@ -70,6 +75,8 @@ interface StudioWasmModule {
     studio_wasm_version: () => string;
     evaluate_shot_dispersion_json: (inputJson: string) => string;
     compare_clubs_json: (inputJson: string, clubsJson: string) => string;
+    build_local_sync_preset_json: (presetJson: string) => string;
+    apply_local_sync_action_json: (stateJson: string, actionJson: string) => string;
 }
 
 export interface StudioWasmRuntime {
@@ -77,6 +84,8 @@ export interface StudioWasmRuntime {
     runtime: "rust-wasm-worker" | "rust-wasm-main";
     evaluateShotDispersion: (input: ShotDispersionInput) => Promise<ShotDispersionOutput>;
     compareClubs: (input: ShotDispersionInput, clubs: ClubOption[]) => Promise<ClubComparisonRow[]>;
+    buildLocalSyncPreset: (preset: SyncPreset) => Promise<LocalSyncState>;
+    applyLocalSyncAction: (state: LocalSyncState, action: LocalSyncAction) => Promise<LocalSyncState>;
     dispose: () => void;
 }
 
@@ -98,9 +107,12 @@ async function loadMainThreadWasmModule(basePath = "/wasm"): Promise<StudioWasmM
 
 interface WorkerRequest {
     id: number;
-    method: "version" | "evaluate" | "compare";
+    method: "version" | "evaluate" | "compare" | "sync_preset" | "sync_action";
     inputJson?: string;
     clubsJson?: string;
+    presetJson?: string;
+    stateJson?: string;
+    actionJson?: string;
 }
 
 interface WorkerResponse {
@@ -132,7 +144,7 @@ function createWorkerRuntime(basePath = "/wasm"): StudioWasmRuntime | null {
         }
 
         self.onmessage = async (event) => {
-            const { id, method, inputJson, clubsJson } = event.data;
+            const { id, method, inputJson, clubsJson, presetJson, stateJson, actionJson } = event.data;
             try {
                 const mod = await ensureReady();
                 let payload = "";
@@ -142,6 +154,10 @@ function createWorkerRuntime(basePath = "/wasm"): StudioWasmRuntime | null {
                     payload = mod.evaluate_shot_dispersion_json(inputJson);
                 } else if (method === "compare") {
                     payload = mod.compare_clubs_json(inputJson, clubsJson);
+                } else if (method === "sync_preset") {
+                    payload = mod.build_local_sync_preset_json(presetJson);
+                } else if (method === "sync_action") {
+                    payload = mod.apply_local_sync_action_json(stateJson, actionJson);
                 } else {
                     throw new Error("Unknown worker method: " + method);
                 }
@@ -216,6 +232,21 @@ function createWorkerRuntime(basePath = "/wasm"): StudioWasmRuntime | null {
             });
             return JSON.parse(raw) as ClubComparisonRow[];
         },
+        async buildLocalSyncPreset(preset) {
+            const raw = await callWorker({
+                method: "sync_preset",
+                presetJson: JSON.stringify(preset),
+            });
+            return JSON.parse(raw) as LocalSyncState;
+        },
+        async applyLocalSyncAction(state, action) {
+            const raw = await callWorker({
+                method: "sync_action",
+                stateJson: JSON.stringify(state),
+                actionJson: JSON.stringify(action),
+            });
+            return JSON.parse(raw) as LocalSyncState;
+        },
         dispose() {
             worker.terminate();
             URL.revokeObjectURL(blobUrl);
@@ -251,6 +282,16 @@ export function getStudioWasmRuntime(basePath = "/wasm"): Promise<StudioWasmRunt
                     return JSON.parse(
                         mod.compare_clubs_json(JSON.stringify(input), JSON.stringify(clubs)),
                     ) as ClubComparisonRow[];
+                },
+                async buildLocalSyncPreset(preset) {
+                    return JSON.parse(
+                        mod.build_local_sync_preset_json(JSON.stringify(preset)),
+                    ) as LocalSyncState;
+                },
+                async applyLocalSyncAction(state, action) {
+                    return JSON.parse(
+                        mod.apply_local_sync_action_json(JSON.stringify(state), JSON.stringify(action)),
+                    ) as LocalSyncState;
                 },
                 dispose() {
                     // Main-thread WASM module remains cached for the tab lifecycle.

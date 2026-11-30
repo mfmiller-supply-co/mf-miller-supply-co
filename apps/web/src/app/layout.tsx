@@ -41,11 +41,20 @@ export function generateMetadata(): Metadata {
             description: company.positioning,
             url: siteUrl,
             locale: "en_US",
+            images: [
+                {
+                    url: "/og/home.png",
+                    width: 1200,
+                    height: 630,
+                    alt: `${company.name} — ${company.tagline}`,
+                },
+            ],
         },
         twitter: {
-            card: "summary",
+            card: "summary_large_image",
             title: `${company.name} — ${company.tagline}`,
             description: company.positioning,
+            images: ["/og/home.png"],
         },
     };
 }

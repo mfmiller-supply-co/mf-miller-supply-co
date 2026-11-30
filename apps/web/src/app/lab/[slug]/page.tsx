@@ -1,8 +1,11 @@
+import "katex/dist/katex.min.css";
+
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/primitives";
+import { LocalFirstSyncLab } from "@/features/lab/LocalFirstSyncLab";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
 import { getStudioContent } from "@/lib/studio-data";
 
@@ -18,9 +21,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!doc) {
         return { title: "Experiment Not Found" };
     }
+    const ogImage = `/og/lab-${doc.frontmatter.slug}.png`;
     return {
         title: `${doc.frontmatter.title} — Lab`,
         description: doc.frontmatter.summary,
+        openGraph: {
+            type: "website",
+            title: `${doc.frontmatter.title} — Interactive Lab`,
+            description: doc.frontmatter.summary,
+            images: [
+                {
+                    url: ogImage,
+                    width: 1200,
+                    height: 630,
+                    alt: doc.frontmatter.title,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: `${doc.frontmatter.title} — Interactive Lab`,
+            description: doc.frontmatter.summary,
+            images: [ogImage],
+        },
     };
 }
 
@@ -69,7 +92,11 @@ export default async function ExperimentDetailPage({ params }: { params: Promise
                 </div>
             </noscript>
 
-            {e.demoKey === "shot-dispersion-explorer" ? <ShotDispersionExplorer /> : null}
+            {e.demoKey === "shot-dispersion-explorer" ? (
+                <ShotDispersionExplorer />
+            ) : e.demoKey === "local-first-sync" ? (
+                <LocalFirstSyncLab />
+            ) : null}
 
             <section className="grid gap-10 border-t border-border pt-10 lg:grid-cols-12">
                 <div className="studio-prose lg:col-span-8" dangerouslySetInnerHTML={{ __html: doc.html }} />

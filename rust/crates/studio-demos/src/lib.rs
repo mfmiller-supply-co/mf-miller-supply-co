@@ -1,5 +1,7 @@
 #![forbid(unsafe_code)]
 
+pub mod sync;
+
 use serde::{Deserialize, Serialize};
 use studio_geometry::{Point2D, Polygon2D};
 use studio_math::{

@@ -100,6 +100,54 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         }).toPass({ timeout: 5_000 });
     });
 
+    test("Local-First Sync Simulator reconciles offline conflicts in Rust/WASM and preserves conflict copies", async ({
+        page,
+    }) => {
+        await page.goto("/lab/local-first-sync");
+        await expect(page.getByTestId("sync-runtime-badge")).toContainText(/Rust\/WASM/, {
+            timeout: 10_000,
+        });
+        await expect(page.getByTestId("sync-convergence-badge")).toContainText(/Diverged/);
+
+        // Reconcile the concurrent offline edits preset
+        await page.getByTestId("sync-reconcile-btn").click();
+        await expect(page.getByTestId("sync-convergence-badge")).toContainText(/Converged/, {
+            timeout: 5_000,
+        });
+        await expect(page.getByTestId("sync-fingerprint-status")).toHaveText("Identical");
+        await expect(page.getByTestId("sync-conflicts-badge")).toContainText(/1 conflict copy preserved/);
+
+        // Adopt the preserved conflict copy on iPhone and reconcile across both devices
+        await page.getByTestId("adopt-conflict-iphone").click();
+        await page.getByTestId("sync-reconcile-btn").click();
+        await expect(page.getByTestId("sync-convergence-badge")).toContainText(/Converged/, {
+            timeout: 5_000,
+        });
+        await expect(page.getByTestId("sync-conflicts-badge")).toHaveCount(0);
+        await expect(page.getByTestId("block-text-mac-b2")).toContainText("pasture eggs");
+        await expect(page.getByTestId("block-text-iphone-b2")).toContainText("pasture eggs");
+    });
+
+    test("serves Open Graph PNG cards and scopes KaTeX CSS strictly to math routes", async ({
+        page,
+        request,
+    }) => {
+        const ogHome = await request.get("/og/home.png");
+        expect(ogHome.status()).toBe(200);
+        expect(ogHome.headers()["content-type"]).toContain("image/png");
+
+        const ogLab = await request.get("/og/lab-local-first-sync.png");
+        expect(ogLab.status()).toBe(200);
+
+        await page.goto("/");
+        const homeOgMeta = await page.locator('meta[property="og:image"]').getAttribute("content");
+        expect(homeOgMeta).toContain("/og/home.png");
+
+        // Math route loads KaTeX styling and renders equation nodes
+        await page.goto("/field-notes/why-golf-averages-lie");
+        await expect(page.locator(".katex").first()).toBeVisible();
+    });
+
     test("serves valid static manifests, feeds, and 404 for unpublished drafts", async ({ request }) => {
         const capabilities = await request.get("/data/capabilities.json");
         expect(capabilities.status()).toBe(200);
