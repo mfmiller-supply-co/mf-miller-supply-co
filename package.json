@@ -32,6 +32,7 @@
         "content:new-product": "tsx tooling/content/cli.ts new-product",
         "content:new-experiment": "tsx tooling/content/cli.ts new-experiment",
         "deploy:check": "tsx tooling/deployment/verify-export.ts",
+        "contact:inbox": "PATH=\"/opt/homebrew/opt/node/bin:$PATH\" npx wrangler@latest d1 execute mf-miller-supply-contact --remote --command \"SELECT id, created_at, topic, name, email, substr(message, 1, 120) AS preview, status FROM contact_messages ORDER BY created_at DESC LIMIT 25;\"",
         "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm rust:verify && pnpm content:validate && pnpm test && pnpm build && pnpm deploy:check"
     },
     "devDependencies": {

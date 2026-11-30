@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     const { company } = getStudioContent();
+    const turnstileSitekey = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY || undefined;
 
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-14">
@@ -27,7 +28,7 @@ export default function ContactPage() {
 
             <div className="grid gap-12 lg:grid-cols-12">
                 <section aria-label="Correspondence form" className="lg:col-span-7">
-                    <ContactForm directEmail={company.contactEmail} />
+                    <ContactForm directEmail={company.contactEmail} turnstileSitekey={turnstileSitekey} />
                 </section>
 
                 <aside className="space-y-8 border-t border-border pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">

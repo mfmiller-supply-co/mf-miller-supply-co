@@ -4,6 +4,7 @@ pages_build_output_dir = "apps/web/out"
 
 [vars]
 CONTACT_ALLOWED_ORIGINS = "https://mf-miller-supply-co.pages.dev,https://mfmillersupplyco.com,https://www.mfmillersupplyco.com"
+TURNSTILE_HOSTNAMES = "mfmillersupplyco.com,www.mfmillersupplyco.com,mf-miller-supply-co.pages.dev"
 
 [[d1_databases]]
 binding = "CONTACT_DB"

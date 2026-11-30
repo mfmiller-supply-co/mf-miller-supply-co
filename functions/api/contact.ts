@@ -12,18 +12,29 @@ interface Env {
     CONTACT_DB?: D1Database;
     CONTACT_ALLOWED_ORIGINS?: string;
     CONTACT_HASH_SALT?: string;
-    TURNSTILE_SECRET_KEY?: string;
+    TURNSTILE_SECRET?: string;
+    TURNSTILE_HOSTNAMES?: string;
+    CONTACT_WEBHOOK_URL?: string;
 }
 
 interface PagesContext {
     request: Request;
     env: Env;
+    waitUntil?: (promise: Promise<unknown>) => void;
+}
+
+interface TurnstileVerifyResponse {
+    success?: boolean;
+    action?: string;
+    hostname?: string;
+    "error-codes"?: string[];
 }
 
 const VALID_TOPICS = new Set(["general", "homeberry", "dispersion", "open-works", "press"]);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY_BYTES = 16_384;
 const RATE_LIMIT_PER_HOUR = 5;
+const EXPECTED_TURNSTILE_ACTION = "contact";
 
 function jsonResponse(
     body: Record<string, unknown>,
@@ -148,24 +159,53 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
         );
     }
 
-    // Optional Turnstile verification when TURNSTILE_SECRET_KEY is bound
-    if (env.TURNSTILE_SECRET_KEY) {
-        if (!turnstileToken) {
-            return jsonResponse({ ok: false, message: "Verification token missing. Please retry." }, 400);
+    // Canonical Cloudflare Turnstile Siteverify gate (fail closed when TURNSTILE_SECRET is configured)
+    if (env.TURNSTILE_SECRET) {
+        const expectedHostnames = new Set(
+            (env.TURNSTILE_HOSTNAMES ?? "")
+                .split(",")
+                .map((h) => h.trim().toLowerCase())
+                .filter(Boolean),
+        );
+
+        if (turnstileToken.length === 0 || turnstileToken.length > 2048 || expectedHostnames.size === 0) {
+            return jsonResponse({ ok: false, message: "Human verification required. Please retry." }, 403);
         }
+
         const verifyForm = new URLSearchParams();
-        verifyForm.set("secret", env.TURNSTILE_SECRET_KEY);
+        verifyForm.set("secret", env.TURNSTILE_SECRET);
         verifyForm.set("response", turnstileToken);
         const cfIp = request.headers.get("CF-Connecting-IP");
         if (cfIp) {
             verifyForm.set("remoteip", cfIp);
         }
-        const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-            method: "POST",
-            body: verifyForm,
-        });
-        const verifyData = (await verifyRes.json()) as { success?: boolean };
-        if (!verifyData.success) {
+
+        let verifyData: TurnstileVerifyResponse;
+        try {
+            const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                signal: AbortSignal.timeout(10_000),
+                body: verifyForm,
+            });
+            if (!verifyRes.ok) {
+                return jsonResponse(
+                    { ok: false, message: "Verification service unavailable. Please retry." },
+                    403,
+                );
+            }
+            verifyData = (await verifyRes.json()) as TurnstileVerifyResponse;
+        } catch {
+            return jsonResponse({ ok: false, message: "Verification check timed out. Please retry." }, 403);
+        }
+
+        const returnedHost = (verifyData.hostname ?? "").toLowerCase();
+        const isAllowedPreviewHost = /^[a-z0-9-]+\.mf-miller-supply-co\.pages\.dev$/.test(returnedHost);
+        if (
+            verifyData.success !== true ||
+            verifyData.action !== EXPECTED_TURNSTILE_ACTION ||
+            (!expectedHostnames.has(returnedHost) && !isAllowedPreviewHost)
+        ) {
             return jsonResponse(
                 { ok: false, message: "Verification failed. Please reload and try again." },
                 403,
@@ -216,6 +256,23 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     )
         .bind(id, receivedAt, name, email, topic, message, origin || null, ipHash)
         .run();
+
+    // Optional non-blocking webhook notification hook if configured via Cloudflare secrets
+    if (env.CONTACT_WEBHOOK_URL) {
+        const notify = fetch(env.CONTACT_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                id,
+                receivedAt,
+                topic,
+                name,
+                email,
+                preview: message.slice(0, 280),
+            }),
+        }).catch(() => undefined);
+        context.waitUntil?.(notify);
+    }
 
     return jsonResponse(
         {
