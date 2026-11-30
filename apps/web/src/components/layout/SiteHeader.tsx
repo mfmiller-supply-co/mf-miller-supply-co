@@ -47,9 +47,9 @@ export function SiteHeader() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={active ? "page" : undefined}
-                                className={`rounded-full px-3.5 py-1.5 text-[0.84rem] transition-all duration-200 ease-[var(--ease-standard)] active:scale-[0.97] ${
+                                className={`rounded-[var(--radius-sm)] px-3 py-1.5 text-[0.84rem] transition-all duration-200 ease-[var(--ease-standard)] active:scale-[0.97] ${
                                     active
-                                        ? "bg-accent-soft font-medium text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_28%,transparent)]"
+                                        ? "bg-accent-soft font-medium text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_32%,transparent)]"
                                         : "text-ink-muted hover:bg-surface-subtle hover:text-ink"
                                 }`}
                             >

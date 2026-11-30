@@ -123,6 +123,75 @@ textarea,
     -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 18%, transparent 80%);
 }
 
+/* VoidZero-inspired 1px hairline structural bento surface + subtle matte heritage grain */
+.heritage-bento {
+    background-color: var(--border);
+    border: 1px solid var(--border);
+}
+
+.heritage-cell {
+    position: relative;
+    background-color: var(--surface);
+    background-image: radial-gradient(
+        ellipse 80% 55% at 50% 0%,
+        color-mix(in srgb, var(--ink) 3%, transparent),
+        transparent 70%
+    );
+}
+
+.heritage-shelf-rail {
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--ink) 8%, var(--surface-subtle)) 0%,
+        var(--surface) 45%,
+        transparent 100%
+    );
+}
+
+/* Interactive isometric 3D software package hover / active choreography */
+.iso-pkg .iso-lid {
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iso-pkg .iso-glow {
+    transition:
+        opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iso-pkg .iso-base-plate {
+    transition:
+        transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 300ms ease;
+}
+
+.iso-pkg .iso-callout {
+    transition:
+        opacity 240ms ease,
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .iso-pkg .iso-lid,
+.iso-pkg[data-active="true"] .iso-lid {
+    transform: translate3d(0, -10px, 0);
+}
+
+.group:hover .iso-pkg .iso-glow,
+.iso-pkg[data-active="true"] .iso-glow {
+    opacity: 1;
+}
+
+.group:hover .iso-pkg .iso-base-plate,
+.iso-pkg[data-active="true"] .iso-base-plate {
+    transform: translate3d(0, 5px, 0);
+    opacity: 0.95;
+}
+
+.group:hover .iso-pkg .iso-callout,
+.iso-pkg[data-active="true"] .iso-callout {
+    opacity: 1;
+}
+
 input[type="range"] {
     -webkit-appearance: none;
     appearance: none;

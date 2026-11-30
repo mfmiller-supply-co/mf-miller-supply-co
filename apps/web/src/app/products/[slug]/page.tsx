@@ -2,6 +2,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { IsometricSoftwareBox } from "@/components/studio/IsometricPackages";
+import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
 import {
     buildProductJsonLd,
@@ -57,6 +59,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     }
 
     const p = doc.frontmatter;
+    const pkgMeta = PRODUCT_PACKAGE_META[p.accentTheme];
     const relatedArticles = content.articles.filter((a) => p.relatedArticles.includes(a.frontmatter.slug));
     const relatedOpenWorks = content.openWorks.filter((w) => p.relatedOpenWorks.includes(w.frontmatter.slug));
     const relatedExperiments = content.experiments.filter((e) =>
@@ -80,8 +83,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
             <header className="mt-4 grid gap-8 border-b border-border pb-10 sm:mt-6 lg:grid-cols-12 lg:gap-10">
                 <div className="min-w-0 space-y-4 lg:col-span-7">
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         <ProductMark accentTheme={p.accentTheme} size={34} />
+                        <span className="rounded border border-copper-border bg-copper-soft px-2 py-0.5 font-mono text-xs tracking-wider text-copper">
+                            {pkgMeta.sku} · {pkgMeta.edition}
+                        </span>
                         <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                             {formatLifecycleLabel(p.lifecycleStatus)} · Verified {p.lastVerifiedAt}
                         </span>
@@ -129,7 +135,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     </div>
                 </div>
 
-                <aside className="border-t border-border pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+                <aside className="space-y-6 border-t border-border pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+                    <div className="heritage-cell group overflow-hidden rounded-xl border border-border p-4">
+                        <IsometricSoftwareBox accentTheme={p.accentTheme} active />
+                    </div>
                     <dl className="divide-y divide-border text-sm">
                         <div className="py-3 first:pt-0">
                             <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Platforms</dt>

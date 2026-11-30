@@ -228,7 +228,8 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
 
                 <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 font-mono text-[0.72rem] text-ink-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        &copy; {company.establishedYear} {company.legalDisplayName}
+                        <span className="text-copper">CAT. {company.establishedYear}</span> · &copy;{" "}
+                        {company.establishedYear} {company.legalDisplayName}
                     </p>
                     <p>{company.secondaryPositioning}</p>
                 </div>

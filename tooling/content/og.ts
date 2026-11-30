@@ -84,25 +84,25 @@ function renderCardSvg(spec: OgCardSpec): string {
         </pattern>
     </defs>
 
-    <!-- Obsidian ground + precision grid + deep studio-pine aura -->
-    <rect width="1200" height="630" fill="#050706" />
+    <!-- Oiled charcoal ground + precision grid + deep heritage pine aura -->
+    <rect width="1200" height="630" fill="#080A09" />
     <rect width="1200" height="630" fill="url(#precision-grid)" />
     <rect width="1200" height="630" fill="url(#emerald-glow)" />
 
-    <!-- Smoked glass outer card -->
-    <rect x="40" y="40" width="1120" height="550" rx="16" fill="#0B0E0C" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.2" />
-    <!-- Top specular glass highlight -->
-    <line x1="60" y1="41" x2="1140" y2="41" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
+    <!-- Matte anodized outer plate -->
+    <rect x="40" y="40" width="1120" height="550" rx="14" fill="#0F1210" fill-opacity="0.9" stroke="#EDE9DF" stroke-opacity="0.11" stroke-width="1.2" />
+    <!-- Top specular highlight -->
+    <line x1="60" y1="41" x2="1140" y2="41" stroke="#EDE9DF" stroke-opacity="0.16" stroke-width="1" />
 
     <!-- Masthead row -->
     <g transform="translate(84, 78)">
-        <rect width="36" height="36" rx="8" fill="#13221B" stroke="${spec.accentColor}" stroke-width="1.5" stroke-opacity="0.6" />
-        <path d="M10 25.5V11L18 19.5L26 11V25.5" stroke="#F2F5F3" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
-        <line x1="18" y1="19.5" x2="18" y2="26.5" stroke="#F2F5F3" stroke-width="1.5" stroke-linecap="square" />
-        <circle cx="18" cy="9.5" r="1.6" fill="${spec.accentColor}" />
+        <rect width="36" height="36" rx="6" fill="#151A17" stroke="${spec.accentColor}" stroke-width="1.5" stroke-opacity="0.65" />
+        <path d="M10 25.5V11L18 19.5L26 11V25.5" stroke="#EDE9DF" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+        <line x1="18" y1="19.5" x2="18" y2="26.5" stroke="#EDE9DF" stroke-width="1.5" stroke-linecap="square" />
+        <circle cx="18" cy="9.5" r="1.6" fill="#CF9754" />
     </g>
 
-    <text x="136" y="102" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="-0.4" fill="#F2F5F3">
+    <text x="136" y="102" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="-0.4" fill="#EDE9DF">
         M.F. Miller Supply Co.
     </text>
 
@@ -111,30 +111,30 @@ function renderCardSvg(spec: OgCardSpec): string {
     </text>
 
     <!-- Masthead hairline -->
-    <line x1="84" y1="142" x2="1116" y2="142" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1" />
+    <line x1="84" y1="142" x2="1116" y2="142" stroke="#EDE9DF" stroke-opacity="0.09" stroke-width="1" />
 
     <!-- Optional eyebrow pill -->
     ${
         spec.eyebrow
-            ? `<text x="84" y="196" font-family="Menlo, Monaco, monospace" font-size="15" font-weight="500" letter-spacing="1.6" fill="${spec.accentColor}">${escapeSvg(spec.eyebrow.toUpperCase())}</text>`
+            ? `<text x="84" y="196" font-family="Menlo, Monaco, monospace" font-size="15" font-weight="500" letter-spacing="1.6" fill="#CF9754">${escapeSvg(spec.eyebrow.toUpperCase())}</text>`
             : ""
     }
 
     <!-- Main display headline -->
-    <text x="84" y="${titleStartY}" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="${titleFontSize}" font-weight="600" letter-spacing="-1.6" fill="#F2F5F3">
+    <text x="84" y="${titleStartY}" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="${titleFontSize}" font-weight="600" letter-spacing="-1.6" fill="#EDE9DF">
         ${titleTspans}
     </text>
 
     <!-- Supporting deck -->
-    <text x="84" y="${subtitleStartY}" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#A6B2AC">
+    <text x="84" y="${subtitleStartY}" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#9FA39B">
         ${subtitleTspans}
     </text>
 
     <!-- Footer hairline -->
-    <line x1="84" y1="516" x2="1116" y2="516" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1" />
+    <line x1="84" y1="516" x2="1116" y2="516" stroke="#EDE9DF" stroke-opacity="0.09" stroke-width="1" />
 
-    <text x="84" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#76847C">
-        Lehigh Valley, Pennsylvania · Independent by design.
+    <text x="84" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#6E736B">
+        CAT. 2026 · Lehigh Valley, Pennsylvania · Independent by design.
     </text>
     <text x="1116" y="556" text-anchor="end" font-family="Menlo, Monaco, monospace" font-size="16" font-weight="500" fill="${spec.accentColor}">
         ${escapeSvg(spec.footerRight)}

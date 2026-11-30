@@ -1,9 +1,10 @@
 import { ArrowRight, ArrowUpRight, Code2, FlaskConical, Layers } from "lucide-react";
 import Link from "next/link";
-import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
-import { Badge, Button } from "@/components/ui/primitives";
+import { ProductShelf } from "@/components/studio/ProductShelf";
+import { StudioArchitectureBento } from "@/components/studio/StudioArchitectureBento";
+import { Button } from "@/components/ui/primitives";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
-import { formatDateLong, formatLifecycleLabel, getStudioContent } from "@/lib/studio-data";
+import { formatDateLong, getStudioContent } from "@/lib/studio-data";
 
 const CORE_PRINCIPLES = [
     {
@@ -59,11 +60,11 @@ export default function HomePage() {
                     >
                         <span
                             aria-hidden="true"
-                            className="studio-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                            className="studio-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-copper"
                         />
-                        <span className="sm:hidden">LEHIGH VALLEY, PA // SOFTWARE STUDIO</span>
+                        <span className="sm:hidden">CAT. 2026 // LEHIGH VALLEY, PA</span>
                         <span className="hidden sm:inline">
-                            LEHIGH VALLEY, PA // INDEPENDENT SOFTWARE STUDIO
+                            CAT. 2026 // LEHIGH VALLEY, PA · SOFTWARE SUPPLY CO.
                         </span>
                     </div>
 
@@ -209,12 +210,12 @@ export default function HomePage() {
                     </div>
                 </section>
 
-                {/* Products — Glass-Framed Showcases */}
+                {/* 01 / Outfitter Supply Shelf — Packaged Software Editions */}
                 <section aria-labelledby="products-heading" className="border-t border-border py-14 sm:py-20">
                     <div className="flex flex-col gap-2 pb-10 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 id="products-heading" className="section-kicker">
-                                01 / Products &amp; Systems
+                                01 / Supply Shelf · Packaged Editions
                             </h2>
                             <p className="mt-2 font-editorial text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
                                 Focused tools built to stay useful.
@@ -229,102 +230,36 @@ export default function HomePage() {
                         </Link>
                     </div>
 
-                    <div className="space-y-8 sm:space-y-10">
-                        {products.map((doc, idx) => {
-                            const p = doc.frontmatter;
-                            const reversed = idx === 1;
-                            return (
-                                <article
-                                    key={p.slug}
-                                    className="glass-panel grid gap-8 rounded-2xl p-5 transition-colors hover:border-border-strong sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10"
-                                >
-                                    <div
-                                        className={`space-y-5 lg:col-span-5 ${reversed ? "lg:order-2" : ""}`}
-                                    >
-                                        <div className="flex flex-wrap items-center gap-3">
-                                            <ProductMark accentTheme={p.accentTheme} size={32} />
-                                            <Badge tone="accent">
-                                                {formatLifecycleLabel(p.lifecycleStatus)}
-                                            </Badge>
-                                        </div>
-
-                                        <div>
-                                            <h3 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.15rem] leading-tight">
-                                                <Link
-                                                    href={`/products/${p.slug}`}
-                                                    className="transition-colors hover:text-accent"
-                                                >
-                                                    {p.name}
-                                                </Link>
-                                            </h3>
-                                            <p className="mt-1.5 text-base font-medium text-ink-secondary">
-                                                {p.tagline}
-                                            </p>
-                                        </div>
-
-                                        <p className="text-base leading-relaxed text-ink-secondary sm:text-[0.95rem]">
-                                            {p.description}
-                                        </p>
-
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {p.platforms.map((platform) => (
-                                                <span
-                                                    key={platform}
-                                                    className="rounded-md border border-border bg-surface-subtle/75 px-2 py-0.5 font-mono text-[0.72rem] text-ink-muted"
-                                                >
-                                                    {platform}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-base sm:text-sm">
-                                            <Link
-                                                href={`/products/${p.slug}`}
-                                                className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-ink transition-colors hover:text-accent sm:min-h-0"
-                                            >
-                                                Read dossier
-                                                <ArrowRight
-                                                    className="h-4 w-4 text-accent sm:h-3.5 sm:w-3.5"
-                                                    aria-hidden="true"
-                                                />
-                                            </Link>
-
-                                            {p.website ? (
-                                                <a
-                                                    href={p.website}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex min-h-[44px] items-center gap-1 font-mono text-sm text-ink-muted transition-colors hover:text-ink sm:min-h-0 sm:text-xs"
-                                                >
-                                                    {p.website.replace(/^https?:\/\//, "")}
-                                                    <ArrowUpRight
-                                                        className="h-4 w-4 sm:h-3.5 sm:w-3.5"
-                                                        aria-hidden="true"
-                                                    />
-                                                </a>
-                                            ) : null}
-
-                                            {p.relatedExperiments[0] ? (
-                                                <Link
-                                                    href={`/lab/${p.relatedExperiments[0]}`}
-                                                    className="inline-flex min-h-[44px] items-center gap-1 font-mono text-sm text-accent hover:underline sm:min-h-0 sm:text-xs"
-                                                >
-                                                    Open Lab →
-                                                </Link>
-                                            ) : null}
-                                        </div>
-                                    </div>
-
-                                    <div className={`min-w-0 lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
-                                        <ProductExhibit accentTheme={p.accentTheme} />
-                                    </div>
-                                </article>
-                            );
-                        })}
-                    </div>
+                    <ProductShelf products={products} />
                 </section>
 
-                {/* Open Works — Glass Index */}
+                {/* 02 / Architecture & Craft — VoidZero-inspired Hairline Bento */}
+                <section
+                    aria-labelledby="architecture-heading"
+                    className="border-t border-border py-14 sm:py-20"
+                >
+                    <div className="flex flex-col gap-2 pb-10 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <h2 id="architecture-heading" className="section-kicker">
+                                02 / Architecture &amp; Packaging
+                            </h2>
+                            <p className="mt-2 max-w-2xl font-editorial text-2xl font-semibold text-ink sm:text-3xl">
+                                Local-first engines engineered like durable hardware.
+                            </p>
+                        </div>
+                        <Link
+                            href="/principles"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent sm:min-h-0"
+                        >
+                            Operating principles
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    <StudioArchitectureBento openWorksCount={openWorks.length} />
+                </section>
+
+                {/* 03 / Open Works — Hairline Spec Index */}
                 <section
                     aria-labelledby="open-works-heading"
                     className="border-t border-border py-14 sm:py-20"
@@ -332,7 +267,7 @@ export default function HomePage() {
                     <div className="flex flex-col gap-2 pb-8 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 id="open-works-heading" className="section-kicker">
-                                02 / Open Works
+                                03 / Open Works
                             </h2>
                             <p className="mt-2 max-w-2xl font-editorial text-2xl font-semibold text-ink sm:text-3xl">
                                 Libraries, schemas, and sync infrastructure published under permissive open
@@ -397,7 +332,7 @@ export default function HomePage() {
                     <section aria-labelledby="lab-heading" className="border-t border-border py-14 sm:py-20">
                         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                             <div className="max-w-2xl">
-                                <p className="section-kicker">03 / Interactive Lab</p>
+                                <p className="section-kicker">04 / Interactive Lab</p>
                                 <h2
                                     id="lab-heading"
                                     className="mt-2 font-editorial text-2xl font-semibold text-ink sm:text-3xl"
@@ -429,7 +364,7 @@ export default function HomePage() {
                     <div className="flex flex-col gap-2 pb-8 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 id="field-notes-heading" className="section-kicker">
-                                04 / Field Notes
+                                05 / Field Notes
                             </h2>
                             <p className="mt-2 font-editorial text-2xl font-semibold text-ink sm:text-3xl">
                                 Writing on software, systems, and building independently.
@@ -487,7 +422,7 @@ export default function HomePage() {
                     <div className="flex flex-col gap-2 pb-8 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 id="principles-heading" className="section-kicker">
-                                05 / Operating Principles
+                                06 / Operating Principles
                             </h2>
                             <p className="mt-2 font-editorial text-2xl font-semibold text-ink sm:text-3xl">
                                 How the software is designed, owned, and maintained.
