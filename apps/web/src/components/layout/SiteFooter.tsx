@@ -212,23 +212,34 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     ))}
                                 </div>
 
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        void executeCommand("shortcuts.open");
-                                    }}
-                                    className="inline-flex min-h-[40px] items-center px-2 font-mono text-ink-muted hover:text-ink cursor-pointer sm:min-h-0 sm:px-0 sm:pt-1"
-                                >
-                                    Shortcuts (?)
-                                </button>
+                                <div className="flex flex-wrap items-center gap-3 pt-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            void executeCommand("shortcuts.open");
+                                        }}
+                                        className="inline-flex min-h-[40px] items-center px-2 font-mono text-ink-muted hover:text-ink cursor-pointer sm:min-h-0 sm:px-0"
+                                    >
+                                        Shortcuts (?)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            window.dispatchEvent(new CustomEvent("studio:replay-boot"));
+                                        }}
+                                        className="inline-flex min-h-[40px] items-center px-2 font-mono text-copper hover:text-ink cursor-pointer sm:min-h-0 sm:px-0"
+                                    >
+                                        Replay Boot
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 font-mono text-[0.72rem] text-ink-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-10 flex flex-col gap-2 rounded-lg border border-border bg-surface/70 px-4 py-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        <span className="text-copper">CAT. {company.establishedYear}</span> · &copy;{" "}
+                        <span className="text-copper">SER. {company.establishedYear}-LV</span> · &copy;{" "}
                         {company.establishedYear} {company.legalDisplayName}
                     </p>
                     <p>{company.secondaryPositioning}</p>

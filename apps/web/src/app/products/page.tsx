@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
 import { ProductShelf } from "@/components/studio/ProductShelf";
@@ -15,20 +16,16 @@ export default function ProductsPage() {
     const { products } = getStudioContent();
 
     return (
-        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16">
-            <header className="max-w-3xl pb-10">
-                <p className="section-kicker">Supply Catalog · Packaged Editions</p>
-                <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
-                    Software built for everyday life.
-                </h1>
-                <p className="mt-4 text-base leading-relaxed text-ink-secondary">
-                    Each product keeps its own name, domain, and commercial model. Select any edition on the
-                    shelf to inspect its hardware box and live exhibit, or browse the complete specification
-                    ledger below.
-                </p>
-            </header>
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
+            <StudioPageHeader
+                sector="Sector 01 // Supply Catalog"
+                title="Software built for everyday life."
+                description="Each product keeps its own name, domain, and commercial model. Select any hardware artifact on the shelf to inspect its live exhibit and scannable QR plate, or browse the complete specification ledger below."
+                metaLabel="CATALOG SERIES"
+                metaValue="MFM-001 · MFM-002 · MFM-003"
+            />
 
-            <section aria-label="Interactive product shelf" className="pb-14">
+            <section aria-label="Interactive product shelf">
                 <ProductShelf products={products} />
             </section>
 

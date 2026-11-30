@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, Code2, FlaskConical, Layers } from "lucide-react";
+import { ArrowRight, Code2, FlaskConical, Layers } from "lucide-react";
 import Link from "next/link";
 import { ProductShelf } from "@/components/studio/ProductShelf";
 import { SupplyCraftGrid } from "@/components/studio/SupplyCraftGrid";
+import { OpenWorkChipCard } from "@/components/studio/SupplyModules";
 import { Button } from "@/components/ui/primitives";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
 import { formatDateLong, getStudioContent } from "@/lib/studio-data";
@@ -113,7 +114,7 @@ export default function HomePage() {
                     {/* Factual engineering telemetry bar */}
                     <dl
                         style={{ ["--stagger-delay" as string]: "180ms" }}
-                        className="glass-panel studio-stagger mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:mt-14 lg:grid-cols-4"
+                        className="counter-brackets glass-panel studio-stagger mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:mt-14 lg:grid-cols-4"
                     >
                         <div className="bg-surface/90 px-4 py-3.5">
                             <dt className="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted">
@@ -283,47 +284,10 @@ export default function HomePage() {
                         </Link>
                     </div>
 
-                    <div className="glass-panel divide-y divide-border overflow-hidden rounded-2xl">
-                        {openWorks.map((doc) => {
-                            const w = doc.frontmatter;
-                            return (
-                                <div
-                                    key={w.slug}
-                                    className="grid gap-3 p-5 transition-colors hover:bg-surface-subtle/50 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-6"
-                                >
-                                    <div className="sm:col-span-3">
-                                        <Link
-                                            href={`/open-works/${w.slug}`}
-                                            className="font-mono text-sm font-medium text-ink transition-colors hover:text-accent"
-                                        >
-                                            {w.name}
-                                        </Link>
-                                        <div className="mt-1 font-mono text-[0.7rem] uppercase text-ink-muted">
-                                            {w.kind} · {w.license}
-                                        </div>
-                                    </div>
-
-                                    <p className="text-sm leading-relaxed text-ink-secondary sm:col-span-6">
-                                        {w.summary}
-                                    </p>
-
-                                    <div className="flex items-center justify-between gap-4 sm:col-span-3 sm:justify-end">
-                                        <span className="font-mono text-xs text-ink-muted">
-                                            {w.languages.join(", ")}
-                                        </span>
-                                        <a
-                                            href={w.repositoryUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs font-medium text-accent hover:underline sm:min-h-0"
-                                        >
-                                            GitHub
-                                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                        </a>
-                                    </div>
-                                </div>
-                            );
-                        })}
+                    <div className="heritage-bento grid gap-px overflow-hidden rounded-2xl shadow-[var(--shadow-glass)] md:grid-cols-2">
+                        {openWorks.map((doc, idx) => (
+                            <OpenWorkChipCard key={doc.frontmatter.slug} work={doc.frontmatter} index={idx} />
+                        ))}
                     </div>
                 </section>
 
@@ -379,18 +343,23 @@ export default function HomePage() {
                         </Link>
                     </div>
 
-                    <div className="glass-panel divide-y divide-border overflow-hidden rounded-2xl">
-                        {articles.map((article) => (
+                    <div className="heritage-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
+                        {articles.map((article, idx) => (
                             <article
                                 key={article.frontmatter.slug}
-                                className="grid gap-2 p-5 transition-colors hover:bg-surface-subtle/50 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-6 sm:py-6"
+                                className="heritage-cell grid gap-2 p-5 transition-colors hover:bg-surface-subtle/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-6 sm:py-6"
                             >
-                                <time
-                                    dateTime={article.frontmatter.publishedAt}
-                                    className="font-mono text-xs text-ink-muted sm:col-span-3"
-                                >
-                                    {formatDateLong(article.frontmatter.publishedAt)}
-                                </time>
+                                <div className="space-y-0.5 font-mono text-xs sm:col-span-3">
+                                    <div className="text-[0.66rem] uppercase tracking-[0.14em] text-copper">
+                                        LOG-0{idx + 1}
+                                    </div>
+                                    <time
+                                        dateTime={article.frontmatter.publishedAt}
+                                        className="block text-ink-muted"
+                                    >
+                                        {formatDateLong(article.frontmatter.publishedAt)}
+                                    </time>
+                                </div>
 
                                 <div className="sm:col-span-7">
                                     <h3 className="font-editorial text-xl font-semibold text-ink sm:text-[1.35rem]">
@@ -414,7 +383,7 @@ export default function HomePage() {
                     </div>
                 </section>
 
-                {/* Operating Principles — Linear Glass Bento Grid */}
+                {/* Operating Principles — Anodized Code Plate Grid */}
                 <section
                     aria-labelledby="principles-heading"
                     className="border-t border-border py-14 sm:py-20"
@@ -437,14 +406,14 @@ export default function HomePage() {
                         </Link>
                     </div>
 
-                    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <ol className="heritage-bento grid gap-px overflow-hidden rounded-2xl shadow-[var(--shadow-glass)] sm:grid-cols-2 lg:grid-cols-3">
                         {CORE_PRINCIPLES.map((item) => (
                             <li
                                 key={item.n}
-                                className="glass-panel space-y-2.5 rounded-2xl p-6 transition-all hover:border-accent/35"
+                                className="heritage-cell space-y-2.5 p-6 transition-colors hover:bg-surface-subtle/40"
                             >
-                                <span className="inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
-                                    {item.n}
+                                <span className="inline-flex rounded border border-copper-border bg-copper-soft px-2 py-0.5 font-mono text-[0.68rem] font-medium tracking-[0.12em] text-copper">
+                                    CODE-{item.n}
                                 </span>
                                 <h3 className="font-editorial text-lg font-semibold text-ink">
                                     {item.title}

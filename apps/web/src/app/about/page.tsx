@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
 import { getStudioContent } from "@/lib/studio-data";
 
 export const metadata: Metadata = {
@@ -13,19 +14,21 @@ export default function AboutPage() {
     const { company } = getStudioContent();
 
     return (
-        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-14">
-            <header className="max-w-3xl border-b border-border pb-8 space-y-4">
-                <p className="section-kicker">About</p>
-                <h1 className="font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
-                    M.F. Miller Supply Co.
-                </h1>
-                <p className="text-lg leading-relaxed text-ink-secondary">
-                    An independent, founder-operated software studio based in Pennsylvania&rsquo;s{" "}
-                    <strong className="font-medium text-ink">{company.location.region}</strong>. We build
-                    practical software for everyday life and publish open specifications where shared
-                    infrastructure makes sense.
-                </p>
-            </header>
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
+            <StudioPageHeader
+                sector="Sector 05 // Operator Dossier"
+                title="M.F. Miller Supply Co."
+                description={
+                    <>
+                        An independent, founder-operated software studio based in Pennsylvania&rsquo;s{" "}
+                        <strong className="font-medium text-ink">{company.location.region}</strong>. We build
+                        practical software for everyday life and publish open specifications where shared
+                        infrastructure makes sense.
+                    </>
+                }
+                metaLabel="OPERATOR"
+                metaValue={`${company.founder.name.toUpperCase()} // EST. ${company.establishedYear}`}
+            />
 
             <section className="grid gap-12 lg:grid-cols-12">
                 <div className="studio-prose lg:col-span-7">
@@ -73,58 +76,66 @@ export default function AboutPage() {
                     </p>
                 </div>
 
-                <aside className="border-t border-border pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                    <dl className="divide-y divide-border text-sm">
-                        <div className="py-3 first:pt-0">
-                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Company</dt>
-                            <dd className="mt-1 font-medium text-ink">{company.name}</dd>
+                <aside className="lg:col-span-5">
+                    <div className="counter-brackets rounded-xl border border-border bg-surface/90 p-5 sm:p-6">
+                        <div className="mb-4 flex items-center justify-between border-b border-border pb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em]">
+                            <span className="text-copper">REGISTRY PLATE</span>
+                            <span className="text-accent">VERIFIED</span>
                         </div>
-                        <div className="py-3">
-                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Founder</dt>
-                            <dd className="mt-1 text-ink">
-                                {company.founder.name} · {company.founder.role}
-                            </dd>
-                        </div>
-                        <div className="py-3">
-                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Location</dt>
-                            <dd className="mt-1 text-ink">{company.location.display}</dd>
-                        </div>
-                        <div className="py-3">
-                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Structure</dt>
-                            <dd className="mt-1 text-ink-secondary">
-                                Self-funded, founder-operated, product-led
-                            </dd>
-                        </div>
-                        <div className="py-3">
-                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Links</dt>
-                            <dd className="mt-2 flex flex-col gap-1.5 font-mono text-xs">
-                                <a
-                                    href={company.founder.githubUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-accent hover:underline"
-                                >
-                                    github.com/thesandybridge
-                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                </a>
-                                <a
-                                    href={company.founder.personalSite}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-accent hover:underline"
-                                >
-                                    sandybridge.io
-                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                </a>
-                                <Link
-                                    href="/contact"
-                                    className="text-ink-secondary hover:text-ink underline underline-offset-4 pt-1"
-                                >
-                                    Direct contact →
-                                </Link>
-                            </dd>
-                        </div>
-                    </dl>
+                        <dl className="divide-y divide-border text-sm">
+                            <div className="py-3 first:pt-0">
+                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Company</dt>
+                                <dd className="mt-1 font-medium text-ink">{company.name}</dd>
+                            </div>
+                            <div className="py-3">
+                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Founder</dt>
+                                <dd className="mt-1 text-ink">
+                                    {company.founder.name} · {company.founder.role}
+                                </dd>
+                            </div>
+                            <div className="py-3">
+                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Location</dt>
+                                <dd className="mt-1 text-ink">{company.location.display}</dd>
+                            </div>
+                            <div className="py-3">
+                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">
+                                    Structure
+                                </dt>
+                                <dd className="mt-1 text-ink-secondary">
+                                    Self-funded, founder-operated, product-led
+                                </dd>
+                            </div>
+                            <div className="py-3">
+                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Links</dt>
+                                <dd className="mt-2 flex flex-col gap-1.5 font-mono text-xs">
+                                    <a
+                                        href={company.founder.githubUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-accent hover:underline"
+                                    >
+                                        github.com/thesandybridge
+                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
+                                    <a
+                                        href={company.founder.personalSite}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-accent hover:underline"
+                                    >
+                                        sandybridge.io
+                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
+                                    <Link
+                                        href="/contact"
+                                        className="text-ink-secondary hover:text-ink underline underline-offset-4 pt-1"
+                                    >
+                                        Direct contact →
+                                    </Link>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
                 </aside>
             </section>
         </div>

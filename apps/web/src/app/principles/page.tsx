@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
 
 export const metadata: Metadata = {
     title: "Operating Principles",
@@ -54,24 +55,23 @@ const PRINCIPLES = [
 
 export default function PrinciplesPage() {
     return (
-        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-12">
-            <header className="max-w-3xl border-b border-border pb-8 space-y-4">
-                <p className="section-kicker">Operating Principles</p>
-                <h1 className="font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
-                    How we build and why.
-                </h1>
-                <p className="text-base leading-relaxed text-ink-secondary">
-                    Principles only count when they constrain actual engineering decisions. These six rules
-                    show up directly in the architecture of our products and this website.
-                </p>
-            </header>
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
+            <StudioPageHeader
+                sector="Sector 06 // Operating Code"
+                title="How we build and why."
+                description="Principles only count when they constrain actual engineering decisions. These six rules show up directly in the architecture of our products and this website."
+                metaLabel="DIRECTIVES"
+                metaValue="CODE-01 THROUGH CODE-06"
+            />
 
-            <ol className="divide-y divide-border border-b border-border">
+            <ol className="heritage-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
                 {PRINCIPLES.map((item) => (
-                    <li key={item.number} className="grid gap-6 py-10 lg:grid-cols-12">
-                        <div className="lg:col-span-4 space-y-1">
-                            <span className="font-mono text-xs text-copper">{item.number}</span>
-                            <h2 className="font-editorial text-2xl font-normal text-ink">{item.title}</h2>
+                    <li key={item.number} className="heritage-cell grid gap-6 p-6 sm:p-8 lg:grid-cols-12">
+                        <div className="lg:col-span-4 space-y-2">
+                            <span className="inline-flex rounded border border-copper-border bg-copper-soft px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-copper">
+                                CODE-{item.number}
+                            </span>
+                            <h2 className="font-editorial text-2xl font-semibold text-ink">{item.title}</h2>
                         </div>
                         <div className="lg:col-span-8 space-y-3">
                             <p className="text-base leading-relaxed text-ink">{item.thesis}</p>

@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
+import { OpenWorkChipCard } from "@/components/studio/SupplyModules";
 import { OpenWorksCatalog } from "@/features/open-works/OpenWorksCatalog";
 import { getStudioContent } from "@/lib/studio-data";
 
@@ -14,17 +16,22 @@ export default function OpenWorksPage() {
     const { openWorks } = getStudioContent();
 
     return (
-        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-12">
-            <header className="max-w-3xl border-b border-border pb-8">
-                <p className="section-kicker">Open Works</p>
-                <h1 className="mt-2 font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
-                    Open-source libraries, schemas, and transport code.
-                </h1>
-                <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                    Shared math, interoperable data formats, and zero-knowledge networking layers belong in
-                    the open under permissive licenses.
-                </p>
-            </header>
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
+            <StudioPageHeader
+                sector="Sector 02 // Open Components"
+                title="Open-source libraries, schemas, and transport code."
+                description="Shared math, interoperable data formats, and zero-knowledge networking layers belong in the open under permissive licenses."
+                metaLabel="PUBLIC PARTS"
+                metaValue={`${openWorks.length} MIT / APACHE-2.0 REPOS`}
+            />
+
+            <section aria-label="Open component modules">
+                <div className="heritage-bento grid gap-px overflow-hidden rounded-2xl shadow-[var(--shadow-glass)] md:grid-cols-2">
+                    {openWorks.map((doc, idx) => (
+                        <OpenWorkChipCard key={doc.frontmatter.slug} work={doc.frontmatter} index={idx} />
+                    ))}
+                </div>
+            </section>
 
             <section aria-label="Technical catalog">
                 <OpenWorksCatalog items={openWorks.map((doc) => doc.frontmatter)} />

@@ -25,6 +25,27 @@ export function SiteHeader() {
 
     return (
         <header className="glass-bar sticky top-0 z-40 border-b border-border pt-[env(safe-area-inset-top)]">
+            {/* Subtle Blade Runner back-alley counter status strip (desktop only) */}
+            <div className="hidden border-b border-border/70 bg-bg/75 md:block">
+                <div className="mx-auto flex h-6 max-w-[var(--studio-max-width)] items-center justify-between px-6 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-ink-muted">
+                    <span className="inline-flex items-center gap-2">
+                        <span aria-hidden="true" className="alley-led h-1.5 w-1.5 rounded-full bg-copper" />
+                        <span className="text-ink-secondary">Counter Open</span>
+                        <span aria-hidden="true" className="text-border-strong">
+                            /
+                        </span>
+                        <span>40.6084° N, 75.4902° W · Lehigh Valley, PA</span>
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                        <span>Digital Dry Goods</span>
+                        <span aria-hidden="true" className="text-border-strong">
+                            ·
+                        </span>
+                        <span className="text-accent">0 Trackers</span>
+                    </span>
+                </div>
+            </div>
+
             <div className="mx-auto flex max-w-[var(--studio-max-width)] items-center justify-between gap-2 px-4 py-1.5 sm:gap-4 sm:px-6 md:py-2.5">
                 <Link
                     href="/"

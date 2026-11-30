@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
 import { formatDateLong, getStudioContent } from "@/lib/studio-data";
 
 export const metadata: Metadata = {
@@ -13,30 +14,32 @@ export default function ChangelogPage() {
     const { releases } = getStudioContent();
 
     return (
-        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-12">
-            <header className="max-w-3xl border-b border-border pb-8">
-                <p className="section-kicker">Changelog</p>
-                <h1 className="mt-2 font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
-                    Published releases.
-                </h1>
-                <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                    A factual log of public releases across products, open specifications, and the studio
-                    platform.
-                </p>
-            </header>
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
+            <StudioPageHeader
+                sector="Sector 07 // Shipping Manifest"
+                title="Published releases."
+                description="A factual log of public releases across products, open specifications, and the studio platform."
+                metaLabel="MANIFEST ENTRIES"
+                metaValue={`${releases.length} VERIFIED RELEASES`}
+            />
 
-            <ol className="divide-y divide-border border-b border-border">
+            <ol className="heritage-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
                 {releases.map((doc) => {
                     const r = doc.frontmatter;
                     return (
-                        <li key={r.id} id={r.slug} className="grid scroll-mt-24 gap-6 py-10 lg:grid-cols-12">
-                            <div className="lg:col-span-3 space-y-1 font-mono text-xs text-ink-muted">
-                                <time dateTime={r.date} className="block text-ink">
+                        <li
+                            key={r.id}
+                            id={r.slug}
+                            className="heritage-cell grid scroll-mt-24 gap-6 p-6 sm:p-8 lg:grid-cols-12"
+                        >
+                            <div className="lg:col-span-3 space-y-1.5 font-mono text-xs text-ink-muted">
+                                <span className="inline-flex rounded border border-copper-border bg-copper-soft px-2 py-0.5 text-[0.68rem] uppercase tracking-[0.12em] text-copper">
+                                    v{r.version}
+                                </span>
+                                <time dateTime={r.date} className="block pt-1 text-ink">
                                     {formatDateLong(r.date)}
                                 </time>
-                                <div>
-                                    v{r.version} · {r.scope}
-                                </div>
+                                <div className="uppercase">{r.scope}</div>
                             </div>
 
                             <div className="lg:col-span-9 space-y-4">

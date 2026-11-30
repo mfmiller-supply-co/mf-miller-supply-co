@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
 import { FieldNotesBrowser } from "@/features/field-notes/FieldNotesBrowser";
 import { formatDateLong, getStudioContent } from "@/lib/studio-data";
 
@@ -18,25 +19,27 @@ export default function FieldNotesPage() {
     }));
 
     return (
-        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-10">
-            <header className="max-w-3xl border-b border-border pb-8">
-                <p className="section-kicker">Field Notes</p>
-                <h1 className="mt-2 font-editorial text-4xl font-medium tracking-tight text-ink">
-                    Writing on software, engineering, and independence.
-                </h1>
-                <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                    Substantive notes from building independent products, native systems, and open
-                    specifications. Subscribe via{" "}
-                    <a href="/feed.xml" className="text-accent underline underline-offset-3">
-                        RSS
-                    </a>{" "}
-                    or{" "}
-                    <a href="/atom.xml" className="text-accent underline underline-offset-3">
-                        Atom
-                    </a>
-                    .
-                </p>
-            </header>
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-10">
+            <StudioPageHeader
+                sector="Sector 04 // Field Dispatches"
+                title="Writing on software, engineering, and independence."
+                description={
+                    <>
+                        Substantive notes from building independent products, native systems, and open
+                        specifications. Subscribe via{" "}
+                        <a href="/feed.xml" className="text-accent underline underline-offset-3">
+                            RSS
+                        </a>{" "}
+                        or{" "}
+                        <a href="/atom.xml" className="text-accent underline underline-offset-3">
+                            Atom
+                        </a>
+                        .
+                    </>
+                }
+                metaLabel="ARCHIVE LOGS"
+                metaValue={`${articles.length} PUBLISHED DISPATCHES`}
+            />
 
             <FieldNotesBrowser articles={summaries} />
         </div>

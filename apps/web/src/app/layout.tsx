@@ -5,6 +5,7 @@ import "@/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { CounterBootIntro } from "@/components/layout/CounterBootIntro";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { RouteStage } from "@/components/layout/RouteStage";
 import { RouteTransitionBar } from "@/components/layout/RouteTransitionBar";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     Skip to main content
                 </a>
                 <AppProviders>
+                    <CounterBootIntro />
                     <RouteTransitionBar />
                     <SiteHeader />
                     <main id="main-content" className="flex-1">

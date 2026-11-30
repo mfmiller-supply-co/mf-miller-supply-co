@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
 import { ContactForm } from "@/features/contact/ContactForm";
 import { getStudioContent } from "@/lib/studio-data";
 
@@ -14,17 +15,14 @@ export default function ContactPage() {
     const turnstileSitekey = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY || undefined;
 
     return (
-        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-14">
-            <header className="max-w-3xl border-b border-border pb-8 space-y-3">
-                <p className="section-kicker">Contact</p>
-                <h1 className="font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
-                    Write directly.
-                </h1>
-                <p className="text-base leading-relaxed text-ink-secondary">
-                    Messages go straight to {company.founder.name} in the {company.location.display}. Use the
-                    form below or email directly from your own client.
-                </p>
-            </header>
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
+            <StudioPageHeader
+                sector="Sector 08 // Direct Drop"
+                title="Write directly."
+                description={`Messages go straight to ${company.founder.name} in the ${company.location.display}. Use the correspondence terminal below or email directly from your own client.`}
+                metaLabel="ROUTING"
+                metaValue="CLOUDFLARE EDGE · D1 DROP"
+            />
 
             <div className="grid gap-12 lg:grid-cols-12">
                 <section aria-label="Correspondence form" className="lg:col-span-7">
