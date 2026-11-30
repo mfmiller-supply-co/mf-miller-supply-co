@@ -1,5 +1,7 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { STUDIO_WASM_BUILD_ID } from "../../packages/wasm/src/wasm-build-id";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 const OUT_DIR = path.join(REPO_ROOT, "apps", "web", "out");
@@ -120,6 +122,21 @@ function main(): number {
             !homeHtml.includes("Sentinel")
         ) {
             errors.push("index.html is missing canonical product names in static HTML");
+        }
+    }
+
+    // Verify WASM cache-busting build ID matches the exported studio_wasm.js + studio_wasm_bg.wasm bytes
+    const wasmJsPath = path.join(OUT_DIR, "wasm", "studio_wasm.js");
+    const wasmBinPath = path.join(OUT_DIR, "wasm", "studio_wasm_bg.wasm");
+    if (fs.existsSync(wasmJsPath) && fs.existsSync(wasmBinPath)) {
+        const hash = crypto.createHash("sha256");
+        hash.update(fs.readFileSync(wasmJsPath));
+        hash.update(fs.readFileSync(wasmBinPath));
+        const actualId = hash.digest("hex").slice(0, 12);
+        if (actualId !== STUDIO_WASM_BUILD_ID) {
+            errors.push(
+                `STUDIO_WASM_BUILD_ID (${STUDIO_WASM_BUILD_ID}) does not match exported WASM assets (${actualId}). Update packages/wasm/src/wasm-build-id.ts.`,
+            );
         }
     }
 

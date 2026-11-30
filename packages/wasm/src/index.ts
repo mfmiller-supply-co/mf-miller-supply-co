@@ -7,6 +7,7 @@ import type {
     ShotDispersionOutput,
     SyncPreset,
 } from "@studio/contracts";
+import { STUDIO_WASM_BUILD_ID } from "./wasm-build-id";
 
 export const DEFAULT_LOCAL_SYNC_PRESET: SyncPreset = "concurrent_same_block_conflict";
 
@@ -94,8 +95,9 @@ let cachedMainThreadModule: Promise<StudioWasmModule> | null = null;
 async function loadMainThreadWasmModule(basePath = "/wasm"): Promise<StudioWasmModule> {
     if (!cachedMainThreadModule) {
         cachedMainThreadModule = (async () => {
-            const jsUrl = `${basePath}/studio_wasm.js`;
-            const wasmUrl = `${basePath}/studio_wasm_bg.wasm`;
+            const v = STUDIO_WASM_BUILD_ID;
+            const jsUrl = `${basePath}/studio_wasm.js?v=${v}`;
+            const wasmUrl = `${basePath}/studio_wasm_bg.wasm?v=${v}`;
             // Runtime dynamic import of static WASM glue emitted into public/wasm/
             const mod = (await import(/* webpackIgnore: true */ jsUrl)) as StudioWasmModule;
             await mod.default(wasmUrl);
@@ -128,6 +130,7 @@ function createWorkerRuntime(basePath = "/wasm"): StudioWasmRuntime | null {
     }
 
     const origin = window.location.origin;
+    const v = STUDIO_WASM_BUILD_ID;
     const workerSource = `
         let readyPromise = null;
         let wasmMod = null;
@@ -135,8 +138,8 @@ function createWorkerRuntime(basePath = "/wasm"): StudioWasmRuntime | null {
         async function ensureReady() {
             if (!readyPromise) {
                 readyPromise = (async () => {
-                    wasmMod = await import("${origin}${basePath}/studio_wasm.js");
-                    await wasmMod.default("${origin}${basePath}/studio_wasm_bg.wasm");
+                    wasmMod = await import("${origin}${basePath}/studio_wasm.js?v=${v}");
+                    await wasmMod.default("${origin}${basePath}/studio_wasm_bg.wasm?v=${v}");
                     return wasmMod;
                 })();
             }
