@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/primitives";
 import { ArticleActionsBar } from "@/features/field-notes/ArticleActionsBar";
+import { ReadingProgressHud } from "@/features/field-notes/ReadingProgressHud";
 import { buildArticleJsonLd, formatDateLong, getStudioContent } from "@/lib/studio-data";
 
 export function generateStaticParams() {
@@ -65,6 +66,7 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
 
     return (
         <article className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14">
+            <ReadingProgressHud title={a.title} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <Link
@@ -75,7 +77,7 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                 Back to Field Notes
             </Link>
 
-            <header className="mt-4 max-w-3xl space-y-4 border-b border-border pb-7 sm:mt-6 sm:pb-8">
+            <header className="counter-brackets counter-scanlines mt-4 max-w-4xl space-y-4 rounded-xl border border-border bg-surface/85 p-6 sm:mt-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
                     <Badge tone="neutral">{a.category}</Badge>
                     <time dateTime={a.publishedAt}>{formatDateLong(a.publishedAt)}</time>

@@ -99,7 +99,7 @@ export function ProductArtifact({
                             stroke="rgba(237,233,223,0.2)"
                             strokeWidth="0.9"
                         />
-                        <circle cx="166" cy="29" r="2.2" fill="#d86e8f" />
+                        <circle cx="166" cy="29" r="2.2" fill="#d86e8f" className="artifact-led-a" />
                         <text
                             x="174"
                             y="31.5"
@@ -130,9 +130,10 @@ export function ProductArtifact({
                             x2="188"
                             y2="63"
                             stroke="#d86e8f"
-                            strokeOpacity="0.45"
+                            strokeOpacity="0.58"
                             strokeWidth="1.5"
                             strokeDasharray="3 2.5"
+                            className="artifact-crdt-flow"
                         />
                         {/* Left reel (Mac / SQLite) */}
                         <g className="artifact-reel-left" transform="translate(78 63)">
@@ -490,7 +491,7 @@ export function ProductArtifact({
                                         strokeWidth="1.1"
                                     />
                                 </g>
-                                <circle cx="-4" cy="-2" r="2.2" fill="#cf9754" />
+                                <circle cx="-4" cy="-2" r="2.2" fill="#cf9754" className="artifact-led-b" />
                                 <circle cx="5" cy="1" r="1.6" fill="#ede9df" />
                             </g>
                             {/* Coated glass specular arc */}
@@ -692,10 +693,10 @@ export function ProductArtifact({
                             strokeWidth="0.9"
                         />
                         {[
-                            { x: 56, label: "WEB", led: "#74a988" },
-                            { x: 110, label: "HAP-IP", led: "#cf9754" },
-                            { x: 164, label: "CLI", led: "#74a988" },
-                            { x: 218, label: "MCP", led: "#cf9754" },
+                            { x: 56, label: "WEB", led: "#74a988", cls: "artifact-led-a" },
+                            { x: 110, label: "HAP-IP", led: "#cf9754", cls: "artifact-led-b" },
+                            { x: 164, label: "CLI", led: "#74a988", cls: "artifact-led-c" },
+                            { x: 218, label: "MCP", led: "#cf9754", cls: "artifact-led-a" },
                         ].map((sw) => (
                             <g key={sw.label} transform={`translate(${sw.x} 86)`}>
                                 {/* Recessed tactile switch housing */}
@@ -710,7 +711,7 @@ export function ProductArtifact({
                                     strokeWidth="0.9"
                                 />
                                 {/* Subtle status LED pip */}
-                                <circle cx="0" cy="-5" r="2.2" fill={sw.led} />
+                                <circle cx="0" cy="-5" r="2.2" fill={sw.led} className={sw.cls} />
                                 <text
                                     x="0"
                                     y="7"

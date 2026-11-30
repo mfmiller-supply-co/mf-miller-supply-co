@@ -4,6 +4,7 @@ import { StudioMark } from "@studio/ui";
 import { Moon, Search, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { formatShortcutLabel } from "@/hooks/useStudioHotkeys";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
@@ -22,6 +23,29 @@ export function SiteHeader() {
     const theme = usePreferencesStore((s) => s.theme);
     const hydrated = usePreferencesStore((s) => s.hasHydrated);
     const effectiveTheme = hydrated ? resolveEffectiveTheme(theme) : "dark";
+    const [clock, setClock] = useState<string>("--:--:--");
+
+    useEffect(() => {
+        const formatEt = () => {
+            try {
+                return new Intl.DateTimeFormat("en-US", {
+                    timeZone: "America/New_York",
+                    hour12: false,
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                }).format(new Date());
+            } catch {
+                return "--:--:--";
+            }
+        };
+        const raf = window.requestAnimationFrame(() => setClock(formatEt()));
+        const id = window.setInterval(() => setClock(formatEt()), 1000);
+        return () => {
+            window.cancelAnimationFrame(raf);
+            window.clearInterval(id);
+        };
+    }, []);
 
     return (
         <header className="glass-bar sticky top-0 z-40 border-b border-border pt-[env(safe-area-inset-top)]">
@@ -37,6 +61,10 @@ export function SiteHeader() {
                         <span>40.6084° N, 75.4902° W · Lehigh Valley, PA</span>
                     </span>
                     <span className="inline-flex items-center gap-2">
+                        <span className="tabular-nums text-ink-secondary">{clock} ET</span>
+                        <span aria-hidden="true" className="text-border-strong">
+                            ·
+                        </span>
                         <span>Digital Dry Goods</span>
                         <span aria-hidden="true" className="text-border-strong">
                             ·

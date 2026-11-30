@@ -186,6 +186,16 @@ textarea,
     box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 75%, transparent);
 }
 
+/* Subtle cursor-tracked overhead counter specular glow */
+.counter-cursor-glow {
+    background: radial-gradient(
+        420px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px),
+        color-mix(in srgb, var(--copper) 6%, transparent),
+        color-mix(in srgb, var(--accent) 3.5%, transparent) 38%,
+        transparent 70%
+    );
+}
+
 .heritage-shelf-rail {
     background: linear-gradient(
         180deg,

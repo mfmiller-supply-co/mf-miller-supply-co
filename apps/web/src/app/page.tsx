@@ -1,5 +1,6 @@
 import { ArrowRight, Code2, FlaskConical, Layers } from "lucide-react";
 import Link from "next/link";
+import { HeroCounterHud } from "@/components/studio/HeroCounterHud";
 import { ProductShelf } from "@/components/studio/ProductShelf";
 import { SupplyCraftGrid } from "@/components/studio/SupplyCraftGrid";
 import { OpenWorkChipCard } from "@/components/studio/SupplyModules";
@@ -53,62 +54,78 @@ export default function HomePage() {
             />
 
             <div className="relative mx-auto max-w-[var(--studio-max-width)] px-4 sm:px-6">
-                {/* Technical Vercel / Linear Hero */}
-                <section className="pt-10 pb-14 sm:pt-20 sm:pb-20">
-                    <div
-                        style={{ ["--stagger-delay" as string]: "0ms" }}
-                        className="glass-panel studio-stagger inline-flex max-w-full items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[0.72rem] text-ink-secondary sm:gap-2.5 sm:text-xs"
-                    >
-                        <span
-                            aria-hidden="true"
-                            className="studio-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-copper"
-                        />
-                        <span className="sm:hidden">LEHIGH VALLEY, PA // SOFTWARE SUPPLY</span>
-                        <span className="hidden sm:inline">
-                            LEHIGH VALLEY, PA // SOFTWARE &amp; DIGITAL DRY GOODS · EST. 2026
-                        </span>
-                    </div>
-
-                    <h1
-                        style={{ ["--stagger-delay" as string]: "45ms" }}
-                        className="hero-display-gradient studio-stagger mt-6 max-w-[15ch] font-editorial text-[clamp(2.65rem,9vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
-                    >
-                        {company.tagline}
-                    </h1>
-
-                    <p
-                        style={{ ["--stagger-delay" as string]: "90ms" }}
-                        className="studio-stagger mt-6 max-w-2xl text-[1.06rem] leading-relaxed text-ink-secondary sm:text-[1.15rem]"
-                    >
-                        {company.positioning} Founded and operated by{" "}
-                        <Link
-                            href="/about"
-                            className="font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                        >
-                            {company.founder.name}
-                        </Link>{" "}
-                        in Pennsylvania&rsquo;s Lehigh Valley.
-                    </p>
-
-                    <div
-                        style={{ ["--stagger-delay" as string]: "135ms" }}
-                        className="studio-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-                    >
-                        <Button asChild variant="primary" size="lg" className="group w-full sm:w-auto">
-                            <Link href="/products">
-                                Explore Products
-                                <ArrowRight
-                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                {/* Blade Runner Back-Alley Counter Hero + Live Scope HUD */}
+                <section className="pt-10 pb-14 sm:pt-16 sm:pb-20">
+                    <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+                        <div className="min-w-0 lg:col-span-7">
+                            <div
+                                style={{ ["--stagger-delay" as string]: "0ms" }}
+                                className="glass-panel studio-stagger inline-flex max-w-full items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[0.72rem] text-ink-secondary sm:gap-2.5 sm:text-xs"
+                            >
+                                <span
                                     aria-hidden="true"
+                                    className="alley-led studio-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-copper"
                                 />
-                            </Link>
-                        </Button>
-                        <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
-                            <Link href="/lab">
-                                <FlaskConical className="h-4 w-4 text-accent" aria-hidden="true" />
-                                Interactive Rust / WASM Lab
-                            </Link>
-                        </Button>
+                                <span className="sm:hidden">LEHIGH VALLEY, PA // SOFTWARE SUPPLY</span>
+                                <span className="hidden sm:inline">
+                                    LEHIGH VALLEY, PA // SOFTWARE &amp; DIGITAL DRY GOODS · EST. 2026
+                                </span>
+                            </div>
+
+                            <h1
+                                style={{ ["--stagger-delay" as string]: "45ms" }}
+                                className="hero-display-gradient studio-stagger mt-6 max-w-[14ch] font-editorial text-[clamp(2.65rem,8vw,4.85rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
+                            >
+                                {company.tagline}
+                            </h1>
+
+                            <p
+                                style={{ ["--stagger-delay" as string]: "90ms" }}
+                                className="studio-stagger mt-6 max-w-xl text-[1.06rem] leading-relaxed text-ink-secondary sm:text-[1.12rem]"
+                            >
+                                {company.positioning} Founded and operated by{" "}
+                                <Link
+                                    href="/about"
+                                    className="font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                >
+                                    {company.founder.name}
+                                </Link>{" "}
+                                in Pennsylvania&rsquo;s Lehigh Valley.
+                            </p>
+
+                            <div
+                                style={{ ["--stagger-delay" as string]: "135ms" }}
+                                className="studio-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+                            >
+                                <Button
+                                    asChild
+                                    variant="primary"
+                                    size="lg"
+                                    className="group w-full sm:w-auto"
+                                >
+                                    <Link href="/products">
+                                        Explore Products
+                                        <ArrowRight
+                                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                                            aria-hidden="true"
+                                        />
+                                    </Link>
+                                </Button>
+                                <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+                                    <Link href="/lab">
+                                        <FlaskConical className="h-4 w-4 text-accent" aria-hidden="true" />
+                                        Interactive Rust / WASM Lab
+                                    </Link>
+                                </Button>
+                            </div>
+                        </div>
+
+                        <div
+                            style={{ ["--stagger-delay" as string]: "120ms" }}
+                            className="studio-stagger min-w-0 lg:col-span-5"
+                        >
+                            <HeroCounterHud />
+                        </div>
                     </div>
 
                     {/* Factual engineering telemetry bar */}

@@ -188,6 +188,76 @@
     animation-delay: var(--boot-delay, 0ms);
 }
 
+@keyframes hudRadarSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes hudScanBeam {
+    0% {
+        transform: translate3d(-60px, 0, 0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.7;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate3d(340px, 0, 0);
+        opacity: 0;
+    }
+}
+
+@keyframes crdtRibbonFlow {
+    from {
+        stroke-dashoffset: 22;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes ledActivity {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.hud-radar-arm {
+    transform-origin: 0px 0px;
+    animation: hudRadarSpin 7.5s linear infinite;
+}
+
+.hud-scan-beam {
+    animation: hudScanBeam 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.artifact-crdt-flow {
+    animation: crdtRibbonFlow 2.6s linear infinite;
+}
+
+.artifact-led-a {
+    animation: ledActivity 2.4s ease-in-out infinite;
+}
+
+.artifact-led-b {
+    animation: ledActivity 3.1s ease-in-out 0.6s infinite;
+}
+
+.artifact-led-c {
+    animation: ledActivity 2.8s ease-in-out 1.2s infinite;
+}
+
 /* Radix Dialog Backdrop */
 .studio-overlay[data-state="open"] {
     animation: studioOverlayIn 220ms var(--ease-standard) both;

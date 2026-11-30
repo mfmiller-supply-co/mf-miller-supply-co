@@ -71,7 +71,7 @@ export default async function ExperimentDetailPage({ params }: { params: Promise
                     Back to Interactive Lab
                 </Link>
 
-                <header className="mt-4 max-w-3xl space-y-3 sm:mt-5">
+                <header className="counter-brackets counter-scanlines mt-4 max-w-4xl space-y-3 rounded-xl border border-border bg-surface/85 p-6 sm:mt-5 sm:p-7">
                     <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="accent">{e.runtime}</Badge>
                         {e.sourceCrates.map((crate) => (
