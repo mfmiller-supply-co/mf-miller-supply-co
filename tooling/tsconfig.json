@@ -9,5 +9,5 @@
             "@studio/wasm": ["../packages/wasm/src/index.ts"]
         }
     },
-    "include": ["**/*.ts"]
+    "include": ["**/*.ts", "../functions/**/*.ts"]
 }

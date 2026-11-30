@@ -1,0 +1,358 @@
+"use client";
+
+import { type ContactApiResponse, ContactSubmissionSchema, type ContactTopic } from "@studio/contracts";
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { useMutation } from "@tanstack/react-query";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+const TOPIC_OPTIONS: Array<{ value: ContactTopic; label: string }> = [
+    { value: "general", label: "General" },
+    { value: "homeberry", label: "Homeberry" },
+    { value: "dispersion", label: "Dispersion" },
+    { value: "open-works", label: "Open Works" },
+    { value: "press", label: "Press" },
+];
+
+function validateField(field: "name" | "email" | "topic" | "message", value: string): string | undefined {
+    const partial = ContactSubmissionSchema.shape[field].safeParse(value);
+    if (partial.success) {
+        return undefined;
+    }
+    return partial.error.issues[0]?.message;
+}
+
+export function ContactForm({ directEmail }: { directEmail: string }) {
+    const mountedAtRef = useRef<number>(0);
+    useEffect(() => {
+        mountedAtRef.current = Date.now();
+    }, []);
+    const [receipt, setReceipt] = useState<{ id: string; receivedAt: string; message: string } | null>(null);
+    const [serverError, setServerError] = useState<string | null>(null);
+
+    const submitMutation = useMutation({
+        mutationFn: async (payload: {
+            name: string;
+            email: string;
+            topic: ContactTopic;
+            message: string;
+            website: string;
+        }): Promise<ContactApiResponse> => {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    ...payload,
+                    elapsedMs: Math.max(0, Date.now() - mountedAtRef.current),
+                }),
+            });
+            const data = (await res.json().catch(() => null)) as ContactApiResponse | null;
+            if (!res.ok || !data?.ok) {
+                throw new Error(
+                    data?.message ||
+                        `Unable to send message (${res.status}). You can email ${directEmail} directly.`,
+                );
+            }
+            return data;
+        },
+    });
+
+    const form = useForm({
+        defaultValues: {
+            name: "",
+            email: "",
+            topic: "general" as ContactTopic,
+            message: "",
+            website: "",
+        },
+        validationLogic: revalidateLogic({
+            mode: "submit",
+            modeAfterSubmission: "change",
+        }),
+        onSubmit: async ({ value }) => {
+            setServerError(null);
+            try {
+                const response = await submitMutation.mutateAsync(value);
+                setReceipt({
+                    id: response.id ?? "msg_received",
+                    receivedAt: response.receivedAt ?? new Date().toISOString(),
+                    message: response.message,
+                });
+            } catch (err) {
+                setServerError(
+                    err instanceof Error
+                        ? err.message
+                        : `Unable to submit right now. Please write directly to ${directEmail}.`,
+                );
+            }
+        },
+    });
+
+    if (receipt) {
+        return (
+            <div
+                data-testid="contact-receipt"
+                role="status"
+                aria-live="polite"
+                className="border border-border bg-surface p-6 sm:p-8 space-y-5"
+            >
+                <div className="flex items-center gap-2.5 text-accent">
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                    <span className="font-mono text-xs uppercase tracking-[0.12em]">
+                        Correspondence Logged
+                    </span>
+                </div>
+
+                <div className="space-y-2">
+                    <h2 className="font-editorial text-2xl font-normal text-ink">Thank you for writing.</h2>
+                    <p className="text-sm leading-relaxed text-ink-secondary">{receipt.message}</p>
+                </div>
+
+                <dl className="grid gap-3 border-y border-border py-3.5 font-mono text-xs sm:grid-cols-2">
+                    <div>
+                        <dt className="text-ink-muted uppercase">Reference</dt>
+                        <dd className="mt-0.5 text-ink">{receipt.id}</dd>
+                    </div>
+                    <div>
+                        <dt className="text-ink-muted uppercase">Stored via</dt>
+                        <dd className="mt-0.5 text-ink">Cloudflare Edge · D1</dd>
+                    </div>
+                </dl>
+
+                <button
+                    type="button"
+                    onClick={() => {
+                        setReceipt(null);
+                        setServerError(null);
+                        form.reset();
+                        mountedAtRef.current = Date.now();
+                    }}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary underline underline-offset-4 hover:text-ink cursor-pointer"
+                >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Send another note
+                </button>
+            </div>
+        );
+    }
+
+    return (
+        <form
+            data-testid="contact-form"
+            noValidate
+            onSubmit={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                void form.handleSubmit();
+            }}
+            className="space-y-7"
+        >
+            {/* Invisible honeypot field for automated spam filtering */}
+            <div className="sr-only" aria-hidden="true">
+                <form.Field name="website">
+                    {(field) => (
+                        <label>
+                            Website
+                            <input
+                                type="text"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                name={field.name}
+                                value={field.state.value}
+                                onChange={(e) => field.handleChange(e.target.value)}
+                            />
+                        </label>
+                    )}
+                </form.Field>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+                <form.Field
+                    name="name"
+                    validators={{
+                        onDynamic: ({ value }) => validateField("name", value),
+                    }}
+                >
+                    {(field) => {
+                        const error = field.state.meta.errors[0];
+                        return (
+                            <div className="space-y-2">
+                                <label
+                                    htmlFor="contact-name"
+                                    className="block font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-muted"
+                                >
+                                    Name
+                                </label>
+                                <input
+                                    id="contact-name"
+                                    name={field.name}
+                                    type="text"
+                                    autoComplete="name"
+                                    required
+                                    value={field.state.value}
+                                    onBlur={field.handleBlur}
+                                    onChange={(e) => field.handleChange(e.target.value)}
+                                    aria-invalid={Boolean(error)}
+                                    aria-describedby={error ? "contact-name-error" : undefined}
+                                    placeholder="Your name"
+                                    className="w-full border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                                />
+                                {error ? (
+                                    <p id="contact-name-error" role="alert" className="text-xs text-copper">
+                                        {String(error)}
+                                    </p>
+                                ) : null}
+                            </div>
+                        );
+                    }}
+                </form.Field>
+
+                <form.Field
+                    name="email"
+                    validators={{
+                        onDynamic: ({ value }) => validateField("email", value),
+                    }}
+                >
+                    {(field) => {
+                        const error = field.state.meta.errors[0];
+                        return (
+                            <div className="space-y-2">
+                                <label
+                                    htmlFor="contact-email"
+                                    className="block font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-muted"
+                                >
+                                    Reply Email
+                                </label>
+                                <input
+                                    id="contact-email"
+                                    name={field.name}
+                                    type="email"
+                                    autoComplete="email"
+                                    required
+                                    value={field.state.value}
+                                    onBlur={field.handleBlur}
+                                    onChange={(e) => field.handleChange(e.target.value)}
+                                    aria-invalid={Boolean(error)}
+                                    aria-describedby={error ? "contact-email-error" : undefined}
+                                    placeholder="you@domain.com"
+                                    className="w-full border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                                />
+                                {error ? (
+                                    <p id="contact-email-error" role="alert" className="text-xs text-copper">
+                                        {String(error)}
+                                    </p>
+                                ) : null}
+                            </div>
+                        );
+                    }}
+                </form.Field>
+            </div>
+
+            <form.Field name="topic">
+                {(field) => (
+                    <fieldset className="space-y-2.5">
+                        <legend className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-muted">
+                            Topic
+                        </legend>
+                        <div className="flex flex-wrap gap-2">
+                            {TOPIC_OPTIONS.map((option) => {
+                                const selected = field.state.value === option.value;
+                                return (
+                                    <button
+                                        key={option.value}
+                                        type="button"
+                                        onClick={() => field.handleChange(option.value)}
+                                        aria-pressed={selected}
+                                        className={`border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
+                                            selected
+                                                ? "border-ink bg-ink text-bg"
+                                                : "border-border-strong bg-surface text-ink-secondary hover:border-ink hover:text-ink"
+                                        }`}
+                                    >
+                                        {option.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </fieldset>
+                )}
+            </form.Field>
+
+            <form.Field
+                name="message"
+                validators={{
+                    onDynamic: ({ value }) => validateField("message", value),
+                }}
+            >
+                {(field) => {
+                    const error = field.state.meta.errors[0];
+                    const length = field.state.value.length;
+                    return (
+                        <div className="space-y-2">
+                            <div className="flex items-baseline justify-between">
+                                <label
+                                    htmlFor="contact-message"
+                                    className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-muted"
+                                >
+                                    Message
+                                </label>
+                                <span className="font-mono text-[0.68rem] tabular-nums text-ink-muted">
+                                    {length.toLocaleString()} / 4,000
+                                </span>
+                            </div>
+                            <textarea
+                                id="contact-message"
+                                name={field.name}
+                                rows={6}
+                                required
+                                value={field.state.value}
+                                onBlur={field.handleBlur}
+                                onChange={(e) => field.handleChange(e.target.value)}
+                                aria-invalid={Boolean(error)}
+                                aria-describedby={error ? "contact-message-error" : undefined}
+                                placeholder="Write your note here…"
+                                className="w-full resize-y border border-border-strong bg-surface px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                            />
+                            {error ? (
+                                <p id="contact-message-error" role="alert" className="text-xs text-copper">
+                                    {String(error)}
+                                </p>
+                            ) : null}
+                        </div>
+                    );
+                }}
+            </form.Field>
+
+            {serverError ? (
+                <div
+                    role="alert"
+                    data-testid="contact-server-error"
+                    className="border border-copper-border bg-copper-soft px-4 py-3 text-xs leading-relaxed text-copper"
+                >
+                    {serverError}
+                </div>
+            ) : null}
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                <p className="text-xs text-ink-muted">
+                    Validated and stored via Cloudflare Pages Functions &amp; D1. Never shared or added to a
+                    mailing list.
+                </p>
+
+                <form.Subscribe selector={(state) => [state.isSubmitting] as const}>
+                    {([isSubmitting]) => (
+                        <button
+                            type="submit"
+                            disabled={isSubmitting || submitMutation.isPending}
+                            data-testid="contact-submit-btn"
+                            className="inline-flex items-center gap-2 border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                        >
+                            {isSubmitting || submitMutation.isPending ? "Sending…" : "Send message"}
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                    )}
+                </form.Subscribe>
+            </div>
+        </form>
+    );
+}

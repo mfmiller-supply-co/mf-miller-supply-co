@@ -115,4 +115,20 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         const draftPage = await request.get("/field-notes/draft-local-first-sync-notes");
         expect(draftPage.status()).toBe(404);
     });
+
+    test("contact form validates via TanStack Form and submits to /api/contact", async ({ page }) => {
+        await page.goto("/contact");
+        await page.getByTestId("contact-submit-btn").click();
+        await expect(page.getByText(/Please enter your name/i)).toBeVisible();
+
+        await page.getByLabel("Name").fill("Alex Rivera");
+        await page.getByLabel("Reply Email").fill("alex@example.com");
+        await page.getByRole("button", { name: "Homeberry" }).click();
+        await page.getByLabel("Message").fill("Interested in Homeberry for macOS and iPhone.");
+        await page.getByTestId("contact-submit-btn").click();
+
+        const receipt = page.getByTestId("contact-receipt");
+        await expect(receipt).toBeVisible({ timeout: 5_000 });
+        await expect(receipt).toContainText(/msg_[a-f0-9]+/);
+    });
 });

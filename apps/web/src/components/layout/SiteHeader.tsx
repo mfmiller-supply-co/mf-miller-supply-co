@@ -64,7 +64,7 @@ export function SiteHeader() {
                     >
                         <span>Index</span>
                         <span className="hidden text-ink-muted sm:inline">
-                            {formatShortcutLabel("Mod+K")}
+                            {hydrated ? formatShortcutLabel("Mod+K") : "⌘K"}
                         </span>
                     </button>
 

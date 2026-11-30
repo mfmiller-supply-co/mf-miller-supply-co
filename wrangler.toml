@@ -1,3 +1,12 @@
 name = "mf-miller-supply-co"
 compatibility_date = "2026-11-30"
 pages_build_output_dir = "apps/web/out"
+
+[vars]
+CONTACT_ALLOWED_ORIGINS = "https://mf-miller-supply-co.pages.dev,https://mfmillersupplyco.com,https://www.mfmillersupplyco.com"
+
+[[d1_databases]]
+binding = "CONTACT_DB"
+database_name = "mf-miller-supply-contact"
+database_id = "54ea72c0-c5ec-4bc4-8856-0ec79c468ca5"
+migrations_dir = "migrations"

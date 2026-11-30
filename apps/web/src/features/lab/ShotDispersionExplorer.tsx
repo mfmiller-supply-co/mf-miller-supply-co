@@ -29,7 +29,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { ArrowUpDown, Crosshair, Download, Link2, RotateCcw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Badge, Button } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { usePreferencesStore } from "@/stores/preferences-store";
 
@@ -329,14 +329,14 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
     const scaleY = svgHeight / 80;
 
     return (
-        <div
-            data-testid="shot-dispersion-explorer"
-            className="rounded-[var(--radius-md)] border border-border bg-surface shadow-[var(--shadow-subtle)]"
-        >
-            {/* Top status & action bar */}
+        <div data-testid="shot-dispersion-explorer" className="border border-border bg-surface">
+            {/* Top instrument bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
-                <div className="flex flex-wrap items-center gap-2">
-                    <Badge tone="accent">Rust / WebAssembly</Badge>
+                <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-accent">
+                        Rust / WASM
+                    </span>
+                    <span aria-hidden="true" className="h-3 w-px bg-border-strong" />
                     <span data-testid="wasm-runtime-status" className="font-mono text-xs text-ink-muted">
                         {evaluationQuery.isError
                             ? "WASM runtime failed to load"
@@ -600,24 +600,28 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                 />
                             </g>
 
-                            {/* Scale labels */}
+                            {/* Scale & lateral yardage ticks */}
+                            {[-30, -20, -10, 0, 10, 20, 30].map((x) => (
+                                <text
+                                    key={`tick-${x}`}
+                                    x={toSvgX(x)}
+                                    y={svgHeight - 10}
+                                    textAnchor="middle"
+                                    fill="var(--ink-muted)"
+                                    fontSize="9.5"
+                                    fontFamily="var(--font-mono)"
+                                >
+                                    {x === 0 ? "0" : x > 0 ? `+${x}` : String(x)}
+                                </text>
+                            ))}
                             <text
                                 x="10"
                                 y="18"
                                 fill="var(--ink-muted)"
-                                fontSize="10"
+                                fontSize="9.5"
                                 fontFamily="var(--font-mono)"
                             >
-                                LONG (+40 yd)
-                            </text>
-                            <text
-                                x="10"
-                                y={svgHeight - 10}
-                                fill="var(--ink-muted)"
-                                fontSize="10"
-                                fontFamily="var(--font-mono)"
-                            >
-                                SHORT (−40 yd) · 10 yd grid
+                                LONG (+40 yd) · 10 yd grid
                             </text>
                         </svg>
                     </div>
@@ -626,24 +630,24 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
                         <div className="flex flex-wrap items-center gap-3 font-mono text-[0.7rem]">
                             <span className="inline-flex items-center gap-1.5">
-                                <span className="h-2.5 w-2.5 rounded-full bg-[var(--viz-green)]" />
+                                <span className="h-2 w-2 bg-[var(--viz-green)]" />
                                 Green
                             </span>
                             <span className="inline-flex items-center gap-1.5">
-                                <span className="h-2.5 w-2.5 rounded-full bg-[var(--viz-water)]" />
+                                <span className="h-2 w-2 bg-[var(--viz-water)]" />
                                 Water
                             </span>
                             <span className="inline-flex items-center gap-1.5">
-                                <span className="h-2.5 w-2.5 rounded-full bg-[var(--viz-bunker)]" />
+                                <span className="h-2 w-2 bg-[var(--viz-bunker)]" />
                                 Bunker
                             </span>
                             <span className="inline-flex items-center gap-1.5">
-                                <span className="h-2.5 w-2.5 rounded-full border-2 border-[var(--viz-optimal)]" />
+                                <span className="h-2 w-2 rounded-full border border-[var(--viz-optimal)]" />
                                 Optimal Aim
                             </span>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-4 font-mono text-[0.72rem]">
                             <label className="inline-flex cursor-pointer items-center gap-1.5">
                                 <input
                                     type="checkbox"
@@ -665,48 +669,50 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                         </div>
                     </div>
 
-                    {/* Probability summary strip (accessible live readout) */}
+                    {/* Hairline-divided instrument telemetry readout */}
                     <div
                         aria-live="polite"
                         data-testid="dispersion-metrics"
-                        className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                        className="grid grid-cols-2 divide-y divide-border border border-border bg-bg/50 sm:grid-cols-4 sm:divide-y-0 sm:divide-x"
                     >
-                        <div className="rounded-[var(--radius-sm)] border border-border bg-bg/60 p-3">
-                            <div className="font-mono text-[0.68rem] uppercase text-ink-muted">Green Hit</div>
+                        <div className="p-3">
+                            <div className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
+                                Green Hit
+                            </div>
                             <div
                                 data-testid="metric-green-prob"
-                                className="mt-1 font-mono text-xl font-semibold tabular-nums text-accent"
+                                className="mt-1 font-mono text-xl font-medium tabular-nums text-accent"
                             >
                                 {output ? formatPct(output.probabilities.green) : "—"}
                             </div>
                         </div>
 
-                        <div className="rounded-[var(--radius-sm)] border border-border bg-bg/60 p-3">
-                            <div className="font-mono text-[0.68rem] uppercase text-ink-muted">
-                                Penalty Hazard
+                        <div className="p-3">
+                            <div className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
+                                Penalty
                             </div>
                             <div
                                 data-testid="metric-penalty-prob"
-                                className="mt-1 font-mono text-xl font-semibold tabular-nums text-copper"
+                                className="mt-1 font-mono text-xl font-medium tabular-nums text-copper"
                             >
                                 {output ? formatPct(output.probabilities.penaltyTotal) : "—"}
                             </div>
                         </div>
 
-                        <div className="rounded-[var(--radius-sm)] border border-border bg-bg/60 p-3">
-                            <div className="font-mono text-[0.68rem] uppercase text-ink-muted">
+                        <div className="p-3">
+                            <div className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
                                 Exp. Strokes
                             </div>
                             <div
                                 data-testid="metric-expected-strokes"
-                                className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink"
+                                className="mt-1 font-mono text-xl font-medium tabular-nums text-ink"
                             >
                                 {output ? output.expectedStrokes.toFixed(3) : "—"}
                             </div>
                         </div>
 
-                        <div className="rounded-[var(--radius-sm)] border border-border bg-bg/60 p-3">
-                            <div className="font-mono text-[0.68rem] uppercase text-ink-muted">
+                        <div className="p-3">
+                            <div className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
                                 Optimal Aim
                             </div>
                             <div

@@ -389,3 +389,37 @@ export const CapabilityManifestSchema = z.object({
     commands: z.array(CommandCapabilitySchema),
 });
 export type CapabilityManifest = z.infer<typeof CapabilityManifestSchema>;
+
+export const ContactTopicSchema = z.enum(["general", "homeberry", "dispersion", "open-works", "press"]);
+export type ContactTopic = z.infer<typeof ContactTopicSchema>;
+
+export const ContactSubmissionSchema = z.object({
+    name: z
+        .string()
+        .trim()
+        .min(2, "Please enter your name (at least 2 characters).")
+        .max(120, "Name must be 120 characters or fewer."),
+    email: z
+        .string()
+        .trim()
+        .email("Please enter a valid email address.")
+        .max(200, "Email address is too long."),
+    topic: ContactTopicSchema,
+    message: z
+        .string()
+        .trim()
+        .min(10, "Please include a short note (at least 10 characters).")
+        .max(4000, "Message must be 4,000 characters or fewer."),
+    website: z.string().max(200).optional().default(""),
+    turnstileToken: z.string().max(2048).optional(),
+    elapsedMs: z.number().int().min(0).max(86_400_000).optional(),
+});
+export type ContactSubmission = z.infer<typeof ContactSubmissionSchema>;
+
+export interface ContactApiResponse {
+    ok: boolean;
+    id?: string;
+    receivedAt?: string;
+    message: string;
+    fieldErrors?: Partial<Record<"name" | "email" | "topic" | "message", string>>;
+}
