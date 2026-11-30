@@ -28,10 +28,13 @@ export function ProductMark({
 export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatter["accentTheme"] }) {
     if (accentTheme === "homeberry") {
         return (
-            <figure className="relative overflow-hidden border border-[var(--product-homeberry-border)] bg-[var(--product-homeberry-stage)] p-4 pb-6 sm:p-7">
+            <figure
+                style={{ background: "var(--product-homeberry-stage)" }}
+                className="relative overflow-hidden rounded-2xl border border-[var(--product-homeberry-border)] p-4 pb-6 shadow-[inset_0_1px_0_var(--glass-highlight)] sm:p-7"
+            >
                 <div className="relative mx-auto max-w-[38rem]">
                     {/* Authentic macOS Homeberry capture */}
-                    <div className="overflow-hidden rounded-[6px] border border-black/10 shadow-[var(--shadow-device)]">
+                    <div className="overflow-hidden rounded-xl border border-black/10 shadow-[var(--shadow-device)]">
                         <img
                             src="/products/homeberry/mac-light.webp"
                             alt="Homeberry on macOS showing a shared Saturday at home family page with checklists and outline"
@@ -72,7 +75,7 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
 
     if (accentTheme === "dispersion") {
         return (
-            <figure className="overflow-hidden border border-[#1a3c2b] bg-[#0a1f16] text-[#eaf3ec]">
+            <figure className="overflow-hidden rounded-2xl border border-accent/25 bg-[#071911] text-[#eaf3ec] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),var(--shadow-device)]">
                 <svg
                     viewBox="0 0 640 360"
                     className="block h-auto w-full"
@@ -259,7 +262,7 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
     }
 
     return (
-        <figure className="overflow-hidden border border-[#3c3836] bg-[#1d2021] text-[#ebdbb2]">
+        <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#141615] text-[#ebdbb2] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),var(--shadow-device)]">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3c3836] px-4 py-3 font-mono text-[0.7rem] text-[#a89984] sm:px-5">
                 <div className="flex items-center gap-2">
                     <img src="/products/sentinel/symbol.svg" alt="Sentinel crest" width={18} height={18} />

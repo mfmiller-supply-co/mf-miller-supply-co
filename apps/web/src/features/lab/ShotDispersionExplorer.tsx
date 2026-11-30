@@ -329,7 +329,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
     const scaleY = svgHeight / 80;
 
     return (
-        <div data-testid="shot-dispersion-explorer" className="border border-border bg-surface">
+        <div data-testid="shot-dispersion-explorer" className="glass-panel overflow-hidden rounded-2xl">
             {/* Top instrument bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
                 <div className="flex flex-wrap items-center gap-3">

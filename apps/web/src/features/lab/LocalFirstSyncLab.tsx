@@ -138,7 +138,7 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
         <section
             aria-label={`${device.label} local replica`}
             data-testid={`sync-device-${device.id}`}
-            className="flex min-w-0 flex-col border border-border bg-surface"
+            className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface/90 shadow-[var(--shadow-subtle)]"
         >
             {/* Device masthead */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-subtle px-3.5 py-2.5 sm:px-4 sm:py-3">
@@ -573,9 +573,9 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
         syncState.devices[0]?.stateFingerprint === syncState.devices[1]?.stateFingerprint;
 
     return (
-        <div className="border border-border bg-surface-subtle/35" data-testid="local-first-sync-lab">
+        <div className="glass-panel overflow-hidden rounded-2xl" data-testid="local-first-sync-lab">
             {/* Top instrument bar */}
-            <div className="flex flex-col gap-4 border-b border-border bg-surface px-4 py-4 sm:px-5">
+            <div className="flex flex-col gap-4 border-b border-border bg-surface/50 px-4 py-4 sm:px-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="accent" data-testid="sync-runtime-badge">
@@ -682,10 +682,10 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                 disabled={busy}
                                 onClick={() => void loadPreset(preset.id)}
                                 data-testid={`sync-preset-${preset.id}`}
-                                className={`min-h-[44px] border px-2.5 py-2 text-left transition-colors cursor-pointer sm:px-3 ${
+                                className={`min-h-[44px] rounded-xl border px-2.5 py-2 text-left transition-all cursor-pointer sm:px-3 ${
                                     active
-                                        ? "border-accent bg-accent-soft/60 text-ink"
-                                        : "border-border bg-surface-subtle/50 text-ink-secondary hover:border-border-strong hover:text-ink"
+                                        ? "border-accent/60 bg-accent-soft text-ink shadow-[inset_0_1px_0_var(--glass-highlight)]"
+                                        : "border-border bg-surface/60 text-ink-secondary hover:border-border-strong hover:text-ink"
                                 }`}
                             >
                                 <span className="block font-mono text-[0.68rem] font-medium uppercase tracking-wider sm:text-[0.72rem]">
@@ -714,7 +714,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                 <div className="p-4 sm:p-5 space-y-5">
                     {/* Mobile thumb replica focus switcher */}
                     <div
-                        className="grid grid-cols-3 border border-border-strong bg-surface lg:hidden"
+                        className="grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-surface/80 p-1 lg:hidden"
                         role="group"
                         aria-label="Filter visible devices"
                     >
@@ -730,9 +730,9 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                 type="button"
                                 onClick={() => setMobileView(viewKey)}
                                 aria-pressed={mobileView === viewKey}
-                                className={`min-h-[46px] px-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
+                                className={`min-h-[44px] rounded-lg px-2 font-mono text-xs font-medium transition-all cursor-pointer ${
                                     mobileView === viewKey
-                                        ? "bg-ink text-bg"
+                                        ? "bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
                                         : "text-ink-secondary hover:text-ink"
                                 }`}
                             >

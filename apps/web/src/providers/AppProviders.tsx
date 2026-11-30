@@ -317,7 +317,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
                             role="status"
                             aria-live="polite"
                             data-testid="studio-toast"
-                            className="fixed bottom-4 right-4 z-50 rounded-[var(--radius-sm)] border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink shadow-[var(--shadow-panel)]"
+                            className="glass-bar fixed bottom-24 right-4 left-4 z-50 rounded-xl border border-[var(--glass-border)] px-4 py-2.5 text-center text-xs font-medium text-ink shadow-[var(--shadow-panel)] md:bottom-5 md:left-auto md:right-5 md:text-left"
                         >
                             {toastMessage}
                         </div>

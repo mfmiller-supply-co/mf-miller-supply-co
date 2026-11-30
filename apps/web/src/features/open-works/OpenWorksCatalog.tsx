@@ -107,12 +107,12 @@ export function OpenWorksCatalog({ items }: { items: OpenWorkFrontmatter[] }) {
                 ))}
             </div>
 
-            {/* Mobile-first stacked editorial index (zero horizontal table scroll) */}
-            <div className="divide-y divide-border border-y border-border md:hidden">
+            {/* Mobile-first stacked glass index (zero horizontal table scroll) */}
+            <div className="glass-panel divide-y divide-border overflow-hidden rounded-2xl md:hidden">
                 {table.getRowModel().rows.map((row) => {
                     const item = row.original;
                     return (
-                        <article key={item.slug} className="space-y-2.5 py-5">
+                        <article key={item.slug} className="space-y-2.5 p-5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <Link
                                     href={`/open-works/${item.slug}`}
@@ -146,7 +146,7 @@ export function OpenWorksCatalog({ items }: { items: OpenWorkFrontmatter[] }) {
             </div>
 
             {/* Desktop sortable TanStack Table */}
-            <div className="hidden overflow-x-auto rounded-[var(--radius-md)] border border-border bg-surface md:block">
+            <div className="glass-panel hidden overflow-x-auto rounded-2xl md:block">
                 <table className="w-full border-collapse text-left text-sm">
                     <thead className="border-b border-border bg-bg/70 font-mono text-[0.7rem] uppercase tracking-wider text-ink-muted">
                         {table.getHeaderGroups().map((group) => (

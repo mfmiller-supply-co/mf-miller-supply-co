@@ -211,7 +211,7 @@ export function CommandPalette() {
             <Dialog.Portal>
                 <Dialog.Overlay
                     style={swipe.overlayStyle}
-                    className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]"
+                    className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[4px]"
                 />
                 <Dialog.Content
                     aria-label="Studio Command Palette"
@@ -222,7 +222,7 @@ export function CommandPalette() {
                             event.preventDefault();
                         }
                     }}
-                    className="fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[16px] border-t border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-[var(--radius-md)] sm:border sm:pb-0"
+                    className="glass-sheet fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
                 >
                     <Dialog.Title className="sr-only">M.F. Miller Supply Co. Command Palette</Dialog.Title>
                     <Dialog.Description className="sr-only">

@@ -82,7 +82,7 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                         placeholder="Filter Field Notes…"
                         aria-label="Search Field Notes"
                         data-testid="field-notes-search"
-                        className="h-11 w-full border border-border-strong bg-surface pl-9 pr-3 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none sm:h-9 sm:text-sm"
+                        className="h-11 w-full rounded-xl border border-border-strong bg-surface/80 pl-9 pr-3 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-accent focus:outline-none sm:h-9 sm:text-sm"
                     />
                 </div>
 
@@ -93,10 +93,10 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                             type="button"
                             onClick={() => setSelectedCategory(cat)}
                             aria-pressed={selectedCategory === cat}
-                            className={`inline-flex min-h-[40px] items-center border px-3 font-mono text-[0.72rem] uppercase tracking-wider transition-colors cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-1.5 sm:text-[0.7rem] ${
+                            className={`inline-flex min-h-[40px] items-center rounded-full border px-3.5 font-mono text-[0.72rem] uppercase tracking-wider transition-all cursor-pointer sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-[0.7rem] ${
                                 selectedCategory === cat
-                                    ? "border-ink bg-ink text-bg"
-                                    : "border-border-strong bg-surface text-ink-muted hover:text-ink"
+                                    ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                    : "border-border-strong bg-surface/70 text-ink-muted hover:border-accent/50 hover:text-ink"
                             }`}
                         >
                             {cat}
@@ -106,10 +106,10 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                         type="button"
                         onClick={() => setOnlyBookmarked((v) => !v)}
                         aria-pressed={onlyBookmarked}
-                        className={`inline-flex min-h-[40px] items-center gap-1.5 border px-3 font-mono text-[0.72rem] uppercase tracking-wider transition-colors cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-1.5 sm:text-[0.7rem] ${
+                        className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 font-mono text-[0.72rem] uppercase tracking-wider transition-all cursor-pointer sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-[0.7rem] ${
                             onlyBookmarked
                                 ? "border-copper-border bg-copper-soft text-copper"
-                                : "border-border-strong bg-surface text-ink-muted hover:text-ink"
+                                : "border-border-strong bg-surface/70 text-ink-muted hover:text-ink"
                         }`}
                     >
                         <Bookmark className="h-3 w-3" aria-hidden="true" />

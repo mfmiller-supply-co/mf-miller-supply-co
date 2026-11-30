@@ -93,9 +93,9 @@ export function MobileBottomNav() {
             <nav
                 aria-label="Mobile bottom navigation"
                 data-testid="mobile-bottom-nav"
-                className="fixed inset-x-0 bottom-0 z-40 border-t border-border-strong bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+                className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 pointer-events-none md:hidden"
             >
-                <div className="grid grid-cols-5">
+                <div className="glass-bar pointer-events-auto grid grid-cols-5 rounded-2xl border border-[var(--glass-border)] p-1 shadow-[var(--shadow-panel)]">
                     {PRIMARY_TABS.map((tab) => {
                         const Icon = tab.icon;
                         const active = tab.exact
@@ -106,17 +106,13 @@ export function MobileBottomNav() {
                                 key={tab.href}
                                 href={tab.href}
                                 aria-current={active ? "page" : undefined}
-                                className={`relative flex min-h-[62px] flex-col items-center justify-center gap-1 px-1 py-2 text-[0.76rem] font-medium transition-colors ${
-                                    active ? "text-accent" : "text-ink-muted hover:text-ink"
+                                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[0.74rem] font-medium transition-all ${
+                                    active
+                                        ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
+                                        : "text-ink-muted hover:text-ink"
                                 }`}
                             >
-                                {active ? (
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute inset-x-3 top-0 h-[2.5px] bg-accent"
-                                    />
-                                ) : null}
-                                <Icon className="h-[21px] w-[21px]" aria-hidden="true" />
+                                <Icon className="h-[20px] w-[20px]" aria-hidden="true" />
                                 <span className="leading-none">{tab.label}</span>
                             </Link>
                         );
@@ -128,17 +124,13 @@ export function MobileBottomNav() {
                         aria-expanded={sheetOpen}
                         aria-haspopup="dialog"
                         data-testid="mobile-more-nav-btn"
-                        className={`relative flex min-h-[62px] flex-col items-center justify-center gap-1 px-1 py-2 text-[0.76rem] font-medium transition-colors cursor-pointer ${
-                            isMoreActive || sheetOpen ? "text-accent" : "text-ink-muted hover:text-ink"
+                        className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[0.74rem] font-medium transition-all cursor-pointer ${
+                            isMoreActive || sheetOpen
+                                ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
+                                : "text-ink-muted hover:text-ink"
                         }`}
                     >
-                        {isMoreActive ? (
-                            <span
-                                aria-hidden="true"
-                                className="absolute inset-x-3 top-0 h-[2.5px] bg-accent"
-                            />
-                        ) : null}
-                        <Menu className="h-[21px] w-[21px]" aria-hidden="true" />
+                        <Menu className="h-[20px] w-[20px]" aria-hidden="true" />
                         <span className="leading-none">More</span>
                     </button>
                 </div>
@@ -148,12 +140,12 @@ export function MobileBottomNav() {
                 <Dialog.Portal>
                     <Dialog.Overlay
                         style={swipe.overlayStyle}
-                        className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] md:hidden"
+                        className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[4px] md:hidden"
                     />
                     <Dialog.Content
                         data-testid="mobile-more-sheet"
                         style={swipe.sheetStyle}
-                        className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[16px] border-t border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
+                        className="glass-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
                     >
                         <div
                             {...swipe.handleProps}
@@ -196,7 +188,7 @@ export function MobileBottomNav() {
                                     setSheetOpen(false);
                                     void executeCommand("search.open");
                                 }}
-                                className="flex min-h-[52px] w-full items-center justify-between border border-border-strong bg-bg px-4 text-base font-medium text-ink cursor-pointer"
+                                className="flex min-h-[52px] w-full items-center justify-between rounded-xl border border-border-strong bg-bg/70 px-4 text-base font-medium text-ink transition-colors hover:border-accent/50 cursor-pointer"
                             >
                                 <span className="inline-flex items-center gap-3">
                                     <Search className="h-5 w-5 text-accent" aria-hidden="true" />
@@ -261,10 +253,10 @@ export function MobileBottomNav() {
                                                 type="button"
                                                 onClick={() => setThemeOption(option)}
                                                 aria-pressed={theme === option}
-                                                className={`min-h-[46px] border font-mono text-sm capitalize transition-colors cursor-pointer ${
+                                                className={`min-h-[46px] rounded-xl border font-mono text-sm capitalize transition-all cursor-pointer ${
                                                     theme === option
-                                                        ? "border-ink bg-ink text-bg"
-                                                        : "border-border-strong bg-bg text-ink-secondary"
+                                                        ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                                        : "border-border-strong bg-bg/60 text-ink-secondary"
                                                 }`}
                                             >
                                                 {option}
@@ -294,10 +286,10 @@ export function MobileBottomNav() {
                                                 type="button"
                                                 onClick={() => setFontScale(value)}
                                                 aria-pressed={fontScale === value}
-                                                className={`min-h-[46px] border font-mono text-sm transition-colors cursor-pointer ${
+                                                className={`min-h-[46px] rounded-xl border font-mono text-sm transition-all cursor-pointer ${
                                                     fontScale === value
-                                                        ? "border-ink bg-ink text-bg"
-                                                        : "border-border-strong bg-bg text-ink-secondary"
+                                                        ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                                        : "border-border-strong bg-bg/60 text-ink-secondary"
                                                 }`}
                                             >
                                                 {label}

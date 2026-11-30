@@ -16,12 +16,25 @@ body {
     background-color: var(--bg);
     color: var(--ink);
     line-height: 1.62;
+    background-image: radial-gradient(ellipse 75% 42% at 50% -6%, var(--ambient-glow), transparent 68%);
+    background-repeat: no-repeat;
 }
 
 .font-editorial {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.032em;
+}
+
+.hero-display-gradient {
+    background: linear-gradient(
+        180deg,
+        var(--ink) 45%,
+        color-mix(in srgb, var(--ink) 66%, var(--accent)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .font-mono-tech {
@@ -35,10 +48,10 @@ body {
 
 .section-kicker {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--accent);
 }
 
 @media (min-width: 768px) {

@@ -240,7 +240,7 @@ export function ContactForm({
                     e.stopPropagation();
                     void form.handleSubmit();
                 }}
-                className="space-y-7"
+                className="glass-panel space-y-7 rounded-2xl p-5 sm:p-7"
             >
                 {/* Invisible honeypot field for automated spam filtering */}
                 <div className="sr-only" aria-hidden="true">
@@ -290,7 +290,7 @@ export function ContactForm({
                                         aria-invalid={Boolean(error)}
                                         aria-describedby={error ? "contact-name-error" : undefined}
                                         placeholder="Your name"
-                                        className="min-h-[44px] w-full border border-border-strong bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none sm:min-h-0 sm:text-sm"
+                                        className="min-h-[44px] w-full rounded-xl border border-border-strong bg-bg/70 px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-accent focus:outline-none sm:min-h-0 sm:text-sm"
                                     />
                                     {error ? (
                                         <p
@@ -335,7 +335,7 @@ export function ContactForm({
                                         aria-invalid={Boolean(error)}
                                         aria-describedby={error ? "contact-email-error" : undefined}
                                         placeholder="you@domain.com"
-                                        className="min-h-[44px] w-full border border-border-strong bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none sm:min-h-0 sm:text-sm"
+                                        className="min-h-[44px] w-full rounded-xl border border-border-strong bg-bg/70 px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-accent focus:outline-none sm:min-h-0 sm:text-sm"
                                     />
                                     {error ? (
                                         <p
@@ -367,10 +367,10 @@ export function ContactForm({
                                             type="button"
                                             onClick={() => field.handleChange(option.value)}
                                             aria-pressed={selected}
-                                            className={`inline-flex min-h-[42px] items-center border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer sm:min-h-0 sm:px-3 ${
+                                            className={`inline-flex min-h-[42px] items-center rounded-full border px-4 py-1.5 font-mono text-xs transition-all cursor-pointer sm:min-h-0 sm:px-3.5 ${
                                                 selected
-                                                    ? "border-ink bg-ink text-bg"
-                                                    : "border-border-strong bg-surface text-ink-secondary hover:border-ink hover:text-ink"
+                                                    ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                                    : "border-border-strong bg-bg/60 text-ink-secondary hover:border-accent/50 hover:text-ink"
                                             }`}
                                         >
                                             {option.label}
@@ -415,7 +415,7 @@ export function ContactForm({
                                     aria-invalid={Boolean(error)}
                                     aria-describedby={error ? "contact-message-error" : undefined}
                                     placeholder="Write your note here…"
-                                    className="w-full resize-y border border-border-strong bg-surface px-3.5 py-3 text-base leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none sm:text-sm"
+                                    className="w-full resize-y rounded-xl border border-border-strong bg-bg/70 px-3.5 py-3 text-base leading-relaxed text-ink placeholder:text-ink-muted/70 transition-colors focus:border-accent focus:outline-none sm:text-sm"
                                 />
                                 {error ? (
                                     <p
@@ -463,7 +463,7 @@ export function ContactForm({
                                     Boolean(turnstileSitekey && !turnstileToken)
                                 }
                                 data-testid="contact-submit-btn"
-                                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer sm:min-h-0 sm:w-auto"
+                                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-accent/80 bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.16)] transition-all hover:brightness-110 disabled:opacity-50 cursor-pointer sm:min-h-0 sm:w-auto"
                             >
                                 {isSubmitting || submitMutation.isPending ? "Sending…" : "Send message"}
                                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
