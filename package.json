@@ -1,0 +1,52 @@
+{
+    "name": "mf-miller-supply-co",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Public website, content platform, and computational lab of M.F. Miller Supply Co.",
+    "packageManager": "pnpm@12.18.0",
+    "engines": {
+        "node": ">=20.9.0",
+        "pnpm": ">=10.0.0"
+    },
+    "scripts": {
+        "dev": "pnpm --filter @studio/web dev",
+        "build": "pnpm content:build && pnpm --filter @studio/web build",
+        "build:full": "pnpm wasm:build && pnpm content:build && pnpm --filter @studio/web build",
+        "format": "oxfmt apps packages tooling tests",
+        "format:check": "oxfmt --check apps packages tooling tests",
+        "lint": "oxlint apps packages tooling tests",
+        "typecheck": "pnpm -r typecheck && tsc --noEmit -p tooling/tsconfig.json",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:e2e": "playwright test",
+        "rust:fmt": "cargo fmt --manifest-path rust/Cargo.toml --all -- --check",
+        "rust:clippy": "cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings",
+        "rust:test": "cargo test --manifest-path rust/Cargo.toml --workspace",
+        "rust:verify": "pnpm rust:fmt && pnpm rust:clippy && pnpm rust:test",
+        "wasm:build": "wasm-pack build rust/crates/studio-wasm --target web --release --out-dir ../../../apps/web/public/wasm --out-name studio_wasm && rm -f apps/web/public/wasm/.gitignore apps/web/public/wasm/package.json apps/web/public/wasm/README.md",
+        "content:validate": "tsx tooling/content/cli.ts validate",
+        "content:build": "tsx tooling/content/cli.ts build",
+        "content:audit": "tsx tooling/content/cli.ts audit",
+        "content:new-article": "tsx tooling/content/cli.ts new-article",
+        "content:new-release": "tsx tooling/content/cli.ts new-release",
+        "content:new-product": "tsx tooling/content/cli.ts new-product",
+        "content:new-experiment": "tsx tooling/content/cli.ts new-experiment",
+        "deploy:check": "tsx tooling/deployment/verify-export.ts",
+        "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm rust:verify && pnpm content:validate && pnpm test && pnpm build && pnpm deploy:check"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.65.1",
+        "@testing-library/jest-dom": "^6.6.3",
+        "@testing-library/react": "^16.3.0",
+        "@types/node": "^22.13.4",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "@vitejs/plugin-react": "^4.5.0",
+        "jsdom": "^26.1.0",
+        "oxfmt": "^0.81.0",
+        "oxlint": "^1.96.0",
+        "tsx": "^4.23.15",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4"
+    }
+}

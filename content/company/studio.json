@@ -1,0 +1,48 @@
+{
+    "schemaVersion": "1.0.0",
+    "name": "M.F. Miller Supply Co.",
+    "legalDisplayName": "M.F. Miller Supply Co.",
+    "tagline": "Software for the things that matter.",
+    "positioning": "An independent software studio building thoughtful, enduring tools for everyday life.",
+    "secondaryPositioning": "Independent by design. Built to endure.",
+    "location": {
+        "region": "Lehigh Valley",
+        "state": "Pennsylvania",
+        "country": "United States",
+        "display": "Lehigh Valley, Pennsylvania"
+    },
+    "founder": {
+        "name": "Matt Miller",
+        "handle": "thesandybridge",
+        "role": "Founder & Principal Software Engineer",
+        "summary": "End-to-end software engineer, systems builder, and product founder working across native Apple platforms, Rust systems, web applications, and local-first infrastructure.",
+        "personalSite": "https://sandybridge.io",
+        "githubUrl": "https://github.com/thesandybridge"
+    },
+    "siteUrl": "https://mfmillersupply.com",
+    "contactEmail": "mattmillerf@pm.me",
+    "establishedYear": 2026,
+    "links": [
+        {
+            "label": "GitHub",
+            "url": "https://github.com/thesandybridge",
+            "kind": "profile"
+        },
+        {
+            "label": "sandybridge.io",
+            "url": "https://sandybridge.io",
+            "kind": "website"
+        },
+        {
+            "label": "Homeberry",
+            "url": "https://homeberry.app",
+            "kind": "website"
+        },
+        {
+            "label": "Dispersion",
+            "url": "https://dispersion.app",
+            "kind": "website"
+        }
+    ],
+    "lastVerifiedAt": "2026-11-30"
+}

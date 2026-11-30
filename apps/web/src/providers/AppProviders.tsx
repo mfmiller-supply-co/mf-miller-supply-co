@@ -1,0 +1,332 @@
+"use client";
+
+import {
+    CommandBus,
+    type CommandExecutionContext,
+    type CommandRegistry,
+    type CommandResult,
+    createStudioCommandRegistry,
+} from "@studio/commands";
+import { HotkeysProvider } from "@tanstack/react-hotkeys";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { resolveCommandHotkey, useStudioHotkey } from "@/hooks/useStudioHotkeys";
+import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
+
+export interface DemoHandlers {
+    reset: () => void;
+    exportJson: () => void;
+    applyOptimalAim?: () => void;
+}
+
+interface StudioCommandContextValue {
+    registry: CommandRegistry;
+    bus: CommandBus;
+    executeCommand: <TInput = void, TData = undefined>(
+        commandId: string,
+        input?: TInput,
+    ) => Promise<CommandResult<TData>>;
+    isCommandAvailable: (commandId: string) => boolean;
+    commandPaletteOpen: boolean;
+    setCommandPaletteOpen: (open: boolean) => void;
+    shortcutsDialogOpen: boolean;
+    setShortcutsDialogOpen: (open: boolean) => void;
+    setActiveArticleSlug: (slug: string | undefined) => void;
+    setActiveDemoHandlers: (handlers: DemoHandlers | undefined) => void;
+    toastMessage: string | null;
+}
+
+const StudioCommandContext = createContext<StudioCommandContextValue | null>(null);
+
+export function useStudioCommands(): StudioCommandContextValue {
+    const ctx = useContext(StudioCommandContext);
+    if (!ctx) {
+        throw new Error("useStudioCommands must be used within AppProviders");
+    }
+    return ctx;
+}
+
+function ThemeAndPreferenceSynchronizer() {
+    const theme = usePreferencesStore((s) => s.theme);
+    const readingWidth = usePreferencesStore((s) => s.readingWidth);
+    const fontScale = usePreferencesStore((s) => s.fontScale);
+    const reducedMotion = usePreferencesStore((s) => s.reducedMotion);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        const applyTheme = () => {
+            root.dataset.theme = resolveEffectiveTheme(theme);
+        };
+        applyTheme();
+
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const handleChange = () => {
+            if (theme === "system") {
+                applyTheme();
+            }
+        };
+        media.addEventListener("change", handleChange);
+        return () => media.removeEventListener("change", handleChange);
+    }, [theme]);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        root.dataset.readingWidth = readingWidth;
+        root.dataset.fontScale = fontScale;
+        root.dataset.reducedMotion = reducedMotion;
+    }, [readingWidth, fontScale, reducedMotion]);
+
+    return null;
+}
+
+function GlobalHotkeyBindings() {
+    const { registry, executeCommand, isCommandAvailable, commandPaletteOpen, shortcutsDialogOpen } =
+        useStudioCommands();
+    const shortcutOverrides = usePreferencesStore((s) => s.shortcutOverrides);
+    const modalOpen = commandPaletteOpen || shortcutsDialogOpen;
+
+    const keyFor = (id: string) => {
+        const cmd = registry.get(id);
+        return cmd ? resolveCommandHotkey(cmd, shortcutOverrides) : null;
+    };
+
+    // Mod+K works even when focused inside inputs or dialogs to toggle palette cleanly
+    useStudioHotkey(
+        keyFor("search.open"),
+        () => {
+            void executeCommand("search.open");
+        },
+        { enabled: !shortcutsDialogOpen, allowInInputs: true },
+    );
+
+    useStudioHotkey(
+        keyFor("shortcuts.open"),
+        () => {
+            void executeCommand("shortcuts.open");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("theme.toggle"),
+        () => {
+            void executeCommand("theme.toggle");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("navigation.home"),
+        () => {
+            void executeCommand("navigation.home");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("navigation.products"),
+        () => {
+            void executeCommand("navigation.products");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("navigation.open-works"),
+        () => {
+            void executeCommand("navigation.open-works");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("navigation.lab"),
+        () => {
+            void executeCommand("navigation.lab");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("navigation.field-notes"),
+        () => {
+            void executeCommand("navigation.field-notes");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("navigation.changelog"),
+        () => {
+            void executeCommand("navigation.changelog");
+        },
+        { enabled: !modalOpen },
+    );
+
+    useStudioHotkey(
+        keyFor("article.bookmark"),
+        () => {
+            void executeCommand("article.bookmark");
+        },
+        { enabled: !modalOpen && isCommandAvailable("article.bookmark") },
+    );
+
+    useStudioHotkey(
+        keyFor("demo.reset"),
+        () => {
+            void executeCommand("demo.reset");
+        },
+        { enabled: !modalOpen && isCommandAvailable("demo.reset") },
+    );
+
+    useStudioHotkey(
+        keyFor("demo.export"),
+        () => {
+            void executeCommand("demo.export");
+        },
+        { enabled: !modalOpen && isCommandAvailable("demo.export") },
+    );
+
+    return null;
+}
+
+export function AppProviders({ children }: { children: ReactNode }) {
+    const router = useRouter();
+    const pathname = usePathname() || "/";
+
+    const [queryClient] = useState(
+        () =>
+            new QueryClient({
+                defaultOptions: {
+                    queries: {
+                        staleTime: 5 * 60 * 1000,
+                        gcTime: 30 * 60 * 1000,
+                        retry: 1,
+                        refetchOnWindowFocus: false,
+                    },
+                },
+            }),
+    );
+
+    const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+    const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false);
+    const [activeArticleSlug, setActiveArticleSlug] = useState<string | undefined>(undefined);
+    const [activeDemoHandlers, setActiveDemoHandlers] = useState<DemoHandlers | undefined>(undefined);
+    const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+    const registry = useMemo(() => createStudioCommandRegistry(), []);
+    const bus = useMemo(() => new CommandBus(registry), [registry]);
+
+    const notify = useCallback((message: string) => {
+        setToastMessage(message);
+    }, []);
+
+    useEffect(() => {
+        if (!toastMessage) {
+            return;
+        }
+        const timer = window.setTimeout(() => setToastMessage(null), 2800);
+        return () => window.clearTimeout(timer);
+    }, [toastMessage]);
+
+    const buildContext = useCallback((): CommandExecutionContext => {
+        const prefs = usePreferencesStore.getState();
+        return {
+            pathname,
+            origin: typeof window !== "undefined" ? window.location.origin : "https://mfmillersupply.com",
+            navigate: (href) => router.push(href),
+            openExternal: (url) => {
+                window.open(url, "_blank", "noopener,noreferrer");
+            },
+            copyText: async (text) => {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                }
+            },
+            setTheme: prefs.setTheme,
+            toggleTheme: prefs.toggleTheme,
+            resetPreferences: prefs.resetAll,
+            toggleBookmark: prefs.toggleBookmark,
+            openCommandPalette: () => setCommandPaletteOpen((open) => !open),
+            openShortcutsDialog: () => setShortcutsDialogOpen(true),
+            notify,
+            activeArticleSlug,
+            activeDemoHandlers,
+        };
+    }, [pathname, router, notify, activeArticleSlug, activeDemoHandlers]);
+
+    const executeCommand = useCallback(
+        async <TInput = void, TData = undefined>(commandId: string, input?: TInput) => {
+            const ctx = buildContext();
+            const result = await bus.execute<TInput, TData>(commandId, ctx, input);
+            if (result.ok && commandId !== "search.open") {
+                usePreferencesStore.getState().recordCommandUse(commandId);
+            }
+            return result;
+        },
+        [bus, buildContext],
+    );
+
+    const isCommandAvailable = useCallback(
+        (commandId: string) => {
+            const cmd = registry.get(commandId);
+            if (!cmd) {
+                return false;
+            }
+            return cmd.isAvailable ? cmd.isAvailable(buildContext()) : true;
+        },
+        [registry, buildContext],
+    );
+
+    const value = useMemo<StudioCommandContextValue>(
+        () => ({
+            registry,
+            bus,
+            executeCommand,
+            isCommandAvailable,
+            commandPaletteOpen,
+            setCommandPaletteOpen,
+            shortcutsDialogOpen,
+            setShortcutsDialogOpen,
+            setActiveArticleSlug,
+            setActiveDemoHandlers,
+            toastMessage,
+        }),
+        [
+            registry,
+            bus,
+            executeCommand,
+            isCommandAvailable,
+            commandPaletteOpen,
+            shortcutsDialogOpen,
+            toastMessage,
+        ],
+    );
+
+    return (
+        <QueryClientProvider client={queryClient}>
+            <HotkeysProvider>
+                <StudioCommandContext.Provider value={value}>
+                    <ThemeAndPreferenceSynchronizer />
+                    <GlobalHotkeyBindings />
+                    {children}
+                    {toastMessage ? (
+                        <div
+                            role="status"
+                            aria-live="polite"
+                            data-testid="studio-toast"
+                            className="fixed bottom-4 right-4 z-50 rounded-[var(--radius-sm)] border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink shadow-[var(--shadow-panel)]"
+                        >
+                            {toastMessage}
+                        </div>
+                    ) : null}
+                </StudioCommandContext.Provider>
+            </HotkeysProvider>
+            {process.env.NODE_ENV === "development" ? (
+                <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+            ) : null}
+        </QueryClientProvider>
+    );
+}

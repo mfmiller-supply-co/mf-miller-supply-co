@@ -1,0 +1,96 @@
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* Core studio palette — Warm Paper & Industrial Green */
+    --bg: #f4f1e8;
+    --surface: #fcfaf4;
+    --surface-subtle: #ece8dc;
+    --ink: #222720;
+    --ink-secondary: #535b50;
+    --ink-muted: #5e655a;
+    --accent: #314b3c;
+    --accent-ink: #fcfaf4;
+    --accent-soft: #e3e9e2;
+    --copper: #8c5630;
+    --copper-border: #a66c43;
+    --copper-soft: #f2e8df;
+    --border: #d6d8cd;
+    --border-strong: #b9bdb0;
+    --focus-ring: #314b3c;
+
+    /* Data visualization tokens (color-blind-conscious high contrast) */
+    --viz-canvas: #f8f6ee;
+    --viz-grid: #dce0d5;
+    --viz-green: #2c5e42;
+    --viz-green-fill: rgba(49, 75, 60, 0.22);
+    --viz-bunker: #b38343;
+    --viz-bunker-fill: rgba(196, 152, 87, 0.34);
+    --viz-water: #2b5c7a;
+    --viz-water-fill: rgba(43, 92, 122, 0.26);
+    --viz-ob: #8f3d38;
+    --viz-ob-fill: rgba(143, 61, 56, 0.18);
+    --viz-ellipse-50: #222720;
+    --viz-ellipse-68: #314b3c;
+    --viz-ellipse-90: #8c5630;
+    --viz-optimal: #8c5630;
+
+    /* Product-specific identity accents within the parent house style */
+    --product-homeberry: #8a4b47;
+    --product-homeberry-soft: #f4e8e6;
+    --product-dispersion: #1f4d37;
+    --product-dispersion-soft: #e1ece5;
+    --product-sentinel: #3d4d54;
+    --product-sentinel-soft: #e4eaec;
+
+    --shadow-panel: 0 1px 2px rgba(34, 39, 32, 0.05), 0 12px 32px rgba(34, 39, 32, 0.08);
+    --shadow-subtle: 0 1px 2px rgba(34, 39, 32, 0.04);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Core studio palette — Dark Workshop & Sage */
+    --bg: #171c18;
+    --surface: #202721;
+    --surface-subtle: #283029;
+    --ink: #eae8dc;
+    --ink-secondary: #bcc4b8;
+    --ink-muted: #a3ada0;
+    --accent: #9bb89e;
+    --accent-ink: #141915;
+    --accent-soft: #263329;
+    --copper: #d19972;
+    --copper-border: #c48b63;
+    --copper-soft: #312720;
+    --border: #37423a;
+    --border-strong: #4e5d52;
+    --focus-ring: #9bb89e;
+
+    /* Data visualization tokens */
+    --viz-canvas: #1a211c;
+    --viz-grid: #2b352e;
+    --viz-green: #8cc29b;
+    --viz-green-fill: rgba(140, 194, 155, 0.22);
+    --viz-bunker: #d4ab6a;
+    --viz-bunker-fill: rgba(212, 171, 106, 0.28);
+    --viz-water: #6ba5c9;
+    --viz-water-fill: rgba(107, 165, 201, 0.28);
+    --viz-ob: #d9827c;
+    --viz-ob-fill: rgba(217, 130, 124, 0.22);
+    --viz-ellipse-50: #eae8dc;
+    --viz-ellipse-68: #9bb89e;
+    --viz-ellipse-90: #d19972;
+    --viz-optimal: #d19972;
+
+    /* Product-specific accents */
+    --product-homeberry: #d89b96;
+    --product-homeberry-soft: #312323;
+    --product-dispersion: #8cc29b;
+    --product-dispersion-soft: #203127;
+    --product-sentinel: #9cb5bf;
+    --product-sentinel-soft: #222d32;
+
+    --shadow-panel: 0 2px 6px rgba(0, 0, 0, 0.35), 0 20px 44px rgba(0, 0, 0, 0.45);
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+}

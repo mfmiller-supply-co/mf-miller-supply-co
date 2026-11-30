@@ -1,0 +1,103 @@
+import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/primitives";
+import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
+import { getStudioContent } from "@/lib/studio-data";
+
+export function generateStaticParams() {
+    const { experiments } = getStudioContent();
+    return experiments.map((e) => ({ slug: e.frontmatter.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+    const { slug } = await params;
+    const { experiments } = getStudioContent();
+    const doc = experiments.find((e) => e.frontmatter.slug === slug);
+    if (!doc) {
+        return { title: "Experiment Not Found" };
+    }
+    return {
+        title: `${doc.frontmatter.title} — Lab`,
+        description: doc.frontmatter.summary,
+    };
+}
+
+export default async function ExperimentDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const content = getStudioContent();
+    const doc = content.experiments.find((e) => e.frontmatter.slug === slug);
+    if (!doc) {
+        notFound();
+    }
+
+    const e = doc.frontmatter;
+    const relatedProduct = e.relatedProduct
+        ? content.products.find((p) => p.frontmatter.slug === e.relatedProduct)
+        : undefined;
+
+    return (
+        <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-10">
+            <div>
+                <Link
+                    href="/lab"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink"
+                >
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    Back to Interactive Lab
+                </Link>
+
+                <header className="mt-5 max-w-3xl space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone="accent">{e.runtime}</Badge>
+                        {e.sourceCrates.map((crate) => (
+                            <Badge key={crate} tone="neutral">
+                                {crate}
+                            </Badge>
+                        ))}
+                    </div>
+                    <h1 className="font-editorial text-4xl font-medium tracking-tight text-ink">{e.title}</h1>
+                    <p className="text-base leading-relaxed text-ink-secondary">{e.subtitle}</p>
+                </header>
+            </div>
+
+            <noscript>
+                <div className="rounded-[var(--radius-md)] border border-copper-border bg-copper-soft p-4 text-sm text-copper">
+                    JavaScript and WebAssembly are required to run the interactive solver. The full
+                    mathematical derivation and source crate breakdown remain readable below.
+                </div>
+            </noscript>
+
+            {e.demoKey === "shot-dispersion-explorer" ? <ShotDispersionExplorer /> : null}
+
+            <section className="grid gap-10 border-t border-border pt-10 lg:grid-cols-12">
+                <div className="studio-prose lg:col-span-8" dangerouslySetInnerHTML={{ __html: doc.html }} />
+
+                <aside className="space-y-5 lg:col-span-4">
+                    <div className="rounded-[var(--radius-md)] border border-border bg-surface p-5 space-y-3">
+                        <h2 className="section-kicker">Model &amp; Licensing Boundary</h2>
+                        <p className="text-xs leading-relaxed text-ink-secondary">{e.modelDisclaimer}</p>
+                        <p className="text-xs leading-relaxed text-ink-muted">
+                            All WebAssembly binaries delivered to the browser are intentionally public
+                            educational implementations compiled from the studio Cargo workspace.
+                        </p>
+                    </div>
+
+                    {relatedProduct ? (
+                        <div className="rounded-[var(--radius-md)] border border-border bg-surface p-5 space-y-2">
+                            <h2 className="section-kicker">Inspired By</h2>
+                            <Link
+                                href={`/products/${relatedProduct.frontmatter.slug}`}
+                                className="font-editorial text-xl font-medium text-ink hover:text-accent hover:underline"
+                            >
+                                {relatedProduct.frontmatter.name}
+                            </Link>
+                            <p className="text-xs text-ink-secondary">{relatedProduct.frontmatter.tagline}</p>
+                        </div>
+                    ) : null}
+                </aside>
+            </section>
+        </div>
+    );
+}

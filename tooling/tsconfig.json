@@ -1,0 +1,13 @@
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        "paths": {
+            "@studio/contracts": ["../packages/contracts/src/index.ts"],
+            "@studio/content": ["../packages/content/src/index.ts"],
+            "@studio/commands": ["../packages/commands/src/index.ts"],
+            "@studio/search": ["../packages/search/src/index.ts"],
+            "@studio/wasm": ["../packages/wasm/src/index.ts"]
+        }
+    },
+    "include": ["**/*.ts"]
+}

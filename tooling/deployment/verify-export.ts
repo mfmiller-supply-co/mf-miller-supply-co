@@ -1,0 +1,126 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const OUT_DIR = path.join(REPO_ROOT, "apps", "web", "out");
+
+const REQUIRED_FILES = [
+    "index.html",
+    "products.html",
+    "products/homeberry.html",
+    "products/dispersion.html",
+    "products/sentinel.html",
+    "open-works.html",
+    "open-works/dispersion-math.html",
+    "open-works/course-atlas-spec.html",
+    "open-works/homeberry-relay.html",
+    "lab.html",
+    "lab/shot-dispersion-explorer.html",
+    "field-notes.html",
+    "field-notes/software-for-the-things-that-matter.html",
+    "field-notes/canonical-commands-as-application-architecture.html",
+    "field-notes/why-golf-averages-lie.html",
+    "changelog.html",
+    "about.html",
+    "principles.html",
+    "contact.html",
+    "404.html",
+    "_headers",
+    "favicon.svg",
+    "feed.xml",
+    "atom.xml",
+    "sitemap.xml",
+    "robots.txt",
+    "llms.txt",
+    "data/company.json",
+    "data/products.json",
+    "data/open-works.json",
+    "data/experiments.json",
+    "data/releases.json",
+    "data/capabilities.json",
+    "data/search-index.json",
+    "wasm/studio_wasm.js",
+    "wasm/studio_wasm_bg.wasm",
+];
+
+function walkBytes(dir: string): { totalFiles: number; totalBytes: number } {
+    let totalFiles = 0;
+    let totalBytes = 0;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            const sub = walkBytes(full);
+            totalFiles += sub.totalFiles;
+            totalBytes += sub.totalBytes;
+        } else {
+            totalFiles += 1;
+            totalBytes += fs.statSync(full).size;
+        }
+    }
+    return { totalFiles, totalBytes };
+}
+
+function main(): number {
+    if (!fs.existsSync(OUT_DIR)) {
+        console.error(`Static export directory missing: ${OUT_DIR}. Run pnpm build first.`);
+        return 1;
+    }
+
+    const errors: string[] = [];
+
+    for (const rel of REQUIRED_FILES) {
+        const target = path.join(OUT_DIR, rel);
+        if (!fs.existsSync(target)) {
+            errors.push(`Missing exported artifact: ${rel}`);
+        }
+    }
+
+    // Verify drafts NEVER leaked into exported routes, search index, feeds, or sitemap
+    const forbiddenDraftMarker = "draft-local-first-sync-notes";
+    const draftHtml = path.join(OUT_DIR, "field-notes", `${forbiddenDraftMarker}.html`);
+    if (fs.existsSync(draftHtml)) {
+        errors.push(`Draft article leaked into static export: ${draftHtml}`);
+    }
+
+    for (const manifest of ["data/search-index.json", "feed.xml", "atom.xml", "sitemap.xml", "llms.txt"]) {
+        const full = path.join(OUT_DIR, manifest);
+        if (fs.existsSync(full)) {
+            const content = fs.readFileSync(full, "utf8");
+            if (content.includes(forbiddenDraftMarker)) {
+                errors.push(`Draft content leaked into ${manifest}`);
+            }
+        }
+    }
+
+    // Verify index.html delivers meaningful server-rendered HTML without JavaScript
+    const homeHtmlPath = path.join(OUT_DIR, "index.html");
+    if (fs.existsSync(homeHtmlPath)) {
+        const homeHtml = fs.readFileSync(homeHtmlPath, "utf8");
+        if (!homeHtml.includes("Software for the things that matter.")) {
+            errors.push("index.html is missing primary hero headline in static HTML");
+        }
+        if (
+            !homeHtml.includes("Homeberry") ||
+            !homeHtml.includes("Dispersion") ||
+            !homeHtml.includes("Sentinel")
+        ) {
+            errors.push("index.html is missing canonical product names in static HTML");
+        }
+    }
+
+    if (errors.length > 0) {
+        for (const err of errors) {
+            console.error(`[DEPLOY CHECK ERROR] ${err}`);
+        }
+        return 1;
+    }
+
+    const stats = walkBytes(OUT_DIR);
+    const wasmBytes = fs.statSync(path.join(OUT_DIR, "wasm", "studio_wasm_bg.wasm")).size;
+    console.log(
+        `Cloudflare Pages export check passed: ${stats.totalFiles} files, ${(stats.totalBytes / 1024).toFixed(1)} KiB total, WASM binary ${(wasmBytes / 1024).toFixed(1)} KiB, zero draft leakage.`,
+    );
+    return 0;
+}
+
+process.exit(main());

@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/studio-math",
+    "crates/studio-geometry",
+    "crates/studio-demos",
+    "crates/studio-wasm",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+authors = ["Matt Miller <mattmillerf@pm.me>"]
+repository = "https://github.com/thesandybridge"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wasm-bindgen = "0.2"
+serde-wasm-bindgen = "0.6"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

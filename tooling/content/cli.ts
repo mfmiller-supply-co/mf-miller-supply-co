@@ -1,0 +1,660 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createStudioCommandRegistry } from "@studio/commands";
+import { loadStudioContent, validateStudioContent } from "@studio/content";
+import { SCHEMA_VERSION, type SearchDocument } from "@studio/contracts";
+import { buildSearchIndex } from "@studio/search";
+
+const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const CONTENT_DIR = path.join(REPO_ROOT, "content");
+const PUBLIC_DIR = path.join(REPO_ROOT, "apps", "web", "public");
+const DATA_DIR = path.join(PUBLIC_DIR, "data");
+
+function escapeXml(value: string): string {
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+}
+
+function toIsoTimestamp(dateStr: string): string {
+    return `${dateStr}T12:00:00.000Z`;
+}
+
+function getLatestDate(dates: string[]): string {
+    const sorted = dates.filter(Boolean).sort();
+    return sorted[sorted.length - 1] ?? "2026-11-30";
+}
+
+function writeJson(filePath: string, data: unknown): void {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, `${JSON.stringify(data, null, 4)}\n`, "utf8");
+}
+
+function cmdValidate(): number {
+    const issues = validateStudioContent(CONTENT_DIR);
+    if (issues.length === 0) {
+        const published = loadStudioContent({ contentDir: CONTENT_DIR, includeDrafts: false });
+        const all = loadStudioContent({ contentDir: CONTENT_DIR, includeDrafts: true });
+        const draftCount = all.articles.length - published.articles.length;
+        console.log(
+            `Content validation passed: ${published.products.length} products, ${published.openWorks.length} open works, ${published.experiments.length} experiments, ${published.articles.length} published articles (${draftCount} draft excluded), ${published.releases.length} releases.`,
+        );
+        return 0;
+    }
+
+    for (const issue of issues) {
+        console.error(`[${issue.severity.toUpperCase()}] ${issue.file}: ${issue.message}`);
+    }
+    return 1;
+}
+
+function cmdBuild(): number {
+    const validationCode = cmdValidate();
+    if (validationCode !== 0) {
+        return validationCode;
+    }
+
+    const content = loadStudioContent({ contentDir: CONTENT_DIR, includeDrafts: false });
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || content.company.siteUrl).replace(/\/$/, "");
+    const deterministicDate = getLatestDate([
+        content.company.lastVerifiedAt,
+        ...content.products.map((p) => p.frontmatter.lastVerifiedAt),
+        ...content.openWorks.map((w) => w.frontmatter.lastVerifiedAt),
+        ...content.experiments.map((e) => e.frontmatter.lastVerifiedAt),
+        ...content.articles.map((a) => a.frontmatter.updatedAt ?? a.frontmatter.publishedAt),
+        ...content.releases.map((r) => r.frontmatter.date),
+    ]);
+    const generatedAt = toIsoTimestamp(deterministicDate);
+
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+
+    // 1. Canonical public JSON manifests
+    writeJson(path.join(DATA_DIR, "company.json"), {
+        ...content.company,
+        siteUrl,
+        generatedAt,
+    });
+
+    writeJson(path.join(DATA_DIR, "products.json"), {
+        schemaVersion: SCHEMA_VERSION,
+        generatedAt,
+        items: content.products.map((p) => ({
+            ...p.frontmatter,
+            url: `${siteUrl}/products/${p.frontmatter.slug}`,
+        })),
+    });
+
+    writeJson(path.join(DATA_DIR, "open-works.json"), {
+        schemaVersion: SCHEMA_VERSION,
+        generatedAt,
+        items: content.openWorks.map((w) => ({
+            ...w.frontmatter,
+            url: `${siteUrl}/open-works/${w.frontmatter.slug}`,
+        })),
+    });
+
+    writeJson(path.join(DATA_DIR, "experiments.json"), {
+        schemaVersion: SCHEMA_VERSION,
+        generatedAt,
+        items: content.experiments.map((e) => ({
+            ...e.frontmatter,
+            url: `${siteUrl}/lab/${e.frontmatter.slug}`,
+        })),
+    });
+
+    writeJson(path.join(DATA_DIR, "releases.json"), {
+        schemaVersion: SCHEMA_VERSION,
+        generatedAt,
+        items: content.releases.map((r) => ({
+            ...r.frontmatter,
+            url: `${siteUrl}/changelog#${r.frontmatter.slug}`,
+        })),
+    });
+
+    // 2. Machine-readable command capability manifest
+    const registry = createStudioCommandRegistry();
+    writeJson(path.join(DATA_DIR, "capabilities.json"), registry.exportCapabilities(siteUrl, generatedAt));
+
+    // 3. Static local search index (published content only)
+    const searchDocs: SearchDocument[] = [
+        {
+            id: "page:home",
+            kind: "page",
+            title: "M.F. Miller Supply Co.",
+            subtitle: content.company.tagline,
+            summary: content.company.positioning,
+            href: "/",
+            keywords: ["studio", "home", "lehigh valley", "independent software"],
+        },
+        {
+            id: "page:principles",
+            kind: "page",
+            title: "Operating Principles",
+            subtitle: "How M.F. Miller Supply Co. designs and builds software",
+            summary:
+                "Privacy and trust, distribute when necessary, open source what we can, exhaust native solutions, build with leverage, build to endure.",
+            href: "/principles",
+            keywords: ["principles", "philosophy", "local-first", "native", "privacy"],
+        },
+        {
+            id: "page:about",
+            kind: "page",
+            title: "About M.F. Miller Supply Co.",
+            subtitle: "Independent founder-operated software studio in the Lehigh Valley",
+            summary: content.company.founder.summary,
+            href: "/about",
+            keywords: ["about", "founder", "matt miller", "lehigh valley", "pennsylvania"],
+        },
+        {
+            id: "page:contact",
+            kind: "page",
+            title: "Contact",
+            subtitle: "Direct contact and verified public links",
+            summary: "Reach Matt Miller and M.F. Miller Supply Co. directly.",
+            href: "/contact",
+            keywords: ["contact", "email", "github", "links"],
+        },
+        ...content.products.map((p): SearchDocument => ({
+            id: `product:${p.frontmatter.slug}`,
+            kind: "product",
+            title: p.frontmatter.name,
+            subtitle: p.frontmatter.tagline,
+            summary: p.frontmatter.description,
+            href: `/products/${p.frontmatter.slug}`,
+            keywords: [
+                p.frontmatter.slug,
+                p.frontmatter.category,
+                p.frontmatter.lifecycleStatus,
+                ...p.frontmatter.platforms,
+            ],
+            category: p.frontmatter.category,
+        })),
+        ...content.openWorks.map((w): SearchDocument => ({
+            id: `open-work:${w.frontmatter.slug}`,
+            kind: "open-work",
+            title: w.frontmatter.name,
+            subtitle: `${w.frontmatter.kind} · ${w.frontmatter.license}`,
+            summary: w.frontmatter.summary,
+            href: `/open-works/${w.frontmatter.slug}`,
+            keywords: [w.frontmatter.slug, w.frontmatter.license, ...w.frontmatter.languages],
+            category: w.frontmatter.kind,
+        })),
+        ...content.experiments.map((e): SearchDocument => ({
+            id: `experiment:${e.frontmatter.slug}`,
+            kind: "experiment",
+            title: e.frontmatter.title,
+            subtitle: e.frontmatter.subtitle,
+            summary: e.frontmatter.summary,
+            href: `/lab/${e.frontmatter.slug}`,
+            keywords: [e.frontmatter.slug, e.frontmatter.runtime, ...e.frontmatter.sourceCrates],
+            category: e.frontmatter.runtime,
+            date: e.frontmatter.publishedAt,
+        })),
+        ...content.articles.map((a): SearchDocument => ({
+            id: `article:${a.frontmatter.slug}`,
+            kind: "article",
+            title: a.frontmatter.title,
+            subtitle: a.frontmatter.subtitle,
+            summary: a.frontmatter.summary,
+            href: `/field-notes/${a.frontmatter.slug}`,
+            keywords: [a.frontmatter.slug, a.frontmatter.category, ...a.frontmatter.tags],
+            category: a.frontmatter.category,
+            date: a.frontmatter.publishedAt,
+        })),
+        ...content.releases.map((r): SearchDocument => ({
+            id: `release:${r.frontmatter.slug}`,
+            kind: "release",
+            title: r.frontmatter.title,
+            subtitle: `${r.frontmatter.version} · ${r.frontmatter.date}`,
+            summary: r.frontmatter.summary,
+            href: `/changelog#${r.frontmatter.slug}`,
+            keywords: [r.frontmatter.version, r.frontmatter.scope, r.frontmatter.slug],
+            category: r.frontmatter.scope,
+            date: r.frontmatter.date,
+        })),
+    ];
+
+    writeJson(path.join(DATA_DIR, "search-index.json"), buildSearchIndex(searchDocs, generatedAt));
+
+    // 4. RSS 2.0 and Atom 1.0 feeds (Field Notes + Releases)
+    const feedItems = [
+        ...content.articles.map((a) => ({
+            id: `${siteUrl}/field-notes/${a.frontmatter.slug}`,
+            title: a.frontmatter.title,
+            link: `${siteUrl}/field-notes/${a.frontmatter.slug}`,
+            summary: a.frontmatter.summary,
+            date: a.frontmatter.publishedAt,
+            category: `Field Notes / ${a.frontmatter.category}`,
+        })),
+        ...content.releases.map((r) => ({
+            id: `${siteUrl}/changelog#${r.frontmatter.slug}`,
+            title: `[Release ${r.frontmatter.version}] ${r.frontmatter.title}`,
+            link: `${siteUrl}/changelog#${r.frontmatter.slug}`,
+            summary: r.frontmatter.summary,
+            date: r.frontmatter.date,
+            category: `Changelog / ${r.frontmatter.scope}`,
+        })),
+    ].sort((a, b) => b.date.localeCompare(a.date));
+
+    const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>${escapeXml(content.company.name)}</title>
+        <link>${escapeXml(siteUrl)}</link>
+        <description>${escapeXml(content.company.positioning)}</description>
+        <language>en-us</language>
+        <lastBuildDate>${new Date(generatedAt).toUTCString()}</lastBuildDate>
+        <atom:link href="${escapeXml(siteUrl)}/feed.xml" rel="self" type="application/rss+xml" />
+${feedItems
+    .map(
+        (item) => `        <item>
+            <title>${escapeXml(item.title)}</title>
+            <link>${escapeXml(item.link)}</link>
+            <guid isPermaLink="true">${escapeXml(item.id)}</guid>
+            <pubDate>${new Date(toIsoTimestamp(item.date)).toUTCString()}</pubDate>
+            <category>${escapeXml(item.category)}</category>
+            <description>${escapeXml(item.summary)}</description>
+        </item>`,
+    )
+    .join("\n")}
+    </channel>
+</rss>
+`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, "feed.xml"), rssXml, "utf8");
+
+    const atomXml = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title>${escapeXml(content.company.name)}</title>
+    <subtitle>${escapeXml(content.company.positioning)}</subtitle>
+    <link href="${escapeXml(siteUrl)}/atom.xml" rel="self" />
+    <link href="${escapeXml(siteUrl)}" />
+    <id>${escapeXml(siteUrl)}/</id>
+    <updated>${generatedAt}</updated>
+    <author>
+        <name>${escapeXml(content.company.founder.name)}</name>
+    </author>
+${feedItems
+    .map(
+        (item) => `    <entry>
+        <title>${escapeXml(item.title)}</title>
+        <link href="${escapeXml(item.link)}" />
+        <id>${escapeXml(item.id)}</id>
+        <updated>${toIsoTimestamp(item.date)}</updated>
+        <summary>${escapeXml(item.summary)}</summary>
+    </entry>`,
+    )
+    .join("\n")}
+</feed>
+`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, "atom.xml"), atomXml, "utf8");
+
+    // 5. Sitemap and robots.txt
+    const routes: Array<{ path: string; lastmod: string }> = [
+        { path: "/", lastmod: deterministicDate },
+        { path: "/products", lastmod: deterministicDate },
+        { path: "/open-works", lastmod: deterministicDate },
+        { path: "/lab", lastmod: deterministicDate },
+        { path: "/field-notes", lastmod: deterministicDate },
+        { path: "/changelog", lastmod: deterministicDate },
+        { path: "/about", lastmod: deterministicDate },
+        { path: "/principles", lastmod: deterministicDate },
+        { path: "/contact", lastmod: deterministicDate },
+        ...content.products.map((p) => ({
+            path: `/products/${p.frontmatter.slug}`,
+            lastmod: p.frontmatter.lastVerifiedAt,
+        })),
+        ...content.openWorks.map((w) => ({
+            path: `/open-works/${w.frontmatter.slug}`,
+            lastmod: w.frontmatter.lastVerifiedAt,
+        })),
+        ...content.experiments.map((e) => ({
+            path: `/lab/${e.frontmatter.slug}`,
+            lastmod: e.frontmatter.lastVerifiedAt,
+        })),
+        ...content.articles.map((a) => ({
+            path: `/field-notes/${a.frontmatter.slug}`,
+            lastmod: a.frontmatter.updatedAt ?? a.frontmatter.publishedAt,
+        })),
+    ];
+
+    const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes
+    .map(
+        (route) => `    <url>
+        <loc>${escapeXml(`${siteUrl}${route.path === "/" ? "" : route.path}`)}</loc>
+        <lastmod>${route.lastmod}</lastmod>
+    </url>`,
+    )
+    .join("\n")}
+</urlset>
+`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), sitemapXml, "utf8");
+
+    const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${siteUrl}/sitemap.xml
+`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, "robots.txt"), robotsTxt, "utf8");
+
+    // 6. Optional convenience llms.txt pointing to canonical public content & manifests
+    const llmsTxt = `# ${content.company.name}
+
+> ${content.company.positioning} ${content.company.tagline} Based in ${content.company.location.display}.
+
+## Products
+${content.products.map((p) => `- [${p.frontmatter.name}](${siteUrl}/products/${p.frontmatter.slug}): ${p.frontmatter.tagline} (${p.frontmatter.lifecycleStatus})`).join("\n")}
+
+## Open Works
+${content.openWorks.map((w) => `- [${w.frontmatter.name}](${siteUrl}/open-works/${w.frontmatter.slug}): ${w.frontmatter.summary} (${w.frontmatter.license})`).join("\n")}
+
+## Interactive Lab
+${content.experiments.map((e) => `- [${e.frontmatter.title}](${siteUrl}/lab/${e.frontmatter.slug}): ${e.frontmatter.subtitle}`).join("\n")}
+
+## Field Notes
+${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes/${a.frontmatter.slug}): ${a.frontmatter.summary}`).join("\n")}
+
+## Machine-Readable Manifests
+- [Company Metadata](${siteUrl}/data/company.json)
+- [Products Registry](${siteUrl}/data/products.json)
+- [Open Works Registry](${siteUrl}/data/open-works.json)
+- [Experiments Registry](${siteUrl}/data/experiments.json)
+- [Releases Feed](${siteUrl}/data/releases.json)
+- [Command Capabilities](${siteUrl}/data/capabilities.json)
+- [RSS Feed](${siteUrl}/feed.xml)
+`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, "llms.txt"), llmsTxt, "utf8");
+
+    console.log(
+        `Generated deterministic public manifests, search index (${searchDocs.length} records), feeds, sitemap, robots.txt, and llms.txt.`,
+    );
+    return 0;
+}
+
+function cmdAudit(): number {
+    const content = loadStudioContent({ contentDir: CONTENT_DIR, includeDrafts: false });
+    const validPaths = new Set<string>([
+        "/",
+        "/products",
+        "/open-works",
+        "/lab",
+        "/field-notes",
+        "/changelog",
+        "/about",
+        "/principles",
+        "/contact",
+        "/feed.xml",
+        "/atom.xml",
+        "/sitemap.xml",
+        "/llms.txt",
+        "/data/company.json",
+        "/data/products.json",
+        "/data/open-works.json",
+        "/data/experiments.json",
+        "/data/releases.json",
+        "/data/capabilities.json",
+        "/data/search-index.json",
+        ...content.products.map((p) => `/products/${p.frontmatter.slug}`),
+        ...content.openWorks.map((w) => `/open-works/${w.frontmatter.slug}`),
+        ...content.experiments.map((e) => `/lab/${e.frontmatter.slug}`),
+        ...content.articles.map((a) => `/field-notes/${a.frontmatter.slug}`),
+    ]);
+
+    const errors: string[] = [];
+    const allDocs = [
+        ...content.products,
+        ...content.openWorks,
+        ...content.experiments,
+        ...content.articles,
+        ...content.releases,
+    ];
+
+    const linkRegex = /\]\((\/[^)#?\s]+)/g;
+    for (const doc of allDocs) {
+        for (const match of doc.rawBody.matchAll(linkRegex)) {
+            const href = match[1];
+            if (href && !validPaths.has(href)) {
+                errors.push(`Broken internal link "${href}" in ${doc.sourcePath}`);
+            }
+        }
+    }
+
+    const requiredAssets = [
+        path.join(PUBLIC_DIR, "wasm", "studio_wasm.js"),
+        path.join(PUBLIC_DIR, "wasm", "studio_wasm_bg.wasm"),
+        path.join(PUBLIC_DIR, "favicon.svg"),
+        path.join(PUBLIC_DIR, "_headers"),
+    ];
+    for (const asset of requiredAssets) {
+        if (!fs.existsSync(asset)) {
+            errors.push(`Missing required static asset: ${asset}`);
+        }
+    }
+
+    if (errors.length > 0) {
+        for (const err of errors) {
+            console.error(`[AUDIT ERROR] ${err}`);
+        }
+        return 1;
+    }
+
+    console.log(
+        `Audit passed: verified internal links across ${allDocs.length} documents and ${requiredAssets.length} static assets.`,
+    );
+    return 0;
+}
+
+function parseFlag(args: string[], flag: string): string | undefined {
+    const idx = args.indexOf(flag);
+    if (idx === -1) {
+        return undefined;
+    }
+    return args[idx + 1];
+}
+
+function slugify(value: string): string {
+    return value
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+}
+
+function todayIso(): string {
+    return new Date().toISOString().slice(0, 10);
+}
+
+function cmdScaffold(kind: "article" | "release" | "product" | "experiment", args: string[]): number {
+    const title = parseFlag(args, "--title");
+    if (!title) {
+        console.error(`Usage: pnpm content:new-${kind} --title "Your Title" [--slug custom-slug]`);
+        return 1;
+    }
+    const slug = parseFlag(args, "--slug") || slugify(title);
+    const date = todayIso();
+
+    if (kind === "article") {
+        const target = path.join(CONTENT_DIR, "articles", `${slug}.md`);
+        if (fs.existsSync(target)) {
+            console.error(`File already exists: ${target}`);
+            return 1;
+        }
+        fs.writeFileSync(
+            target,
+            `---
+id: "${slug}"
+slug: "${slug}"
+title: "${title}"
+subtitle: "Concise editorial subtitle."
+summary: "One-sentence factual summary of this Field Note."
+status: "draft"
+category: "engineering"
+tags:
+  - "engineering"
+author: "Matt Miller"
+publishedAt: "${date}"
+relatedProducts: []
+relatedOpenWorks: []
+relatedExperiments: []
+featured: false
+---
+
+## Opening Thesis
+
+Write the core argument clearly. Keep status as "draft" until human editorial review approves publication.
+`,
+            "utf8",
+        );
+        console.log(`Created draft article: ${target}`);
+        return 0;
+    }
+
+    if (kind === "release") {
+        const version = parseFlag(args, "--version") || "0.1.0";
+        const target = path.join(CONTENT_DIR, "releases", `${date}-${slug}.md`);
+        if (fs.existsSync(target)) {
+            console.error(`File already exists: ${target}`);
+            return 1;
+        }
+        fs.writeFileSync(
+            target,
+            `---
+id: "release-${date}-${slug}"
+slug: "${slug}"
+title: "${title}"
+summary: "Factual release summary."
+status: "draft"
+version: "${version}"
+date: "${date}"
+scope: "studio"
+highlights:
+  - "Describe a verified, shipped change."
+---
+
+Explain what changed, why it matters, and how it was verified.
+`,
+            "utf8",
+        );
+        console.log(`Created draft release: ${target}`);
+        return 0;
+    }
+
+    if (kind === "product") {
+        const target = path.join(CONTENT_DIR, "products", `${slug}.md`);
+        if (fs.existsSync(target)) {
+            console.error(`File already exists: ${target}`);
+            return 1;
+        }
+        fs.writeFileSync(
+            target,
+            `---
+id: "${slug}"
+slug: "${slug}"
+name: "${title}"
+tagline: "Concise product positioning."
+description: "Accurate description of the product."
+category: "developer-tools"
+lifecycleStatus: "active-development"
+lifecycleNote: "Describe honest current maturity."
+status: "draft"
+featuredOrder: 10
+accentTheme: "homeberry"
+platforms:
+  - "macOS"
+audience: "Intended audience."
+problemStatement: "Concrete problem solved."
+engineeringSummary: "Architectural approach."
+publicRepositories: []
+features:
+  - title: "Core capability"
+    summary: "What it enables."
+assetSlots: []
+relatedArticles: []
+relatedExperiments: []
+relatedOpenWorks: []
+licensing: "Specify clear licensing boundary."
+lastVerifiedAt: "${date}"
+---
+
+## Overview
+
+Document the product accurately without fabricated traction or unbuilt features.
+`,
+            "utf8",
+        );
+        console.log(`Created draft product: ${target}`);
+        return 0;
+    }
+
+    const target = path.join(CONTENT_DIR, "experiments", `${slug}.md`);
+    if (fs.existsSync(target)) {
+        console.error(`File already exists: ${target}`);
+        return 1;
+    }
+    fs.writeFileSync(
+        target,
+        `---
+id: "${slug}"
+slug: "${slug}"
+title: "${title}"
+subtitle: "Interactive computational demonstration."
+summary: "Short summary of what visitors can manipulate and observe."
+status: "draft"
+runtime: "rust-wasm"
+demoKey: "shot-dispersion-explorer"
+featured: false
+relatedOpenWorks: []
+relatedArticles: []
+modelDisclaimer: "Clearly distinguish illustrative lab behavior from production software."
+sourceCrates:
+  - "studio-math"
+publishedAt: "${date}"
+lastVerifiedAt: "${date}"
+---
+
+## Methodology
+
+Document the mathematical or systems model behind this demonstration.
+`,
+        "utf8",
+    );
+    console.log(`Created draft experiment: ${target}`);
+    return 0;
+}
+
+const [command, ...rest] = process.argv.slice(2);
+
+let exitCode = 0;
+switch (command) {
+    case "validate":
+        exitCode = cmdValidate();
+        break;
+    case "build":
+        exitCode = cmdBuild();
+        break;
+    case "audit":
+        exitCode = cmdAudit();
+        break;
+    case "new-article":
+        exitCode = cmdScaffold("article", rest);
+        break;
+    case "new-release":
+        exitCode = cmdScaffold("release", rest);
+        break;
+    case "new-product":
+        exitCode = cmdScaffold("product", rest);
+        break;
+    case "new-experiment":
+        exitCode = cmdScaffold("experiment", rest);
+        break;
+    default:
+        console.error(
+            "Unknown content command. Supported: validate, build, audit, new-article, new-release, new-product, new-experiment",
+        );
+        exitCode = 1;
+}
+
+process.exit(exitCode);

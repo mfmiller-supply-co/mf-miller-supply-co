@@ -1,0 +1,95 @@
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/newsreader";
+import "@/styles/globals.css";
+
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { CommandPalette } from "@/features/command-palette/CommandPalette";
+import { ShortcutsDialog } from "@/features/shortcuts/ShortcutsDialog";
+import { buildOrganizationJsonLd, getSiteUrl, getStudioContent } from "@/lib/studio-data";
+import { AppProviders } from "@/providers/AppProviders";
+
+export function generateMetadata(): Metadata {
+    const { company } = getStudioContent();
+    const siteUrl = getSiteUrl();
+    return {
+        metadataBase: new URL(siteUrl),
+        title: {
+            default: `${company.name} — ${company.tagline}`,
+            template: `%s · ${company.name}`,
+        },
+        description: company.positioning,
+        applicationName: company.name,
+        authors: [{ name: company.founder.name, url: company.founder.personalSite }],
+        icons: {
+            icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+        },
+        alternates: {
+            canonical: siteUrl,
+            types: {
+                "application/rss+xml": `${siteUrl}/feed.xml`,
+                "application/atom+xml": `${siteUrl}/atom.xml`,
+            },
+        },
+        openGraph: {
+            type: "website",
+            siteName: company.name,
+            title: `${company.name} — ${company.tagline}`,
+            description: company.positioning,
+            url: siteUrl,
+            locale: "en_US",
+        },
+        twitter: {
+            card: "summary",
+            title: `${company.name} — ${company.tagline}`,
+            description: company.positioning,
+        },
+    };
+}
+
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#F4F1E8" },
+        { media: "(prefers-color-scheme: dark)", color: "#171C18" },
+    ],
+};
+
+// Synchronous pre-paint script prevents light/dark theme flash on hydration.
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("mf-miller-supply.preferences");var parsed=raw?JSON.parse(raw):null;var s=parsed&&parsed.state?parsed.state:{};var pref=s.theme||"system";var dark=pref==="dark"||(pref==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=dark?"dark":"light";if(s.readingWidth)r.dataset.readingWidth=s.readingWidth;if(s.fontScale)r.dataset.fontScale=s.fontScale;if(s.reducedMotion)r.dataset.reducedMotion=s.reducedMotion;}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+    const { company } = getStudioContent();
+    const orgJsonLd = buildOrganizationJsonLd();
+
+    return (
+        <html lang="en" suppressHydrationWarning>
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+                />
+            </head>
+            <body className="min-h-[100dvh] flex flex-col bg-bg text-ink antialiased">
+                <a href="#main-content" className="skip-link">
+                    Skip to main content
+                </a>
+                <AppProviders>
+                    <SiteHeader />
+                    <main id="main-content" className="flex-1">
+                        {children}
+                    </main>
+                    <SiteFooter company={company} />
+                    <CommandPalette />
+                    <ShortcutsDialog />
+                </AppProviders>
+            </body>
+        </html>
+    );
+}

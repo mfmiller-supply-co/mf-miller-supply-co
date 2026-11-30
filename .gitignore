@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js & build outputs
+apps/web/.next/
+apps/web/out/
+dist/
+*.tsbuildinfo
+
+# Generated public artifacts (rebuilt deterministically by pnpm content:build & pnpm wasm:build)
+apps/web/public/data/
+apps/web/public/wasm/
+apps/web/public/feed.xml
+apps/web/public/atom.xml
+apps/web/public/sitemap.xml
+apps/web/public/robots.txt
+apps/web/public/llms.txt
+
+# Rust build artifacts
+rust/target/
+
+# Testing & screenshots
+playwright-report/
+test-results/
+coverage/
+
+# OS & Editor
+.DS_Store
+.env
+.env.local
+.env.*.local

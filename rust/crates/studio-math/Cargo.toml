@@ -1,0 +1,10 @@
+[package]
+name = "studio-math"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Pure Rust bivariate Gaussian statistics, covariance eigensystems, and deterministic numerical integration for M.F. Miller Supply Co. Lab demonstrations."
+
+[dependencies]
+serde.workspace = true

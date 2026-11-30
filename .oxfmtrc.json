@@ -1,0 +1,19 @@
+{
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": false,
+    "printWidth": 110,
+    "ignorePatterns": [
+        "node_modules",
+        ".next",
+        "out",
+        "dist",
+        "rust/target",
+        "apps/web/public/wasm",
+        "apps/web/public/data",
+        "playwright-report",
+        "test-results",
+        "pnpm-lock.yaml"
+    ]
+}

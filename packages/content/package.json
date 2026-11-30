@@ -1,0 +1,22 @@
+{
+    "name": "@studio/content",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@studio/contracts": "workspace:*",
+        "gray-matter": "^4.0.3",
+        "katex": "^0.19.1",
+        "marked": "^18.3.0",
+        "zod": "^3.25.76"
+    },
+    "devDependencies": {
+        "@types/katex": "^0.16.7"
+    }
+}

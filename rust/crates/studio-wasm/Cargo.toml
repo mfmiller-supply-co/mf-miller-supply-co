@@ -1,0 +1,20 @@
+[package]
+name = "studio-wasm"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "WebAssembly bindings exposing public M.F. Miller Supply Co. computational lab demonstrations to the browser."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde-wasm-bindgen.workspace = true
+studio-demos = { path = "../studio-demos" }
+wasm-bindgen.workspace = true
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Os", "--enable-bulk-memory", "--enable-nontrapping-float-to-int"]

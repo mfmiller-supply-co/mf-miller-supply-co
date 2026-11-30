@@ -1,0 +1,36 @@
+:root {
+    --font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+    --font-sans: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Layout & reading measure */
+    --studio-max-width: 76rem;
+    --reading-measure: 66ch;
+    --header-height: 4rem;
+
+    /* Radii: restrained architectural geometry, never puffy SaaS pills */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+
+    /* Motion timings */
+    --duration-fast: 130ms;
+    --duration-normal: 200ms;
+    --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    /* Font scale multiplier controlled by persisted visitor preferences */
+    --font-scale: 1;
+}
+
+[data-reading-width="wide"] {
+    --reading-measure: 78ch;
+}
+
+[data-font-scale="comfortable"] {
+    --font-scale: 1.06;
+}
+
+[data-font-scale="large"] {
+    --font-scale: 1.125;
+}

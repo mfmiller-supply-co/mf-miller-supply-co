@@ -1,0 +1,118 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("M.F. Miller Supply Co. exported production site", () => {
+    test("homepage renders core studio identity, products, and executes live WASM preview", async ({
+        page,
+    }) => {
+        const consoleErrors: string[] = [];
+        page.on("console", (msg) => {
+            if (msg.type() === "error") {
+                consoleErrors.push(msg.text());
+            }
+        });
+
+        await page.goto("/");
+        await expect(
+            page.getByRole("heading", { level: 1, name: /Software for the things that matter/i }),
+        ).toBeVisible();
+        await expect(page.getByRole("link", { name: "Homeberry", exact: true }).first()).toBeVisible();
+        await expect(page.getByRole("link", { name: "Dispersion", exact: true }).first()).toBeVisible();
+        await expect(page.getByRole("link", { name: "Sentinel", exact: true }).first()).toBeVisible();
+
+        // Wait for Rust/WASM preview on homepage to populate real probability metrics
+        await expect(page.getByTestId("metric-green-prob")).toContainText("%", { timeout: 10_000 });
+        expect(consoleErrors).toEqual([]);
+    });
+
+    test("theme toggle persists across page reloads without losing state", async ({ page }) => {
+        await page.goto("/");
+        const toggleBtn = page.getByTestId("theme-toggle-btn");
+        const initialTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+
+        await toggleBtn.click();
+        const toggledTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+        expect(toggledTheme).not.toBe(initialTheme);
+
+        await page.reload();
+        const persistedTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+        expect(persistedTheme).toBe(toggledTheme);
+    });
+
+    test("command palette searches locally and navigates to product pages", async ({ page }) => {
+        await page.goto("/");
+        await page.getByTestId("open-command-palette-btn").click();
+        const dialog = page.getByTestId("command-palette-dialog");
+        await expect(dialog).toBeVisible();
+
+        const input = page.getByTestId("command-palette-input");
+        await input.fill("Homeberry");
+        const homeberryItem = dialog.getByText("A private workspace for family life.");
+        await expect(homeberryItem).toBeVisible({
+            timeout: 5_000,
+        });
+        await homeberryItem.click();
+
+        await expect(page).toHaveURL(/\/products\/homeberry$/);
+        await expect(page.getByRole("heading", { level: 1, name: "Homeberry" })).toBeVisible();
+    });
+
+    test("keyboard shortcuts dialog opens via Shift+/", async ({ page }) => {
+        await page.goto("/about");
+        await page.keyboard.press("Shift+/");
+        await expect(page.getByTestId("shortcuts-dialog")).toBeVisible();
+        await expect(page.getByText("Open Command Palette")).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(page.getByTestId("shortcuts-dialog")).not.toBeVisible();
+    });
+
+    test("Field Notes search, article reading, and local bookmarking work end-to-end", async ({ page }) => {
+        await page.goto("/field-notes");
+        const search = page.getByTestId("field-notes-search");
+        await search.fill("averages");
+
+        await expect(page.getByRole("link", { name: "Why Single-Number Golf Averages Lie" })).toBeVisible();
+        await page.getByRole("link", { name: "Why Single-Number Golf Averages Lie" }).click();
+
+        await expect(page).toHaveURL(/\/field-notes\/why-golf-averages-lie$/);
+        await page.getByTestId("bookmark-article-btn").click();
+        await expect(page.getByTestId("bookmark-article-btn")).toContainText("Saved Locally");
+
+        await page.reload();
+        await expect(page.getByTestId("bookmark-article-btn")).toContainText("Saved Locally");
+    });
+
+    test("Shot Dispersion Explorer executes Rust/WASM in Web Worker and optimizes aim", async ({ page }) => {
+        await page.goto("/lab/shot-dispersion-explorer");
+        await expect(page.getByTestId("wasm-runtime-status")).toContainText(/rust-wasm/, {
+            timeout: 10_000,
+        });
+        const initialStrokesText = await page.getByTestId("metric-expected-strokes").innerText();
+        const initialStrokes = Number(initialStrokesText);
+        expect(Number.isFinite(initialStrokes)).toBe(true);
+
+        const applyOptimalBtn = page.getByTestId("apply-optimal-aim-btn");
+        await expect(applyOptimalBtn).toBeVisible();
+        await applyOptimalBtn.click();
+
+        await expect(async () => {
+            const updatedStrokes = Number(await page.getByTestId("metric-expected-strokes").innerText());
+            expect(updatedStrokes).toBeLessThan(initialStrokes);
+        }).toPass({ timeout: 5_000 });
+    });
+
+    test("serves valid static manifests, feeds, and 404 for unpublished drafts", async ({ request }) => {
+        const capabilities = await request.get("/data/capabilities.json");
+        expect(capabilities.status()).toBe(200);
+        const capJson = (await capabilities.json()) as { commands: unknown[] };
+        expect(capJson.commands.length).toBeGreaterThan(10);
+
+        const feed = await request.get("/feed.xml");
+        expect(feed.status()).toBe(200);
+        const feedText = await feed.text();
+        expect(feedText).toContain("M.F. Miller Supply Co.");
+        expect(feedText).not.toContain("draft-local-first-sync-notes");
+
+        const draftPage = await request.get("/field-notes/draft-local-first-sync-notes");
+        expect(draftPage.status()).toBe(404);
+    });
+});
