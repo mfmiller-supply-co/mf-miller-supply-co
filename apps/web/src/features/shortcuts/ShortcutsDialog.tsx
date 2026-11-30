@@ -93,12 +93,12 @@ export function ShortcutsDialog() {
             <Dialog.Portal>
                 <Dialog.Overlay
                     style={swipe.overlayStyle}
-                    className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[4px]"
+                    className="studio-overlay fixed inset-0 z-50 bg-black/55 backdrop-blur-[5px]"
                 />
                 <Dialog.Content
                     data-testid="shortcuts-dialog"
                     style={swipe.sheetStyle}
-                    className="glass-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[10vh] sm:max-h-[80dvh] sm:w-[min(94vw,42rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
+                    className="glass-sheet studio-dialog fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[10vh] sm:max-h-[80dvh] sm:w-[min(94vw,42rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
                 >
                     <div
                         {...swipe.handleProps}

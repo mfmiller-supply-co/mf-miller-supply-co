@@ -1,6 +1,14 @@
 "use client";
 
-import { type CSSProperties, type RefObject, type TouchEvent, useCallback, useRef, useState } from "react";
+import {
+    type CSSProperties,
+    type RefObject,
+    type TouchEvent,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+} from "react";
 
 interface UseSwipeToDismissOptions {
     onDismiss: () => void;
@@ -23,6 +31,7 @@ export function useSwipeToDismiss({
 }: UseSwipeToDismissOptions) {
     const [dragY, setDragY] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
+    const [isDismissing, setIsDismissing] = useState(false);
 
     const startYRef = useRef(0);
     const startXRef = useRef(0);
@@ -32,6 +41,15 @@ export function useSwipeToDismiss({
     const lockedScrollRef = useRef(false);
     const draggingRef = useRef(false);
     const dragYRef = useRef(0);
+    const dismissResetTimerRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (dismissResetTimerRef.current !== null) {
+                window.clearTimeout(dismissResetTimerRef.current);
+            }
+        };
+    }, []);
 
     const beginTracking = useCallback(
         (event: TouchEvent, fromHandle: boolean) => {
@@ -122,10 +140,20 @@ export function useSwipeToDismiss({
         const shouldDismiss = finalDragY >= thresholdPx || (finalDragY > 28 && velocity >= velocityThreshold);
 
         setIsDragging(false);
-        setDragY(0);
 
         if (shouldDismiss) {
+            setIsDismissing(true);
             onDismiss();
+            if (dismissResetTimerRef.current !== null) {
+                window.clearTimeout(dismissResetTimerRef.current);
+            }
+            dismissResetTimerRef.current = window.setTimeout(() => {
+                setIsDismissing(false);
+                setDragY(0);
+                dismissResetTimerRef.current = null;
+            }, 240);
+        } else {
+            setDragY(0);
         }
     }, [onDismiss, thresholdPx, velocityThreshold]);
 
@@ -143,21 +171,29 @@ export function useSwipeToDismiss({
         onTouchCancel: handleTouchEnd,
     };
 
-    const sheetStyle: CSSProperties =
-        dragY > 0 || isDragging
-            ? {
-                  transform: `translateY(${dragY}px)`,
-                  transition: isDragging ? "none" : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
-              }
-            : {};
+    const sheetStyle: CSSProperties = isDismissing
+        ? {
+              transform: "translate3d(0, 100%, 0)",
+              transition: "transform 200ms cubic-bezier(0.32, 0.72, 0, 1)",
+          }
+        : dragY > 0 || isDragging
+          ? {
+                transform: `translate3d(0, ${dragY}px, 0)`,
+                transition: isDragging ? "none" : "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }
+          : {};
 
-    const overlayStyle: CSSProperties =
-        dragY > 0
-            ? {
-                  opacity: Math.max(0.15, 1 - dragY / 360),
-                  transition: isDragging ? "none" : "opacity 200ms ease-out",
-              }
-            : {};
+    const overlayStyle: CSSProperties = isDismissing
+        ? {
+              opacity: 0,
+              transition: "opacity 180ms ease-out",
+          }
+        : dragY > 0
+          ? {
+                opacity: Math.max(0.15, 1 - dragY / 360),
+                transition: isDragging ? "none" : "opacity 200ms ease-out",
+            }
+          : {};
 
     return {
         dragY,

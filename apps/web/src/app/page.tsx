@@ -53,19 +53,31 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-[var(--studio-max-width)] px-4 sm:px-6">
                 {/* Technical Vercel / Linear Hero */}
                 <section className="pt-10 pb-14 sm:pt-20 sm:pb-20">
-                    <div className="glass-panel inline-flex max-w-full items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[0.72rem] text-ink-secondary sm:gap-2.5 sm:text-xs">
-                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <div
+                        style={{ ["--stagger-delay" as string]: "0ms" }}
+                        className="glass-panel studio-stagger inline-flex max-w-full items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[0.72rem] text-ink-secondary sm:gap-2.5 sm:text-xs"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="studio-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        />
                         <span className="sm:hidden">LEHIGH VALLEY, PA // SOFTWARE STUDIO</span>
                         <span className="hidden sm:inline">
                             LEHIGH VALLEY, PA // INDEPENDENT SOFTWARE STUDIO
                         </span>
                     </div>
 
-                    <h1 className="hero-display-gradient mt-6 max-w-[15ch] font-editorial text-[clamp(2.65rem,9vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+                    <h1
+                        style={{ ["--stagger-delay" as string]: "45ms" }}
+                        className="hero-display-gradient studio-stagger mt-6 max-w-[15ch] font-editorial text-[clamp(2.65rem,9vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
+                    >
                         {company.tagline}
                     </h1>
 
-                    <p className="mt-6 max-w-2xl text-[1.06rem] leading-relaxed text-ink-secondary sm:text-[1.15rem]">
+                    <p
+                        style={{ ["--stagger-delay" as string]: "90ms" }}
+                        className="studio-stagger mt-6 max-w-2xl text-[1.06rem] leading-relaxed text-ink-secondary sm:text-[1.15rem]"
+                    >
                         {company.positioning} Founded and operated by{" "}
                         <Link
                             href="/about"
@@ -76,11 +88,17 @@ export default function HomePage() {
                         in Pennsylvania&rsquo;s Lehigh Valley.
                     </p>
 
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
+                    <div
+                        style={{ ["--stagger-delay" as string]: "135ms" }}
+                        className="studio-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+                    >
+                        <Button asChild variant="primary" size="lg" className="group w-full sm:w-auto">
                             <Link href="/products">
                                 Explore Products
-                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                <ArrowRight
+                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                         <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
@@ -92,7 +110,10 @@ export default function HomePage() {
                     </div>
 
                     {/* Factual engineering telemetry bar */}
-                    <dl className="glass-panel mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:mt-14 lg:grid-cols-4">
+                    <dl
+                        style={{ ["--stagger-delay" as string]: "180ms" }}
+                        className="glass-panel studio-stagger mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:mt-14 lg:grid-cols-4"
+                    >
                         <div className="bg-surface/90 px-4 py-3.5">
                             <dt className="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted">
                                 Core Stack
@@ -122,16 +143,19 @@ export default function HomePage() {
                     </dl>
 
                     {/* Precision 3-column glass navigation rail */}
-                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    <div
+                        style={{ ["--stagger-delay" as string]: "220ms" }}
+                        className="studio-stagger mt-3 grid gap-3 sm:grid-cols-3"
+                    >
                         <Link
                             href="/products"
-                            className="glass-panel group flex flex-col justify-between gap-3 rounded-xl p-5 transition-all hover:border-accent-border"
+                            className="glass-panel studio-card-interactive group flex flex-col justify-between gap-3 rounded-xl p-5"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
+                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent transition-transform duration-200 group-hover:scale-105">
                                     <Layers className="h-4 w-4" aria-hidden="true" />
                                 </span>
-                                <span className="font-mono text-[0.68rem] text-ink-muted transition-colors group-hover:text-accent">
+                                <span className="font-mono text-[0.68rem] text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
                                     01 →
                                 </span>
                             </div>
@@ -145,13 +169,13 @@ export default function HomePage() {
 
                         <Link
                             href="/lab"
-                            className="glass-panel group flex flex-col justify-between gap-3 rounded-xl p-5 transition-all hover:border-accent-border"
+                            className="glass-panel studio-card-interactive group flex flex-col justify-between gap-3 rounded-xl p-5"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
+                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent transition-transform duration-200 group-hover:scale-105">
                                     <FlaskConical className="h-4 w-4" aria-hidden="true" />
                                 </span>
-                                <span className="font-mono text-[0.68rem] text-ink-muted transition-colors group-hover:text-accent">
+                                <span className="font-mono text-[0.68rem] text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
                                     02 →
                                 </span>
                             </div>
@@ -165,13 +189,13 @@ export default function HomePage() {
 
                         <Link
                             href="/open-works"
-                            className="glass-panel group flex flex-col justify-between gap-3 rounded-xl p-5 transition-all hover:border-accent-border"
+                            className="glass-panel studio-card-interactive group flex flex-col justify-between gap-3 rounded-xl p-5"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
+                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent transition-transform duration-200 group-hover:scale-105">
                                     <Code2 className="h-4 w-4" aria-hidden="true" />
                                 </span>
-                                <span className="font-mono text-[0.68rem] text-ink-muted transition-colors group-hover:text-accent">
+                                <span className="font-mono text-[0.68rem] text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
                                     03 →
                                 </span>
                             </div>

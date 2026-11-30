@@ -47,7 +47,7 @@ export function SiteHeader() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={active ? "page" : undefined}
-                                className={`rounded-full px-3.5 py-1.5 text-[0.84rem] transition-all ${
+                                className={`rounded-full px-3.5 py-1.5 text-[0.84rem] transition-all duration-200 ease-[var(--ease-standard)] active:scale-[0.97] ${
                                     active
                                         ? "bg-accent-soft font-medium text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_28%,transparent)]"
                                         : "text-ink-muted hover:bg-surface-subtle hover:text-ink"
@@ -67,7 +67,7 @@ export function SiteHeader() {
                         }}
                         data-testid="open-command-palette-btn"
                         aria-label="Open command palette and search"
-                        className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all hover:bg-surface-subtle hover:text-ink cursor-pointer md:h-8 md:w-auto md:gap-2.5 md:border md:border-border md:bg-surface-subtle/60 md:px-3 md:text-xs md:hover:border-border-strong"
+                        className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.96] cursor-pointer md:h-8 md:w-auto md:gap-2.5 md:border md:border-border md:bg-surface-subtle/60 md:px-3 md:text-xs md:hover:border-border-strong"
                     >
                         <Search className="h-5 w-5 md:h-3.5 md:w-3.5 md:text-ink-muted" aria-hidden="true" />
                         <span className="hidden md:inline">Search</span>
@@ -83,13 +83,24 @@ export function SiteHeader() {
                         }}
                         data-testid="theme-toggle-btn"
                         aria-label="Toggle light and dark appearance"
-                        className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all hover:bg-surface-subtle hover:text-ink cursor-pointer md:h-8 md:w-8 md:border md:border-border md:bg-surface-subtle/60 md:hover:border-border-strong"
+                        className="group relative inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.94] cursor-pointer md:h-8 md:w-8 md:border md:border-border md:bg-surface-subtle/60 md:hover:border-border-strong"
                     >
-                        {effectiveTheme === "dark" ? (
-                            <Sun className="h-5 w-5 md:h-3.5 md:w-3.5" aria-hidden="true" />
-                        ) : (
-                            <Moon className="h-5 w-5 md:h-3.5 md:w-3.5" aria-hidden="true" />
-                        )}
+                        <Sun
+                            className={`h-5 w-5 transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
+                                effectiveTheme === "dark"
+                                    ? "rotate-0 scale-100 opacity-100"
+                                    : "pointer-events-none absolute rotate-90 scale-50 opacity-0"
+                            }`}
+                            aria-hidden="true"
+                        />
+                        <Moon
+                            className={`h-5 w-5 transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
+                                effectiveTheme === "light"
+                                    ? "rotate-0 scale-100 opacity-100"
+                                    : "pointer-events-none absolute -rotate-90 scale-50 opacity-0"
+                            }`}
+                            aria-hidden="true"
+                        />
                     </button>
                 </div>
             </div>

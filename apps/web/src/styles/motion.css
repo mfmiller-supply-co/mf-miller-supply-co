@@ -1,3 +1,318 @@
+/* ==========================================================================
+   M.F. Miller Supply Co. — Flagship Motion, Transitions & Loader Primitives
+   Hardware-accelerated, Linear × Apple precision curves, zero layout shift.
+   ========================================================================== */
+
+@keyframes studioOverlayIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes studioOverlayOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes studioSheetIn {
+    from {
+        opacity: 0.65;
+        transform: translate3d(0, 100%, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes studioSheetOut {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0.5;
+        transform: translate3d(0, 100%, 0);
+    }
+}
+
+@keyframes studioDialogDesktopIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes studioDialogDesktopOut {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(0, -6px, 0) scale(0.985);
+    }
+}
+
+@keyframes studioRouteEnter {
+    from {
+        opacity: 0.01;
+        transform: translate3d(0, 7px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes studioStaggerIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes studioPanelEnter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 5px, 0) scale(0.992);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes studioToastIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes studioToastProgress {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes studioShimmer {
+    0% {
+        background-position: -220% 0;
+    }
+    100% {
+        background-position: 220% 0;
+    }
+}
+
+@keyframes studioIndeterminateBar {
+    0% {
+        transform: translate3d(-100%, 0, 0) scaleX(0.35);
+    }
+    50% {
+        transform: translate3d(40%, 0, 0) scaleX(0.65);
+    }
+    100% {
+        transform: translate3d(200%, 0, 0) scaleX(0.35);
+    }
+}
+
+@keyframes studioPulseSoft {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes studioRadarSweep {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Radix Dialog Backdrop */
+.studio-overlay[data-state="open"] {
+    animation: studioOverlayIn 220ms var(--ease-standard) both;
+}
+
+.studio-overlay[data-state="closed"] {
+    animation: studioOverlayOut 180ms ease-in both;
+}
+
+/* Mobile Bottom Sheet (More Drawer) */
+.studio-sheet {
+    will-change: transform, opacity;
+}
+
+.studio-sheet[data-state="open"] {
+    animation: studioSheetIn var(--duration-sheet) var(--ease-sheet) both;
+}
+
+.studio-sheet[data-state="closed"] {
+    animation: studioSheetOut 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* Responsive Dialog (Bottom Sheet on mobile, Precision Popover on desktop) */
+.studio-dialog {
+    will-change: transform, opacity;
+}
+
+.studio-dialog[data-state="open"] {
+    animation: studioSheetIn var(--duration-sheet) var(--ease-sheet) both;
+}
+
+.studio-dialog[data-state="closed"] {
+    animation: studioSheetOut 190ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@media (min-width: 640px) {
+    .studio-dialog[data-state="open"] {
+        animation: studioDialogDesktopIn 210ms var(--ease-out-expo) both;
+    }
+
+    .studio-dialog[data-state="closed"] {
+        animation: studioDialogDesktopOut 140ms ease-in both;
+    }
+}
+
+/* Route & View Entrance Choreography */
+.studio-route-enter {
+    animation: studioRouteEnter 240ms var(--ease-out-expo) both;
+}
+
+.studio-panel-enter {
+    animation: studioPanelEnter 220ms var(--ease-out-expo) both;
+}
+
+.studio-stagger {
+    animation: studioStaggerIn 380ms var(--ease-out-expo) both;
+    animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* Smooth Radix Tabs Panel Entrance */
+.studio-tab-panel[data-state="active"] {
+    animation: studioPanelEnter 200ms var(--ease-out-expo) both;
+}
+
+/* Toast Notification + Auto-Dismiss Hairline */
+.studio-toast {
+    animation: studioToastIn 240ms var(--ease-out-expo) both;
+}
+
+.studio-toast-bar {
+    transform-origin: left center;
+    animation: studioToastProgress 2800ms linear both;
+}
+
+/* Precision Shimmer Skeleton */
+.studio-shimmer {
+    background: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--surface-subtle) 85%, transparent) 22%,
+        color-mix(in srgb, var(--accent) 11%, var(--surface-subtle)) 48%,
+        color-mix(in srgb, var(--surface-subtle) 85%, transparent) 74%
+    );
+    background-size: 240% 100%;
+    animation: studioShimmer 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Top Indeterminate Hairline Loader (WASM recompute / async bus) */
+.studio-indeterminate-track {
+    position: relative;
+    overflow: hidden;
+    height: 2px;
+    background: color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.studio-indeterminate-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 48%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--accent) 45%,
+        color-mix(in srgb, var(--ink) 75%, var(--accent)) 65%,
+        transparent 100%
+    );
+    animation: studioIndeterminateBar 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.studio-pulse-dot {
+    animation: studioPulseSoft 1.8s ease-in-out infinite;
+}
+
+.studio-radar-sweep {
+    transform-origin: center;
+    animation: studioRadarSweep 2.4s linear infinite;
+}
+
+/* Interactive Card Tactile Lift */
+.studio-card-interactive {
+    transition:
+        transform 220ms var(--ease-out-expo),
+        border-color 200ms var(--ease-standard),
+        box-shadow 220ms var(--ease-standard),
+        background-color 200ms var(--ease-standard);
+}
+
+.studio-card-interactive:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: var(--accent-border);
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--accent) 20%, var(--glass-highlight)),
+        0 6px 24px rgba(0, 0, 0, 0.34);
+}
+
+.studio-card-interactive:active {
+    transform: translate3d(0, 0, 0) scale(0.992);
+}
+
+/* Smooth Light/Dark Theme Crossfade (applied briefly on user theme toggle) */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning header,
+html.theme-transitioning main,
+html.theme-transitioning footer,
+html.theme-transitioning .glass-panel,
+html.theme-transitioning .glass-bar,
+html.theme-transitioning .glass-sheet {
+    transition:
+        background-color 240ms var(--ease-standard),
+        border-color 240ms var(--ease-standard),
+        color 240ms var(--ease-standard),
+        box-shadow 240ms var(--ease-standard) !important;
+}
+
+/* Respect OS and explicit user reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

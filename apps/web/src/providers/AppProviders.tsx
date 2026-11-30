@@ -11,7 +11,16 @@ import { HotkeysProvider } from "@tanstack/react-hotkeys";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+    createContext,
+    type ReactNode,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 import { resolveCommandHotkey, useStudioHotkey } from "@/hooks/useStudioHotkeys";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
 
@@ -50,26 +59,51 @@ export function useStudioCommands(): StudioCommandContextValue {
 
 function ThemeAndPreferenceSynchronizer() {
     const theme = usePreferencesStore((s) => s.theme);
+    const hasHydrated = usePreferencesStore((s) => s.hasHydrated);
     const readingWidth = usePreferencesStore((s) => s.readingWidth);
     const fontScale = usePreferencesStore((s) => s.fontScale);
     const reducedMotion = usePreferencesStore((s) => s.reducedMotion);
+    const prevEffectiveThemeRef = useRef<"light" | "dark" | null>(null);
 
     useEffect(() => {
         const root = document.documentElement;
-        const applyTheme = () => {
-            root.dataset.theme = resolveEffectiveTheme(theme);
+        let transitionTimer: number | null = null;
+
+        const applyTheme = (animate: boolean) => {
+            const nextTheme = resolveEffectiveTheme(theme);
+            const changed =
+                prevEffectiveThemeRef.current !== null && prevEffectiveThemeRef.current !== nextTheme;
+
+            if (animate && changed) {
+                root.classList.add("theme-transitioning");
+                if (transitionTimer !== null) {
+                    window.clearTimeout(transitionTimer);
+                }
+                transitionTimer = window.setTimeout(() => {
+                    root.classList.remove("theme-transitioning");
+                }, 260);
+            }
+
+            root.dataset.theme = nextTheme;
+            prevEffectiveThemeRef.current = nextTheme;
         };
-        applyTheme();
+
+        applyTheme(hasHydrated);
 
         const media = window.matchMedia("(prefers-color-scheme: dark)");
         const handleChange = () => {
             if (theme === "system") {
-                applyTheme();
+                applyTheme(true);
             }
         };
         media.addEventListener("change", handleChange);
-        return () => media.removeEventListener("change", handleChange);
-    }, [theme]);
+        return () => {
+            media.removeEventListener("change", handleChange);
+            if (transitionTimer !== null) {
+                window.clearTimeout(transitionTimer);
+            }
+        };
+    }, [theme, hasHydrated]);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -236,7 +270,16 @@ export function AppProviders({ children }: { children: ReactNode }) {
         return {
             pathname,
             origin: typeof window !== "undefined" ? window.location.origin : "https://mfmillersupply.com",
-            navigate: (href) => router.push(href),
+            navigate: (href) => {
+                if (typeof window !== "undefined") {
+                    const nextPath = href.replace(/\/$/, "") || "/";
+                    const currentPath = pathname.replace(/\/$/, "") || "/";
+                    if (nextPath !== currentPath) {
+                        window.dispatchEvent(new CustomEvent("studio:nav-start"));
+                    }
+                }
+                router.push(href);
+            },
             openExternal: (url) => {
                 window.open(url, "_blank", "noopener,noreferrer");
             },
@@ -314,12 +357,23 @@ export function AppProviders({ children }: { children: ReactNode }) {
                     {children}
                     {toastMessage ? (
                         <div
+                            key={toastMessage}
                             role="status"
                             aria-live="polite"
                             data-testid="studio-toast"
-                            className="glass-bar fixed bottom-24 right-4 left-4 z-50 rounded-xl border border-[var(--glass-border)] px-4 py-2.5 text-center text-xs font-medium text-ink shadow-[var(--shadow-panel)] md:bottom-5 md:left-auto md:right-5 md:text-left"
+                            className="glass-bar studio-toast fixed bottom-24 right-4 left-4 z-50 overflow-hidden rounded-xl border border-[var(--glass-border)] px-4 py-2.5 text-center text-xs font-medium text-ink shadow-[var(--shadow-panel)] md:bottom-5 md:left-auto md:right-5 md:text-left"
                         >
-                            {toastMessage}
+                            <div className="flex items-center justify-center gap-2 md:justify-start">
+                                <span
+                                    aria-hidden="true"
+                                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                                />
+                                <span>{toastMessage}</span>
+                            </div>
+                            <span
+                                aria-hidden="true"
+                                className="studio-toast-bar absolute inset-x-0 bottom-0 h-[2px] bg-accent/70"
+                            />
                         </div>
                     ) : null}
                 </StudioCommandContext.Provider>

@@ -4,16 +4,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes, HTMLAttributes } from "react";
 
 const buttonVariants = cva(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] text-sm font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-45 cursor-pointer",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] text-sm font-medium transition-all duration-200 ease-[var(--ease-standard)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-45 cursor-pointer",
     {
         variants: {
             variant: {
                 primary:
-                    "bg-accent-fill text-accent-ink border border-accent-border shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.28)] hover:brightness-115 active:scale-[0.99]",
+                    "bg-accent-fill text-accent-ink border border-accent-border shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.28)] hover:brightness-115 active:scale-[0.985]",
                 secondary:
-                    "glass-panel text-ink hover:border-border-strong hover:bg-surface-subtle/80 active:scale-[0.99]",
-                ghost: "text-ink-secondary hover:text-ink hover:bg-surface-subtle",
-                subtle: "bg-surface-subtle text-ink border border-border hover:border-border-strong",
+                    "glass-panel text-ink hover:border-border-strong hover:bg-surface-subtle/80 active:scale-[0.985]",
+                ghost: "text-ink-secondary hover:text-ink hover:bg-surface-subtle active:scale-[0.985]",
+                subtle: "bg-surface-subtle text-ink border border-border hover:border-border-strong active:scale-[0.985]",
             },
             size: {
                 sm: "min-h-[44px] px-3.5 text-sm sm:min-h-0 sm:h-8 sm:px-3 sm:text-xs",

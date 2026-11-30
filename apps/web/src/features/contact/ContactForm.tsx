@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { StudioSpinner } from "@/components/ui/loaders";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
 
 type TurnstileWidgetId = string;
@@ -63,6 +64,7 @@ export function ContactForm({
     const effectiveTheme = hasHydrated ? resolveEffectiveTheme(themePref) : "auto";
 
     const [turnstileToken, setTurnstileToken] = useState("");
+    const [turnstileReady, setTurnstileReady] = useState(false);
     const [receipt, setReceipt] = useState<{ id: string; receivedAt: string; message: string } | null>(null);
     const [serverError, setServerError] = useState<string | null>(null);
 
@@ -87,6 +89,7 @@ export function ContactForm({
             "expired-callback": () => setTurnstileToken(""),
             "error-callback": () => setTurnstileToken(""),
         });
+        setTurnstileReady(true);
     }, [turnstileSitekey, effectiveTheme]);
 
     useEffect(() => {
@@ -178,10 +181,10 @@ export function ContactForm({
                 data-testid="contact-receipt"
                 role="status"
                 aria-live="polite"
-                className="border border-border bg-surface p-6 sm:p-8 space-y-5"
+                className="glass-panel studio-panel-enter rounded-2xl p-6 sm:p-8 space-y-5"
             >
-                <div className="flex items-center gap-2.5 text-accent">
-                    <Check className="h-4 w-4" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1 text-accent">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     <span className="font-mono text-xs uppercase tracking-[0.12em]">
                         Correspondence Logged
                     </span>
@@ -433,6 +436,12 @@ export function ContactForm({
 
                 {turnstileSitekey ? (
                     <div className="max-w-full overflow-x-auto space-y-1.5">
+                        {!turnstileReady ? (
+                            <div className="inline-flex h-[65px] w-full max-w-[300px] items-center gap-2.5 rounded-lg border border-border bg-surface-subtle/60 px-3.5 font-mono text-xs text-ink-muted">
+                                <StudioSpinner size={14} label="Initializing Cloudflare Turnstile" />
+                                <span>Loading Turnstile check…</span>
+                            </div>
+                        ) : null}
                         <div ref={turnstileContainerRef} data-testid="turnstile-widget" />
                     </div>
                 ) : null}
@@ -463,10 +472,23 @@ export function ContactForm({
                                     Boolean(turnstileSitekey && !turnstileToken)
                                 }
                                 data-testid="contact-submit-btn"
-                                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-accent-border bg-accent-fill px-5 py-2.5 text-sm font-medium text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.28)] transition-all hover:brightness-115 disabled:opacity-50 cursor-pointer sm:min-h-0 sm:w-auto"
+                                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-accent-border bg-accent-fill px-5 py-2.5 text-sm font-medium text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.28)] transition-all duration-200 hover:brightness-115 active:scale-[0.985] disabled:opacity-50 cursor-pointer sm:min-h-0 sm:w-auto"
                             >
-                                {isSubmitting || submitMutation.isPending ? "Sending…" : "Send message"}
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                {isSubmitting || submitMutation.isPending ? (
+                                    <>
+                                        <StudioSpinner
+                                            size={14}
+                                            className="text-accent-ink"
+                                            label="Sending message"
+                                        />
+                                        <span>Sending…</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <span>Send message</span>
+                                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </>
+                                )}
                             </button>
                         )}
                     </form.Subscribe>

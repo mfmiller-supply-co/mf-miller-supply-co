@@ -14,10 +14,14 @@
     --radius-md: 10px;
     --radius-lg: 12px;
 
-    /* Motion timings */
-    --duration-fast: 130ms;
-    --duration-normal: 200ms;
+    /* Motion timings & physics curves */
+    --duration-fast: 140ms;
+    --duration-normal: 220ms;
+    --duration-slow: 340ms;
+    --duration-sheet: 320ms;
     --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
     /* Font scale multiplier controlled by persisted visitor preferences */
     --font-scale: 1;

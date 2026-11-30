@@ -106,7 +106,7 @@ export function MobileBottomNav() {
                                 key={tab.href}
                                 href={tab.href}
                                 aria-current={active ? "page" : undefined}
-                                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[0.74rem] font-medium transition-all ${
+                                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[0.74rem] font-medium transition-all duration-200 ease-[var(--ease-standard)] active:scale-[0.94] ${
                                     active
                                         ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
                                         : "text-ink-muted hover:text-ink"
@@ -124,13 +124,16 @@ export function MobileBottomNav() {
                         aria-expanded={sheetOpen}
                         aria-haspopup="dialog"
                         data-testid="mobile-more-nav-btn"
-                        className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[0.74rem] font-medium transition-all cursor-pointer ${
+                        className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[0.74rem] font-medium transition-all duration-200 ease-[var(--ease-standard)] active:scale-[0.94] cursor-pointer ${
                             isMoreActive || sheetOpen
                                 ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
                                 : "text-ink-muted hover:text-ink"
                         }`}
                     >
-                        <Menu className="h-[20px] w-[20px]" aria-hidden="true" />
+                        <Menu
+                            className={`h-[20px] w-[20px] transition-transform duration-200 ${sheetOpen ? "rotate-90 scale-90" : ""}`}
+                            aria-hidden="true"
+                        />
                         <span className="leading-none">More</span>
                     </button>
                 </div>
@@ -140,12 +143,12 @@ export function MobileBottomNav() {
                 <Dialog.Portal>
                     <Dialog.Overlay
                         style={swipe.overlayStyle}
-                        className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[4px] md:hidden"
+                        className="studio-overlay fixed inset-0 z-50 bg-black/55 backdrop-blur-[5px] md:hidden"
                     />
                     <Dialog.Content
                         data-testid="mobile-more-sheet"
                         style={swipe.sheetStyle}
-                        className="glass-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
+                        className="glass-sheet studio-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
                     >
                         <div
                             {...swipe.handleProps}
@@ -207,14 +210,16 @@ export function MobileBottomNav() {
                                             <Link
                                                 href={item.href}
                                                 onClick={() => setSheetOpen(false)}
-                                                className={`flex min-h-[50px] items-center justify-between gap-3 py-2 ${
-                                                    active ? "text-accent" : "text-ink"
+                                                className={`group flex min-h-[50px] items-center justify-between gap-3 py-2 transition-colors duration-150 active:opacity-75 ${
+                                                    active ? "text-accent" : "text-ink hover:text-accent"
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-3.5">
                                                     <Icon
-                                                        className={`h-5 w-5 shrink-0 ${
-                                                            active ? "text-accent" : "text-ink-muted"
+                                                        className={`h-5 w-5 shrink-0 transition-colors ${
+                                                            active
+                                                                ? "text-accent"
+                                                                : "text-ink-muted group-hover:text-accent"
                                                         }`}
                                                         aria-hidden="true"
                                                     />
@@ -228,7 +233,7 @@ export function MobileBottomNav() {
                                                     </div>
                                                 </div>
                                                 <ArrowRight
-                                                    className="h-4 w-4 shrink-0 text-ink-muted"
+                                                    className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent"
                                                     aria-hidden="true"
                                                 />
                                             </Link>

@@ -6,6 +6,8 @@ import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { RouteStage } from "@/components/layout/RouteStage";
+import { RouteTransitionBar } from "@/components/layout/RouteTransitionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CommandPalette } from "@/features/command-palette/CommandPalette";
@@ -91,9 +93,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     Skip to main content
                 </a>
                 <AppProviders>
+                    <RouteTransitionBar />
                     <SiteHeader />
                     <main id="main-content" className="flex-1">
-                        {children}
+                        <RouteStage>{children}</RouteStage>
                     </main>
                     <SiteFooter company={company} />
                     <MobileBottomNav />

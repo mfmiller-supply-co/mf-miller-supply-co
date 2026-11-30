@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
+import { IndeterminateBar, SkeletonBlock, StudioSpinner } from "@/components/ui/loaders";
 import { Kbd } from "@/components/ui/primitives";
 import { formatShortcutLabel, resolveCommandHotkey } from "@/hooks/useStudioHotkeys";
 import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
@@ -95,12 +96,18 @@ export function CommandPalette() {
     const [debouncedQuery] = useDebouncedValue(rawQuery, { wait: 80 });
     const listScrollRef = useRef<HTMLDivElement | null>(null);
 
-    const { data: searchIndex } = useQuery({
+    const {
+        data: searchIndex,
+        isLoading: isIndexLoading,
+        isFetching: isIndexFetching,
+    } = useQuery({
         queryKey: ["studio-search-index"],
         queryFn: fetchSearchIndex,
         enabled: commandPaletteOpen,
         staleTime: Infinity,
     });
+
+    const isSearching = isIndexLoading || isIndexFetching || rawQuery !== debouncedQuery;
 
     const executableCommands = useMemo(
         () =>
@@ -211,7 +218,7 @@ export function CommandPalette() {
             <Dialog.Portal>
                 <Dialog.Overlay
                     style={swipe.overlayStyle}
-                    className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[4px]"
+                    className="studio-overlay fixed inset-0 z-50 bg-black/55 backdrop-blur-[5px]"
                 />
                 <Dialog.Content
                     aria-label="Studio Command Palette"
@@ -222,7 +229,7 @@ export function CommandPalette() {
                             event.preventDefault();
                         }
                     }}
-                    className="glass-sheet fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
+                    className="glass-sheet studio-dialog fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
                 >
                     <Dialog.Title className="sr-only">M.F. Miller Supply Co. Command Palette</Dialog.Title>
                     <Dialog.Description className="sr-only">
@@ -233,14 +240,21 @@ export function CommandPalette() {
                             {...swipe.handleProps}
                             data-testid="command-palette-handle"
                             style={{ touchAction: "none" }}
-                            className="border-b border-border px-4 pb-3 pt-2 sm:px-3.5 sm:py-2.5"
+                            className="relative border-b border-border px-4 pb-3 pt-2 sm:px-3.5 sm:py-2.5"
                         >
                             <div className="mb-2.5 flex justify-center sm:hidden" aria-hidden="true">
                                 <span className="h-1.5 w-11 rounded-full bg-border-strong" />
                             </div>
                             <div className="flex items-center gap-2">
-                                <div className="flex min-h-[46px] flex-1 items-center gap-2.5 rounded-[var(--radius-sm)] border border-border-strong bg-bg px-3 transition-colors focus-within:border-accent sm:min-h-[38px] sm:border-0 sm:bg-transparent sm:px-0">
-                                    <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+                                <div className="flex min-h-[46px] flex-1 items-center gap-2.5 rounded-[var(--radius-sm)] border border-border-strong bg-bg px-3 transition-colors duration-150 focus-within:border-accent sm:min-h-[38px] sm:border-0 sm:bg-transparent sm:px-0">
+                                    {isSearching ? (
+                                        <StudioSpinner size={16} label="Searching studio index" />
+                                    ) : (
+                                        <Search
+                                            className="h-4 w-4 shrink-0 text-ink-muted"
+                                            aria-hidden="true"
+                                        />
+                                    )}
                                     <Command.Input
                                         value={rawQuery}
                                         onValueChange={setRawQuery}
@@ -253,7 +267,7 @@ export function CommandPalette() {
                                             type="button"
                                             onClick={() => setRawQuery("")}
                                             aria-label="Clear search text"
-                                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
+                                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer"
                                         >
                                             <X className="h-3.5 w-3.5" />
                                         </button>
@@ -263,12 +277,16 @@ export function CommandPalette() {
                                     type="button"
                                     onClick={closeAndReset}
                                     aria-label="Close command palette"
-                                    className="inline-flex h-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] px-2.5 font-mono text-xs text-ink-secondary hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8 sm:px-0"
+                                    className="inline-flex h-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] px-2.5 font-mono text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8 sm:px-0"
                                 >
                                     <span className="sm:hidden">Done</span>
                                     <X className="hidden h-4 w-4 sm:block" />
                                 </button>
                             </div>
+                            <IndeterminateBar
+                                active={isSearching}
+                                className="absolute inset-x-0 bottom-0 bg-transparent"
+                            />
                         </div>
 
                         <Command.List
@@ -285,6 +303,23 @@ export function CommandPalette() {
                             }}
                             className="overscroll-contain flex-1 overflow-y-auto p-3 sm:max-h-[min(60dvh,28rem)] sm:p-2"
                         >
+                            {isIndexLoading ? (
+                                <div className="space-y-2 p-1" aria-label="Loading search index">
+                                    {[0, 1, 2, 3].map((idx) => (
+                                        <div
+                                            key={idx}
+                                            className="flex items-center justify-between gap-3 rounded-[var(--radius-sm)] px-2.5 py-2.5"
+                                        >
+                                            <div className="space-y-1.5 flex-1">
+                                                <SkeletonBlock className="h-3.5 w-44" />
+                                                <SkeletonBlock className="h-2.5 w-64 max-w-full" />
+                                            </div>
+                                            <SkeletonBlock className="h-4 w-14 rounded" />
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : null}
+
                             <Command.Empty className="px-3 py-8 text-center text-sm text-ink-muted">
                                 No matching commands or studio records found.
                             </Command.Empty>
@@ -303,7 +338,7 @@ export function CommandPalette() {
                                                 onSelect={() => {
                                                     void runCommand(cmd.id);
                                                 }}
-                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base aria-selected:bg-surface-subtle sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
+                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base transition-colors duration-150 aria-selected:bg-surface-subtle aria-selected:shadow-[inset_2px_0_0_var(--accent)] sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
                                             >
                                                 <div className="flex min-w-0 items-center gap-2.5">
                                                     <CommandIcon name={cmd.icon} />
@@ -344,7 +379,7 @@ export function CommandPalette() {
                                                 key={doc.id}
                                                 value={`${doc.id}-${doc.title}`}
                                                 onSelect={() => openDocument(doc)}
-                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base aria-selected:bg-surface-subtle sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
+                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base transition-colors duration-150 aria-selected:bg-surface-subtle aria-selected:shadow-[inset_2px_0_0_var(--accent)] sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
                                             >
                                                 <div className="min-w-0">
                                                     <div className="truncate font-medium text-ink">
@@ -377,7 +412,7 @@ export function CommandPalette() {
                                                 onSelect={() => {
                                                     void runCommand(cmd.id);
                                                 }}
-                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base aria-selected:bg-surface-subtle sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
+                                                className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base transition-colors duration-150 aria-selected:bg-surface-subtle aria-selected:shadow-[inset_2px_0_0_var(--accent)] sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
                                             >
                                                 <div className="flex min-w-0 items-center gap-2.5">
                                                     <CommandIcon name={cmd.icon} />

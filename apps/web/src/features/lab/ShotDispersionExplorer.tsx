@@ -29,6 +29,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { ArrowUpDown, Crosshair, Download, Link2, RotateCcw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { IndeterminateBar, SkeletonBlock, StudioSpinner } from "@/components/ui/loaders";
 import { Button } from "@/components/ui/primitives";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { usePreferencesStore } from "@/stores/preferences-store";
@@ -337,7 +338,13 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                         Rust / WASM
                     </span>
                     <span aria-hidden="true" className="h-3 w-px bg-border-strong" />
-                    <span data-testid="wasm-runtime-status" className="font-mono text-xs text-ink-muted">
+                    <span
+                        data-testid="wasm-runtime-status"
+                        className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted"
+                    >
+                        {evaluationQuery.isFetching || (!evaluationQuery.data && !evaluationQuery.isError) ? (
+                            <StudioSpinner size={12} label="Computing Rust WASM dispersion" />
+                        ) : null}
                         {evaluationQuery.isError
                             ? "WASM runtime failed to load"
                             : evaluationQuery.data
@@ -406,6 +413,8 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                     )}
                 </div>
             </div>
+
+            <IndeterminateBar active={evaluationQuery.isFetching || (!output && !evaluationQuery.isError)} />
 
             {/* Main interactive grid */}
             <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-12">
@@ -625,6 +634,23 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                 LONG (+40 yd) · 10 yd grid
                             </text>
                         </svg>
+                        {!output && !evaluationQuery.isError ? (
+                            <div
+                                aria-live="polite"
+                                className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[var(--viz-canvas)]/80 backdrop-blur-[2px]"
+                            >
+                                <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-accent-border bg-accent-soft/60">
+                                    <span
+                                        aria-hidden="true"
+                                        className="studio-radar-sweep absolute inset-0 rounded-full border-t-2 border-accent"
+                                    />
+                                    <Crosshair className="h-4 w-4 text-accent" aria-hidden="true" />
+                                </div>
+                                <span className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-secondary">
+                                    Booting Rust / WASM Quadrature…
+                                </span>
+                            </div>
+                        ) : null}
                     </div>
 
                     {/* Visual layer legend & toggles */}
@@ -684,7 +710,11 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                 data-testid="metric-green-prob"
                                 className="mt-1 font-mono text-xl font-medium tabular-nums text-accent"
                             >
-                                {output ? formatPct(output.probabilities.green) : "—"}
+                                {output ? (
+                                    formatPct(output.probabilities.green)
+                                ) : (
+                                    <SkeletonBlock className="mt-1 h-6 w-16" />
+                                )}
                             </div>
                         </div>
 
@@ -696,7 +726,11 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                 data-testid="metric-penalty-prob"
                                 className="mt-1 font-mono text-xl font-medium tabular-nums text-copper"
                             >
-                                {output ? formatPct(output.probabilities.penaltyTotal) : "—"}
+                                {output ? (
+                                    formatPct(output.probabilities.penaltyTotal)
+                                ) : (
+                                    <SkeletonBlock className="mt-1 h-6 w-14" />
+                                )}
                             </div>
                         </div>
 
@@ -708,7 +742,11 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                 data-testid="metric-expected-strokes"
                                 className="mt-1 font-mono text-xl font-medium tabular-nums text-ink"
                             >
-                                {output ? output.expectedStrokes.toFixed(3) : "—"}
+                                {output ? (
+                                    output.expectedStrokes.toFixed(3)
+                                ) : (
+                                    <SkeletonBlock className="mt-1 h-6 w-16" />
+                                )}
                             </div>
                         </div>
 
@@ -720,13 +758,17 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                 data-testid="metric-optimal-aim"
                                 className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink"
                             >
-                                {output
-                                    ? output.optimalAimLateralYards === 0
-                                        ? "Pin"
-                                        : output.optimalAimLateralYards < 0
-                                          ? `${Math.abs(output.optimalAimLateralYards)} yd L`
-                                          : `${output.optimalAimLateralYards} yd R`
-                                    : "—"}
+                                {output ? (
+                                    output.optimalAimLateralYards === 0 ? (
+                                        "Pin"
+                                    ) : output.optimalAimLateralYards < 0 ? (
+                                        `${Math.abs(output.optimalAimLateralYards)} yd L`
+                                    ) : (
+                                        `${output.optimalAimLateralYards} yd R`
+                                    )
+                                ) : (
+                                    <SkeletonBlock className="mt-1 h-6 w-20" />
+                                )}
                             </div>
                         </div>
                     </div>
@@ -936,7 +978,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                             </Tabs.Trigger>
                         </Tabs.List>
 
-                        <Tabs.Content value="sweep" className="pt-4">
+                        <Tabs.Content value="sweep" className="studio-tab-panel pt-4">
                             <AimSweepChart
                                 points={output.aimSweep}
                                 activeAim={scenario.aimLateralYards}
@@ -945,7 +987,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                             />
                         </Tabs.Content>
 
-                        <Tabs.Content value="clubs" className="pt-4">
+                        <Tabs.Content value="clubs" className="studio-tab-panel pt-4">
                             {/* Mobile-first stacked club comparison cards */}
                             <div className="divide-y divide-border rounded-[var(--radius-sm)] border border-border bg-surface sm:hidden">
                                 {clubTable.getRowModel().rows.map((row) => {
@@ -1034,7 +1076,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                             </div>
                         </Tabs.Content>
 
-                        <Tabs.Content value="samples" className="pt-4">
+                        <Tabs.Content value="samples" className="studio-tab-panel pt-4">
                             <p className="mb-2 text-xs text-ink-muted">
                                 Deterministic SplitMix64 + Box-Muller sample table (seed{" "}
                                 <code className="font-mono">{scenario.seed}</code>), virtualized with TanStack

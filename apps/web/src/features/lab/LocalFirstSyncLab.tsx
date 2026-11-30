@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { IndeterminateBar, StudioSpinner, SyncWorkbenchSkeleton } from "@/components/ui/loaders";
 import { Badge, Button } from "@/components/ui/primitives";
 import { useStudioCommands } from "@/providers/AppProviders";
 
@@ -579,6 +580,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="accent" data-testid="sync-runtime-badge">
+                            {!syncState ? <StudioSpinner size={11} label="Booting sync runtime" /> : null}
                             {runtimeLabel}
                         </Badge>
                         {syncState ? (
@@ -617,7 +619,15 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                             data-testid="sync-reconcile-btn"
                             className="w-full sm:order-2 sm:w-auto"
                         >
-                            <ArrowLeftRight className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                            {busy ? (
+                                <StudioSpinner
+                                    size={14}
+                                    className="text-accent-ink"
+                                    label="Reconciling replicas"
+                                />
+                            ) : (
+                                <ArrowLeftRight className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                            )}
                             {allOnline ? "Reconcile Devices" : "Reconnect & Reconcile"}
                         </Button>
                         <Button
@@ -700,6 +710,8 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                 </div>
             </div>
 
+            <IndeterminateBar active={busy || !syncState} />
+
             {error ? (
                 <div
                     role="alert"
@@ -711,7 +723,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
 
             {/* Two-replica workbench */}
             {syncState ? (
-                <div className="p-4 sm:p-5 space-y-5">
+                <div className="studio-panel-enter p-4 sm:p-5 space-y-5">
                     {/* Mobile thumb replica focus switcher */}
                     <div
                         className="grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-surface/80 p-1 lg:hidden"
@@ -858,9 +870,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                     )}
                 </div>
             ) : (
-                <div className="p-8 text-center font-mono text-xs text-ink-muted">
-                    Loading Rust/WASM synchronization engine…
-                </div>
+                <SyncWorkbenchSkeleton />
             )}
         </div>
     );
