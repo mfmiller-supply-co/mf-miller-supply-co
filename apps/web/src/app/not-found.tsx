@@ -1,25 +1,21 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/primitives";
 
 export default function NotFound() {
     return (
-        <div className="mx-auto max-w-2xl px-4 py-20 sm:px-6">
-            <p className="section-kicker">404 · Not Found</p>
-            <h1 className="mt-2 font-editorial text-4xl font-medium text-ink">
-                This record does not exist in the catalog.
-            </h1>
+        <div className="mx-auto max-w-2xl px-4 py-24 sm:px-6">
+            <p className="section-kicker">404</p>
+            <h1 className="mt-3 font-editorial text-4xl font-normal text-ink">Page not found.</h1>
             <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
-                The page you requested may have moved, or the address may contain a typo. You can return to
-                the studio homepage, browse products, or press <kbd className="font-mono">⌘K</kbd> to search
-                published pages.
+                Nothing is published at this address. Return home or press{" "}
+                <kbd className="font-mono text-ink">⌘K</kbd> to search the site.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild variant="primary">
-                    <Link href="/">Return home</Link>
-                </Button>
-                <Button asChild variant="secondary">
-                    <Link href="/products">Browse products</Link>
-                </Button>
+            <div className="mt-6 flex gap-6 text-sm">
+                <Link href="/" className="text-ink underline underline-offset-4 hover:text-accent">
+                    Home
+                </Link>
+                <Link href="/products" className="text-ink-muted underline underline-offset-4 hover:text-ink">
+                    Products
+                </Link>
             </div>
         </div>
     );

@@ -1,7 +1,6 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge } from "@/components/ui/primitives";
 import { OpenWorksCatalog } from "@/features/open-works/OpenWorksCatalog";
 import { getStudioContent } from "@/lib/studio-data";
 
@@ -18,13 +17,12 @@ export default function OpenWorksPage() {
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-12">
             <header className="max-w-3xl border-b border-border pb-8">
                 <p className="section-kicker">Open Works</p>
-                <h1 className="mt-2 font-editorial text-4xl font-medium tracking-tight text-ink">
-                    Open-source libraries, protocols, and public specifications.
+                <h1 className="mt-2 font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
+                    Open-source libraries, schemas, and transport code.
                 </h1>
                 <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                    Shared mathematical libraries, interoperable data formats, and auditable transport layers
-                    belong in the open. Commercial sustainability does not require locking away collectively
-                    useful infrastructure.
+                    Shared math, interoperable data formats, and zero-knowledge networking layers belong in
+                    the open under permissive licenses.
                 </p>
             </header>
 
@@ -32,19 +30,12 @@ export default function OpenWorksPage() {
                 <OpenWorksCatalog items={openWorks.map((doc) => doc.frontmatter)} />
             </section>
 
-            <section className="grid gap-6 md:grid-cols-3">
+            <section className="divide-y divide-border border-y border-border">
                 {openWorks.map((doc) => {
                     const w = doc.frontmatter;
                     return (
-                        <article
-                            key={w.slug}
-                            className="flex flex-col justify-between rounded-[var(--radius-md)] border border-border bg-surface p-6"
-                        >
-                            <div className="space-y-3">
-                                <div className="flex items-center justify-between gap-2">
-                                    <Badge tone="neutral">{w.kind}</Badge>
-                                    <Badge tone="accent">{w.license}</Badge>
-                                </div>
+                        <article key={w.slug} className="grid gap-6 py-8 lg:grid-cols-12">
+                            <div className="lg:col-span-4 space-y-2">
                                 <h2 className="font-mono text-lg font-medium text-ink">
                                     <Link
                                         href={`/open-works/${w.slug}`}
@@ -53,30 +44,35 @@ export default function OpenWorksPage() {
                                         {w.name}
                                     </Link>
                                 </h2>
+                                <p className="font-mono text-xs uppercase text-ink-muted">
+                                    {w.kind} · {w.license} · {w.languages.join(", ")}
+                                </p>
+                                <div className="flex items-center gap-4 pt-1 text-xs">
+                                    <Link
+                                        href={`/open-works/${w.slug}`}
+                                        className="font-medium text-ink underline underline-offset-4 hover:text-accent"
+                                    >
+                                        Notes →
+                                    </Link>
+                                    <a
+                                        href={w.repositoryUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 font-mono text-accent hover:underline"
+                                    >
+                                        GitHub
+                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="lg:col-span-8 space-y-3">
                                 <p className="text-sm leading-relaxed text-ink-secondary">{w.summary}</p>
-                                <ul className="space-y-1.5 pt-1 text-xs text-ink-muted list-disc pl-4">
+                                <ul className="space-y-1.5 text-xs leading-relaxed text-ink-muted list-disc pl-4">
                                     {w.highlights.map((h) => (
                                         <li key={h}>{h}</li>
                                     ))}
                                 </ul>
-                            </div>
-
-                            <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs">
-                                <Link
-                                    href={`/open-works/${w.slug}`}
-                                    className="font-medium text-accent hover:underline"
-                                >
-                                    Read specification notes →
-                                </Link>
-                                <a
-                                    href={w.repositoryUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 font-mono text-ink-muted hover:text-ink"
-                                >
-                                    GitHub
-                                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                                </a>
                             </div>
                         </article>
                     );

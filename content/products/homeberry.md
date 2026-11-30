@@ -34,14 +34,11 @@ features:
   - title: "Private Ownership by Default"
     summary: "Everything lives locally on your Apple devices with exact Markdown recovery, end-to-end encrypted household sync, and zero mandatory cloud accounts."
 assetSlots:
-  - id: "homeberry-architecture-plate"
-    caption: "Local-first storage and optional self-hosted household sync topology."
-    kind: "architecture-diagram"
-    status: "implemented-diagram"
   - id: "homeberry-workspace-capture"
-    caption: "Verified iPhone, iPad, and Mac application screenshots."
+    caption: "Verified macOS and iPhone application screenshots (light and dark appearances)."
     kind: "verified-screenshot"
-    status: "awaiting-verified-asset"
+    status: "implemented-diagram"
+    path: "/products/homeberry/mac-light.webp"
 relatedArticles:
   - "software-for-the-things-that-matter"
 relatedExperiments: []

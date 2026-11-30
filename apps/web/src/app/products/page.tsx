@@ -1,8 +1,7 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProductArchitecturePlate } from "@/components/studio/ArchitecturePlates";
-import { Badge, Button } from "@/components/ui/primitives";
+import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
 import { formatLifecycleLabel, getStudioContent } from "@/lib/studio-data";
 
 export const metadata: Metadata = {
@@ -16,46 +15,32 @@ export default function ProductsPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16">
             <header className="max-w-3xl border-b border-border pb-8">
-                <p className="section-kicker">Product Portfolio</p>
-                <h1 className="mt-2 font-editorial text-4xl font-medium tracking-tight text-ink">
-                    Independent products built to endure.
+                <p className="section-kicker">Products</p>
+                <h1 className="mt-2 font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
+                    Software built for everyday life.
                 </h1>
-                <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                    Each product maintains its own brand, domain, and commercial model while sharing the same
-                    studio commitment to local ownership, native platform craft, and honest engineering.
+                <p className="mt-4 text-base leading-relaxed text-ink-secondary">
+                    Each product keeps its own name, domain, and commercial model. M.F. Miller Supply Co. is
+                    the studio behind them.
                 </p>
             </header>
 
-            <div className="mt-10 space-y-12">
+            <div className="divide-y divide-border">
                 {products.map((doc) => {
                     const p = doc.frontmatter;
                     return (
-                        <article
-                            key={p.slug}
-                            className="grid gap-8 rounded-[var(--radius-md)] border border-border bg-surface p-6 sm:p-8 lg:grid-cols-12"
-                        >
-                            <div className="space-y-4 lg:col-span-6">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <Badge
-                                        tone={
-                                            p.lifecycleStatus === "personal-infrastructure"
-                                                ? "copper"
-                                                : "accent"
-                                        }
-                                    >
+                        <article key={p.slug} className="grid gap-10 py-14 lg:grid-cols-12 lg:items-start">
+                            <div className="space-y-4 lg:col-span-5">
+                                <div className="flex items-center gap-3">
+                                    <ProductMark accentTheme={p.accentTheme} size={30} />
+                                    <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                                         {formatLifecycleLabel(p.lifecycleStatus)}
-                                    </Badge>
-                                    <span className="font-mono text-xs text-ink-muted">
-                                        Verified {p.lastVerifiedAt}
                                     </span>
                                 </div>
 
                                 <div>
-                                    <h2 className="font-editorial text-3xl font-medium text-ink">
-                                        <Link
-                                            href={`/products/${p.slug}`}
-                                            className="hover:text-accent hover:underline underline-offset-4"
-                                        >
+                                    <h2 className="font-editorial text-3xl font-normal text-ink">
+                                        <Link href={`/products/${p.slug}`} className="hover:text-accent">
                                             {p.name}
                                         </Link>
                                     </h2>
@@ -66,58 +51,44 @@ export default function ProductsPage() {
 
                                 <p className="text-sm leading-relaxed text-ink-secondary">{p.description}</p>
 
-                                <p className="text-xs leading-relaxed text-ink-muted">
-                                    <strong className="text-ink-secondary">Current stage:</strong>{" "}
-                                    {p.lifecycleNote}
-                                </p>
+                                <p className="text-xs leading-relaxed text-ink-muted">{p.lifecycleNote}</p>
 
-                                <div className="flex flex-wrap gap-1.5">
-                                    {p.platforms.map((platform) => (
-                                        <span
-                                            key={platform}
-                                            className="rounded-[var(--radius-xs)] border border-border bg-bg px-2 py-0.5 font-mono text-[0.7rem] text-ink-muted"
-                                        >
-                                            {platform}
-                                        </span>
-                                    ))}
-                                </div>
+                                <p className="font-mono text-xs text-ink-muted">{p.platforms.join(" · ")}</p>
 
-                                <div className="flex flex-wrap items-center gap-3 pt-2">
-                                    <Button asChild variant="primary" size="sm">
-                                        <Link href={`/products/${p.slug}`}>
-                                            Inspect product page
-                                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                        </Link>
-                                    </Button>
+                                <div className="flex flex-wrap items-center gap-5 pt-2 text-sm">
+                                    <Link
+                                        href={`/products/${p.slug}`}
+                                        className="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                                    >
+                                        Read dossier
+                                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </Link>
                                     {p.website ? (
                                         <a
                                             href={p.website}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                                            className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-ink"
                                         >
-                                            Visit {p.website.replace(/^https?:\/\//, "")}
-                                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                            {p.website.replace(/^https?:\/\//, "")}
+                                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                                         </a>
                                     ) : null}
                                 </div>
                             </div>
 
-                            <div className="space-y-4 lg:col-span-6">
-                                <ProductArchitecturePlate accentTheme={p.accentTheme} />
-                                <ul className="grid gap-2.5 sm:grid-cols-2">
+                            <div className="space-y-5 lg:col-span-7">
+                                <ProductExhibit accentTheme={p.accentTheme} />
+                                <dl className="grid gap-6 border-t border-border pt-4 sm:grid-cols-2">
                                     {p.features.slice(0, 2).map((feat) => (
-                                        <li
-                                            key={feat.title}
-                                            className="rounded-[var(--radius-sm)] border border-border bg-bg/60 p-3"
-                                        >
-                                            <div className="text-xs font-semibold text-ink">{feat.title}</div>
-                                            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                                        <div key={feat.title}>
+                                            <dt className="text-xs font-semibold text-ink">{feat.title}</dt>
+                                            <dd className="mt-1 text-xs leading-relaxed text-ink-muted">
                                                 {feat.summary}
-                                            </p>
-                                        </li>
+                                            </dd>
+                                        </div>
                                     ))}
-                                </ul>
+                                </dl>
                             </div>
                         </article>
                     );

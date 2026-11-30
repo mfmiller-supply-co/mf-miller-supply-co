@@ -1,32 +1,39 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { ProductArchitecturePlate } from "@/components/studio/ArchitecturePlates";
-import { Badge, Button } from "@/components/ui/primitives";
+import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
 import { formatDateLong, formatLifecycleLabel, getStudioContent } from "@/lib/studio-data";
 
-const PRODUCT_ACCENT_BORDER: Record<"homeberry" | "dispersion" | "sentinel", string> = {
-    homeberry: "border-l-[var(--product-homeberry)]",
-    dispersion: "border-l-[var(--product-dispersion)]",
-    sentinel: "border-l-[var(--product-sentinel)]",
-};
-
-const CORE_PRINCIPLES_PREVIEW = [
+const CORE_PRINCIPLES = [
     {
+        n: "01",
         title: "Privacy and Trust",
-        body: "People should own what they create. Personal data lives locally first and avoids unnecessary third-party dependency.",
+        body: "People own the files they make. Software should keep personal data local and stay out of third-party clouds whenever possible.",
     },
     {
-        title: "Exhaust Native Solutions",
-        body: "Use the operating system, local storage, and hardware capabilities before introducing extra infrastructure.",
+        n: "02",
+        title: "Distribute When Necessary",
+        body: "Use local storage, local computation, and the device in your hand before standing up servers or accounts.",
     },
     {
+        n: "03",
         title: "Open Source What We Can",
-        body: "Shared protocols, math libraries, and open course datasets benefit everyone without undermining honest commerce.",
+        body: "Math libraries, course formats, and transport relays belong in the open. Honest software does not need artificial lock-in.",
     },
     {
+        n: "04",
+        title: "Exhaust Native Solutions",
+        body: "Learn what Apple platforms, Rust, SQLite, and standard web browsers already do well before adding another layer.",
+    },
+    {
+        n: "05",
+        title: "Build With Leverage",
+        body: "Modern tooling and agentic workflows let a small, accountable studio build at broad scope while human judgment owns the product.",
+    },
+    {
+        n: "06",
         title: "Build to Endure",
-        body: "Favor maintainable, economically sustainable tools with discoverable complexity over artificial rent.",
+        body: "Complexity should be discoverable, not mandatory. Build tools meant to stay useful for years without artificial rent.",
     },
 ];
 
@@ -36,153 +43,158 @@ export default function HomePage() {
 
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 sm:px-6">
-            {/* Editorial Studio Hero */}
-            <section className="border-b border-border py-12 sm:py-16 lg:py-20">
-                <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-                    <div className="lg:col-span-8 space-y-5">
-                        <p className="section-kicker">
-                            {company.name} · {company.location.display}
+            {/* Broadsheet Masthead Hero */}
+            <section className="pt-12 pb-14 sm:pt-20 sm:pb-20">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+                    {company.location.display} · Independent Software Studio
+                </p>
+
+                <h1 className="mt-5 max-w-[16ch] font-editorial text-[clamp(2.85rem,7vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.03em] text-ink">
+                    {company.tagline}
+                </h1>
+
+                <div className="mt-10 grid gap-8 border-t border-border pt-7 lg:grid-cols-12">
+                    <div className="lg:col-span-7 space-y-3">
+                        <p className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-[1.08rem]">
+                            {company.positioning} Founded and operated by{" "}
+                            <Link
+                                href="/about"
+                                className="text-ink underline decoration-border-strong underline-offset-4 hover:decoration-ink"
+                            >
+                                {company.founder.name}
+                            </Link>{" "}
+                            in Pennsylvania&rsquo;s Lehigh Valley.
                         </p>
-                        <h1 className="font-editorial text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
-                            {company.tagline}
-                        </h1>
-                        <p className="max-w-2xl text-lg leading-relaxed text-ink-secondary">
-                            {company.positioning} Designed and built in the{" "}
-                            <span className="text-ink">{company.location.display}</span>.
-                        </p>
-                        <div className="flex flex-wrap items-center gap-3 pt-2">
-                            <Button asChild variant="primary" size="lg">
-                                <Link href="/products">
-                                    Explore our work
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                </Link>
-                            </Button>
-                            <Button asChild variant="secondary" size="lg">
-                                <Link href="/principles">Read our principles</Link>
-                            </Button>
-                        </div>
+                        <p className="font-mono text-xs text-ink-muted">{company.secondaryPositioning}</p>
                     </div>
 
-                    <aside className="lg:col-span-4 rounded-[var(--radius-md)] border border-border bg-surface p-5 space-y-3">
-                        <p className="section-kicker">Studio Ledger</p>
-                        <dl className="space-y-2.5 text-sm">
-                            <div className="flex items-baseline justify-between gap-3 border-b border-border/70 pb-2">
-                                <dt className="shrink-0 text-ink-muted">Structure</dt>
-                                <dd className="text-right font-medium text-ink">
-                                    Independent, Founder-Operated
-                                </dd>
-                            </div>
-                            <div className="flex items-baseline justify-between gap-3 border-b border-border/70 pb-2">
-                                <dt className="shrink-0 text-ink-muted">Active Works</dt>
-                                <dd className="text-right font-mono text-xs text-ink">
-                                    Homeberry · Dispersion · Sentinel
-                                </dd>
-                            </div>
-                            <div className="flex items-baseline justify-between gap-3">
-                                <dt className="shrink-0 text-ink-muted">Posture</dt>
-                                <dd className="text-right text-ink">{company.secondaryPositioning}</dd>
-                            </div>
-                        </dl>
-                    </aside>
+                    <div className="lg:col-span-5 lg:pl-6">
+                        <ul className="divide-y divide-border border-y border-border text-sm">
+                            <li>
+                                <Link
+                                    href="/products"
+                                    className="group flex items-center justify-between py-2.5 text-ink hover:text-accent"
+                                >
+                                    <span>Products — Homeberry, Dispersion, Sentinel</span>
+                                    <ArrowRight
+                                        className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/lab/shot-dispersion-explorer"
+                                    className="group flex items-center justify-between py-2.5 text-ink hover:text-accent"
+                                >
+                                    <span>Interactive Lab — Rust / WASM Shot Dispersion</span>
+                                    <ArrowRight
+                                        className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/principles"
+                                    className="group flex items-center justify-between py-2.5 text-ink hover:text-accent"
+                                >
+                                    <span>Operating Principles</span>
+                                    <ArrowRight
+                                        className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
-            {/* Products Showcase — Editorial Works */}
-            <section aria-labelledby="products-heading" className="border-b border-border py-14 sm:py-16">
-                <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                        <p className="section-kicker">Products &amp; Systems</p>
-                        <h2
-                            id="products-heading"
-                            className="mt-1.5 font-editorial text-3xl font-medium tracking-tight text-ink"
-                        >
-                            Three distinct works, one engineering discipline.
-                        </h2>
-                    </div>
+            {/* Products — Three Full-Width Editorial Spreads, Zero Identical Cards */}
+            <section aria-labelledby="products-heading" className="border-t border-border">
+                <div className="flex flex-col gap-2 py-8 sm:flex-row sm:items-baseline sm:justify-between">
+                    <h2 id="products-heading" className="section-kicker">
+                        01 / Products &amp; Systems
+                    </h2>
                     <Link
                         href="/products"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                        className="font-mono text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
                     >
-                        View full portfolio
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        Full catalog →
                     </Link>
                 </div>
 
-                <div className="space-y-12">
+                <div className="divide-y divide-border">
                     {products.map((doc, idx) => {
                         const p = doc.frontmatter;
-                        const reversed = idx % 2 === 1;
+                        const reversed = idx === 1;
                         return (
                             <article
                                 key={p.slug}
-                                className={`grid gap-7 rounded-[var(--radius-md)] border border-border border-l-4 ${PRODUCT_ACCENT_BORDER[p.accentTheme]} bg-surface p-5 sm:p-7 lg:grid-cols-12 lg:items-center`}
+                                className="grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12"
                             >
-                                <div className={`space-y-4 lg:col-span-6 ${reversed ? "lg:order-2" : ""}`}>
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="font-mono text-xs text-ink-muted">0{idx + 1}</span>
-                                        <Badge
-                                            tone={
-                                                p.lifecycleStatus === "personal-infrastructure"
-                                                    ? "copper"
-                                                    : "accent"
-                                            }
-                                        >
+                                <div className={`space-y-5 lg:col-span-5 ${reversed ? "lg:order-2" : ""}`}>
+                                    <div className="flex items-center gap-3">
+                                        <ProductMark accentTheme={p.accentTheme} size={30} />
+                                        <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-muted">
                                             {formatLifecycleLabel(p.lifecycleStatus)}
-                                        </Badge>
+                                        </span>
                                     </div>
 
                                     <div>
-                                        <h3 className="font-editorial text-3xl font-medium tracking-tight text-ink">
-                                            <Link
-                                                href={`/products/${p.slug}`}
-                                                className="hover:text-accent hover:underline underline-offset-4"
-                                            >
+                                        <h3 className="font-editorial text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[2.35rem] leading-tight">
+                                            <Link href={`/products/${p.slug}`} className="hover:text-accent">
                                                 {p.name}
                                             </Link>
                                         </h3>
-                                        <p className="mt-1 font-editorial text-lg italic text-ink-secondary">
+                                        <p className="mt-1.5 font-editorial text-lg italic text-ink-secondary">
                                             {p.tagline}
                                         </p>
                                     </div>
 
-                                    <p className="text-sm leading-relaxed text-ink-secondary">
+                                    <p className="text-[0.95rem] leading-relaxed text-ink-secondary">
                                         {p.description}
                                     </p>
 
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {p.platforms.map((platform) => (
-                                            <span
-                                                key={platform}
-                                                className="rounded-[var(--radius-xs)] border border-border bg-bg px-2 py-0.5 font-mono text-[0.7rem] text-ink-muted"
-                                            >
-                                                {platform}
-                                            </span>
-                                        ))}
-                                    </div>
+                                    <p className="font-mono text-xs text-ink-muted">
+                                        {p.platforms.join(" · ")}
+                                    </p>
 
-                                    <div className="flex flex-wrap items-center gap-3 pt-1">
-                                        <Button asChild variant="secondary" size="sm">
-                                            <Link href={`/products/${p.slug}`}>
-                                                Read product dossier
-                                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                            </Link>
-                                        </Button>
+                                    <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
+                                        <Link
+                                            href={`/products/${p.slug}`}
+                                            className="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                                        >
+                                            Read dossier
+                                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                        </Link>
+
                                         {p.website ? (
                                             <a
                                                 href={p.website}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                                                className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-ink"
                                             >
                                                 {p.website.replace(/^https?:\/\//, "")}
-                                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                                             </a>
+                                        ) : null}
+
+                                        {p.relatedExperiments[0] ? (
+                                            <Link
+                                                href={`/lab/${p.relatedExperiments[0]}`}
+                                                className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                                            >
+                                                Open Lab →
+                                            </Link>
                                         ) : null}
                                     </div>
                                 </div>
 
-                                <div className={`lg:col-span-6 ${reversed ? "lg:order-1" : ""}`}>
-                                    <ProductArchitecturePlate accentTheme={p.accentTheme} compact />
+                                <div className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
+                                    <ProductExhibit accentTheme={p.accentTheme} />
                                 </div>
                             </article>
                         );
@@ -190,79 +202,78 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* Open Works & Shared Engineering */}
-            <section aria-labelledby="open-works-heading" className="border-b border-border py-14 sm:py-16">
-                <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            {/* Open Works — Broadsheet Tabular Index (No Repetitive Cards) */}
+            <section aria-labelledby="open-works-heading" className="border-t border-border py-14 sm:py-16">
+                <div className="flex flex-col gap-2 pb-8 sm:flex-row sm:items-baseline sm:justify-between">
                     <div>
-                        <p className="section-kicker">Open Works</p>
-                        <h2
-                            id="open-works-heading"
-                            className="mt-1.5 font-editorial text-3xl font-medium tracking-tight text-ink"
-                        >
-                            Published specifications, math, and transport code.
+                        <h2 id="open-works-heading" className="section-kicker">
+                            02 / Open Works
                         </h2>
+                        <p className="mt-2 max-w-2xl font-editorial text-2xl font-normal text-ink sm:text-3xl">
+                            Libraries, schemas, and transport code published under MIT.
+                        </p>
                     </div>
                     <Link
                         href="/open-works"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                        className="font-mono text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
                     >
-                        Inspect all Open Works
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        All specifications →
                     </Link>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className="divide-y divide-border border-y border-border">
                     {openWorks.map((doc) => {
                         const w = doc.frontmatter;
                         return (
-                            <article
+                            <div
                                 key={w.slug}
-                                className="flex flex-col justify-between rounded-[var(--radius-md)] border border-border bg-surface p-5"
+                                className="grid gap-3 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                             >
-                                <div className="space-y-2.5">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <Badge tone="neutral">{w.kind}</Badge>
-                                        <span className="font-mono text-xs text-accent">{w.license}</span>
+                                <div className="sm:col-span-3">
+                                    <Link
+                                        href={`/open-works/${w.slug}`}
+                                        className="font-mono text-sm font-medium text-ink hover:text-accent hover:underline"
+                                    >
+                                        {w.name}
+                                    </Link>
+                                    <div className="mt-0.5 font-mono text-[0.7rem] uppercase text-ink-muted">
+                                        {w.kind} · {w.license}
                                     </div>
-                                    <h3 className="font-mono text-base font-medium text-ink">
-                                        <Link
-                                            href={`/open-works/${w.slug}`}
-                                            className="hover:text-accent hover:underline"
-                                        >
-                                            {w.name}
-                                        </Link>
-                                    </h3>
-                                    <p className="text-sm leading-relaxed text-ink-secondary">{w.summary}</p>
                                 </div>
-                                <div className="mt-5 flex items-center justify-between border-t border-border pt-3 text-xs">
-                                    <span className="font-mono text-ink-muted">
-                                        {w.languages.join(" · ")}
+
+                                <p className="text-sm leading-relaxed text-ink-secondary sm:col-span-6">
+                                    {w.summary}
+                                </p>
+
+                                <div className="flex items-center justify-between gap-4 sm:col-span-3 sm:justify-end">
+                                    <span className="font-mono text-xs text-ink-muted">
+                                        {w.languages.join(", ")}
                                     </span>
                                     <a
                                         href={w.repositoryUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 font-mono text-accent hover:underline"
+                                        className="inline-flex items-center gap-0.5 font-mono text-xs text-accent hover:underline"
                                     >
-                                        Source
-                                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                        GitHub
+                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                                     </a>
                                 </div>
-                            </article>
+                            </div>
                         );
                     })}
                 </div>
             </section>
 
-            {/* Interactive Lab Preview */}
+            {/* Interactive Lab — Live Rust/WASM Instrument */}
             {featuredExperiment ? (
-                <section aria-labelledby="lab-heading" className="border-b border-border py-14 sm:py-16">
-                    <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <section aria-labelledby="lab-heading" className="border-t border-border py-14 sm:py-16">
+                    <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                         <div className="max-w-2xl">
-                            <p className="section-kicker">Interactive Lab · Rust &amp; WebAssembly</p>
+                            <p className="section-kicker">03 / Interactive Lab</p>
                             <h2
                                 id="lab-heading"
-                                className="mt-1.5 font-editorial text-3xl font-medium tracking-tight text-ink"
+                                className="mt-2 font-editorial text-2xl font-normal text-ink sm:text-3xl"
                             >
                                 {featuredExperiment.frontmatter.title}
                             </h2>
@@ -272,10 +283,9 @@ export default function HomePage() {
                         </div>
                         <Link
                             href={`/lab/${featuredExperiment.frontmatter.slug}`}
-                            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                            className="font-mono text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
                         >
-                            Open full interactive Lab
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            Full workbench →
                         </Link>
                     </div>
 
@@ -283,77 +293,88 @@ export default function HomePage() {
                 </section>
             ) : null}
 
-            {/* Field Notes & Operating Philosophy */}
-            <section className="grid gap-12 py-14 sm:py-16 lg:grid-cols-12">
-                <div className="lg:col-span-7 space-y-6">
-                    <div className="flex items-end justify-between gap-4">
-                        <div>
-                            <p className="section-kicker">Field Notes</p>
-                            <h2 className="mt-1.5 font-editorial text-3xl font-medium tracking-tight text-ink">
-                                Notes from the workbench.
-                            </h2>
-                        </div>
-                        <Link
-                            href="/field-notes"
-                            className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
-                        >
-                            All essays
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
+            {/* Field Notes — Print Journal Index */}
+            <section aria-labelledby="field-notes-heading" className="border-t border-border py-14 sm:py-16">
+                <div className="flex flex-col gap-2 pb-8 sm:flex-row sm:items-baseline sm:justify-between">
+                    <div>
+                        <h2 id="field-notes-heading" className="section-kicker">
+                            04 / Field Notes
+                        </h2>
+                        <p className="mt-2 font-editorial text-2xl font-normal text-ink sm:text-3xl">
+                            Writing on software, systems, and building independently.
+                        </p>
                     </div>
+                    <Link
+                        href="/field-notes"
+                        className="font-mono text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
+                    >
+                        Archive &amp; RSS →
+                    </Link>
+                </div>
 
-                    <div className="divide-y divide-border border-y border-border">
-                        {articles.map((article) => (
-                            <article key={article.frontmatter.slug} className="py-5">
-                                <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
-                                    <time dateTime={article.frontmatter.publishedAt}>
-                                        {formatDateLong(article.frontmatter.publishedAt)}
-                                    </time>
-                                    <span>·</span>
-                                    <span className="uppercase">{article.frontmatter.category}</span>
-                                    <span>·</span>
-                                    <span>{article.readingTimeMinutes} min</span>
-                                </div>
-                                <h3 className="mt-1.5 font-editorial text-xl font-medium text-ink">
+                <div className="divide-y divide-border border-y border-border">
+                    {articles.map((article) => (
+                        <article
+                            key={article.frontmatter.slug}
+                            className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                        >
+                            <time
+                                dateTime={article.frontmatter.publishedAt}
+                                className="font-mono text-xs text-ink-muted sm:col-span-3"
+                            >
+                                {formatDateLong(article.frontmatter.publishedAt)}
+                            </time>
+
+                            <div className="sm:col-span-7">
+                                <h3 className="font-editorial text-xl font-normal text-ink sm:text-2xl">
                                     <Link
                                         href={`/field-notes/${article.frontmatter.slug}`}
-                                        className="hover:text-accent hover:underline underline-offset-4"
+                                        className="hover:text-accent"
                                     >
                                         {article.frontmatter.title}
                                     </Link>
                                 </h3>
-                                <p className="mt-1.5 text-sm text-ink-secondary">
+                                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                                     {article.frontmatter.summary}
                                 </p>
-                            </article>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="lg:col-span-5 space-y-5">
-                    <div>
-                        <p className="section-kicker">Operating Philosophy</p>
-                        <h2 className="mt-1.5 font-editorial text-3xl font-medium tracking-tight text-ink">
-                            How the work is held together.
-                        </h2>
-                    </div>
-
-                    <div className="divide-y divide-border rounded-[var(--radius-md)] border border-border bg-surface">
-                        {CORE_PRINCIPLES_PREVIEW.map((item) => (
-                            <div key={item.title} className="p-4">
-                                <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
-                                <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{item.body}</p>
                             </div>
-                        ))}
-                    </div>
 
-                    <Button asChild variant="secondary" size="md">
-                        <Link href="/principles">
-                            Read all six operating principles
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
-                    </Button>
+                            <div className="font-mono text-xs uppercase text-ink-muted sm:col-span-2 sm:text-right">
+                                {article.readingTimeMinutes} min
+                            </div>
+                        </article>
+                    ))}
                 </div>
+            </section>
+
+            {/* Principles — Unboxed Numbered Broadsheet Columns */}
+            <section aria-labelledby="principles-heading" className="border-t border-border py-14 sm:py-16">
+                <div className="flex flex-col gap-2 pb-8 sm:flex-row sm:items-baseline sm:justify-between">
+                    <div>
+                        <h2 id="principles-heading" className="section-kicker">
+                            05 / Operating Principles
+                        </h2>
+                        <p className="mt-2 font-editorial text-2xl font-normal text-ink sm:text-3xl">
+                            How the software is designed, owned, and maintained.
+                        </p>
+                    </div>
+                    <Link
+                        href="/principles"
+                        className="font-mono text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
+                    >
+                        Read in full →
+                    </Link>
+                </div>
+
+                <ol className="grid gap-x-12 gap-y-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-3">
+                    {CORE_PRINCIPLES.map((item) => (
+                        <li key={item.n} className="space-y-2">
+                            <span className="font-mono text-xs text-copper">{item.n}</span>
+                            <h3 className="font-editorial text-xl font-normal text-ink">{item.title}</h3>
+                            <p className="text-sm leading-relaxed text-ink-secondary">{item.body}</p>
+                        </li>
+                    ))}
+                </ol>
             </section>
         </div>
     );

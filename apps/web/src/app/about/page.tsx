@@ -1,13 +1,12 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Button } from "@/components/ui/primitives";
 import { getStudioContent } from "@/lib/studio-data";
 
 export const metadata: Metadata = {
     title: "About",
     description:
-        "About M.F. Miller Supply Co., founder Matt Miller, and our long-term commitment to building an independent software studio in the Lehigh Valley, Pennsylvania.",
+        "About M.F. Miller Supply Co., founder Matt Miller, and building an independent software studio in the Lehigh Valley, Pennsylvania.",
 };
 
 export default function AboutPage() {
@@ -16,143 +15,116 @@ export default function AboutPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-14">
             <header className="max-w-3xl border-b border-border pb-8 space-y-4">
-                <p className="section-kicker">About the Studio</p>
-                <h1 className="font-editorial text-4xl font-medium tracking-tight text-ink sm:text-5xl">
-                    An independent workshop for enduring software.
+                <p className="section-kicker">About</p>
+                <h1 className="font-editorial text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
+                    M.F. Miller Supply Co.
                 </h1>
                 <p className="text-lg leading-relaxed text-ink-secondary">
-                    {company.name} is an independent, founder-operated software studio based in the{" "}
-                    <strong className="text-ink">{company.location.display}</strong>. We design, engineer, and
-                    supply practical tools for everyday life—and publish open specifications wherever shared
-                    infrastructure serves everyone.
+                    An independent, founder-operated software studio based in Pennsylvania&rsquo;s{" "}
+                    <strong className="font-medium text-ink">{company.location.region}</strong>. We build
+                    practical software for everyday life and publish open specifications where shared
+                    infrastructure makes sense.
                 </p>
             </header>
 
-            <section className="grid gap-10 lg:grid-cols-12">
+            <section className="grid gap-12 lg:grid-cols-12">
                 <div className="studio-prose lg:col-span-7">
-                    <h2>Why a Supply Company?</h2>
+                    <h2>Why &ldquo;Supply Co.&rdquo;</h2>
                     <p>
-                        We are not a venture-backed startup, a freelance agency, or an AI consultancy. The
-                        name <strong>M.F. Miller Supply Co.</strong> reflects a simple craft ethos: make
-                        useful things, stand behind how they are built, respect the people who rely on them,
-                        and keep the business healthy enough to support them for decades.
+                        We are not a venture-backed startup, a freelance shop, or a consultancy. A supply
+                        company makes useful things and stands behind how they hold up. Software is our
+                        material.
                     </p>
                     <p>
-                        Each product—<Link href="/products/homeberry">Homeberry</Link>,{" "}
+                        <Link href="/products/homeberry">Homeberry</Link>,{" "}
                         <Link href="/products/dispersion">Dispersion</Link>, and{" "}
-                        <Link href="/products/sentinel">Sentinel</Link>—has its own domain, purpose, and
-                        visual voice. M.F. Miller Supply Co. provides the shared engineering discipline,
-                        organizational continuity, and long-term home behind them.
+                        <Link href="/products/sentinel">Sentinel</Link> each keep their own name, identity,
+                        and release pace. M.F. Miller Supply Co. is the company that builds and maintains
+                        them.
                     </p>
 
-                    <h2>The Founder</h2>
+                    <h2>Founder</h2>
                     <p>
                         <strong>{company.founder.name}</strong> is an end-to-end software engineer, systems
-                        builder, product thinker, and independent founder. His work spans native Apple
-                        platforms (Swift 6, SwiftUI, UIKit, AppKit, Apple Maps Metal, Vision OCR), Rust
-                        systems programming (local-first CRDT/SQLite storage engines, numerical simulation,
-                        HomeKit HAP-IP bridges, zero-knowledge TLS relays), command-line tooling, and web
-                        architecture.
+                        builder, and product founder working across native Apple platforms (Swift 6, SwiftUI,
+                        UIKit, AppKit, Apple Maps Metal, Vision OCR), Rust systems programming (local-first
+                        SQLite/CRDT storage engines, numerical simulation, HomeKit HAP-IP bridges,
+                        zero-knowledge TLS relays), command-line tools, and web architecture.
                     </p>
                     <p>
-                        His playful personal site and older development experiments continue to live at{" "}
+                        His personal site and older technical notes remain at{" "}
                         <a href={company.founder.personalSite} target="_blank" rel="noopener noreferrer">
                             sandybridge.io
                         </a>
-                        . M.F. Miller Supply Co. is the mature commercial and engineering home for the
-                        products and open works built to stand on their own.
+                        .
                     </p>
 
-                    <h2>Long-Term Ambition in the Lehigh Valley</h2>
+                    <h2>Long-Term Ambition</h2>
                     <p>
-                        Today, M.F. Miller Supply Co. is accurately and proudly a single founder-operated
-                        studio. We do not inflate headcount, revenue, or institutional partnerships.
+                        Right now, M.F. Miller Supply Co. is a one-person studio. We do not inflate headcount,
+                        customer numbers, or partnerships.
                     </p>
                     <p>
-                        Over the long term, the ambition is to grow a profitable, self-sustaining software
-                        company rooted in Pennsylvania&rsquo;s Lehigh Valley—one that can eventually hire
-                        engineers, establish paid apprenticeship programs, collaborate with local schools, and
-                        create real careers for talented people whose practical capabilities exceed their
-                        traditional credentials.
-                    </p>
-                    <p>
-                        That future is an ambition, not an existing program. Earning it starts by shipping
-                        genuinely useful software and operating with discipline.
+                        Over the long term, the goal is to grow a profitable, self-funded software business in
+                        the Lehigh Valley—one that can eventually hire engineers, run paid apprenticeships,
+                        work with local schools, and create opportunities for capable people whose skills
+                        exceed their paper credentials. That is an ambition to earn through shipped products,
+                        not an existing program.
                     </p>
                 </div>
 
-                <aside className="space-y-5 lg:col-span-5">
-                    <div className="rounded-[var(--radius-md)] border border-border bg-surface p-6 space-y-4">
-                        <div className="flex items-center justify-between">
-                            <h2 className="section-kicker">Studio Record</h2>
-                            <Badge tone="accent">Independent</Badge>
+                <aside className="border-t border-border pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+                    <dl className="divide-y divide-border text-sm">
+                        <div className="py-3 first:pt-0">
+                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Company</dt>
+                            <dd className="mt-1 font-medium text-ink">{company.name}</dd>
                         </div>
-                        <dl className="space-y-3 text-sm">
-                            <div className="border-b border-border/70 pb-2.5">
-                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Studio</dt>
-                                <dd className="mt-0.5 font-medium text-ink">{company.name}</dd>
-                            </div>
-                            <div className="border-b border-border/70 pb-2.5">
-                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Founder</dt>
-                                <dd className="mt-0.5 text-ink">
-                                    {company.founder.name} ({company.founder.role})
-                                </dd>
-                            </div>
-                            <div className="border-b border-border/70 pb-2.5">
-                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Location</dt>
-                                <dd className="mt-0.5 text-ink">{company.location.display}</dd>
-                            </div>
-                            <div className="border-b border-border/70 pb-2.5">
-                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">
-                                    Operating Model
-                                </dt>
-                                <dd className="mt-0.5 text-ink-secondary">
-                                    Self-funded, founder-operated, product-led software studio
-                                </dd>
-                            </div>
-                            <div>
-                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">
-                                    Verified Links
-                                </dt>
-                                <dd className="mt-2 flex flex-col gap-1.5">
-                                    <a
-                                        href={company.founder.githubUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-                                    >
-                                        github.com/thesandybridge
-                                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                                    </a>
-                                    <a
-                                        href={company.founder.personalSite}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-                                    >
-                                        sandybridge.io
-                                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                                    </a>
-                                </dd>
-                            </div>
-                        </dl>
-                    </div>
-
-                    <div className="rounded-[var(--radius-md)] border border-border bg-surface p-6 space-y-3">
-                        <h2 className="section-kicker">Continue Reading</h2>
-                        <p className="text-sm text-ink-secondary">
-                            Read the six operating principles that govern every product, open-source
-                            specification, and architectural decision in this repository.
-                        </p>
-                        <div className="flex flex-wrap gap-2 pt-1">
-                            <Button asChild variant="primary" size="sm">
-                                <Link href="/principles">Operating Principles</Link>
-                            </Button>
-                            <Button asChild variant="secondary" size="sm">
-                                <Link href="/contact">Direct Contact</Link>
-                            </Button>
+                        <div className="py-3">
+                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Founder</dt>
+                            <dd className="mt-1 text-ink">
+                                {company.founder.name} · {company.founder.role}
+                            </dd>
                         </div>
-                    </div>
+                        <div className="py-3">
+                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Location</dt>
+                            <dd className="mt-1 text-ink">{company.location.display}</dd>
+                        </div>
+                        <div className="py-3">
+                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Structure</dt>
+                            <dd className="mt-1 text-ink-secondary">
+                                Self-funded, founder-operated, product-led
+                            </dd>
+                        </div>
+                        <div className="py-3">
+                            <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Links</dt>
+                            <dd className="mt-2 flex flex-col gap-1.5 font-mono text-xs">
+                                <a
+                                    href={company.founder.githubUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-accent hover:underline"
+                                >
+                                    github.com/thesandybridge
+                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                                <a
+                                    href={company.founder.personalSite}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-accent hover:underline"
+                                >
+                                    sandybridge.io
+                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                                <Link
+                                    href="/contact"
+                                    className="text-ink-secondary hover:text-ink underline underline-offset-4 pt-1"
+                                >
+                                    Direct contact →
+                                </Link>
+                            </dd>
+                        </div>
+                    </dl>
                 </aside>
             </section>
         </div>
