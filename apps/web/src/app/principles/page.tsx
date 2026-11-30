@@ -57,11 +57,11 @@ export default function PrinciplesPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
-                sector="Sector 06 // Operating Code"
+                sector="06 / Principles"
                 title="How we build and why."
                 description="Principles only count when they constrain actual engineering decisions. These six rules show up directly in the architecture of our products and this website."
-                metaLabel="DIRECTIVES"
-                metaValue="CODE-01 THROUGH CODE-06"
+                metaLabel="Operating Rules"
+                metaValue="01 through 06"
             />
 
             <ol className="heritage-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
@@ -69,7 +69,7 @@ export default function PrinciplesPage() {
                     <li key={item.number} className="heritage-cell grid gap-6 p-6 sm:p-8 lg:grid-cols-12">
                         <div className="lg:col-span-4 space-y-2">
                             <span className="inline-flex rounded border border-copper-border bg-copper-soft px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-copper">
-                                CODE-{item.number}
+                                {item.number}
                             </span>
                             <h2 className="font-editorial text-2xl font-semibold text-ink">{item.title}</h2>
                         </div>

@@ -19,11 +19,11 @@ export default function LabPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
-                sector="Sector 03 // Rust & WASM Test Bench"
+                sector="03 / Interactive Lab"
                 title="Inspect the engines directly, in your browser."
                 description="Computational models compiled from Rust to WebAssembly and executed locally inside a Web Worker. No server round-trips, no black boxes—adjust the parameters and observe the real geometry and CRDT reconciliation."
-                metaLabel="ACTIVE RIGS"
-                metaValue="BENCH-01 · BENCH-02 (WASM)"
+                metaLabel="Runtime"
+                metaValue="Rust · WebAssembly · Local Worker"
             />
 
             <div className="space-y-12">
@@ -35,7 +35,7 @@ export default function LabPage() {
                                 <div className="max-w-2xl space-y-2">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <span className="rounded border border-copper-border bg-copper-soft px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-copper">
-                                            BENCH-0{idx + 1}
+                                            0{idx + 1}
                                         </span>
                                         <Badge tone="accent">{e.runtime}</Badge>
                                         <span className="font-mono text-xs text-ink-muted">

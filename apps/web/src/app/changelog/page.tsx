@@ -16,11 +16,11 @@ export default function ChangelogPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
-                sector="Sector 07 // Shipping Manifest"
+                sector="07 / Changelog"
                 title="Published releases."
                 description="A factual log of public releases across products, open specifications, and the studio platform."
-                metaLabel="MANIFEST ENTRIES"
-                metaValue={`${releases.length} VERIFIED RELEASES`}
+                metaLabel="Releases"
+                metaValue={`${releases.length} Published Releases`}
             />
 
             <ol className="heritage-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">

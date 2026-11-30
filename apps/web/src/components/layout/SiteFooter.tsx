@@ -225,11 +225,11 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     <button
                                         type="button"
                                         onClick={() => {
-                                            window.dispatchEvent(new CustomEvent("studio:replay-boot"));
+                                            window.dispatchEvent(new CustomEvent("studio:replay-intro"));
                                         }}
-                                        className="inline-flex min-h-[40px] items-center px-2 font-mono text-copper hover:text-ink cursor-pointer sm:min-h-0 sm:px-0"
+                                        className="inline-flex min-h-[40px] items-center px-2 font-mono text-ink-muted hover:text-ink cursor-pointer sm:min-h-0 sm:px-0"
                                     >
-                                        Replay Boot
+                                        Replay Intro
                                     </button>
                                 </div>
                             </div>
@@ -237,10 +237,10 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                     </div>
                 </div>
 
-                <div className="mt-10 flex flex-col gap-2 rounded-lg border border-border bg-surface/70 px-4 py-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-10 flex flex-col gap-2 border-t border-border/80 pt-6 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        <span className="text-copper">SER. {company.establishedYear}-LV</span> · &copy;{" "}
-                        {company.establishedYear} {company.legalDisplayName}
+                        &copy; {company.establishedYear} {company.legalDisplayName} ·{" "}
+                        {company.location.display}
                     </p>
                     <p>{company.secondaryPositioning}</p>
                 </div>

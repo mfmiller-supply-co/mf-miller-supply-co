@@ -66,7 +66,7 @@ export default async function OpenWorkDetailPage({ params }: { params: Promise<{
                 Back to Open Works
             </Link>
 
-            <header className="counter-brackets counter-scanlines mt-4 grid gap-8 rounded-xl border border-border bg-surface/85 p-6 sm:mt-6 sm:p-8 lg:grid-cols-12">
+            <header className="glass-panel mt-4 grid gap-8 rounded-2xl p-6 sm:mt-6 sm:p-8 lg:grid-cols-12">
                 <div className="min-w-0 space-y-4 lg:col-span-8">
                     <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="neutral">{w.kind}</Badge>

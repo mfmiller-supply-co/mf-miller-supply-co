@@ -5,13 +5,13 @@ import "@/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { CounterBootIntro } from "@/components/layout/CounterBootIntro";
 import { CounterSpotlight } from "@/components/layout/CounterSpotlight";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { RouteStage } from "@/components/layout/RouteStage";
 import { RouteTransitionBar } from "@/components/layout/RouteTransitionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { StudioEntrance } from "@/components/layout/StudioEntrance";
 import { CommandPalette } from "@/features/command-palette/CommandPalette";
 import { ShortcutsDialog } from "@/features/shortcuts/ShortcutsDialog";
 import { buildOrganizationJsonLd, getSiteUrl, getStudioContent } from "@/lib/studio-data";
@@ -95,7 +95,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     Skip to main content
                 </a>
                 <AppProviders>
-                    <CounterBootIntro />
+                    <StudioEntrance />
                     <CounterSpotlight />
                     <RouteTransitionBar />
                     <SiteHeader />

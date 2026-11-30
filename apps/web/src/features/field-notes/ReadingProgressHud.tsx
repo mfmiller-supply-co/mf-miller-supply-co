@@ -56,11 +56,10 @@ export function ReadingProgressHud({ title }: { title: string }) {
             {percent > 4 ? (
                 <div
                     aria-label={`Reading progress for ${title}: ${percent} percent`}
-                    className="glass-bar counter-brackets pointer-events-none fixed right-5 bottom-5 z-40 hidden items-center gap-2.5 rounded-lg border border-border px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-secondary md:inline-flex"
+                    className="glass-bar pointer-events-none fixed right-5 bottom-5 z-40 hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-ink-secondary md:inline-flex"
                 >
-                    <span className="alley-led-pine h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                    <span>DISPATCH</span>
-                    <span className="tabular-nums text-copper">{String(percent).padStart(2, "0")}%</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <span className="tabular-nums text-ink">{String(percent).padStart(2, "0")}%</span>
                 </div>
             ) : null}
         </>

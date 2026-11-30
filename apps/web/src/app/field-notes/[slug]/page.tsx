@@ -77,7 +77,7 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                 Back to Field Notes
             </Link>
 
-            <header className="counter-brackets counter-scanlines mt-4 max-w-4xl space-y-4 rounded-xl border border-border bg-surface/85 p-6 sm:mt-6 sm:p-8">
+            <header className="glass-panel mt-4 max-w-4xl space-y-4 rounded-2xl p-6 sm:mt-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
                     <Badge tone="neutral">{a.category}</Badge>
                     <time dateTime={a.publishedAt}>{formatDateLong(a.publishedAt)}</time>

@@ -229,7 +229,7 @@ export function CommandPalette() {
                             event.preventDefault();
                         }
                     }}
-                    className="glass-sheet studio-dialog counter-scanlines fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
+                    className="glass-sheet studio-dialog fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
                 >
                     <Dialog.Title className="sr-only">M.F. Miller Supply Co. Command Palette</Dialog.Title>
                     <Dialog.Description className="sr-only">
@@ -244,16 +244,6 @@ export function CommandPalette() {
                         >
                             <div className="mb-2.5 flex justify-center sm:hidden" aria-hidden="true">
                                 <span className="h-1.5 w-11 rounded-full bg-border-strong" />
-                            </div>
-                            <div className="mb-2 hidden items-center justify-between font-mono text-[0.64rem] uppercase tracking-[0.14em] text-ink-muted sm:flex">
-                                <span className="inline-flex items-center gap-1.5 text-copper">
-                                    <span
-                                        aria-hidden="true"
-                                        className="alley-led h-1.5 w-1.5 rounded-full bg-copper"
-                                    />
-                                    CMD BUS // TERMINAL
-                                </span>
-                                <span>LOCAL INDEX · 0 NETWORK CALLS</span>
                             </div>
                             <div className="flex items-center gap-2">
                                 <div className="flex min-h-[46px] flex-1 items-center gap-2.5 rounded-[var(--radius-sm)] border border-border-strong bg-bg px-3 transition-colors duration-150 focus-within:border-accent sm:min-h-[38px] sm:border-0 sm:bg-transparent sm:px-0">

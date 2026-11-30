@@ -17,11 +17,11 @@ export default function ContactPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
-                sector="Sector 08 // Direct Drop"
+                sector="08 / Contact"
                 title="Write directly."
-                description={`Messages go straight to ${company.founder.name} in the ${company.location.display}. Use the correspondence terminal below or email directly from your own client.`}
-                metaLabel="ROUTING"
-                metaValue="CLOUDFLARE EDGE · D1 DROP"
+                description={`Messages go straight to ${company.founder.name} in the ${company.location.display}. Use the correspondence form below or email directly from your own client.`}
+                metaLabel="Delivery"
+                metaValue="Cloudflare Edge · Direct Inbox"
             />
 
             <div className="grid gap-12 lg:grid-cols-12">

@@ -18,11 +18,11 @@ export default function OpenWorksPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
-                sector="Sector 02 // Open Components"
+                sector="02 / Open Works"
                 title="Open-source libraries, schemas, and transport code."
                 description="Shared math, interoperable data formats, and zero-knowledge networking layers belong in the open under permissive licenses."
-                metaLabel="PUBLIC PARTS"
-                metaValue={`${openWorks.length} MIT / APACHE-2.0 REPOS`}
+                metaLabel="Open Source"
+                metaValue={`${openWorks.length} MIT / Apache-2.0 Repos`}
             />
 
             <section aria-label="Open component modules">

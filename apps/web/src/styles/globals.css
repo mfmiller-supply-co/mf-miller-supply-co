@@ -140,54 +140,7 @@ textarea,
     );
 }
 
-/* Blade Runner back-alley hardware counter micro-scanlines & registration corners */
-.counter-scanlines {
-    background-image: repeating-linear-gradient(
-        180deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(237, 233, 223, 0.016) 2px,
-        rgba(237, 233, 223, 0.016) 3px
-    );
-}
-
-.counter-brackets {
-    position: relative;
-}
-
-.counter-brackets::before,
-.counter-brackets::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    pointer-events: none;
-    border-color: var(--copper-border);
-}
-
-.counter-brackets::before {
-    top: -1px;
-    left: -1px;
-    border-top: 1.5px solid var(--copper-border);
-    border-left: 1.5px solid var(--copper-border);
-}
-
-.counter-brackets::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 1.5px solid var(--copper-border);
-    border-right: 1.5px solid var(--copper-border);
-}
-
-.alley-led {
-    box-shadow: 0 0 8px color-mix(in srgb, var(--copper) 75%, transparent);
-}
-
-.alley-led-pine {
-    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 75%, transparent);
-}
-
-/* Subtle cursor-tracked overhead counter specular glow */
+/* Subtle cursor-tracked overhead studio specular glow */
 .counter-cursor-glow {
     background: radial-gradient(
         420px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px),

@@ -16,7 +16,7 @@ export default function AboutPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
-                sector="Sector 05 // Operator Dossier"
+                sector="05 / About"
                 title="M.F. Miller Supply Co."
                 description={
                     <>
@@ -26,8 +26,8 @@ export default function AboutPage() {
                         infrastructure makes sense.
                     </>
                 }
-                metaLabel="OPERATOR"
-                metaValue={`${company.founder.name.toUpperCase()} // EST. ${company.establishedYear}`}
+                metaLabel="Studio"
+                metaValue={`${company.founder.name} · Est. ${company.establishedYear}`}
             />
 
             <section className="grid gap-12 lg:grid-cols-12">
@@ -77,10 +77,10 @@ export default function AboutPage() {
                 </div>
 
                 <aside className="lg:col-span-5">
-                    <div className="counter-brackets rounded-xl border border-border bg-surface/90 p-5 sm:p-6">
+                    <div className="glass-panel rounded-2xl p-5 sm:p-6">
                         <div className="mb-4 flex items-center justify-between border-b border-border pb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em]">
-                            <span className="text-copper">REGISTRY PLATE</span>
-                            <span className="text-accent">VERIFIED</span>
+                            <span className="text-copper">Studio Profile</span>
+                            <span className="text-ink-muted">Est. {company.establishedYear}</span>
                         </div>
                         <dl className="divide-y divide-border text-sm">
                             <div className="py-3 first:pt-0">

@@ -21,7 +21,7 @@ export default function FieldNotesPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-10">
             <StudioPageHeader
-                sector="Sector 04 // Field Dispatches"
+                sector="04 / Field Notes"
                 title="Writing on software, engineering, and independence."
                 description={
                     <>
@@ -37,8 +37,8 @@ export default function FieldNotesPage() {
                         .
                     </>
                 }
-                metaLabel="ARCHIVE LOGS"
-                metaValue={`${articles.length} PUBLISHED DISPATCHES`}
+                metaLabel="Archive"
+                metaValue={`${articles.length} Published Notes`}
             />
 
             <FieldNotesBrowser articles={summaries} />

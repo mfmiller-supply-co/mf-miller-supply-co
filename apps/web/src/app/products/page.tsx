@@ -18,10 +18,10 @@ export default function ProductsPage() {
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
-                sector="Sector 01 // Supply Catalog"
+                sector="01 / Products"
                 title="Software built for everyday life."
                 description="Each product keeps its own name, domain, and commercial model. Select any hardware artifact on the shelf to inspect its live exhibit and scannable QR plate, or browse the complete specification ledger below."
-                metaLabel="CATALOG SERIES"
+                metaLabel="Catalog"
                 metaValue="MFM-001 · MFM-002 · MFM-003"
             />
 
