@@ -206,13 +206,85 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
             expect(audit.proseOverflow, `Prose clipping on ${route}`).toBeLessThanOrEqual(1);
         }
 
-        // Verify bottom thumb nav & More sheet work on mobile viewports
+        // Verify bottom thumb nav, swipe-down drawer dismissal, and clean search focus on mobile
         const viewport = page.viewportSize();
         if (viewport && viewport.width < 768) {
             await page.goto("/");
             await expect(page.getByTestId("mobile-bottom-nav")).toBeVisible();
             await page.getByTestId("mobile-more-nav-btn").click();
             await expect(page.getByTestId("mobile-more-sheet")).toBeVisible();
+
+            // Swipe down on the More drawer handle to dismiss it
+            await page.getByTestId("mobile-more-handle").evaluate((el) => {
+                const startTouch = new Touch({ identifier: 1, target: el, clientX: 180, clientY: 160 });
+                const moveTouch = new Touch({ identifier: 1, target: el, clientX: 180, clientY: 320 });
+                el.dispatchEvent(
+                    new TouchEvent("touchstart", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [startTouch],
+                        changedTouches: [startTouch],
+                    }),
+                );
+                el.dispatchEvent(
+                    new TouchEvent("touchmove", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [moveTouch],
+                        changedTouches: [moveTouch],
+                    }),
+                );
+                el.dispatchEvent(
+                    new TouchEvent("touchend", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [],
+                        changedTouches: [moveTouch],
+                    }),
+                );
+            });
+            await expect(page.getByTestId("mobile-more-sheet")).not.toBeVisible();
+
+            // Open search drawer, verify clean input focus (no double/clipped outline), then swipe down to dismiss
+            await page.getByTestId("open-command-palette-btn").click();
+            const searchInput = page.getByTestId("command-palette-input");
+            await expect(searchInput).toBeVisible();
+            await searchInput.focus();
+            const outlineStyle = await searchInput.evaluate((el) => getComputedStyle(el).outlineStyle);
+            expect(outlineStyle).toBe("none");
+
+            await page.getByTestId("command-palette-handle").evaluate((el) => {
+                const startTouch = new Touch({ identifier: 2, target: el, clientX: 180, clientY: 80 });
+                const moveTouch = new Touch({ identifier: 2, target: el, clientX: 180, clientY: 260 });
+                el.dispatchEvent(
+                    new TouchEvent("touchstart", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [startTouch],
+                        changedTouches: [startTouch],
+                    }),
+                );
+                el.dispatchEvent(
+                    new TouchEvent("touchmove", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [moveTouch],
+                        changedTouches: [moveTouch],
+                    }),
+                );
+                el.dispatchEvent(
+                    new TouchEvent("touchend", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [],
+                        changedTouches: [moveTouch],
+                    }),
+                );
+            });
+            await expect(page.getByTestId("command-palette-dialog")).not.toBeVisible();
+
+            // Re-open More sheet and navigate to Open Works
+            await page.getByTestId("mobile-more-nav-btn").click();
             await page
                 .getByTestId("mobile-more-sheet")
                 .getByRole("link", { name: /Open Works/i })

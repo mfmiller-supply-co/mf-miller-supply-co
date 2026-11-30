@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import type { CommandDefinition } from "@studio/commands";
 import { AlertTriangle, Keyboard, RotateCcw, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Button, Kbd } from "@/components/ui/primitives";
 import {
     detectStudioShortcutConflicts,
@@ -11,6 +11,7 @@ import {
     resolveCommandHotkey,
     useHotkeyRecorder,
 } from "@/hooks/useStudioHotkeys";
+import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { usePreferencesStore } from "@/stores/preferences-store";
 
@@ -19,6 +20,18 @@ export function ShortcutsDialog() {
     const shortcutOverrides = usePreferencesStore((s) => s.shortcutOverrides);
     const setShortcutOverride = usePreferencesStore((s) => s.setShortcutOverride);
     const [recordingCommandId, setRecordingCommandId] = useState<string | null>(null);
+    const scrollBodyRef = useRef<HTMLDivElement | null>(null);
+
+    const closeDialog = useCallback(() => {
+        setRecordingCommandId(null);
+        setShortcutsDialogOpen(false);
+    }, [setShortcutsDialogOpen]);
+
+    const swipe = useSwipeToDismiss({
+        onDismiss: closeDialog,
+        scrollRef: scrollBodyRef,
+        enabled: shortcutsDialogOpen,
+    });
 
     const recorder = useHotkeyRecorder({
         onRecord: (hotkey) => {
@@ -78,33 +91,50 @@ export function ShortcutsDialog() {
             }}
         >
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
+                <Dialog.Overlay
+                    style={swipe.overlayStyle}
+                    className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]"
+                />
                 <Dialog.Content
                     data-testid="shortcuts-dialog"
-                    className="fixed left-1/2 top-4 z-50 flex max-h-[88dvh] w-[calc(100vw-1.5rem)] max-w-[42rem] -translate-x-1/2 flex-col overflow-hidden rounded-[var(--radius-md)] border border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] sm:top-[10vh] sm:max-h-[80dvh]"
+                    style={swipe.sheetStyle}
+                    className="fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col overflow-hidden rounded-t-[16px] border-t border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[10vh] sm:max-h-[80dvh] sm:w-[min(94vw,42rem)] sm:-translate-x-1/2 sm:rounded-[var(--radius-md)] sm:border sm:pb-0"
                 >
-                    <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5 sm:py-4">
-                        <div>
-                            <Dialog.Title className="flex items-center gap-2 font-editorial text-xl font-medium text-ink">
-                                <Keyboard className="h-4 w-4 text-accent" aria-hidden="true" />
-                                Keyboard Shortcuts
-                            </Dialog.Title>
-                            <Dialog.Description className="mt-0.5 text-xs text-ink-muted">
-                                Powered by TanStack Hotkeys and bound to the canonical command registry. Tap
-                                any binding to customize it locally.
-                            </Dialog.Description>
+                    <div
+                        {...swipe.handleProps}
+                        style={{ touchAction: "none" }}
+                        className="select-none border-b border-border px-4 pb-3.5 pt-2 sm:px-5 sm:py-4"
+                    >
+                        <div className="mb-2 flex justify-center sm:hidden" aria-hidden="true">
+                            <span className="h-1.5 w-11 rounded-full bg-border-strong" />
                         </div>
-                        <button
-                            type="button"
-                            onClick={() => setShortcutsDialogOpen(false)}
-                            aria-label="Close keyboard shortcuts dialog"
-                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
-                        >
-                            <X className="h-4 w-4" />
-                        </button>
+                        <div className="flex items-start justify-between gap-3">
+                            <div>
+                                <Dialog.Title className="flex items-center gap-2 font-editorial text-xl font-medium text-ink">
+                                    <Keyboard className="h-4 w-4 text-accent" aria-hidden="true" />
+                                    Keyboard Shortcuts
+                                </Dialog.Title>
+                                <Dialog.Description className="mt-0.5 text-xs text-ink-muted">
+                                    Powered by TanStack Hotkeys and bound to the canonical command registry.
+                                    Tap any binding to customize it locally.
+                                </Dialog.Description>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={closeDialog}
+                                aria-label="Close keyboard shortcuts dialog"
+                                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
+                            >
+                                <X className="h-4 w-4" />
+                            </button>
+                        </div>
                     </div>
 
-                    <div className="overflow-y-auto px-5 py-4 space-y-5">
+                    <div
+                        ref={scrollBodyRef}
+                        {...swipe.bodyTouchProps}
+                        className="overscroll-contain overflow-y-auto px-4 py-4 space-y-5 sm:px-5"
+                    >
                         {conflicts.length > 0 ? (
                             <div
                                 role="alert"

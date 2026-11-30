@@ -26,9 +26,10 @@ import {
     X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Kbd } from "@/components/ui/primitives";
 import { formatShortcutLabel, resolveCommandHotkey } from "@/hooks/useStudioHotkeys";
+import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { usePreferencesStore } from "@/stores/preferences-store";
 
@@ -92,6 +93,7 @@ export function CommandPalette() {
 
     const [rawQuery, setRawQuery] = useState("");
     const [debouncedQuery] = useDebouncedValue(rawQuery, { wait: 80 });
+    const listScrollRef = useRef<HTMLDivElement | null>(null);
 
     const { data: searchIndex } = useQuery({
         queryKey: ["studio-search-index"],
@@ -158,10 +160,16 @@ export function CommandPalette() {
         return groups;
     }, [contentMatches]);
 
-    const closeAndReset = () => {
+    const closeAndReset = useCallback(() => {
         setCommandPaletteOpen(false);
         setRawQuery("");
-    };
+    }, [setCommandPaletteOpen]);
+
+    const swipe = useSwipeToDismiss({
+        onDismiss: closeAndReset,
+        scrollRef: listScrollRef,
+        enabled: commandPaletteOpen,
+    });
 
     const runCommand = async (id: string) => {
         const def = registry.get(id);
@@ -201,40 +209,82 @@ export function CommandPalette() {
             }}
         >
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
+                <Dialog.Overlay
+                    style={swipe.overlayStyle}
+                    className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]"
+                />
                 <Dialog.Content
                     aria-label="Studio Command Palette"
                     data-testid="command-palette-dialog"
-                    className="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col overflow-hidden bg-surface text-ink pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-[var(--radius-md)] sm:border sm:border-border-strong sm:p-0 sm:shadow-[var(--shadow-panel)]"
+                    style={swipe.sheetStyle}
+                    onOpenAutoFocus={(event) => {
+                        if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
+                            event.preventDefault();
+                        }
+                    }}
+                    className="fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[16px] border-t border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-[var(--radius-md)] sm:border sm:pb-0"
                 >
                     <Dialog.Title className="sr-only">M.F. Miller Supply Co. Command Palette</Dialog.Title>
                     <Dialog.Description className="sr-only">
                         Search commands, products, open works, interactive demonstrations, and Field Notes.
                     </Dialog.Description>
                     <Command shouldFilter={false} loop className="flex min-h-0 flex-1 flex-col">
-                        <div className="flex items-center gap-2.5 border-b border-border px-4 py-2 sm:px-3.5 sm:py-2.5">
-                            <Search
-                                className="h-5 w-5 shrink-0 text-ink-muted sm:h-4 sm:w-4"
-                                aria-hidden="true"
-                            />
-                            <Command.Input
-                                value={rawQuery}
-                                onValueChange={setRawQuery}
-                                placeholder="Search products, notes, or commands..."
-                                data-testid="command-palette-input"
-                                className="min-h-[48px] w-full bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none sm:min-h-0 sm:text-sm"
-                            />
-                            <button
-                                type="button"
-                                onClick={closeAndReset}
-                                aria-label="Close command palette"
-                                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
-                            >
-                                <X className="h-5 w-5 sm:h-4 sm:w-4" />
-                            </button>
+                        <div
+                            {...swipe.handleProps}
+                            data-testid="command-palette-handle"
+                            style={{ touchAction: "none" }}
+                            className="border-b border-border px-4 pb-3 pt-2 sm:px-3.5 sm:py-2.5"
+                        >
+                            <div className="mb-2.5 flex justify-center sm:hidden" aria-hidden="true">
+                                <span className="h-1.5 w-11 rounded-full bg-border-strong" />
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <div className="flex min-h-[46px] flex-1 items-center gap-2.5 rounded-[var(--radius-sm)] border border-border-strong bg-bg px-3 transition-colors focus-within:border-accent sm:min-h-[38px] sm:border-0 sm:bg-transparent sm:px-0">
+                                    <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+                                    <Command.Input
+                                        value={rawQuery}
+                                        onValueChange={setRawQuery}
+                                        placeholder="Search products, notes, or commands…"
+                                        data-testid="command-palette-input"
+                                        className="w-full bg-transparent text-base text-ink placeholder:text-ink-muted outline-none focus:outline-none focus-visible:outline-none sm:text-sm"
+                                    />
+                                    {rawQuery.length > 0 ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setRawQuery("")}
+                                            aria-label="Clear search text"
+                                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
+                                        >
+                                            <X className="h-3.5 w-3.5" />
+                                        </button>
+                                    ) : null}
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={closeAndReset}
+                                    aria-label="Close command palette"
+                                    className="inline-flex h-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] px-2.5 font-mono text-xs text-ink-secondary hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8 sm:px-0"
+                                >
+                                    <span className="sm:hidden">Done</span>
+                                    <X className="hidden h-4 w-4 sm:block" />
+                                </button>
+                            </div>
                         </div>
 
-                        <Command.List className="flex-1 overflow-y-auto p-3 sm:max-h-[min(60dvh,28rem)] sm:p-2">
+                        <Command.List
+                            ref={listScrollRef}
+                            {...swipe.bodyTouchProps}
+                            onScroll={() => {
+                                if (
+                                    typeof window !== "undefined" &&
+                                    window.matchMedia("(pointer: coarse)").matches &&
+                                    document.activeElement instanceof HTMLInputElement
+                                ) {
+                                    document.activeElement.blur();
+                                }
+                            }}
+                            className="overscroll-contain flex-1 overflow-y-auto p-3 sm:max-h-[min(60dvh,28rem)] sm:p-2"
+                        >
                             <Command.Empty className="px-3 py-8 text-center text-sm text-ink-muted">
                                 No matching commands or studio records found.
                             </Command.Empty>

@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { type FontScalePreference, usePreferencesStore } from "@/stores/preferences-store";
 
@@ -66,10 +67,18 @@ const MORE_LINKS = [
 export function MobileBottomNav() {
     const pathname = usePathname() || "/";
     const [sheetOpen, setSheetOpen] = useState(false);
+    const scrollBodyRef = useRef<HTMLDivElement | null>(null);
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const fontScale = usePreferencesStore((s) => s.fontScale);
     const setFontScale = usePreferencesStore((s) => s.setFontScale);
+
+    const closeSheet = useCallback(() => setSheetOpen(false), []);
+    const swipe = useSwipeToDismiss({
+        onDismiss: closeSheet,
+        scrollRef: scrollBodyRef,
+        enabled: sheetOpen,
+    });
 
     const isMoreActive = MORE_LINKS.some(
         (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
@@ -137,35 +146,50 @@ export function MobileBottomNav() {
 
             <Dialog.Root open={sheetOpen} onOpenChange={setSheetOpen}>
                 <Dialog.Portal>
-                    <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] md:hidden" />
+                    <Dialog.Overlay
+                        style={swipe.overlayStyle}
+                        className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] md:hidden"
+                    />
                     <Dialog.Content
                         data-testid="mobile-more-sheet"
+                        style={swipe.sheetStyle}
                         className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[16px] border-t border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
                     >
-                        <div className="flex justify-center pt-2.5 pb-1" aria-hidden="true">
-                            <span className="h-1 w-10 rounded-full bg-border-strong" />
-                        </div>
-
-                        <div className="flex items-center justify-between border-b border-border px-5 py-3">
-                            <div>
-                                <Dialog.Title className="font-editorial text-xl font-medium text-ink">
-                                    M.F. Miller Supply Co.
-                                </Dialog.Title>
-                                <Dialog.Description className="text-xs text-ink-muted">
-                                    Sections, search, and display settings
-                                </Dialog.Description>
+                        <div
+                            {...swipe.handleProps}
+                            data-testid="mobile-more-handle"
+                            style={{ touchAction: "none" }}
+                            className="select-none"
+                        >
+                            <div className="flex justify-center pt-3 pb-1.5" aria-hidden="true">
+                                <span className="h-1.5 w-11 rounded-full bg-border-strong" />
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setSheetOpen(false)}
-                                aria-label="Close navigation menu"
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
-                            >
-                                <X className="h-5 w-5" />
-                            </button>
+
+                            <div className="flex items-center justify-between border-b border-border px-5 pb-3 pt-1">
+                                <div>
+                                    <Dialog.Title className="font-editorial text-xl font-medium text-ink">
+                                        M.F. Miller Supply Co.
+                                    </Dialog.Title>
+                                    <Dialog.Description className="text-xs text-ink-muted">
+                                        Swipe down to close · Sections &amp; display
+                                    </Dialog.Description>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={closeSheet}
+                                    aria-label="Close navigation menu"
+                                    className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
+                                >
+                                    <X className="h-5 w-5" />
+                                </button>
+                            </div>
                         </div>
 
-                        <div className="overflow-y-auto px-5 py-4 space-y-5">
+                        <div
+                            ref={scrollBodyRef}
+                            {...swipe.bodyTouchProps}
+                            className="overscroll-contain overflow-y-auto px-5 py-4 space-y-5"
+                        >
                             <button
                                 type="button"
                                 onClick={() => {
