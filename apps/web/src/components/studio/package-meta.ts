@@ -2,56 +2,71 @@ import type { ProductFrontmatter } from "@studio/contracts";
 
 export interface ProductPackageMeta {
     sku: string;
+    lot: string;
     edition: string;
-    monogram: string;
-    leftCallout: string;
-    rightCallout: string;
+    medium: string;
     storageSpec: string;
     platformShort: string;
-    glowPrimary: string;
-    glowSecondary: string;
-    rimStroke: string;
-    labelColor: string;
+    netContents: string;
+    boxLabel: string;
+    sealText: string;
+    inTheBox: readonly string[];
+    accentHex: string;
 }
 
 export const PRODUCT_PACKAGE_META: Record<ProductFrontmatter["accentTheme"], ProductPackageMeta> = {
     homeberry: {
         sku: "MFM-001",
-        edition: "EDITION 01 · HOUSEHOLD",
-        monogram: "HB",
-        leftCallout: "LOCAL SQLITE",
-        rightCallout: "HBSYNC01 E2E",
+        lot: "LOT 01",
+        edition: "HOUSEHOLD EDITION",
+        medium: "APPLE SILICON · SQLITE",
         storageSpec: "SQLite + CRDT",
         platformShort: "iOS · iPad · Mac",
-        glowPrimary: "#d86e8f",
-        glowSecondary: "#cf9754",
-        rimStroke: "rgba(216, 110, 143, 0.52)",
-        labelColor: "#e89ab2",
+        netContents: "0 CLOUD ACCOUNTS",
+        boxLabel: "Family Workspace",
+        sealText: "LOCAL-FIRST",
+        inTheBox: [
+            "Native SwiftUI apps (iPhone, iPad, Mac)",
+            "On-device SQLite document & checklist store",
+            "Optional end-to-end encrypted relay sync",
+            "Zero accounts, trackers, or cloud lock-in",
+        ],
+        accentHex: "#d86e8f",
     },
     dispersion: {
         sku: "MFM-002",
-        edition: "EDITION 02 · RANGEFINDER",
-        monogram: "DP",
-        leftCallout: "BIVARIATE PDF",
-        rightCallout: "ATLAS SPEC V2",
+        lot: "LOT 02",
+        edition: "FIELD INSTRUMENT",
+        medium: "RUST CORE · SWIFT 6",
         storageSpec: "Rust + Swift 6",
         platformShort: "iPhone · Watch",
-        glowPrimary: "#6ea887",
-        glowSecondary: "#cf9754",
-        rimStroke: "rgba(116, 169, 136, 0.56)",
-        labelColor: "#8ec4a2",
+        netContents: "ATLAS SPEC V2",
+        boxLabel: "Golf Rangefinder",
+        sealText: "MIT MATH",
+        inTheBox: [
+            "On-course GPS yardage & shot logging",
+            "Bivariate Gaussian dispersion & aim engine",
+            "MIT-licensed Rust dispersion-math core",
+            "Open Course Atlas V2 JSON geometry format",
+        ],
+        accentHex: "#74a988",
     },
     sentinel: {
         sku: "MFM-003",
-        edition: "EDITION 03 · CONTROL PLANE",
-        monogram: "SN",
-        leftCallout: "RUST HAP-IP",
-        rightCallout: "SCOPED MCP",
+        lot: "LOT 03",
+        edition: "LAN HARDWARE HUB",
+        medium: "RUST BIN · HAP-IP",
         storageSpec: "LAN-Only Hub",
         platformShort: "Linux · macOS",
-        glowPrimary: "#d79921",
-        glowSecondary: "#b8762c",
-        rimStroke: "rgba(215, 153, 33, 0.54)",
-        labelColor: "#e6b85c",
+        netContents: "ZERO CLOUD RELAY",
+        boxLabel: "Home Control Plane",
+        sealText: "LAN ONLY",
+        inTheBox: [
+            "Single self-hosted Rust control-plane binary",
+            "Native Apple Home HAP-IP local bridge",
+            "Web & iPad wall dashboard + typed CLI",
+            "Scoped local MCP interface for automation",
+        ],
+        accentHex: "#cf9754",
     },
 };

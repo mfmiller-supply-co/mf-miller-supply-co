@@ -1,12 +1,12 @@
 "use client";
 
 import type { ProductFrontmatter } from "@studio/contracts";
-import { ArrowRight, ArrowUpRight, FlaskConical, PackageOpen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, FlaskConical, PackageOpen } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { IsometricSoftwareBox } from "@/components/studio/IsometricPackages";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
+import { SoftwareCarton } from "@/components/studio/SoftwareCarton";
 import { Badge, Button } from "@/components/ui/primitives";
 
 function formatStatus(status: ProductFrontmatter["lifecycleStatus"]): string {
@@ -45,7 +45,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
             data-testid="product-outfitter-shelf"
             className="heritage-bento overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]"
         >
-            {/* Top 3-Bay Outfitter Shelf — Isometric Packaged Editions */}
+            {/* Top 3-Bay Physical Outfitter Shelf */}
             <div aria-label="Packaged software editions" className="grid gap-px md:grid-cols-3">
                 {products.map((doc) => {
                     const p = doc.frontmatter;
@@ -58,21 +58,21 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                             id={`shelf-tab-${p.slug}`}
                             data-testid={`shelf-box-${p.slug}`}
                             className={`heritage-cell group flex flex-col justify-between p-5 transition-colors duration-200 sm:p-6 ${
-                                selected ? "bg-surface-subtle/60" : "hover:bg-surface-subtle/35"
+                                selected ? "bg-surface-subtle/55" : "hover:bg-surface-subtle/30"
                             }`}
                         >
-                            {/* Active top hairline illumination */}
+                            {/* Subtle active brass/pine shelf indicator hairline */}
                             <span
                                 aria-hidden="true"
                                 className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-300 ${
-                                    selected ? "opacity-100" : "opacity-0 group-hover:opacity-45"
+                                    selected ? "opacity-100" : "opacity-0 group-hover:opacity-40"
                                 }`}
                                 style={{
-                                    background: `linear-gradient(90deg, transparent, ${meta.glowPrimary}, transparent)`,
+                                    background: `linear-gradient(90deg, transparent, ${meta.accentHex}, transparent)`,
                                 }}
                             />
 
-                            {/* Interactive 3D Box Stage — click to inspect in tray below */}
+                            {/* Interactive Physical Box Display — click to pull off shelf & inspect */}
                             <button
                                 type="button"
                                 aria-pressed={selected}
@@ -80,10 +80,9 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                 onClick={() => setSelectedSlug(p.slug)}
                                 className="flex w-full flex-col text-left cursor-pointer"
                             >
-                                {/* Catalog SKU Header */}
                                 <div className="flex w-full items-center justify-between gap-2">
                                     <span className="font-mono text-[0.7rem] tracking-[0.14em] text-copper">
-                                        {meta.sku}
+                                        {meta.sku} · {meta.lot}
                                     </span>
                                     <span
                                         className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider transition-colors ${
@@ -92,29 +91,25 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                                 : "border-border bg-bg/50 text-ink-muted"
                                         }`}
                                     >
-                                        <span
-                                            aria-hidden="true"
-                                            className={`h-1.5 w-1.5 rounded-full ${
-                                                selected ? "bg-accent" : "bg-ink-muted/60"
-                                            }`}
-                                        />
                                         {formatStatus(p.lifecycleStatus)}
                                     </span>
                                 </div>
 
-                                {/* Isometric 3D Exploded Software Box */}
-                                <div className="my-3 w-full max-w-[240px] self-center sm:my-4">
-                                    <IsometricSoftwareBox
+                                <div className="relative my-3 flex w-full flex-col items-center sm:my-4">
+                                    <SoftwareCarton
                                         accentTheme={p.accentTheme}
                                         active={selected}
-                                        compact
-                                        showCallouts={false}
+                                        size="shelf"
+                                    />
+                                    <div
+                                        aria-hidden="true"
+                                        className="shelf-ledge -mt-2 h-2.5 w-full rounded-sm border-t border-border/80"
                                     />
                                 </div>
                             </button>
 
-                            {/* Shelf Rail Label */}
-                            <div className="space-y-2 border-t border-border/80 pt-4">
+                            {/* Printed Shelf Tag */}
+                            <div className="space-y-2 pt-3">
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex min-w-0 items-center gap-2.5">
                                         <ProductMark accentTheme={p.accentTheme} size={22} />
@@ -134,7 +129,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                                 : "border-border text-ink-muted hover:border-border-strong hover:text-ink"
                                         }`}
                                     >
-                                        {selected ? "Open" : "Inspect"}
+                                        {selected ? "Unboxed" : "Inspect"}
                                     </button>
                                 </div>
                                 <p className="line-clamp-2 text-sm leading-snug text-ink-secondary">
@@ -150,7 +145,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                 })}
             </div>
 
-            {/* Unboxed Live Inspection Tray (expands selected edition cleanly below shelf) */}
+            {/* Unboxed Counter & Packing Slip (smoothly expands selected software carton) */}
             <section
                 key={activeProduct.slug}
                 id={`shelf-dossier-${activeProduct.slug}`}
@@ -186,25 +181,24 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                             {activeProduct.description}
                         </p>
 
-                        {/* Stamped Heritage Spec Strip */}
-                        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
-                            <div className="bg-bg/85 px-3 py-2.5">
-                                <dt className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-ink-muted">
-                                    Architecture
-                                </dt>
-                                <dd className="mt-0.5 font-mono text-xs text-ink">
-                                    {activeMeta.storageSpec}
-                                </dd>
+                        {/* Printed Packing List — "In the Box" */}
+                        <div className="rounded-lg border border-border bg-bg/75 p-4 space-y-2.5">
+                            <div className="flex items-center justify-between border-b border-border/80 pb-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-muted">
+                                <span>In The Box · Packing List</span>
+                                <span className="text-copper">{activeMeta.platformShort}</span>
                             </div>
-                            <div className="bg-bg/85 px-3 py-2.5">
-                                <dt className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-ink-muted">
-                                    Platforms
-                                </dt>
-                                <dd className="mt-0.5 font-mono text-xs text-ink">
-                                    {activeProduct.platforms.slice(0, 3).join(" · ")}
-                                </dd>
-                            </div>
-                        </dl>
+                            <ul className="space-y-1.5 text-xs text-ink-secondary">
+                                {activeMeta.inTheBox.map((line) => (
+                                    <li key={line} className="flex items-start gap-2">
+                                        <Check
+                                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                                            aria-hidden="true"
+                                        />
+                                        <span>{line}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
 
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                             <Button asChild variant="primary" size="md">

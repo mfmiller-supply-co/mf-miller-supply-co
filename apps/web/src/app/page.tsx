@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Code2, FlaskConical, Layers } from "lucide-react";
 import Link from "next/link";
 import { ProductShelf } from "@/components/studio/ProductShelf";
-import { StudioArchitectureBento } from "@/components/studio/StudioArchitectureBento";
+import { SupplyCraftGrid } from "@/components/studio/SupplyCraftGrid";
 import { Button } from "@/components/ui/primitives";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
 import { formatDateLong, getStudioContent } from "@/lib/studio-data";
@@ -62,9 +62,9 @@ export default function HomePage() {
                             aria-hidden="true"
                             className="studio-pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-copper"
                         />
-                        <span className="sm:hidden">CAT. 2026 // LEHIGH VALLEY, PA</span>
+                        <span className="sm:hidden">LEHIGH VALLEY, PA // SOFTWARE SUPPLY</span>
                         <span className="hidden sm:inline">
-                            CAT. 2026 // LEHIGH VALLEY, PA · SOFTWARE SUPPLY CO.
+                            LEHIGH VALLEY, PA // SOFTWARE &amp; DIGITAL DRY GOODS · EST. 2026
                         </span>
                     </div>
 
@@ -215,10 +215,10 @@ export default function HomePage() {
                     <div className="flex flex-col gap-2 pb-10 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 id="products-heading" className="section-kicker">
-                                01 / Supply Shelf · Packaged Editions
+                                01 / Supply Shelf · Packaged Software
                             </h2>
                             <p className="mt-2 font-editorial text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
-                                Focused tools built to stay useful.
+                                Software built like something worth keeping on a shelf.
                             </p>
                         </div>
                         <Link
@@ -233,7 +233,7 @@ export default function HomePage() {
                     <ProductShelf products={products} />
                 </section>
 
-                {/* 02 / Architecture & Craft — VoidZero-inspired Hairline Bento */}
+                {/* 02 / Standard Issue — Construction & Packing Specs */}
                 <section
                     aria-labelledby="architecture-heading"
                     className="border-t border-border py-14 sm:py-20"
@@ -241,10 +241,10 @@ export default function HomePage() {
                     <div className="flex flex-col gap-2 pb-10 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 id="architecture-heading" className="section-kicker">
-                                02 / Architecture &amp; Packaging
+                                02 / Standard Issue · Packing &amp; Construction
                             </h2>
                             <p className="mt-2 max-w-2xl font-editorial text-2xl font-semibold text-ink sm:text-3xl">
-                                Local-first engines engineered like durable hardware.
+                                Local-first tools packed without cloud rent or dark patterns.
                             </p>
                         </div>
                         <Link
@@ -256,7 +256,7 @@ export default function HomePage() {
                         </Link>
                     </div>
 
-                    <StudioArchitectureBento openWorksCount={openWorks.length} />
+                    <SupplyCraftGrid openWorksCount={openWorks.length} />
                 </section>
 
                 {/* 03 / Open Works — Hairline Spec Index */}

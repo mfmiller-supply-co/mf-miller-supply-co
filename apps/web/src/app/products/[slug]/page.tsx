@@ -2,9 +2,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { IsometricSoftwareBox } from "@/components/studio/IsometricPackages";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
+import { SoftwareCarton } from "@/components/studio/SoftwareCarton";
 import {
     buildProductJsonLd,
     formatDateLong,
@@ -136,8 +136,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 </div>
 
                 <aside className="space-y-6 border-t border-border pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                    <div className="heritage-cell group overflow-hidden rounded-xl border border-border p-4">
-                        <IsometricSoftwareBox accentTheme={p.accentTheme} active />
+                    <div className="heritage-cell group flex flex-col items-center overflow-hidden rounded-xl border border-border px-4 pt-5 pb-4">
+                        <SoftwareCarton accentTheme={p.accentTheme} active size="dossier" />
+                        <div
+                            aria-hidden="true"
+                            className="shelf-ledge -mt-2 h-2.5 w-full rounded-sm border-t border-border/80"
+                        />
                     </div>
                     <dl className="divide-y divide-border text-sm">
                         <div className="py-3 first:pt-0">

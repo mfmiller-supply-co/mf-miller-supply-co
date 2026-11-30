@@ -148,48 +148,89 @@ textarea,
     );
 }
 
-/* Interactive isometric 3D software package hover / active choreography */
-.iso-pkg .iso-lid {
-    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+/* 3D Physical Software Carton — tactile matte rigid box standing on a display shelf */
+.carton-scene {
+    perspective: 1150px;
 }
 
-.iso-pkg .iso-glow {
+.carton-3d {
+    position: relative;
+    width: var(--box-w, 176px);
+    height: var(--box-h, 232px);
+    transform-style: preserve-3d;
+    transform: rotateY(24deg) rotateX(-5deg);
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.group:hover .carton-3d {
+    transform: rotateY(12deg) rotateX(-2deg) translateY(-8px);
+}
+
+.carton-3d[data-active="true"] {
+    transform: rotateY(10deg) rotateX(-1deg) translateY(-6px) scale(1.02);
+}
+
+.carton-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    transform: translateZ(calc(var(--box-d, 34px) / 2));
+}
+
+.carton-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--box-d, 34px);
+    transform-origin: left center;
+    transform: translateZ(calc(var(--box-d, 34px) / -2)) rotateY(-90deg);
+    backface-visibility: hidden;
+}
+
+.carton-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--box-d, 34px);
+    transform-origin: top center;
+    transform: translateZ(calc(var(--box-d, 34px) / -2)) rotateX(90deg);
+    backface-visibility: hidden;
+}
+
+.carton-sheen {
+    background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.03) 34%,
+        transparent 58%,
+        rgba(0, 0, 0, 0.24) 100%
+    );
+    transition: opacity 320ms ease;
+}
+
+.carton-shadow {
     transition:
-        opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 320ms ease;
 }
 
-.iso-pkg .iso-base-plate {
-    transition:
-        transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 300ms ease;
+.group:hover .carton-shadow,
+.carton-scene[data-active="true"] .carton-shadow {
+    transform: scale(1.08) translateY(3px);
+    opacity: 0.9;
 }
 
-.iso-pkg .iso-callout {
-    transition:
-        opacity 240ms ease,
-        transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.group:hover .iso-pkg .iso-lid,
-.iso-pkg[data-active="true"] .iso-lid {
-    transform: translate3d(0, -10px, 0);
-}
-
-.group:hover .iso-pkg .iso-glow,
-.iso-pkg[data-active="true"] .iso-glow {
-    opacity: 1;
-}
-
-.group:hover .iso-pkg .iso-base-plate,
-.iso-pkg[data-active="true"] .iso-base-plate {
-    transform: translate3d(0, 5px, 0);
-    opacity: 0.95;
-}
-
-.group:hover .iso-pkg .iso-callout,
-.iso-pkg[data-active="true"] .iso-callout {
-    opacity: 1;
+/* Tactile shelf ledge under standing software boxes */
+.shelf-ledge {
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--ink) 10%, var(--surface-subtle)) 0%,
+        color-mix(in srgb, var(--ink) 3%, var(--bg)) 38%,
+        transparent 100%
+    );
 }
 
 input[type="range"] {

@@ -18,7 +18,7 @@ platforms:
 audience: "Everyday golfers who want clean, reliable yardages and scoring—and analytical players who want honest dispersion modeling, hazard probability, and course mapping without paywalled telemetry."
 problemStatement: "Golfers rarely miss greens because they misremember their average 7-iron distance. They miss because single-number averages hide shot spread, directional correlation, short-side risk, and asymmetric hazards—while most golf apps lock course data and basic GPS behind opaque subscriptions."
 engineeringSummary: "Native SwiftUI and Apple Maps Metal rendering paired with a compiled Rust computational core for bivariate Gaussian quadrature, polygon geometry, and sensor fusion. Foundational probability math and course bundle schemas are published openly under MIT."
-website: "https://dispersion.app"
+website: "https://dispersion.mfmillersupplyco.com"
 publicRepositories:
   - label: "dispersion-math (MIT)"
     url: "https://github.com/dispersion-app/dispersion-math"
