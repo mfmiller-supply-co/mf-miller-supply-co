@@ -60,14 +60,14 @@ export default async function OpenWorkDetailPage({ params }: { params: Promise<{
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14">
             <Link
                 href="/open-works"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink"
+                className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink sm:min-h-0"
             >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Back to Open Works
             </Link>
 
-            <header className="mt-6 grid gap-8 border-b border-border pb-8 lg:grid-cols-12">
-                <div className="space-y-4 lg:col-span-8">
+            <header className="mt-4 grid gap-8 border-b border-border pb-8 sm:mt-6 lg:grid-cols-12">
+                <div className="min-w-0 space-y-4 lg:col-span-8">
                     <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="neutral">{w.kind}</Badge>
                         <Badge tone="accent">{w.license} License</Badge>

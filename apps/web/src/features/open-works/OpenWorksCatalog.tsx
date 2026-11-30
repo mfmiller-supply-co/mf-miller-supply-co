@@ -86,7 +86,7 @@ export function OpenWorksCatalog({ items }: { items: OpenWorkFrontmatter[] }) {
     return (
         <div className="space-y-6">
             <div
-                className="flex flex-wrap items-center gap-1.5"
+                className="flex flex-wrap items-center gap-2"
                 role="group"
                 aria-label="Filter open works by kind"
             >
@@ -96,7 +96,7 @@ export function OpenWorksCatalog({ items }: { items: OpenWorkFrontmatter[] }) {
                         type="button"
                         onClick={() => setKindFilter(kind)}
                         aria-pressed={kindFilter === kind}
-                        className={`rounded-[var(--radius-sm)] border px-2.5 py-1 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                        className={`inline-flex min-h-[40px] items-center rounded-[var(--radius-sm)] border px-3 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-1 ${
                             kindFilter === kind
                                 ? "border-accent bg-accent-soft text-accent"
                                 : "border-border bg-surface text-ink-muted hover:text-ink"
@@ -107,7 +107,46 @@ export function OpenWorksCatalog({ items }: { items: OpenWorkFrontmatter[] }) {
                 ))}
             </div>
 
-            <div className="overflow-x-auto rounded-[var(--radius-md)] border border-border bg-surface">
+            {/* Mobile-first stacked editorial index (zero horizontal table scroll) */}
+            <div className="divide-y divide-border border-y border-border md:hidden">
+                {table.getRowModel().rows.map((row) => {
+                    const item = row.original;
+                    return (
+                        <article key={item.slug} className="space-y-2.5 py-5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <Link
+                                    href={`/open-works/${item.slug}`}
+                                    className="font-mono text-base font-medium text-ink hover:text-accent hover:underline"
+                                >
+                                    {item.name}
+                                </Link>
+                                <div className="flex items-center gap-1.5">
+                                    <Badge tone="neutral">{item.kind}</Badge>
+                                    <Badge tone="accent">{item.license}</Badge>
+                                </div>
+                            </div>
+                            <p className="text-sm leading-relaxed text-ink-secondary">{item.summary}</p>
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                <span className="font-mono text-xs text-ink-muted">
+                                    {item.languages.join(", ")}
+                                </span>
+                                <a
+                                    href={item.repositoryUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs font-medium text-accent hover:underline"
+                                >
+                                    GitHub
+                                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                            </div>
+                        </article>
+                    );
+                })}
+            </div>
+
+            {/* Desktop sortable TanStack Table */}
+            <div className="hidden overflow-x-auto rounded-[var(--radius-md)] border border-border bg-surface md:block">
                 <table className="w-full border-collapse text-left text-sm">
                     <thead className="border-b border-border bg-bg/70 font-mono text-[0.7rem] uppercase tracking-wider text-ink-muted">
                         {table.getHeaderGroups().map((group) => (

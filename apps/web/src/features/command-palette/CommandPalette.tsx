@@ -205,33 +205,33 @@ export function CommandPalette() {
                 <Dialog.Content
                     aria-label="Studio Command Palette"
                     data-testid="command-palette-dialog"
-                    className="fixed left-1/2 top-[12vh] z-50 w-[min(94vw,40rem)] -translate-x-1/2 overflow-hidden rounded-[var(--radius-md)] border border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)]"
+                    className="fixed left-1/2 top-3 z-50 w-[calc(100vw-1.5rem)] max-w-[40rem] -translate-x-1/2 overflow-hidden rounded-[var(--radius-md)] border border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] sm:top-[12vh]"
                 >
                     <Dialog.Title className="sr-only">M.F. Miller Supply Co. Command Palette</Dialog.Title>
                     <Dialog.Description className="sr-only">
                         Search commands, products, open works, interactive demonstrations, and Field Notes.
                     </Dialog.Description>
                     <Command shouldFilter={false} loop className="flex flex-col">
-                        <div className="flex items-center gap-2.5 border-b border-border px-3.5 py-2.5">
+                        <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-2.5">
                             <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
                             <Command.Input
                                 value={rawQuery}
                                 onValueChange={setRawQuery}
-                                placeholder="Search products, Field Notes, Open Works, or run a command..."
+                                placeholder="Search products, notes, or commands..."
                                 data-testid="command-palette-input"
-                                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+                                className="min-h-[44px] w-full bg-transparent text-base text-ink placeholder:text-ink-muted focus:outline-none sm:min-h-0 sm:text-sm"
                             />
                             <button
                                 type="button"
                                 onClick={closeAndReset}
                                 aria-label="Close command palette"
-                                className="rounded-[var(--radius-xs)] p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink"
+                                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
                             >
                                 <X className="h-4 w-4" />
                             </button>
                         </div>
 
-                        <Command.List className="max-h-[min(60dvh,28rem)] overflow-y-auto p-2">
+                        <Command.List className="max-h-[min(68dvh,28rem)] overflow-y-auto p-2">
                             <Command.Empty className="px-3 py-8 text-center text-sm text-ink-muted">
                                 No matching commands or studio records found.
                             </Command.Empty>
@@ -349,7 +349,7 @@ export function CommandPalette() {
 
                         <div className="flex items-center justify-between border-t border-border bg-bg/60 px-3.5 py-2 text-[0.72rem] text-ink-muted">
                             <span className="font-mono">Canonical Command Bus · Local Search</span>
-                            <div className="flex items-center gap-2">
+                            <div className="hidden items-center gap-2 sm:flex">
                                 <span>
                                     <Kbd>↑↓</Kbd> Navigate
                                 </span>

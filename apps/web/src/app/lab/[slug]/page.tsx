@@ -65,13 +65,13 @@ export default async function ExperimentDetailPage({ params }: { params: Promise
             <div>
                 <Link
                     href="/lab"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink sm:min-h-0"
                 >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     Back to Interactive Lab
                 </Link>
 
-                <header className="mt-5 max-w-3xl space-y-3">
+                <header className="mt-4 max-w-3xl space-y-3 sm:mt-5">
                     <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="accent">{e.runtime}</Badge>
                         {e.sourceCrates.map((crate) => (
@@ -80,8 +80,10 @@ export default async function ExperimentDetailPage({ params }: { params: Promise
                             </Badge>
                         ))}
                     </div>
-                    <h1 className="font-editorial text-4xl font-medium tracking-tight text-ink">{e.title}</h1>
-                    <p className="text-base leading-relaxed text-ink-secondary">{e.subtitle}</p>
+                    <h1 className="font-editorial text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+                        {e.title}
+                    </h1>
+                    <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">{e.subtitle}</p>
                 </header>
             </div>
 
@@ -99,9 +101,12 @@ export default async function ExperimentDetailPage({ params }: { params: Promise
             ) : null}
 
             <section className="grid gap-10 border-t border-border pt-10 lg:grid-cols-12">
-                <div className="studio-prose lg:col-span-8" dangerouslySetInnerHTML={{ __html: doc.html }} />
+                <div
+                    className="studio-prose min-w-0 lg:col-span-8"
+                    dangerouslySetInnerHTML={{ __html: doc.html }}
+                />
 
-                <aside className="space-y-5 lg:col-span-4">
+                <aside className="min-w-0 space-y-5 lg:col-span-4">
                     <div className="rounded-[var(--radius-md)] border border-border bg-surface p-5 space-y-3">
                         <h2 className="section-kicker">Model &amp; Licensing Boundary</h2>
                         <p className="text-xs leading-relaxed text-ink-secondary">{e.modelDisclaimer}</p>

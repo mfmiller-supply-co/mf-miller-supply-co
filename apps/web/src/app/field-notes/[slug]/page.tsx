@@ -69,13 +69,13 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
 
             <Link
                 href="/field-notes"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink"
+                className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink sm:min-h-0"
             >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Back to Field Notes
             </Link>
 
-            <header className="mt-6 max-w-3xl space-y-4 border-b border-border pb-8">
+            <header className="mt-4 max-w-3xl space-y-4 border-b border-border pb-7 sm:mt-6 sm:pb-8">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
                     <Badge tone="neutral">{a.category}</Badge>
                     <time dateTime={a.publishedAt}>{formatDateLong(a.publishedAt)}</time>
@@ -85,20 +85,44 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                     <span>{doc.readingTimeMinutes} min read</span>
                 </div>
 
-                <h1 className="font-editorial text-4xl font-medium leading-tight tracking-tight text-ink sm:text-[2.75rem]">
+                <h1 className="font-editorial text-3xl font-medium leading-tight tracking-tight text-ink sm:text-[2.75rem]">
                     {a.title}
                 </h1>
-                <p className="font-editorial text-xl italic text-ink-secondary">{a.subtitle}</p>
+                <p className="font-editorial text-lg italic text-ink-secondary sm:text-xl">{a.subtitle}</p>
 
                 <div className="pt-2">
                     <ArticleActionsBar slug={a.slug} />
                 </div>
             </header>
 
-            <div className="mt-10 grid gap-12 lg:grid-cols-12">
-                <div className="studio-prose lg:col-span-8" dangerouslySetInnerHTML={{ __html: doc.html }} />
+            {doc.headings.length > 0 ? (
+                <details className="mt-6 rounded-[var(--radius-sm)] border border-border bg-surface lg:hidden">
+                    <summary className="flex min-h-[44px] cursor-pointer items-center justify-between px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-ink-secondary">
+                        <span>Contents ({doc.headings.length})</span>
+                        <span className="text-ink-muted">Jump to section</span>
+                    </summary>
+                    <ol className="space-y-1 border-t border-border px-4 py-3 text-sm">
+                        {doc.headings.map((h) => (
+                            <li key={h.id} className={h.depth === 3 ? "pl-3" : ""}>
+                                <a
+                                    href={`#${h.id}`}
+                                    className="inline-flex min-h-[36px] items-center text-ink-secondary hover:text-accent hover:underline"
+                                >
+                                    {h.text}
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </details>
+            ) : null}
 
-                <aside className="space-y-6 lg:col-span-4">
+            <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-12 lg:gap-12">
+                <div
+                    className="studio-prose min-w-0 lg:col-span-8"
+                    dangerouslySetInnerHTML={{ __html: doc.html }}
+                />
+
+                <aside className="min-w-0 space-y-6 lg:col-span-4">
                     {doc.headings.length > 0 ? (
                         <nav
                             aria-label="Table of contents"

@@ -290,7 +290,7 @@ export function ContactForm({
                                         aria-invalid={Boolean(error)}
                                         aria-describedby={error ? "contact-name-error" : undefined}
                                         placeholder="Your name"
-                                        className="w-full border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                                        className="min-h-[44px] w-full border border-border-strong bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none sm:min-h-0 sm:text-sm"
                                     />
                                     {error ? (
                                         <p
@@ -326,6 +326,7 @@ export function ContactForm({
                                         id="contact-email"
                                         name={field.name}
                                         type="email"
+                                        inputMode="email"
                                         autoComplete="email"
                                         required
                                         value={field.state.value}
@@ -334,7 +335,7 @@ export function ContactForm({
                                         aria-invalid={Boolean(error)}
                                         aria-describedby={error ? "contact-email-error" : undefined}
                                         placeholder="you@domain.com"
-                                        className="w-full border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                                        className="min-h-[44px] w-full border border-border-strong bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none sm:min-h-0 sm:text-sm"
                                     />
                                     {error ? (
                                         <p
@@ -366,7 +367,7 @@ export function ContactForm({
                                             type="button"
                                             onClick={() => field.handleChange(option.value)}
                                             aria-pressed={selected}
-                                            className={`border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
+                                            className={`inline-flex min-h-[42px] items-center border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer sm:min-h-0 sm:px-3 ${
                                                 selected
                                                     ? "border-ink bg-ink text-bg"
                                                     : "border-border-strong bg-surface text-ink-secondary hover:border-ink hover:text-ink"
@@ -414,7 +415,7 @@ export function ContactForm({
                                     aria-invalid={Boolean(error)}
                                     aria-describedby={error ? "contact-message-error" : undefined}
                                     placeholder="Write your note here…"
-                                    className="w-full resize-y border border-border-strong bg-surface px-3.5 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none"
+                                    className="w-full resize-y border border-border-strong bg-surface px-3.5 py-3 text-base leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-accent focus:outline-none sm:text-sm"
                                 />
                                 {error ? (
                                     <p
@@ -431,7 +432,7 @@ export function ContactForm({
                 </form.Field>
 
                 {turnstileSitekey ? (
-                    <div className="space-y-1.5">
+                    <div className="max-w-full overflow-x-auto space-y-1.5">
                         <div ref={turnstileContainerRef} data-testid="turnstile-widget" />
                     </div>
                 ) : null}
@@ -446,7 +447,7 @@ export function ContactForm({
                     </div>
                 ) : null}
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                <div className="flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-ink-muted">
                         Protected by Cloudflare Turnstile &amp; stored in Cloudflare D1. Never shared or added
                         to a mailing list.
@@ -462,7 +463,7 @@ export function ContactForm({
                                     Boolean(turnstileSitekey && !turnstileToken)
                                 }
                                 data-testid="contact-submit-btn"
-                                className="inline-flex items-center gap-2 border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer sm:min-h-0 sm:w-auto"
                             >
                                 {isSubmitting || submitMutation.isPending ? "Sending…" : "Send message"}
                                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -76,12 +76,13 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                     />
                     <input
                         type="search"
+                        inputMode="search"
                         value={rawQuery}
                         onChange={(e) => setRawQuery(e.target.value)}
                         placeholder="Filter Field Notes…"
                         aria-label="Search Field Notes"
                         data-testid="field-notes-search"
-                        className="h-9 w-full border border-border-strong bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+                        className="h-11 w-full border border-border-strong bg-surface pl-9 pr-3 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none sm:h-9 sm:text-sm"
                     />
                 </div>
 
@@ -92,7 +93,7 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                             type="button"
                             onClick={() => setSelectedCategory(cat)}
                             aria-pressed={selectedCategory === cat}
-                            className={`border px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-wider transition-colors cursor-pointer ${
+                            className={`inline-flex min-h-[40px] items-center border px-3 font-mono text-[0.72rem] uppercase tracking-wider transition-colors cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-1.5 sm:text-[0.7rem] ${
                                 selectedCategory === cat
                                     ? "border-ink bg-ink text-bg"
                                     : "border-border-strong bg-surface text-ink-muted hover:text-ink"
@@ -105,7 +106,7 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                         type="button"
                         onClick={() => setOnlyBookmarked((v) => !v)}
                         aria-pressed={onlyBookmarked}
-                        className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-wider transition-colors cursor-pointer ${
+                        className={`inline-flex min-h-[40px] items-center gap-1.5 border px-3 font-mono text-[0.72rem] uppercase tracking-wider transition-colors cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-1.5 sm:text-[0.7rem] ${
                             onlyBookmarked
                                 ? "border-copper-border bg-copper-soft text-copper"
                                 : "border-border-strong bg-surface text-ink-muted hover:text-ink"

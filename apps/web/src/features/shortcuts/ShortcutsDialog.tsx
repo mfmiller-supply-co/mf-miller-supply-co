@@ -81,16 +81,16 @@ export function ShortcutsDialog() {
                 <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
                 <Dialog.Content
                     data-testid="shortcuts-dialog"
-                    className="fixed left-1/2 top-[10vh] z-50 max-h-[80dvh] w-[min(94vw,42rem)] -translate-x-1/2 overflow-hidden rounded-[var(--radius-md)] border border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] flex flex-col"
+                    className="fixed left-1/2 top-4 z-50 flex max-h-[88dvh] w-[calc(100vw-1.5rem)] max-w-[42rem] -translate-x-1/2 flex-col overflow-hidden rounded-[var(--radius-md)] border border-border-strong bg-surface text-ink shadow-[var(--shadow-panel)] sm:top-[10vh] sm:max-h-[80dvh]"
                 >
-                    <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+                    <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5 sm:py-4">
                         <div>
                             <Dialog.Title className="flex items-center gap-2 font-editorial text-xl font-medium text-ink">
                                 <Keyboard className="h-4 w-4 text-accent" aria-hidden="true" />
                                 Keyboard Shortcuts
                             </Dialog.Title>
                             <Dialog.Description className="mt-0.5 text-xs text-ink-muted">
-                                Powered by TanStack Hotkeys and bound to the canonical command registry. Click
+                                Powered by TanStack Hotkeys and bound to the canonical command registry. Tap
                                 any binding to customize it locally.
                             </Dialog.Description>
                         </div>
@@ -98,7 +98,7 @@ export function ShortcutsDialog() {
                             type="button"
                             onClick={() => setShortcutsDialogOpen(false)}
                             aria-label="Close keyboard shortcuts dialog"
-                            className="rounded-[var(--radius-xs)] p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink"
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
                         >
                             <X className="h-4 w-4" />
                         </button>
@@ -203,9 +203,14 @@ export function ShortcutsDialog() {
                         ))}
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-border bg-bg/60 px-5 py-3 text-xs text-ink-muted">
+                    <div className="flex flex-col gap-3 border-t border-border bg-bg/60 px-4 py-3 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-5">
                         <span>Shortcuts pause automatically inside text inputs and modals.</span>
-                        <Button variant="secondary" size="sm" onClick={() => setShortcutsDialogOpen(false)}>
+                        <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => setShortcutsDialogOpen(false)}
+                            className="w-full sm:w-auto"
+                        >
                             Done
                         </Button>
                     </div>

@@ -138,15 +138,15 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
         <section
             aria-label={`${device.label} local replica`}
             data-testid={`sync-device-${device.id}`}
-            className="flex flex-col border border-border bg-surface"
+            className="flex min-w-0 flex-col border border-border bg-surface"
         >
             {/* Device masthead */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-subtle px-4 py-3">
-                <div className="flex items-center gap-2.5">
-                    <DeviceIcon className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
-                    <div>
-                        <h3 className="text-sm font-medium text-ink">{device.label}</h3>
-                        <p className="font-mono text-[0.68rem] text-ink-muted">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-subtle px-3.5 py-2.5 sm:px-4 sm:py-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                    <DeviceIcon className="h-4 w-4 shrink-0 text-ink-secondary" aria-hidden="true" />
+                    <div className="min-w-0">
+                        <h3 className="truncate text-sm font-medium text-ink">{device.label}</h3>
+                        <p className="truncate font-mono text-[0.68rem] text-ink-muted">
                             replica: {device.id} · local SQLite store
                         </p>
                     </div>
@@ -183,9 +183,9 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
 
             {/* Telemetry strip */}
             <div className="grid grid-cols-3 divide-x divide-border border-b border-border bg-surface text-xs">
-                <div className="px-3 py-2">
-                    <span className="block font-mono text-[0.64rem] uppercase tracking-wider text-ink-muted">
-                        Lamport Clock
+                <div className="min-w-0 px-2.5 py-2 sm:px-3">
+                    <span className="block truncate font-mono text-[0.6rem] uppercase tracking-wider text-ink-muted sm:text-[0.64rem]">
+                        Lamport
                     </span>
                     <span
                         className="font-mono text-xs font-medium tabular-nums text-ink"
@@ -194,9 +194,9 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                         t = {device.lamportClock}
                     </span>
                 </div>
-                <div className="px-3 py-2">
-                    <span className="block font-mono text-[0.64rem] uppercase tracking-wider text-ink-muted">
-                        Outbox Queue
+                <div className="min-w-0 px-2.5 py-2 sm:px-3">
+                    <span className="block truncate font-mono text-[0.6rem] uppercase tracking-wider text-ink-muted sm:text-[0.64rem]">
+                        Outbox
                     </span>
                     <span
                         className={`font-mono text-xs font-medium tabular-nums ${
@@ -207,12 +207,12 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                         {device.outbox.length} {device.outbox.length === 1 ? "op" : "ops"}
                     </span>
                 </div>
-                <div className="px-3 py-2">
-                    <span className="block font-mono text-[0.64rem] uppercase tracking-wider text-ink-muted">
-                        FNV-1a Hash
+                <div className="min-w-0 px-2.5 py-2 sm:px-3">
+                    <span className="block truncate font-mono text-[0.6rem] uppercase tracking-wider text-ink-muted sm:text-[0.64rem]">
+                        FNV-1a
                     </span>
                     <span
-                        className={`font-mono text-xs tabular-nums ${
+                        className={`block truncate font-mono text-[0.7rem] tabular-nums sm:text-xs ${
                             convergedFingerprint ? "text-accent" : "text-copper"
                         }`}
                         title={device.stateFingerprint}
@@ -285,7 +285,7 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                     }
 
                     return (
-                        <div key={block.id} className="px-4 py-3 space-y-1.5">
+                        <div key={block.id} className="px-3.5 py-3 space-y-1.5 sm:px-4">
                             <div className="flex items-start gap-2.5">
                                 <button
                                     type="button"
@@ -300,13 +300,19 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                                     aria-label={`${block.checked ? "Uncheck" : "Check"} ${block.text}`}
                                     aria-pressed={block.checked}
                                     data-testid={`check-${device.id}-${block.id}`}
-                                    className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border transition-colors cursor-pointer ${
-                                        block.checked
-                                            ? "border-accent bg-accent text-accent-ink"
-                                            : "border-border-strong bg-surface hover:border-accent"
-                                    }`}
+                                    className="-m-2.5 flex h-10 w-10 shrink-0 items-center justify-center cursor-pointer sm:-m-1 sm:h-7 sm:w-7"
                                 >
-                                    {block.checked ? <Check className="h-3 w-3" aria-hidden="true" /> : null}
+                                    <span
+                                        className={`flex h-4.5 w-4.5 items-center justify-center rounded-[2px] border transition-colors sm:h-4 sm:w-4 ${
+                                            block.checked
+                                                ? "border-accent bg-accent text-accent-ink"
+                                                : "border-border-strong bg-surface hover:border-accent"
+                                        }`}
+                                    >
+                                        {block.checked ? (
+                                            <Check className="h-3 w-3" aria-hidden="true" />
+                                        ) : null}
+                                    </span>
                                 </button>
 
                                 <div className="min-w-0 flex-1">
@@ -324,7 +330,7 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                                                 onChange={(e) => setDraftText(e.target.value)}
                                                 aria-label={`Edit ${block.id} on ${device.label}`}
                                                 data-testid={`edit-input-${device.id}-${block.id}`}
-                                                className="min-w-0 flex-1 rounded-[var(--radius-xs)] border border-accent bg-surface px-2 py-1 text-sm text-ink focus:outline-none"
+                                                className="min-h-[42px] min-w-0 flex-1 rounded-[var(--radius-xs)] border border-accent bg-surface px-2.5 py-1.5 text-base text-ink focus:outline-none sm:min-h-0 sm:px-2 sm:py-1 sm:text-sm"
                                             />
                                             <div className="flex items-center gap-1.5">
                                                 <Button type="submit" size="sm" variant="primary">
@@ -355,7 +361,7 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                                                 disabled={busy}
                                                 onClick={() => startEditing(block)}
                                                 data-testid={`edit-btn-${device.id}-${block.id}`}
-                                                className="shrink-0 font-mono text-[0.68rem] text-ink-muted hover:text-accent hover:underline underline-offset-2 cursor-pointer"
+                                                className="-my-1.5 -mr-2 inline-flex min-h-[36px] shrink-0 items-center px-2 font-mono text-[0.72rem] text-ink-muted hover:text-accent hover:underline underline-offset-2 cursor-pointer sm:my-0 sm:mr-0 sm:min-h-0 sm:px-0 sm:text-[0.68rem]"
                                             >
                                                 Edit
                                             </button>
@@ -377,16 +383,16 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
             {/* Add new block form */}
             <form
                 onSubmit={handleAddSubmit}
-                className="flex items-center gap-2 border-t border-border bg-surface-subtle/60 px-4 py-2.5"
+                className="flex items-center gap-2 border-t border-border bg-surface-subtle/60 px-3.5 py-2.5 sm:px-4"
             >
                 <input
                     type="text"
                     value={newBlockText}
                     onChange={(e) => setNewBlockText(e.target.value)}
-                    placeholder={`Add household note on ${device.label}…`}
+                    placeholder={`Add note on ${device.label}…`}
                     aria-label={`Add household note on ${device.label}`}
                     data-testid={`add-input-${device.id}`}
-                    className="min-w-0 flex-1 rounded-[var(--radius-xs)] border border-border bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+                    className="min-h-[42px] min-w-0 flex-1 rounded-[var(--radius-xs)] border border-border bg-surface px-2.5 py-1.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none sm:min-h-0 sm:text-xs"
                 />
                 <Button
                     type="submit"
@@ -661,7 +667,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                 </div>
 
                 {/* Preset bar */}
-                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-1.5 sm:gap-2 lg:grid-cols-4">
                     {PRESET_OPTIONS.map((preset) => {
                         const active = syncState?.preset === preset.id;
                         return (
@@ -671,16 +677,16 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                 disabled={busy}
                                 onClick={() => void loadPreset(preset.id)}
                                 data-testid={`sync-preset-${preset.id}`}
-                                className={`border px-3 py-2 text-left transition-colors cursor-pointer ${
+                                className={`min-h-[44px] border px-2.5 py-2 text-left transition-colors cursor-pointer sm:px-3 ${
                                     active
                                         ? "border-accent bg-accent-soft/60 text-ink"
                                         : "border-border bg-surface-subtle/50 text-ink-secondary hover:border-border-strong hover:text-ink"
                                 }`}
                             >
-                                <span className="block font-mono text-[0.72rem] font-medium uppercase tracking-wider">
+                                <span className="block font-mono text-[0.68rem] font-medium uppercase tracking-wider sm:text-[0.72rem]">
                                     {preset.label}
                                 </span>
-                                <span className="mt-0.5 block text-xs leading-snug text-ink-muted">
+                                <span className="mt-0.5 hidden text-xs leading-snug text-ink-muted sm:block">
                                     {preset.detail}
                                 </span>
                             </button>

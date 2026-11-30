@@ -14,10 +14,10 @@ const buttonVariants = cva(
                 subtle: "bg-surface-subtle text-ink border border-border hover:border-border-strong",
             },
             size: {
-                sm: "h-8 px-2.5 text-xs",
-                md: "h-9 px-3.5 text-sm",
-                lg: "h-10 px-5 text-sm",
-                icon: "h-8 w-8",
+                sm: "min-h-[40px] px-3 text-xs sm:min-h-0 sm:h-8 sm:px-2.5",
+                md: "min-h-[44px] px-4 text-sm sm:min-h-0 sm:h-9 sm:px-3.5",
+                lg: "min-h-[48px] px-5 text-sm sm:min-h-0 sm:h-10",
+                icon: "h-10 w-10 sm:h-8 sm:w-8",
             },
         },
         defaultVariants: {

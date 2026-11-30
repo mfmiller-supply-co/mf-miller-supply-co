@@ -23,11 +23,14 @@ export function SiteHeader() {
     const effectiveTheme = hydrated ? resolveEffectiveTheme(theme) : "light";
 
     return (
-        <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
-            <div className="mx-auto flex max-w-[var(--studio-max-width)] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-                <Link href="/" className="group flex min-w-0 items-center gap-2.5 text-ink no-underline">
+        <header className="sticky top-0 z-40 border-b border-border bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
+            <div className="mx-auto flex max-w-[var(--studio-max-width)] items-center justify-between gap-2 px-4 py-1.5 sm:gap-4 sm:px-6 sm:py-3">
+                <Link
+                    href="/"
+                    className="group flex min-h-[44px] min-w-0 items-center gap-2 text-ink no-underline sm:min-h-0 sm:gap-2.5"
+                >
                     <StudioMark size={22} className="shrink-0 text-ink" />
-                    <span className="truncate font-editorial text-[1.12rem] font-medium tracking-[-0.015em] text-ink">
+                    <span className="truncate font-editorial text-[1.05rem] font-medium tracking-[-0.015em] text-ink sm:text-[1.12rem]">
                         M.F. Miller Supply Co.
                     </span>
                 </Link>
@@ -52,7 +55,7 @@ export function SiteHeader() {
                     })}
                 </nav>
 
-                <div className="flex items-center gap-3 font-mono text-xs text-ink-muted">
+                <div className="flex shrink-0 items-center gap-1 font-mono text-xs text-ink-muted sm:gap-3">
                     <button
                         type="button"
                         onClick={() => {
@@ -60,7 +63,7 @@ export function SiteHeader() {
                         }}
                         data-testid="open-command-palette-btn"
                         aria-label="Open command palette and search"
-                        className="inline-flex items-center gap-1.5 py-1 text-ink-secondary transition-colors hover:text-ink cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-ink-secondary transition-colors hover:text-ink cursor-pointer sm:min-h-0 sm:px-0 sm:py-1"
                     >
                         <span>Index</span>
                         <span className="hidden text-ink-muted sm:inline">
@@ -77,7 +80,7 @@ export function SiteHeader() {
                         }}
                         data-testid="theme-toggle-btn"
                         aria-label="Toggle light and dark appearance"
-                        className="py-1 text-ink-secondary transition-colors hover:text-ink cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center px-2.5 text-ink-secondary transition-colors hover:text-ink cursor-pointer sm:min-h-0 sm:px-0 sm:py-1"
                     >
                         {effectiveTheme === "dark" ? "Light" : "Dark"}
                     </button>
@@ -86,7 +89,7 @@ export function SiteHeader() {
 
             <nav
                 aria-label="Mobile navigation"
-                className="flex items-center gap-5 overflow-x-auto border-t border-border/80 px-4 py-2 md:hidden"
+                className="no-scrollbar flex items-stretch justify-between overflow-x-auto border-t border-border/80 px-2 md:hidden"
             >
                 {NAV_ITEMS.map((item) => {
                     const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -95,10 +98,10 @@ export function SiteHeader() {
                             key={item.href}
                             href={item.href}
                             aria-current={active ? "page" : undefined}
-                            className={`shrink-0 text-xs transition-colors ${
+                            className={`inline-flex min-h-[44px] shrink-0 items-center border-b-2 px-2 text-xs transition-colors ${
                                 active
-                                    ? "font-medium text-ink underline underline-offset-4"
-                                    : "text-ink-muted hover:text-ink"
+                                    ? "border-ink font-medium text-ink"
+                                    : "border-transparent text-ink-muted hover:text-ink"
                             }`}
                         >
                             {item.label}

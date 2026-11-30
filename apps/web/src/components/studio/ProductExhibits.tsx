@@ -28,7 +28,7 @@ export function ProductMark({
 export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatter["accentTheme"] }) {
     if (accentTheme === "homeberry") {
         return (
-            <figure className="relative overflow-hidden border border-[var(--product-homeberry-border)] bg-[var(--product-homeberry-stage)] p-5 sm:p-7">
+            <figure className="relative overflow-hidden border border-[var(--product-homeberry-border)] bg-[var(--product-homeberry-stage)] p-4 pb-6 sm:p-7">
                 <div className="relative mx-auto max-w-[38rem]">
                     {/* Authentic macOS Homeberry capture */}
                     <div className="overflow-hidden rounded-[6px] border border-black/10 shadow-[var(--shadow-device)]">
@@ -260,8 +260,8 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
 
     return (
         <figure className="overflow-hidden border border-[#3c3836] bg-[#1d2021] text-[#ebdbb2]">
-            <div className="flex items-center justify-between border-b border-[#3c3836] px-5 py-3 font-mono text-[0.7rem] text-[#a89984]">
-                <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3c3836] px-4 py-3 font-mono text-[0.7rem] text-[#a89984] sm:px-5">
+                <div className="flex items-center gap-2">
                     <img src="/products/sentinel/symbol.svg" alt="Sentinel crest" width={18} height={18} />
                     <span className="tracking-wider text-[#ebdbb2]">SENTINEL · LOCAL CONTROL PLANE</span>
                 </div>
@@ -269,7 +269,7 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
             </div>
 
             <div className="grid gap-px bg-[#3c3836] sm:grid-cols-2">
-                <div className="bg-[#1d2021] p-5 space-y-3">
+                <div className="bg-[#1d2021] p-4 space-y-3 sm:p-5">
                     <div className="font-mono text-[0.68rem] uppercase tracking-wider text-[#a89984]">
                         Transport Surfaces
                     </div>
@@ -293,7 +293,7 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
                     </ul>
                 </div>
 
-                <div className="bg-[#1d2021] p-5 space-y-3">
+                <div className="bg-[#1d2021] p-4 space-y-3 sm:p-5">
                     <div className="font-mono text-[0.68rem] uppercase tracking-wider text-[#a89984]">
                         Local Integrations
                     </div>

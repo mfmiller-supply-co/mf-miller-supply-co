@@ -73,23 +73,23 @@ export default function HomePage() {
                             <li>
                                 <Link
                                     href="/products"
-                                    className="group flex items-center justify-between py-2.5 text-ink hover:text-accent"
+                                    className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-ink hover:text-accent"
                                 >
                                     <span>Products — Homeberry, Dispersion, Sentinel</span>
                                     <ArrowRight
-                                        className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
                                         aria-hidden="true"
                                     />
                                 </Link>
                             </li>
                             <li>
                                 <Link
-                                    href="/lab/shot-dispersion-explorer"
-                                    className="group flex items-center justify-between py-2.5 text-ink hover:text-accent"
+                                    href="/lab"
+                                    className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-ink hover:text-accent"
                                 >
-                                    <span>Interactive Lab — Rust / WASM Shot Dispersion</span>
+                                    <span>Interactive Lab — Rust / WASM Workbenches</span>
                                     <ArrowRight
-                                        className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
                                         aria-hidden="true"
                                     />
                                 </Link>
@@ -97,11 +97,11 @@ export default function HomePage() {
                             <li>
                                 <Link
                                     href="/principles"
-                                    className="group flex items-center justify-between py-2.5 text-ink hover:text-accent"
+                                    className="group flex min-h-[44px] items-center justify-between gap-3 py-2.5 text-ink hover:text-accent"
                                 >
                                     <span>Operating Principles</span>
                                     <ArrowRight
-                                        className="h-3.5 w-3.5 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                                        className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
                                         aria-hidden="true"
                                     />
                                 </Link>

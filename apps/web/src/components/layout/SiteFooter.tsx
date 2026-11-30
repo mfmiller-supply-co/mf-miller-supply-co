@@ -24,10 +24,10 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
     };
 
     return (
-        <footer className="mt-24 border-t border-border">
-            <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-12 sm:px-6">
+        <footer className="mt-16 border-t border-border pb-[env(safe-area-inset-bottom)] sm:mt-24">
+            <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-12">
                 <div className="grid gap-10 md:grid-cols-12">
-                    <div className="md:col-span-5 space-y-3">
+                    <div className="space-y-3 md:col-span-5">
                         <div className="flex items-center gap-2.5">
                             <StudioMark size={20} className="text-ink" />
                             <span className="font-editorial text-lg font-medium text-ink">
@@ -45,61 +45,67 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
 
                     <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
                         <div>
-                            <h2 className="section-kicker mb-3">Index</h2>
-                            <ul className="space-y-2 text-sm text-ink-secondary">
-                                <li>
-                                    <Link href="/products" className="hover:text-ink">
-                                        Products
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/open-works" className="hover:text-ink">
-                                        Open Works
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/lab" className="hover:text-ink">
-                                        Lab
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/field-notes" className="hover:text-ink">
-                                        Field Notes
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/changelog" className="hover:text-ink">
-                                        Changelog
-                                    </Link>
-                                </li>
+                            <h2 className="section-kicker mb-2">Index</h2>
+                            <ul className="space-y-0.5 text-sm text-ink-secondary sm:space-y-1.5">
+                                {[
+                                    { href: "/products", label: "Products" },
+                                    { href: "/open-works", label: "Open Works" },
+                                    { href: "/lab", label: "Lab" },
+                                    { href: "/field-notes", label: "Field Notes" },
+                                    { href: "/changelog", label: "Changelog" },
+                                ].map((item) => (
+                                    <li key={item.href}>
+                                        <Link
+                                            href={item.href}
+                                            className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
 
                         <div>
-                            <h2 className="section-kicker mb-3">Company</h2>
-                            <ul className="space-y-2 text-sm text-ink-secondary">
+                            <h2 className="section-kicker mb-2">Company</h2>
+                            <ul className="space-y-0.5 text-sm text-ink-secondary sm:space-y-1.5">
                                 <li>
-                                    <Link href="/principles" className="hover:text-ink">
+                                    <Link
+                                        href="/principles"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
                                         Principles
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/about" className="hover:text-ink">
+                                    <Link
+                                        href="/about"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
                                         About
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/contact" className="hover:text-ink">
+                                    <Link
+                                        href="/contact"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
                                         Contact
                                     </Link>
                                 </li>
                                 <li>
-                                    <a href="/feed.xml" className="hover:text-ink">
+                                    <a
+                                        href="/feed.xml"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
                                         RSS
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/data/capabilities.json" className="hover:text-ink">
+                                    <a
+                                        href="/data/capabilities.json"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
                                         Capabilities JSON
                                     </a>
                                 </li>
@@ -108,7 +114,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                         href={company.founder.githubUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="hover:text-ink"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
                                     >
                                         GitHub
                                     </a>
@@ -118,7 +124,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                         href={company.founder.personalSite}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="hover:text-ink"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
                                     >
                                         sandybridge.io
                                     </a>
@@ -126,11 +132,11 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                             </ul>
                         </div>
 
-                        <div className="col-span-2 sm:col-span-1 space-y-3">
+                        <div className="col-span-2 space-y-2.5 sm:col-span-1">
                             <h2 className="section-kicker">Display</h2>
-                            <div className="space-y-2.5 text-xs">
+                            <div className="space-y-1.5 text-xs sm:space-y-2.5">
                                 <div
-                                    className="flex flex-wrap gap-2 font-mono"
+                                    className="flex flex-wrap gap-1 font-mono sm:gap-2"
                                     role="group"
                                     aria-label="Appearance theme"
                                 >
@@ -140,7 +146,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                             type="button"
                                             onClick={() => setThemeOption(option)}
                                             aria-pressed={theme === option}
-                                            className={`capitalize transition-colors cursor-pointer ${
+                                            className={`inline-flex min-h-[40px] items-center px-2 capitalize transition-colors cursor-pointer sm:min-h-0 sm:px-0 ${
                                                 theme === option
                                                     ? "text-ink underline underline-offset-4"
                                                     : "text-ink-muted hover:text-ink"
@@ -152,7 +158,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                 </div>
 
                                 <div
-                                    className="flex flex-wrap gap-2 font-mono"
+                                    className="flex flex-wrap gap-1 font-mono sm:gap-2"
                                     role="group"
                                     aria-label="Text size"
                                 >
@@ -168,7 +174,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                             type="button"
                                             onClick={() => setFontScale(value)}
                                             aria-pressed={fontScale === value}
-                                            className={`transition-colors cursor-pointer ${
+                                            className={`inline-flex min-h-[40px] items-center px-2 transition-colors cursor-pointer sm:min-h-0 sm:px-0 ${
                                                 fontScale === value
                                                     ? "text-ink underline underline-offset-4"
                                                     : "text-ink-muted hover:text-ink"
@@ -180,7 +186,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                 </div>
 
                                 <div
-                                    className="flex flex-wrap gap-2 font-mono"
+                                    className="flex flex-wrap gap-1 font-mono sm:gap-2"
                                     role="group"
                                     aria-label="Reading width"
                                 >
@@ -195,7 +201,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                             type="button"
                                             onClick={() => setReadingWidth(value)}
                                             aria-pressed={readingWidth === value}
-                                            className={`transition-colors cursor-pointer ${
+                                            className={`inline-flex min-h-[40px] items-center px-2 transition-colors cursor-pointer sm:min-h-0 sm:px-0 ${
                                                 readingWidth === value
                                                     ? "text-ink underline underline-offset-4"
                                                     : "text-ink-muted hover:text-ink"
@@ -211,7 +217,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     onClick={() => {
                                         void executeCommand("shortcuts.open");
                                     }}
-                                    className="block pt-1 font-mono text-ink-muted hover:text-ink cursor-pointer"
+                                    className="inline-flex min-h-[40px] items-center px-2 font-mono text-ink-muted hover:text-ink cursor-pointer sm:min-h-0 sm:px-0 sm:pt-1"
                                 >
                                     Shortcuts (?)
                                 </button>
@@ -220,7 +226,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                     </div>
                 </div>
 
-                <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 font-mono text-[0.72rem] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 font-mono text-[0.72rem] text-ink-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
                     <p>
                         &copy; {company.establishedYear} {company.legalDisplayName}
                     </p>

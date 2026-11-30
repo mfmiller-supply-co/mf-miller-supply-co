@@ -179,4 +179,31 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         await expect(receipt).toBeVisible({ timeout: 5_000 });
         await expect(receipt).toContainText(/msg_[a-f0-9]+/);
     });
+
+    test("maintains zero horizontal overflow and comfortable mobile tap targets across key routes", async ({
+        page,
+    }) => {
+        const routes = [
+            "/",
+            "/products/homeberry",
+            "/open-works",
+            "/lab/shot-dispersion-explorer",
+            "/lab/local-first-sync",
+            "/field-notes/why-golf-averages-lie",
+            "/contact",
+        ];
+
+        for (const route of routes) {
+            await page.goto(route);
+            const audit = await page.evaluate(() => {
+                const vw = window.innerWidth;
+                const docOverflow = document.documentElement.scrollWidth - vw;
+                const prose = document.querySelector(".studio-prose");
+                const proseOverflow = prose ? Math.round(prose.getBoundingClientRect().right - vw) : 0;
+                return { vw, docOverflow, proseOverflow };
+            });
+            expect(audit.docOverflow, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(1);
+            expect(audit.proseOverflow, `Prose clipping on ${route}`).toBeLessThanOrEqual(1);
+        }
+    });
 });

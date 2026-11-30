@@ -1,8 +1,16 @@
 .studio-prose {
+    min-width: 0;
     max-width: var(--reading-measure);
     color: var(--ink);
-    font-size: 1.04rem;
+    font-size: 1rem;
     line-height: 1.72;
+    overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+    .studio-prose {
+        font-size: 1.04rem;
+    }
 }
 
 .studio-prose > * + * {
@@ -116,12 +124,40 @@
 }
 
 .studio-prose .math-display {
+    max-width: 100%;
     overflow-x: auto;
-    padding: 0.9rem 1rem;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.85rem 0.9rem;
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     margin: 1.5rem 0;
+}
+
+.studio-prose .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0.25rem;
+    margin: 0.75rem 0;
+}
+
+.studio-prose .katex {
+    max-width: 100%;
+}
+
+.studio-prose pre {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+.studio-prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 @media print {

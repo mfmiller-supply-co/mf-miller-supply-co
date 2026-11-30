@@ -409,7 +409,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
             {/* Main interactive grid */}
             <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-12">
                 {/* Visualization column */}
-                <div className="space-y-4 lg:col-span-7">
+                <div className="min-w-0 space-y-4 lg:col-span-7">
                     <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-border bg-[var(--viz-canvas)]">
                         <svg
                             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
@@ -647,22 +647,22 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                             </span>
                         </div>
 
-                        <div className="flex items-center gap-4 font-mono text-[0.72rem]">
-                            <label className="inline-flex cursor-pointer items-center gap-1.5">
+                        <div className="flex items-center gap-3 font-mono text-[0.72rem]">
+                            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 sm:min-h-0">
                                 <input
                                     type="checkbox"
                                     checked={showHeatmap}
                                     onChange={(e) => setShowHeatmap(e.target.checked)}
-                                    className="accent-[var(--accent)]"
+                                    className="h-4 w-4 accent-[var(--accent)]"
                                 />
                                 Density
                             </label>
-                            <label className="inline-flex cursor-pointer items-center gap-1.5">
+                            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 sm:min-h-0">
                                 <input
                                     type="checkbox"
                                     checked={showSamples}
                                     onChange={(e) => setShowSamples(e.target.checked)}
-                                    className="accent-[var(--accent)]"
+                                    className="h-4 w-4 accent-[var(--accent)]"
                                 />
                                 Samples
                             </label>
@@ -737,7 +737,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                         e.preventDefault();
                         void form.handleSubmit();
                     }}
-                    className="space-y-4 lg:col-span-5"
+                    className="min-w-0 space-y-4 lg:col-span-5"
                 >
                     <div>
                         <label htmlFor="lab-preset-select" className="section-kicker block mb-1.5">
@@ -750,7 +750,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                     type="button"
                                     onClick={() => updateField("preset", preset.id)}
                                     aria-pressed={scenario.preset === preset.id}
-                                    className={`rounded-[var(--radius-sm)] border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer ${
+                                    className={`min-h-[44px] rounded-[var(--radius-sm)] border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer sm:min-h-0 ${
                                         scenario.preset === preset.id
                                             ? "border-accent bg-accent-soft font-medium text-ink"
                                             : "border-border bg-bg/50 text-ink-secondary hover:border-border-strong"
@@ -914,24 +914,24 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
             {!compact && output ? (
                 <div className="border-t border-border px-4 py-4 sm:px-5">
                     <Tabs.Root defaultValue="sweep">
-                        <Tabs.List className="flex flex-wrap gap-1 border-b border-border pb-3">
+                        <Tabs.List className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-border pb-3">
                             <Tabs.Trigger
                                 value="sweep"
-                                className="rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-medium text-ink-secondary data-[state=active]:bg-accent-soft data-[state=active]:text-accent cursor-pointer"
+                                className="inline-flex min-h-[40px] shrink-0 items-center rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-medium text-ink-secondary data-[state=active]:bg-accent-soft data-[state=active]:text-accent cursor-pointer sm:min-h-0"
                             >
-                                Aim Optimization Curve
+                                Aim Curve
                             </Tabs.Trigger>
                             <Tabs.Trigger
                                 value="clubs"
-                                className="rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-medium text-ink-secondary data-[state=active]:bg-accent-soft data-[state=active]:text-accent cursor-pointer"
+                                className="inline-flex min-h-[40px] shrink-0 items-center rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-medium text-ink-secondary data-[state=active]:bg-accent-soft data-[state=active]:text-accent cursor-pointer sm:min-h-0"
                             >
-                                Club Strategy Table
+                                Club Table
                             </Tabs.Trigger>
                             <Tabs.Trigger
                                 value="samples"
-                                className="rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-medium text-ink-secondary data-[state=active]:bg-accent-soft data-[state=active]:text-accent cursor-pointer"
+                                className="inline-flex min-h-[40px] shrink-0 items-center rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-medium text-ink-secondary data-[state=active]:bg-accent-soft data-[state=active]:text-accent cursor-pointer sm:min-h-0"
                             >
-                                Simulated Shot Log ({samples.length})
+                                Shot Log ({samples.length})
                             </Tabs.Trigger>
                         </Tabs.List>
 
@@ -945,7 +945,54 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                         </Tabs.Content>
 
                         <Tabs.Content value="clubs" className="pt-4">
-                            <div className="overflow-x-auto rounded-[var(--radius-sm)] border border-border">
+                            {/* Mobile-first stacked club comparison cards */}
+                            <div className="divide-y divide-border rounded-[var(--radius-sm)] border border-border bg-surface sm:hidden">
+                                {clubTable.getRowModel().rows.map((row) => {
+                                    const c = row.original;
+                                    const optAim =
+                                        c.optimalAimLateralYards === 0
+                                            ? "Pin"
+                                            : c.optimalAimLateralYards < 0
+                                              ? `${Math.abs(c.optimalAimLateralYards)} yd L`
+                                              : `${c.optimalAimLateralYards} yd R`;
+                                    return (
+                                        <div key={c.id} className="space-y-2 px-3.5 py-3">
+                                            <div className="flex items-baseline justify-between gap-2">
+                                                <span className="text-sm font-medium text-ink">
+                                                    {c.name}{" "}
+                                                    <span className="font-mono text-xs text-ink-muted">
+                                                        ({c.carryYards} yd)
+                                                    </span>
+                                                </span>
+                                                <span className="font-mono text-sm font-semibold tabular-nums text-ink">
+                                                    {c.expectedStrokes.toFixed(3)} str
+                                                </span>
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-2 font-mono text-[0.7rem] tabular-nums">
+                                                <div>
+                                                    <span className="block text-ink-muted">Green</span>
+                                                    <span className="text-accent">
+                                                        {formatPct(c.greenProbability)}
+                                                    </span>
+                                                </div>
+                                                <div>
+                                                    <span className="block text-ink-muted">Penalty</span>
+                                                    <span className="text-copper">
+                                                        {formatPct(c.penaltyProbability)}
+                                                    </span>
+                                                </div>
+                                                <div>
+                                                    <span className="block text-ink-muted">Opt. Aim</span>
+                                                    <span className="text-ink-secondary">{optAim}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            {/* Desktop sortable TanStack Table */}
+                            <div className="hidden overflow-x-auto rounded-[var(--radius-sm)] border border-border sm:block">
                                 <table className="w-full border-collapse text-left text-xs">
                                     <thead className="border-b border-border bg-bg/70 font-mono text-[0.68rem] uppercase text-ink-muted">
                                         {clubTable.getHeaderGroups().map((headerGroup) => (
@@ -993,12 +1040,12 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                 Virtual.
                             </p>
                             <div className="rounded-[var(--radius-sm)] border border-border">
-                                <div className="grid grid-cols-5 border-b border-border bg-bg/70 px-3 py-2 font-mono text-[0.68rem] uppercase text-ink-muted">
-                                    <span>Shot #</span>
-                                    <span>Lateral (yd)</span>
-                                    <span>Long (yd)</span>
-                                    <span>Pin Dist.</span>
-                                    <span>Landing Zone</span>
+                                <div className="grid grid-cols-5 border-b border-border bg-bg/70 px-2.5 py-2 font-mono text-[0.65rem] uppercase text-ink-muted sm:px-3 sm:text-[0.68rem]">
+                                    <span>#</span>
+                                    <span>Lat</span>
+                                    <span>Long</span>
+                                    <span>Pin</span>
+                                    <span>Zone</span>
                                 </div>
                                 <div ref={shotScrollRef} className="h-60 overflow-y-auto bg-surface">
                                     <div
@@ -1023,7 +1070,7 @@ export function ShotDispersionExplorer({ compact = false }: { compact?: boolean 
                                                         height: `${virtualRow.size}px`,
                                                         transform: `translateY(${virtualRow.start}px)`,
                                                     }}
-                                                    className="grid grid-cols-5 items-center border-b border-border/60 px-3 font-mono text-xs tabular-nums text-ink-secondary"
+                                                    className="grid grid-cols-5 items-center border-b border-border/60 px-2.5 font-mono text-[0.72rem] tabular-nums text-ink-secondary sm:px-3 sm:text-xs"
                                                 >
                                                     <span className="text-ink-muted">#{shot.id}</span>
                                                     <span>
@@ -1089,7 +1136,7 @@ function SliderControl({
                 step={step}
                 value={value}
                 onChange={(e) => onChange(Number(e.target.value))}
-                className="h-1.5 w-full cursor-pointer appearance-none rounded bg-border accent-[var(--accent)]"
+                className="h-9 w-full cursor-pointer accent-[var(--accent)] sm:h-6"
             />
         </div>
     );
@@ -1138,10 +1185,10 @@ function AimSweepChart({
                 </span>
                 <span className="font-mono">Lower is better</span>
             </div>
-            <div className="overflow-x-auto rounded-[var(--radius-sm)] border border-border bg-[var(--viz-canvas)] p-2">
+            <div className="overflow-hidden rounded-[var(--radius-sm)] border border-border bg-[var(--viz-canvas)] p-2">
                 <svg
                     viewBox={`0 0 ${width} ${height}`}
-                    className="block h-auto w-full min-w-[440px]"
+                    className="block h-auto w-full"
                     role="img"
                     aria-label="Aim optimization curve showing expected strokes as lateral aim varies from 24 yards left to 24 yards right"
                 >
@@ -1167,7 +1214,13 @@ function AimSweepChart({
                                 <circle
                                     cx={xFor(pt.aimLateralYards)}
                                     cy={yFor(pt.expectedStrokes)}
-                                    r={isOptimal || isActive ? 5 : 3}
+                                    r={14}
+                                    fill="transparent"
+                                />
+                                <circle
+                                    cx={xFor(pt.aimLateralYards)}
+                                    cy={yFor(pt.expectedStrokes)}
+                                    r={isOptimal || isActive ? 5.5 : 3.5}
                                     fill={
                                         isOptimal
                                             ? "var(--copper)"
