@@ -210,6 +210,42 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         const viewport = page.viewportSize();
         if (viewport && viewport.width < 768) {
             await page.goto("/");
+
+            // Ensure no card, box, or QR plate bleeds past the mobile viewport across shelf states
+            for (const slug of ["homeberry", "dispersion", "sentinel"]) {
+                await page.getByTestId(`shelf-box-${slug}`).locator("button").first().click();
+                const bleedCount = await page.evaluate(() => {
+                    const vw = window.innerWidth;
+                    let count = 0;
+                    for (const el of document.querySelectorAll("main *, header *, footer *")) {
+                        const style = getComputedStyle(el);
+                        if (
+                            style.display === "none" ||
+                            style.visibility === "hidden" ||
+                            style.position === "fixed"
+                        ) {
+                            continue;
+                        }
+                        if (
+                            el.closest(".sr-only") ||
+                            el.tagName.toLowerCase() === "svg" ||
+                            el.closest("svg")
+                        ) {
+                            continue;
+                        }
+                        const r = el.getBoundingClientRect();
+                        if (r.width === 0 || r.height === 0) {
+                            continue;
+                        }
+                        if (r.right > vw + 1 || r.left < -1) {
+                            count += 1;
+                        }
+                    }
+                    return count;
+                });
+                expect(bleedCount, `elements bleeding viewport on / with ${slug} unboxed`).toBe(0);
+            }
+
             await expect(page.getByTestId("mobile-bottom-nav")).toBeVisible();
             await page.getByTestId("mobile-more-nav-btn").click();
             await expect(page.getByTestId("mobile-more-sheet")).toBeVisible();

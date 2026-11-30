@@ -155,7 +155,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                 className="heritage-cell studio-panel-enter mt-px p-5 sm:p-8"
             >
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-                    <div className="space-y-5 lg:col-span-5">
+                    <div className="min-w-0 space-y-5 lg:col-span-5">
                         <div className="flex flex-wrap items-center gap-2.5">
                             <span className="inline-flex items-center gap-1.5 rounded border border-copper-border bg-copper-soft px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-copper">
                                 <PackageOpen className="h-3 w-3" aria-hidden="true" />
@@ -184,8 +184,8 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
 
                         {/* Printed Packing List — "In the Box" */}
                         <div className="rounded-lg border border-border bg-bg/75 p-4 space-y-2.5">
-                            <div className="flex items-center justify-between border-b border-border/80 pb-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-muted">
-                                <span>In The Box · Packing List</span>
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-muted">
+                                <span>In The Box</span>
                                 <span className="text-copper">{activeMeta.platformShort}</span>
                             </div>
                             <ul className="space-y-1.5 text-xs text-ink-secondary">

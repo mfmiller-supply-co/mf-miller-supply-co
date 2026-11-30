@@ -25,11 +25,26 @@ const INVENTORY_UNITS = [
         sku: "MFM-001",
         name: "Homeberry",
         spec: "Vault Cartridge",
+        specShort: "Vault",
         href: "/products/homeberry",
         led: "#d86e8f",
     },
-    { sku: "MFM-002", name: "Dispersion", spec: "Field Optic", href: "/products/dispersion", led: "#74a988" },
-    { sku: "MFM-003", name: "Sentinel", spec: "LAN Deck", href: "/products/sentinel", led: "#cf9754" },
+    {
+        sku: "MFM-002",
+        name: "Dispersion",
+        spec: "Field Optic",
+        specShort: "Optic",
+        href: "/products/dispersion",
+        led: "#74a988",
+    },
+    {
+        sku: "MFM-003",
+        name: "Sentinel",
+        spec: "LAN Deck",
+        specShort: "Deck",
+        href: "/products/sentinel",
+        led: "#cf9754",
+    },
 ] as const;
 
 /**
@@ -224,7 +239,8 @@ export function HeroCounterHud() {
                             </span>
                         </span>
                         <span className="flex shrink-0 items-center gap-1.5 text-[0.66rem] uppercase tracking-wider text-ink-muted">
-                            <span>{unit.spec}</span>
+                            <span className="sm:hidden">{unit.specShort}</span>
+                            <span className="hidden sm:inline">{unit.spec}</span>
                             <ArrowUpRight
                                 className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
                                 aria-hidden="true"

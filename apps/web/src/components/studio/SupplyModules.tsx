@@ -34,14 +34,14 @@ export function OpenWorkChipCard({ work, index }: { work: OpenWorkFrontmatter; i
                         </span>
                     </div>
 
-                    <div className="mt-2 flex items-baseline justify-between gap-3 pl-2">
+                    <div className="mt-2 flex flex-col gap-1 pl-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                         <Link
                             href={`/open-works/${work.slug}`}
-                            className="truncate font-mono text-base font-semibold text-ink transition-colors hover:text-accent"
+                            className="break-words font-mono text-base font-semibold text-ink transition-colors hover:text-accent"
                         >
                             {work.name}
                         </Link>
-                        <span className="shrink-0 font-mono text-[0.65rem] uppercase tracking-wider text-ink-muted">
+                        <span className="font-mono text-[0.65rem] uppercase tracking-wider text-ink-muted sm:shrink-0">
                             {work.languages.join(" · ")}
                         </span>
                     </div>

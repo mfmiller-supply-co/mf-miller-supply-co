@@ -90,16 +90,16 @@ export function ProductQrPlate({
             rel="noopener noreferrer"
             aria-label={`Scan or open ${productName} at ${host}`}
             data-testid={`product-qr-link-${sku.toLowerCase()}`}
-            className="group/qr inline-flex items-center gap-3.5 rounded-xl border border-border bg-bg/85 p-2.5 pr-4 transition-all duration-200 hover:border-accent-border hover:bg-surface-subtle/70"
+            className="group/qr flex w-full max-w-full items-center gap-3 overflow-hidden rounded-xl border border-border bg-bg/85 p-2.5 pr-3.5 transition-all duration-200 hover:border-accent-border hover:bg-surface-subtle/70 sm:inline-flex sm:w-auto sm:gap-3.5 sm:pr-4"
         >
-            <span className="overflow-hidden rounded-[5px] border border-black/15 bg-[#f2eee5] p-0.5 shadow-sm transition-transform duration-200 group-hover/qr:scale-[1.03]">
-                <QrMatrixSvg url={url} size={54} />
+            <span className="shrink-0 overflow-hidden rounded-[5px] border border-black/15 bg-[#f2eee5] p-0.5 shadow-sm transition-transform duration-200 group-hover/qr:scale-[1.03]">
+                <QrMatrixSvg url={url} size={50} />
             </span>
-            <span className="min-w-0 space-y-0.5">
+            <span className="min-w-0 flex-1 space-y-0.5">
                 <span className="block font-mono text-[0.64rem] uppercase tracking-[0.14em] text-copper">
                     Scan or Open · {sku}
                 </span>
-                <span className="flex items-center gap-1 font-mono text-xs font-medium text-ink transition-colors group-hover/qr:text-accent">
+                <span className="flex min-w-0 items-center gap-1 font-mono text-xs font-medium text-ink transition-colors group-hover/qr:text-accent">
                     <span className="truncate">{host}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </span>

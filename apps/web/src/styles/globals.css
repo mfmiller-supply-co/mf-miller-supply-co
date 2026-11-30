@@ -131,6 +131,7 @@ textarea,
 
 .heritage-cell {
     position: relative;
+    min-width: 0;
     background-color: var(--surface);
     background-image: radial-gradient(
         ellipse 80% 55% at 50% 0%,
