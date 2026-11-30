@@ -732,7 +732,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                 aria-pressed={mobileView === viewKey}
                                 className={`min-h-[44px] rounded-lg px-2 font-mono text-xs font-medium transition-all cursor-pointer ${
                                     mobileView === viewKey
-                                        ? "bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                        ? "border border-accent-border bg-accent-fill text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                                         : "text-ink-secondary hover:text-ink"
                                 }`}
                             >

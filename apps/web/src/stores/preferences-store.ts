@@ -39,7 +39,7 @@ export interface PreferencesState extends PersistedPreferences {
 }
 
 export const DEFAULT_PREFERENCES: PersistedPreferences = {
-    theme: "system",
+    theme: "dark",
     readingWidth: "standard",
     fontScale: "default",
     reducedMotion: "system",

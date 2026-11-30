@@ -16,7 +16,7 @@ body {
     background-color: var(--bg);
     color: var(--ink);
     line-height: 1.62;
-    background-image: radial-gradient(ellipse 75% 42% at 50% -6%, var(--ambient-glow), transparent 68%);
+    background-image: radial-gradient(ellipse 75% 42% at 50% -8%, var(--ambient-glow), transparent 66%);
     background-repeat: no-repeat;
 }
 
@@ -27,11 +27,7 @@ body {
 }
 
 .hero-display-gradient {
-    background: linear-gradient(
-        180deg,
-        var(--ink) 45%,
-        color-mix(in srgb, var(--ink) 66%, var(--accent)) 100%
-    );
+    background: linear-gradient(180deg, var(--ink) 38%, var(--hero-grad-end) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

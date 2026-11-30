@@ -65,20 +65,20 @@ export const viewport: Viewport = {
     initialScale: 1,
     viewportFit: "cover",
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#f6f8f7" },
-        { media: "(prefers-color-scheme: dark)", color: "#080b0a" },
+        { media: "(prefers-color-scheme: dark)", color: "#050706" },
+        { media: "(prefers-color-scheme: light)", color: "#f5f7f6" },
     ],
 };
 
-// Synchronous pre-paint script prevents light/dark theme flash on hydration.
-const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("mf-miller-supply.preferences");var parsed=raw?JSON.parse(raw):null;var s=parsed&&parsed.state?parsed.state:{};var pref=s.theme||"system";var dark=pref==="dark"||(pref==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=dark?"dark":"light";if(s.readingWidth)r.dataset.readingWidth=s.readingWidth;if(s.fontScale)r.dataset.fontScale=s.fontScale;if(s.reducedMotion)r.dataset.reducedMotion=s.reducedMotion;}catch(e){}})();`;
+// Synchronous pre-paint script prevents light/dark theme flash on hydration (defaults to dark).
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("mf-miller-supply.preferences");var parsed=raw?JSON.parse(raw):null;var s=parsed&&parsed.state?parsed.state:{};var pref=s.theme||"dark";var dark=pref==="dark"||(pref==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=dark?"dark":"light";if(s.readingWidth)r.dataset.readingWidth=s.readingWidth;if(s.fontScale)r.dataset.fontScale=s.fontScale;if(s.reducedMotion)r.dataset.reducedMotion=s.reducedMotion;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     const { company } = getStudioContent();
     const orgJsonLd = buildOrganizationJsonLd();
 
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" data-theme="dark" suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
                 <script

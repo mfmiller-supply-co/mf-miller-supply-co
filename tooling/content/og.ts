@@ -75,24 +75,24 @@ function renderCardSvg(spec: OgCardSpec): string {
 
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
     <defs>
-        <radialGradient id="emerald-glow" cx="50%" cy="0%" r="75%">
-            <stop offset="0%" stop-color="${spec.accentColor}" stop-opacity="0.28" />
-            <stop offset="100%" stop-color="#080B0A" stop-opacity="0" />
+        <radialGradient id="emerald-glow" cx="50%" cy="0%" r="72%">
+            <stop offset="0%" stop-color="#1B4330" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#050706" stop-opacity="0" />
         </radialGradient>
         <pattern id="precision-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.045" />
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.04" />
         </pattern>
     </defs>
 
-    <!-- Obsidian ground + precision grid + emerald ambient aura -->
-    <rect width="1200" height="630" fill="#080B0A" />
+    <!-- Obsidian ground + precision grid + deep studio-pine aura -->
+    <rect width="1200" height="630" fill="#050706" />
     <rect width="1200" height="630" fill="url(#precision-grid)" />
     <rect width="1200" height="630" fill="url(#emerald-glow)" />
 
-    <!-- Sleek frosted glass outer card -->
-    <rect x="40" y="40" width="1120" height="550" rx="22" fill="#0F1412" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" />
+    <!-- Smoked glass outer card -->
+    <rect x="40" y="40" width="1120" height="550" rx="16" fill="#0B0E0C" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.2" />
     <!-- Top specular glass highlight -->
-    <line x1="64" y1="41" x2="1136" y2="41" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1" />
+    <line x1="60" y1="41" x2="1140" y2="41" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
 
     <!-- Masthead row -->
     <g transform="translate(84, 78)">
@@ -160,7 +160,7 @@ export async function generateOpenGraphImages(
             eyebrow: "Lehigh Valley · Est. 2026",
             title: content.company.tagline,
             subtitle: content.company.positioning,
-            accentColor: "#34D399",
+            accentColor: "#6EA887",
             footerRight: host,
         },
         ...content.products.map((p): OgCardSpec => ({
@@ -169,7 +169,7 @@ export async function generateOpenGraphImages(
             eyebrow: p.frontmatter.platforms.slice(0, 3).join(" · "),
             title: p.frontmatter.name,
             subtitle: p.frontmatter.tagline,
-            accentColor: p.frontmatter.accentTheme === "sentinel" ? "#E5A572" : "#34D399",
+            accentColor: p.frontmatter.accentTheme === "sentinel" ? "#CF9668" : "#6EA887",
             footerRight: `${host}/products/${p.frontmatter.slug}`,
         })),
         ...content.experiments.map((e): OgCardSpec => ({
@@ -178,7 +178,7 @@ export async function generateOpenGraphImages(
             eyebrow: `Crates: ${e.frontmatter.sourceCrates.join(", ")}`,
             title: e.frontmatter.title,
             subtitle: e.frontmatter.subtitle,
-            accentColor: "#34D399",
+            accentColor: "#6EA887",
             footerRight: `${host}/lab`,
         })),
         ...content.articles.map((a): OgCardSpec => ({
@@ -187,7 +187,7 @@ export async function generateOpenGraphImages(
             eyebrow: `${a.frontmatter.publishedAt} · ${a.readingTimeMinutes} min read`,
             title: a.frontmatter.title,
             subtitle: a.frontmatter.subtitle,
-            accentColor: "#34D399",
+            accentColor: "#6EA887",
             footerRight: `${host}/field-notes`,
         })),
         ...content.openWorks.map((w): OgCardSpec => ({
@@ -196,7 +196,7 @@ export async function generateOpenGraphImages(
             eyebrow: `${w.frontmatter.kind} · ${w.frontmatter.languages.join(" / ")}`,
             title: w.frontmatter.name,
             subtitle: w.frontmatter.summary,
-            accentColor: "#34D399",
+            accentColor: "#6EA887",
             footerRight: `${host}/open-works`,
         })),
     ];

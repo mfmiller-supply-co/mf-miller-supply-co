@@ -367,10 +367,10 @@ export function ContactForm({
                                             type="button"
                                             onClick={() => field.handleChange(option.value)}
                                             aria-pressed={selected}
-                                            className={`inline-flex min-h-[42px] items-center rounded-full border px-4 py-1.5 font-mono text-xs transition-all cursor-pointer sm:min-h-0 sm:px-3.5 ${
+                                            className={`inline-flex min-h-[42px] items-center rounded-lg border px-3.5 py-1.5 font-mono text-xs transition-all cursor-pointer sm:min-h-0 sm:px-3 ${
                                                 selected
-                                                    ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
-                                                    : "border-border-strong bg-bg/60 text-ink-secondary hover:border-accent/50 hover:text-ink"
+                                                    ? "border-accent-border bg-accent-fill text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                                                    : "border-border-strong bg-bg/60 text-ink-secondary hover:border-accent-border hover:text-ink"
                                             }`}
                                         >
                                             {option.label}
@@ -463,7 +463,7 @@ export function ContactForm({
                                     Boolean(turnstileSitekey && !turnstileToken)
                                 }
                                 data-testid="contact-submit-btn"
-                                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-accent/80 bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.16)] transition-all hover:brightness-110 disabled:opacity-50 cursor-pointer sm:min-h-0 sm:w-auto"
+                                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-accent-border bg-accent-fill px-5 py-2.5 text-sm font-medium text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.28)] transition-all hover:brightness-115 disabled:opacity-50 cursor-pointer sm:min-h-0 sm:w-auto"
                             >
                                 {isSubmitting || submitMutation.isPending ? "Sending…" : "Send message"}
                                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

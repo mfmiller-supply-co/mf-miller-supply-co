@@ -13,6 +13,8 @@
     --color-ink-secondary: var(--ink-secondary);
     --color-ink-muted: var(--ink-muted);
     --color-accent: var(--accent);
+    --color-accent-fill: var(--accent-fill);
+    --color-accent-border: var(--accent-border);
     --color-accent-ink: var(--accent-ink);
     --color-accent-soft: var(--accent-soft);
     --color-copper: var(--copper);

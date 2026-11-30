@@ -51,25 +51,25 @@ export default function HomePage() {
             />
 
             <div className="relative mx-auto max-w-[var(--studio-max-width)] px-4 sm:px-6">
-                {/* Sleek Vercel / Linear Hero */}
+                {/* Technical Vercel / Linear Hero */}
                 <section className="pt-10 pb-14 sm:pt-20 sm:pb-20">
-                    <div className="glass-panel inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[0.72rem] text-ink-secondary sm:gap-2.5 sm:text-xs">
-                        <span
-                            aria-hidden="true"
-                            className="h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]"
-                        />
-                        <span className="truncate">Lehigh Valley, PA · Independent Software Studio</span>
+                    <div className="glass-panel inline-flex max-w-full items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[0.72rem] text-ink-secondary sm:gap-2.5 sm:text-xs">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span className="sm:hidden">LEHIGH VALLEY, PA // SOFTWARE STUDIO</span>
+                        <span className="hidden sm:inline">
+                            LEHIGH VALLEY, PA // INDEPENDENT SOFTWARE STUDIO
+                        </span>
                     </div>
 
-                    <h1 className="hero-display-gradient mt-6 max-w-[15ch] font-editorial text-[clamp(2.65rem,9vw,5.2rem)] font-semibold leading-[0.99] tracking-[-0.045em]">
+                    <h1 className="hero-display-gradient mt-6 max-w-[15ch] font-editorial text-[clamp(2.65rem,9vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
                         {company.tagline}
                     </h1>
 
-                    <p className="mt-6 max-w-2xl text-[1.08rem] leading-relaxed text-ink-secondary sm:text-[1.18rem]">
+                    <p className="mt-6 max-w-2xl text-[1.06rem] leading-relaxed text-ink-secondary sm:text-[1.15rem]">
                         {company.positioning} Founded and operated by{" "}
                         <Link
                             href="/about"
-                            className="font-medium text-ink underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                            className="font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                         >
                             {company.founder.name}
                         </Link>{" "}
@@ -91,20 +91,49 @@ export default function HomePage() {
                         </Button>
                     </div>
 
-                    {/* Sleek 3-card frosted glass navigation rail */}
-                    <div className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-3">
+                    {/* Factual engineering telemetry bar */}
+                    <dl className="glass-panel mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-border sm:mt-14 lg:grid-cols-4">
+                        <div className="bg-surface/90 px-4 py-3.5">
+                            <dt className="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Core Stack
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-ink">Swift 6 · Rust · WASM · TS</dd>
+                        </div>
+                        <div className="bg-surface/90 px-4 py-3.5">
+                            <dt className="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Architecture
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-ink">Local-First · SQLite · CRDT</dd>
+                        </div>
+                        <div className="bg-surface/90 px-4 py-3.5">
+                            <dt className="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Open Works
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-accent">
+                                {openWorks.length} MIT / Apache-2.0 Repos
+                            </dd>
+                        </div>
+                        <div className="bg-surface/90 px-4 py-3.5">
+                            <dt className="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Telemetry
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-ink">Zero Trackers · Zero Cookies</dd>
+                        </div>
+                    </dl>
+
+                    {/* Precision 3-column glass navigation rail */}
+                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
                         <Link
                             href="/products"
-                            className="glass-panel group flex flex-col justify-between gap-3 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-accent/40"
+                            className="glass-panel group flex flex-col justify-between gap-3 rounded-xl p-5 transition-all hover:border-accent-border"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
                                     <Layers className="h-4 w-4" aria-hidden="true" />
                                 </span>
-                                <ArrowRight
-                                    className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-                                    aria-hidden="true"
-                                />
+                                <span className="font-mono text-[0.68rem] text-ink-muted transition-colors group-hover:text-accent">
+                                    01 →
+                                </span>
                             </div>
                             <div>
                                 <div className="font-medium text-ink">Products</div>
@@ -116,16 +145,15 @@ export default function HomePage() {
 
                         <Link
                             href="/lab"
-                            className="glass-panel group flex flex-col justify-between gap-3 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-accent/40"
+                            className="glass-panel group flex flex-col justify-between gap-3 rounded-xl p-5 transition-all hover:border-accent-border"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
                                     <FlaskConical className="h-4 w-4" aria-hidden="true" />
                                 </span>
-                                <ArrowRight
-                                    className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-                                    aria-hidden="true"
-                                />
+                                <span className="font-mono text-[0.68rem] text-ink-muted transition-colors group-hover:text-accent">
+                                    02 →
+                                </span>
                             </div>
                             <div>
                                 <div className="font-medium text-ink">Interactive Lab</div>
@@ -137,16 +165,15 @@ export default function HomePage() {
 
                         <Link
                             href="/open-works"
-                            className="glass-panel group flex flex-col justify-between gap-3 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-accent/40"
+                            className="glass-panel group flex flex-col justify-between gap-3 rounded-xl p-5 transition-all hover:border-accent-border"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
                                     <Code2 className="h-4 w-4" aria-hidden="true" />
                                 </span>
-                                <ArrowRight
-                                    className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-                                    aria-hidden="true"
-                                />
+                                <span className="font-mono text-[0.68rem] text-ink-muted transition-colors group-hover:text-accent">
+                                    03 →
+                                </span>
                             </div>
                             <div>
                                 <div className="font-medium text-ink">Open Works</div>

@@ -9,9 +9,9 @@ const buttonVariants = cva(
         variants: {
             variant: {
                 primary:
-                    "bg-accent text-accent-ink border border-accent/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.16)] hover:brightness-110 active:scale-[0.99]",
+                    "bg-accent-fill text-accent-ink border border-accent-border shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.28)] hover:brightness-115 active:scale-[0.99]",
                 secondary:
-                    "glass-panel text-ink hover:border-border-strong hover:bg-surface active:scale-[0.99]",
+                    "glass-panel text-ink hover:border-border-strong hover:bg-surface-subtle/80 active:scale-[0.99]",
                 ghost: "text-ink-secondary hover:text-ink hover:bg-surface-subtle",
                 subtle: "bg-surface-subtle text-ink border border-border hover:border-border-strong",
             },

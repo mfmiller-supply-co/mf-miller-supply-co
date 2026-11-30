@@ -255,7 +255,7 @@ export function MobileBottomNav() {
                                                 aria-pressed={theme === option}
                                                 className={`min-h-[46px] rounded-xl border font-mono text-sm capitalize transition-all cursor-pointer ${
                                                     theme === option
-                                                        ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                                        ? "border-accent-border bg-accent-fill text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                                                         : "border-border-strong bg-bg/60 text-ink-secondary"
                                                 }`}
                                             >
@@ -288,7 +288,7 @@ export function MobileBottomNav() {
                                                 aria-pressed={fontScale === value}
                                                 className={`min-h-[46px] rounded-xl border font-mono text-sm transition-all cursor-pointer ${
                                                     fontScale === value
-                                                        ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                                        ? "border-accent-border bg-accent-fill text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                                                         : "border-border-strong bg-bg/60 text-ink-secondary"
                                                 }`}
                                             >

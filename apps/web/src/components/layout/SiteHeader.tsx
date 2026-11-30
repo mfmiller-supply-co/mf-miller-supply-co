@@ -21,7 +21,7 @@ export function SiteHeader() {
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const hydrated = usePreferencesStore((s) => s.hasHydrated);
-    const effectiveTheme = hydrated ? resolveEffectiveTheme(theme) : "light";
+    const effectiveTheme = hydrated ? resolveEffectiveTheme(theme) : "dark";
 
     return (
         <header className="glass-bar sticky top-0 z-40 border-b border-border pt-[env(safe-area-inset-top)]">

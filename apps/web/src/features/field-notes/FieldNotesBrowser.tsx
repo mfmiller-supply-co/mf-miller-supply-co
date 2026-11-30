@@ -93,10 +93,10 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                             type="button"
                             onClick={() => setSelectedCategory(cat)}
                             aria-pressed={selectedCategory === cat}
-                            className={`inline-flex min-h-[40px] items-center rounded-full border px-3.5 font-mono text-[0.72rem] uppercase tracking-wider transition-all cursor-pointer sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-[0.7rem] ${
+                            className={`inline-flex min-h-[40px] items-center rounded-lg border px-3 font-mono text-[0.72rem] uppercase tracking-wider transition-all cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-1.5 sm:text-[0.7rem] ${
                                 selectedCategory === cat
-                                    ? "border-accent bg-accent text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
-                                    : "border-border-strong bg-surface/70 text-ink-muted hover:border-accent/50 hover:text-ink"
+                                    ? "border-accent-border bg-accent-fill text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                                    : "border-border-strong bg-surface/70 text-ink-muted hover:border-accent-border hover:text-ink"
                             }`}
                         >
                             {cat}
