@@ -10,6 +10,7 @@ demoKey: "local-first-sync"
 featured: true
 relatedProduct: "homeberry"
 relatedOpenWorks:
+  - "homeberry-sync"
   - "homeberry-relay"
 relatedArticles:
   - "software-for-the-things-that-matter"
@@ -44,3 +45,5 @@ $$
 3. **Concurrent edits to the same text revision:** When both replicas rewrite the same block from the same base revision, a total order over $(t, r)$ selects the canonical text identically on both devices—while the losing revision is preserved inline as a **Conflict Copy** so nothing written by a family member is ever silently erased.
 
 After reconciliation, both devices compute an FNV-1a 64-bit fingerprint over their canonical block state. Matching fingerprints confirm exact byte-for-byte convergence without a central coordinator.
+
+To inspect Homeberry's production end-to-end encrypted `yrs` CRDT and zero-knowledge relay implementation in Rust, see [homeberry-sync](/open-works/homeberry-sync).

@@ -218,7 +218,8 @@ export default function HomePage() {
                             02 / Open Works
                         </h2>
                         <p className="mt-2 max-w-2xl font-editorial text-2xl font-normal text-ink sm:text-3xl">
-                            Libraries, schemas, and transport code published under MIT.
+                            Libraries, schemas, and sync infrastructure published under permissive open
+                            licenses.
                         </p>
                     </div>
                     <Link

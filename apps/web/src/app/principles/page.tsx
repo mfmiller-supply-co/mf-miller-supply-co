@@ -27,7 +27,7 @@ const PRINCIPLES = [
         title: "Open Source What We Can",
         thesis: "Shared knowledge, interoperable protocols, open datasets, and reusable infrastructure benefit everyone. Commercial success does not require artificially restricting collectively useful information.",
         practice:
-            "Dispersion publishes dispersion-math and course-atlas-spec under MIT. Homeberry publishes its zero-knowledge homeberry-relay under MIT so anyone can audit the transport layer directly.",
+            "Dispersion publishes dispersion-math and course-atlas-spec under MIT. Homeberry publishes its end-to-end encrypted CRDT engine homeberry-sync (MIT / Apache-2.0) and zero-knowledge homeberry-relay (MIT) so anyone can audit the sync and transport layers directly.",
     },
     {
         number: "04",

@@ -21,6 +21,9 @@ engineeringSummary: "Built natively in Swift 6 across SwiftUI, UIKit, AppKit, an
 website: "https://homeberry.app"
 documentationUrl: "https://homeberry.app/how-it-works"
 publicRepositories:
+  - label: "homeberry-sync (MIT / Apache-2.0)"
+    url: "https://github.com/homeberry-app/homeberry-sync"
+    kind: "repository"
   - label: "homeberry-relay (MIT)"
     url: "https://github.com/homeberry-app/homeberry-relay"
     kind: "repository"
@@ -44,8 +47,9 @@ relatedArticles:
 relatedExperiments:
   - "local-first-sync"
 relatedOpenWorks:
+  - "homeberry-sync"
   - "homeberry-relay"
-licensing: "Proprietary native Apple applications and core workspace; homeberry-relay transport is published under the MIT License."
+licensing: "Proprietary native Apple applications and core workspace; homeberry-sync (MIT OR Apache-2.0) and homeberry-relay (MIT) are published as open source."
 lastVerifiedAt: "2026-11-30"
 ---
 
@@ -60,6 +64,7 @@ Homeberry keeps complexity out of the way. Open it on iPhone in the grocery aisl
 Underneath its calm interface sits a shared Rust document and storage layer paired with native Swift 6 interfaces across iPhone, iPad, and Mac:
 
 - **SQLite on every device:** Stable block identities, revision guards, conflict preservation, and clean Markdown export mean your family's history is never trapped in a proprietary format.
+- **Open-source E2EE CRDT sync:** Live collaboration, offline state-vector merging, and encrypted presence are powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT + `HBSYNC01` ChaCha20-Poly1305 envelopes).
 - **Direct local and self-hosted sync:** Devices synchronize over local Wi-Fi or through an optional single-binary **Homeberry Hub** you control.
 - **Zero-knowledge transport:** When syncing away from home, the open-source MIT [homeberry-relay](/open-works/homeberry-relay) carries an already-encrypted household TLS session without ever being able to inspect its contents.
 - **Native Apple capabilities first:** Apple Vision OCR runs offline on-device; Calendar, Reminders, Share extensions, and Safari capture integrate directly with the operating system rather than duplicating it.
