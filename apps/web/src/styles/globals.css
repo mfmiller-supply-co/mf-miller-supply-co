@@ -148,38 +148,6 @@ textarea,
     );
 }
 
-/* Pre-rasterized GPU-composited cursor orb (eased multi-stop gradient, zero clip mask) */
-.studio-cursor-glow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 520px;
-    height: 520px;
-    contain: strict;
-    background: radial-gradient(
-        circle closest-side,
-        rgba(207, 151, 84, 0.08) 0%,
-        rgba(116, 169, 136, 0.055) 26%,
-        rgba(27, 67, 48, 0.035) 50%,
-        rgba(27, 67, 48, 0.012) 68%,
-        transparent 85%
-    );
-    will-change: transform;
-    transform: translate3d(-9999px, -9999px, 0);
-    opacity: 0;
-    transition: opacity 320ms ease-out;
-}
-
-[data-theme="light"] .studio-cursor-glow {
-    background: radial-gradient(
-        circle closest-side,
-        rgba(155, 99, 39, 0.055) 0%,
-        rgba(29, 77, 53, 0.04) 30%,
-        rgba(29, 77, 53, 0.015) 58%,
-        transparent 82%
-    );
-}
-
 /* Hidden Easter Egg: CAD Blueprint Schematic Overlay (⌘K → blueprint) */
 html[data-blueprint="on"] body {
     background-image:
