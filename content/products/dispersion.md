@@ -36,14 +36,15 @@ features:
   - title: "Native Hardware Leverage"
     summary: "Uses Apple Maps Metal rendering, fused barometric and elevation telemetry, Pro iPhone LiDAR green/lie slope scanning, and an open BLE club grip sensor advertising specification."
 assetSlots:
+  - id: "dispersion-ios-capture"
+    caption: "Verified iPhone screenshots: Pebble Beach Hole 7 satellite caddie, tactical aim calculator, and practice calibration."
+    kind: "verified-screenshot"
+    status: "implemented-diagram"
+    path: "/products/dispersion/pebble-hole7-caddie.webp"
   - id: "dispersion-geometry-plate"
-    caption: "Bivariate shot dispersion ellipses, hazard polygons, and tactical aim evaluation."
+    caption: "Interactive Rust/WASM bivariate shot dispersion ellipses, hazard polygons, and tactical aim evaluation in the Studio Lab."
     kind: "interactive-preview"
     status: "implemented-diagram"
-  - id: "dispersion-ios-capture"
-    caption: "Verified iPhone and Apple Watch round screenshots."
-    kind: "verified-screenshot"
-    status: "awaiting-verified-asset"
 relatedArticles:
   - "why-golf-averages-lie"
 relatedExperiments:

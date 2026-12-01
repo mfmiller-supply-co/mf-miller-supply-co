@@ -11,3 +11,7 @@ binding = "CONTACT_DB"
 database_name = "mf-miller-supply-contact"
 database_id = "54ea72c0-c5ec-4bc4-8856-0ec79c468ca5"
 migrations_dir = "migrations"
+
+[[services]]
+binding = "CONTACT_MAILER"
+service = "mf-miller-contact-mailer"

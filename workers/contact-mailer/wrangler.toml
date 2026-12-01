@@ -1,0 +1,8 @@
+name = "mf-miller-contact-mailer"
+main = "src/index.ts"
+compatibility_date = "2026-11-30"
+workers_dev = false
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "mattmillerf@pm.me"

@@ -54,6 +54,9 @@ const REQUIRED_FILES = [
     "og/field-notes-why-golf-averages-lie.png",
     "og/open-works-homeberry-sync.png",
     "og/open-works-homeberry-hub.png",
+    "products/dispersion/pebble-hole7-caddie.webp",
+    "products/dispersion/app-calculator.webp",
+    "products/dispersion/app-range.webp",
 ];
 
 function walkBytes(dir: string): { totalFiles: number; totalBytes: number } {

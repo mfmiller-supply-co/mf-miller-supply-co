@@ -75,188 +75,52 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
 
     if (accentTheme === "dispersion") {
         return (
-            <figure className="overflow-hidden rounded-2xl border border-accent/25 bg-[#071911] text-[#eaf3ec] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),var(--shadow-device)]">
-                <svg
-                    viewBox="0 0 640 360"
-                    className="block h-auto w-full"
-                    role="img"
-                    aria-label="Dispersion yardage and shot dispersion rangefinder plate: 162 yard 7-iron confidence ellipses over a putting green with water hazard right and bunker left"
-                >
-                    <defs>
-                        <radialGradient id="disp-bg" cx="56%" cy="48%" r="65%">
-                            <stop offset="0%" stopColor="#143b2a" />
-                            <stop offset="100%" stopColor="#081a12" />
-                        </radialGradient>
-                    </defs>
-                    <rect width="640" height="360" fill="url(#disp-bg)" />
-
-                    {/* Fine survey yardage grid */}
-                    <g stroke="#d8efe0" strokeOpacity="0.08" strokeWidth="1">
-                        {[80, 160, 240, 320, 400, 480, 560].map((x) => (
-                            <line key={x} x1={x} y1="0" x2={x} y2="360" />
-                        ))}
-                        {[60, 120, 180, 240, 300].map((y) => (
-                            <line key={y} x1="0" y1={y} x2="640" y2={y} />
-                        ))}
-                    </g>
-
-                    {/* Right water hazard */}
-                    <path
-                        d="M448 16 L624 16 L624 344 L466 344 L434 205 L458 118 Z"
-                        fill="#1e5472"
-                        fillOpacity="0.42"
-                        stroke="#63a8cc"
-                        strokeOpacity="0.65"
-                        strokeWidth="1.2"
-                    />
-                    <text
-                        x="512"
-                        y="324"
-                        fill="#8bc5e3"
-                        fillOpacity="0.85"
-                        fontSize="10"
-                        fontFamily="var(--font-mono)"
-                        letterSpacing="1.2"
-                    >
-                        WATER · +1.0
-                    </text>
-
-                    {/* Front-left bunker */}
-                    <ellipse
-                        cx="248"
-                        cy="236"
-                        rx="34"
-                        ry="52"
-                        transform="rotate(-8 248 236)"
-                        fill="#b89862"
-                        fillOpacity="0.28"
-                        stroke="#dfc28d"
-                        strokeOpacity="0.65"
-                        strokeWidth="1.2"
-                    />
-
-                    {/* Putting green contour */}
-                    <ellipse
-                        cx="362"
-                        cy="182"
-                        rx="78"
-                        ry="96"
-                        fill="#2e8555"
-                        fillOpacity="0.34"
-                        stroke="#8de0ad"
-                        strokeOpacity="0.85"
-                        strokeWidth="1.6"
-                    />
-                    <ellipse
-                        cx="362"
-                        cy="182"
-                        rx="54"
-                        ry="68"
-                        fill="none"
-                        stroke="#8de0ad"
-                        strokeOpacity="0.25"
-                        strokeWidth="1"
-                    />
-
-                    {/* Correlated bivariate shot ellipses shifted to optimal aim */}
-                    <g transform="translate(328, 178) rotate(-17)">
-                        <ellipse
-                            cx="0"
-                            cy="0"
-                            rx="106"
-                            ry="68"
-                            fill="none"
-                            stroke="#e2b47c"
-                            strokeOpacity="0.8"
-                            strokeWidth="1.2"
-                            strokeDasharray="5 4"
+            <figure
+                className="relative overflow-hidden rounded-2xl border border-accent/25 bg-[#071911] p-4 pb-5 text-[#eaf3ec] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),var(--shadow-device)] sm:p-6"
+                style={{
+                    backgroundImage:
+                        "radial-gradient(ellipse 68% 58% at 50% 42%, rgba(27, 67, 48, 0.52), rgba(7, 25, 17, 0.96) 72%)",
+                }}
+            >
+                <div className="mx-auto grid max-w-[38rem] grid-cols-3 items-end gap-2.5 sm:gap-4">
+                    {/* Left flank: Tactical Aim Calculator */}
+                    <div className="overflow-hidden rounded-[14px] border border-white/12 bg-[#0b130e] shadow-[0_14px_30px_rgba(0,0,0,0.45)] opacity-90 transition-all duration-300 hover:opacity-100 sm:rounded-[18px]">
+                        <img
+                            src="/products/dispersion/app-calculator.webp"
+                            alt="Dispersion on iPhone showing tactical aim calculator with 98 percent green probability, 150 yard target, and club comparison"
+                            width={540}
+                            height={1170}
+                            className="block h-auto w-full"
                         />
-                        <ellipse
-                            cx="0"
-                            cy="0"
-                            rx="72"
-                            ry="46"
-                            fill="#97e8b7"
-                            fillOpacity="0.06"
-                            stroke="#97e8b7"
-                            strokeOpacity="0.9"
-                            strokeWidth="1.5"
+                    </div>
+
+                    {/* Center hero: Pebble Beach Hole 7 Satellite Caddie */}
+                    <div className="relative z-10 -mb-1 overflow-hidden rounded-[16px] border border-[#74a988]/45 bg-[#0b130e] shadow-[0_20px_44px_rgba(0,0,0,0.65),0_0_0_1px_rgba(116,169,136,0.16)] sm:rounded-[20px]">
+                        <img
+                            src="/products/dispersion/pebble-hole7-caddie.webp"
+                            alt="Dispersion on iPhone showing Pebble Beach Hole 7 Par 3 satellite view with front, middle, and back yardages and shot dispersion ellipses"
+                            width={540}
+                            height={1170}
+                            className="block h-auto w-full"
                         />
-                        <ellipse
-                            cx="0"
-                            cy="0"
-                            rx="42"
-                            ry="27"
-                            fill="#ffffff"
-                            fillOpacity="0.06"
-                            stroke="#f6f9f4"
-                            strokeWidth="1.6"
+                    </div>
+
+                    {/* Right flank: Practice Range Calibration */}
+                    <div className="overflow-hidden rounded-[14px] border border-white/12 bg-[#0b130e] shadow-[0_14px_30px_rgba(0,0,0,0.45)] opacity-90 transition-all duration-300 hover:opacity-100 sm:rounded-[18px]">
+                        <img
+                            src="/products/dispersion/app-range.webp"
+                            alt="Dispersion on iPhone showing full-swing practice calibration with Driver shot dispersion ellipses and carry/lateral standard deviations"
+                            width={540}
+                            height={1170}
+                            className="block h-auto w-full"
                         />
-                    </g>
+                    </div>
+                </div>
 
-                    {/* Aim vector from tee */}
-                    <line
-                        x1="328"
-                        y1="348"
-                        x2="328"
-                        y2="178"
-                        stroke="#e2b47c"
-                        strokeOpacity="0.6"
-                        strokeWidth="1.2"
-                        strokeDasharray="3 3"
-                    />
-                    <circle cx="328" cy="178" r="4.5" fill="none" stroke="#e2b47c" strokeWidth="2" />
-
-                    {/* Pin */}
-                    <circle cx="362" cy="182" r="3.5" fill="#f6f9f4" />
-                    <line x1="362" y1="182" x2="362" y2="144" stroke="#f6f9f4" strokeWidth="1.6" />
-                    <polygon points="362,144 380,151 362,158" fill="#8de0ad" />
-
-                    {/* Clean typographic rangefinder telemetry */}
-                    <text
-                        x="28"
-                        y="42"
-                        fill="#8de0ad"
-                        fontSize="10"
-                        fontFamily="var(--font-mono)"
-                        letterSpacing="1.6"
-                    >
-                        7 IRON · APPROACH
-                    </text>
-                    <text x="28" y="84" fill="#f6f9f4" fontSize="34" fontFamily="var(--font-serif)">
-                        162 yd
-                    </text>
-                    <text x="28" y="106" fill="#9fb9aa" fontSize="11" fontFamily="var(--font-mono)">
-                        F 146 · M 160 · B 174
-                    </text>
-
-                    <line x1="28" y1="128" x2="180" y2="128" stroke="#d8efe0" strokeOpacity="0.16" />
-
-                    <text x="28" y="152" fill="#9fb9aa" fontSize="10" fontFamily="var(--font-mono)">
-                        OPTIMAL AIM
-                    </text>
-                    <text x="28" y="172" fill="#e2b47c" fontSize="15" fontFamily="var(--font-mono)">
-                        −8 yd Left of Pin
-                    </text>
-
-                    <text x="28" y="206" fill="#9fb9aa" fontSize="10" fontFamily="var(--font-mono)">
-                        SPREAD (σ)
-                    </text>
-                    <text x="28" y="226" fill="#f6f9f4" fontSize="13" fontFamily="var(--font-mono)">
-                        ±8.5 L · ±10.5 W
-                    </text>
-
-                    <text x="28" y="260" fill="#9fb9aa" fontSize="10" fontFamily="var(--font-mono)">
-                        CORRELATION
-                    </text>
-                    <text x="28" y="280" fill="#f6f9f4" fontSize="13" fontFamily="var(--font-mono)">
-                        ρ = −0.25
-                    </text>
-
-                    <text x="28" y="330" fill="#779685" fontSize="9.5" fontFamily="var(--font-mono)">
-                        COURSE ATLAS SCHEMA V2 · MIT MATH
-                    </text>
-                </svg>
+                <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#9fb9aa]">
+                    <span>Verified iOS Captures · Pebble Beach Hole 7</span>
+                    <span className="text-[#cf9754]">SwiftUI · Apple Maps Metal · Rust Core</span>
+                </figcaption>
             </figure>
         );
     }

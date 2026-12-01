@@ -8,8 +8,13 @@ interface D1Database {
     prepare: (query: string) => D1PreparedStatement;
 }
 
+interface Fetcher {
+    fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+}
+
 interface Env {
     CONTACT_DB?: D1Database;
+    CONTACT_MAILER?: Fetcher;
     CONTACT_ALLOWED_ORIGINS?: string;
     CONTACT_HASH_SALT?: string;
     TURNSTILE_SECRET?: string;
@@ -256,6 +261,24 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     )
         .bind(id, receivedAt, name, email, topic, message, origin || null, ipHash)
         .run();
+
+    // Native Cloudflare Email Sending notification via private Service Binding
+    if (env.CONTACT_MAILER) {
+        const sendEmail = env.CONTACT_MAILER.fetch("https://contact-mailer.internal/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                id,
+                receivedAt,
+                topic,
+                name,
+                email,
+                message,
+                origin: origin || null,
+            }),
+        }).catch(() => undefined);
+        context.waitUntil?.(sendEmail);
+    }
 
     // Optional non-blocking webhook notification hook if configured via Cloudflare secrets
     if (env.CONTACT_WEBHOOK_URL) {
