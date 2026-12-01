@@ -14,17 +14,17 @@ export function OpenWorkChipCard({ work, index }: { work: OpenWorkFrontmatter; i
         <article className="heritage-cell group flex flex-col justify-between p-5 transition-colors duration-200 hover:bg-surface-subtle/40 sm:p-6">
             {/* Tactile EPROM Silicon Module Visual */}
             <div className="mb-5">
-                <div className="relative overflow-hidden rounded-lg border border-border-strong bg-[#0a0d0b] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(237,233,223,0.08)]">
+                <div className="relative overflow-hidden rounded-lg border border-[#282e2a] bg-[#0a0d0b] px-4 py-3.5 text-[#ede9df] shadow-[inset_0_1px_0_rgba(237,233,223,0.08),0_4px_14px_rgba(0,0,0,0.16)]">
                     {/* Left half-circle IC alignment notch */}
                     <span
                         aria-hidden="true"
-                        className="absolute left-0 top-1/2 h-4 w-2 -translate-y-1/2 rounded-r-full border-y border-r border-border-strong bg-surface"
+                        className="absolute left-0 top-1/2 h-4 w-2 -translate-y-1/2 rounded-r-full border-y border-r border-[#282e2a] bg-surface"
                     />
                     <div className="flex items-center justify-between gap-2 pl-2">
-                        <span className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-copper">
+                        <span className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[#cf9754]">
                             {`${serial} // ${work.kind}`}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-ink-secondary">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-[#b6b9b0]">
                             <span
                                 aria-hidden="true"
                                 className="h-1.5 w-1.5 rounded-full"
@@ -37,11 +37,11 @@ export function OpenWorkChipCard({ work, index }: { work: OpenWorkFrontmatter; i
                     <div className="mt-2 flex flex-col gap-1 pl-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                         <Link
                             href={`/open-works/${work.slug}`}
-                            className="break-words font-mono text-base font-semibold text-ink transition-colors hover:text-accent"
+                            className="break-words font-mono text-base font-semibold text-[#ede9df] transition-colors hover:text-[#74a988]"
                         >
                             {work.name}
                         </Link>
-                        <span className="font-mono text-[0.65rem] uppercase tracking-wider text-ink-muted sm:shrink-0">
+                        <span className="font-mono text-[0.65rem] uppercase tracking-wider text-[#8d9189] sm:shrink-0">
                             {work.languages.join(" · ")}
                         </span>
                     </div>
@@ -49,12 +49,12 @@ export function OpenWorkChipCard({ work, index }: { work: OpenWorkFrontmatter; i
                     {/* Gold edge-connector pins */}
                     <div
                         aria-hidden="true"
-                        className="mt-3.5 flex items-center justify-between gap-1 border-t border-border/60 pt-2 pl-2"
+                        className="mt-3.5 flex items-center justify-between gap-1 border-t border-white/10 pt-2 pl-2"
                     >
                         {Array.from({ length: 14 }).map((_, pinIdx) => (
                             <span
                                 key={pinIdx}
-                                className="h-1.5 flex-1 rounded-[1px] bg-copper/35 transition-colors duration-200 group-hover:bg-copper/70"
+                                className="h-1.5 flex-1 rounded-[1px] bg-[#cf9754]/40 transition-colors duration-200 group-hover:bg-[#cf9754]/75"
                             />
                         ))}
                     </div>

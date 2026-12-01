@@ -23,7 +23,7 @@
         "rust:clippy": "cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings",
         "rust:test": "cargo test --manifest-path rust/Cargo.toml --workspace",
         "rust:verify": "pnpm rust:fmt && pnpm rust:clippy && pnpm rust:test",
-        "wasm:build": "wasm-pack build rust/crates/studio-wasm --target web --release --out-dir ../../../apps/web/public/wasm --out-name studio_wasm && rm -f apps/web/public/wasm/.gitignore apps/web/public/wasm/package.json apps/web/public/wasm/README.md",
+        "wasm:build": "wasm-pack build rust/crates/studio-wasm --target web --release --out-dir ../../../apps/web/public/wasm --out-name studio_wasm && rm -f apps/web/public/wasm/.gitignore apps/web/public/wasm/package.json apps/web/public/wasm/README.md && tsx tooling/wasm/sync-build-id.ts",
         "content:validate": "tsx tooling/content/cli.ts validate",
         "content:build": "tsx tooling/content/cli.ts build",
         "content:audit": "tsx tooling/content/cli.ts audit",
@@ -32,7 +32,7 @@
         "content:new-product": "tsx tooling/content/cli.ts new-product",
         "content:new-experiment": "tsx tooling/content/cli.ts new-experiment",
         "deploy:check": "tsx tooling/deployment/verify-export.ts",
-        "contact:inbox": "PATH=\"/opt/homebrew/opt/node/bin:$PATH\" npx wrangler@latest d1 execute mf-miller-supply-contact --remote --command \"SELECT id, created_at, topic, name, email, substr(message, 1, 120) AS preview, status FROM contact_messages ORDER BY created_at DESC LIMIT 25;\"",
+        "contact:inbox": "npx wrangler@latest d1 execute mf-miller-supply-contact --remote --command \"SELECT id, created_at, topic, name, email, substr(message, 1, 120) AS preview, status FROM contact_messages ORDER BY created_at DESC LIMIT 25;\"",
         "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm rust:verify && pnpm content:validate && pnpm test && pnpm build && pnpm deploy:check"
     },
     "devDependencies": {
