@@ -224,9 +224,21 @@ export function CommandPalette() {
 
     const swipe = useSwipeToDismiss({
         onDismiss: closeAndReset,
-        scrollRef: listScrollRef,
         enabled: commandPaletteOpen,
+        enableDetents: true,
+        initialDetent: "large",
+        mediumPeekRatio: 0.14,
+        mobileOnly: true,
     });
+
+    const { bodyRef: swipeBodyRef } = swipe;
+    const setListRef = useCallback(
+        (node: HTMLDivElement | null) => {
+            listScrollRef.current = node;
+            swipeBodyRef(node);
+        },
+        [swipeBodyRef],
+    );
 
     const runCommand = async (id: string) => {
         const def = registry.get(id);
@@ -259,27 +271,28 @@ export function CommandPalette() {
         <Dialog.Root
             open={commandPaletteOpen}
             onOpenChange={(open) => {
-                setCommandPaletteOpen(open);
-                if (!open) {
-                    setRawQuery("");
+                if (open) {
+                    setCommandPaletteOpen(true);
+                } else {
+                    swipe.dismissAnimated();
                 }
             }}
         >
             <Dialog.Portal>
                 <Dialog.Overlay
-                    style={swipe.overlayStyle}
+                    ref={swipe.overlayRef}
                     className="studio-overlay fixed inset-0 z-50 bg-black/55 backdrop-blur-[5px]"
                 />
                 <Dialog.Content
+                    ref={swipe.sheetRef}
                     aria-label="Studio Command Palette"
                     data-testid="command-palette-dialog"
-                    style={swipe.sheetStyle}
                     onOpenAutoFocus={(event) => {
                         if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
                             event.preventDefault();
                         }
                     }}
-                    className="glass-sheet studio-dialog fixed inset-x-0 bottom-0 top-10 z-50 flex flex-col overflow-hidden rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
+                    className="glass-sheet studio-dialog fixed inset-x-0 bottom-0 top-6 z-50 flex flex-col overflow-hidden rounded-t-[24px] border-t border-[var(--glass-border)] text-ink pb-[env(safe-area-inset-bottom)] sm:inset-auto sm:left-1/2 sm:top-[12vh] sm:h-auto sm:w-[min(94vw,40rem)] sm:-translate-x-1/2 sm:rounded-2xl sm:border sm:pb-0"
                 >
                     <Dialog.Title className="sr-only">M.F. Miller Supply Co. Command Palette</Dialog.Title>
                     <Dialog.Description className="sr-only">
@@ -287,10 +300,10 @@ export function CommandPalette() {
                     </Dialog.Description>
                     <Command shouldFilter={false} loop className="flex min-h-0 flex-1 flex-col">
                         <div
-                            {...swipe.handleProps}
+                            ref={swipe.handleRef}
                             data-testid="command-palette-handle"
                             style={{ touchAction: "none" }}
-                            className="relative border-b border-border px-4 pb-3 pt-2 sm:px-3.5 sm:py-2.5"
+                            className="relative shrink-0 cursor-grab select-none border-b border-border px-4 pb-3 pt-2 active:cursor-grabbing sm:cursor-default sm:px-3.5 sm:py-2.5"
                         >
                             <div className="mb-2.5 flex justify-center sm:hidden" aria-hidden="true">
                                 <span className="h-1.5 w-11 rounded-full bg-border-strong" />
@@ -325,7 +338,7 @@ export function CommandPalette() {
                                 </div>
                                 <button
                                     type="button"
-                                    onClick={closeAndReset}
+                                    onClick={swipe.dismissAnimated}
                                     aria-label="Close command palette"
                                     className="inline-flex h-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] px-2.5 font-mono text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8 sm:px-0"
                                 >
@@ -340,8 +353,7 @@ export function CommandPalette() {
                         </div>
 
                         <Command.List
-                            ref={listScrollRef}
-                            {...swipe.bodyTouchProps}
+                            ref={setListRef}
                             onScroll={() => {
                                 if (
                                     typeof window !== "undefined" &&

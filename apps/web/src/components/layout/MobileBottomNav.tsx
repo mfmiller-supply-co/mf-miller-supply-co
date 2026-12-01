@@ -19,8 +19,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
-import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
+import { useCallback, useState } from "react";
+import { useSwipeToDismiss, useSwipeUpToOpen } from "@/hooks/useSwipeToDismiss";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { type FontScalePreference, usePreferencesStore } from "@/stores/preferences-store";
 
@@ -67,17 +67,24 @@ const MORE_LINKS = [
 export function MobileBottomNav() {
     const pathname = usePathname() || "/";
     const [sheetOpen, setSheetOpen] = useState(false);
-    const scrollBodyRef = useRef<HTMLDivElement | null>(null);
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const fontScale = usePreferencesStore((s) => s.fontScale);
     const setFontScale = usePreferencesStore((s) => s.setFontScale);
 
+    const openSheet = useCallback(() => setSheetOpen(true), []);
     const closeSheet = useCallback(() => setSheetOpen(false), []);
     const swipe = useSwipeToDismiss({
         onDismiss: closeSheet,
-        scrollRef: scrollBodyRef,
         enabled: sheetOpen,
+        enableDetents: true,
+        initialDetent: "medium",
+        mediumPeekRatio: 0.16,
+        mobileOnly: false,
+    });
+    const dockSwipe = useSwipeUpToOpen({
+        onOpen: openSheet,
+        enabled: !sheetOpen,
     });
 
     const isMoreActive = MORE_LINKS.some(
@@ -95,7 +102,10 @@ export function MobileBottomNav() {
                 data-testid="mobile-bottom-nav"
                 className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 pointer-events-none md:hidden"
             >
-                <div className="glass-bar pointer-events-auto grid grid-cols-5 rounded-2xl border border-[var(--glass-border)] p-1 shadow-[var(--shadow-panel)]">
+                <div
+                    ref={dockSwipe.dockRef}
+                    className="glass-bar pointer-events-auto grid grid-cols-5 rounded-2xl border border-[var(--glass-border)] p-1 shadow-[var(--shadow-panel)]"
+                >
                     {PRIMARY_TABS.map((tab) => {
                         const Icon = tab.icon;
                         const active = tab.exact
@@ -139,22 +149,39 @@ export function MobileBottomNav() {
                 </div>
             </nav>
 
-            <Dialog.Root open={sheetOpen} onOpenChange={setSheetOpen}>
+            <Dialog.Root
+                open={sheetOpen}
+                onOpenChange={(next) => {
+                    if (next) {
+                        setSheetOpen(true);
+                    } else {
+                        swipe.dismissAnimated();
+                    }
+                }}
+            >
                 <Dialog.Portal>
                     <Dialog.Overlay
-                        style={swipe.overlayStyle}
-                        className="studio-overlay fixed inset-0 z-50 bg-black/55 backdrop-blur-[5px] md:hidden"
+                        ref={swipe.overlayRef}
+                        className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[5px] md:hidden"
                     />
                     <Dialog.Content
+                        ref={swipe.sheetRef}
                         data-testid="mobile-more-sheet"
-                        style={swipe.sheetStyle}
-                        className="glass-sheet studio-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[22px] border-t border-[var(--glass-border)] text-ink pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
+                        onOpenAutoFocus={(event) => {
+                            if (
+                                typeof window !== "undefined" &&
+                                window.matchMedia("(pointer: coarse)").matches
+                            ) {
+                                event.preventDefault();
+                            }
+                        }}
+                        className="glass-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[24px] border-t border-[var(--glass-border)] text-ink pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden"
                     >
                         <div
-                            {...swipe.handleProps}
+                            ref={swipe.handleRef}
                             data-testid="mobile-more-handle"
                             style={{ touchAction: "none" }}
-                            className="select-none"
+                            className="shrink-0 cursor-grab select-none active:cursor-grabbing"
                         >
                             <div className="flex justify-center pt-3 pb-1.5" aria-hidden="true">
                                 <span className="h-1.5 w-11 rounded-full bg-border-strong" />
@@ -166,12 +193,12 @@ export function MobileBottomNav() {
                                         M.F. Miller Supply Co.
                                     </Dialog.Title>
                                     <Dialog.Description className="text-xs text-ink-muted">
-                                        Swipe down to close · Sections &amp; display
+                                        Swipe up to expand · Swipe down to close
                                     </Dialog.Description>
                                 </div>
                                 <button
                                     type="button"
-                                    onClick={closeSheet}
+                                    onClick={swipe.dismissAnimated}
                                     aria-label="Close navigation menu"
                                     className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
                                 >
@@ -181,9 +208,8 @@ export function MobileBottomNav() {
                         </div>
 
                         <div
-                            ref={scrollBodyRef}
-                            {...swipe.bodyTouchProps}
-                            className="overscroll-contain overflow-y-auto px-5 py-4 space-y-5"
+                            ref={swipe.bodyRef}
+                            className="min-h-0 flex-1 overscroll-contain overflow-y-auto px-5 pb-16 pt-4 space-y-5"
                         >
                             <button
                                 type="button"

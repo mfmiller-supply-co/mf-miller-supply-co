@@ -84,18 +84,18 @@ function logLabel(severity: SyncLogSeverity): string {
 
 function describeSituation(state: LocalSyncState, allOnline: boolean): string {
     if (state.metrics.activeConflicts > 0) {
-        return "Both devices converged without losing data. The overlapping offline edit was preserved inline as a Conflict Copy — pick Adopt this copy or Keep primary on either device, then sync.";
+        return "Both devices converged without losing data. The overlapping offline edit was preserved inline as a Conflict Copy — pick Adopt this copy or Keep primary on either device to resolve it live across both devices.";
     }
     if (!state.metrics.converged) {
         if (!allOnline) {
-            return `Offline edits are queued locally (${state.metrics.pendingOpsTotal} pending). Click Sync via Hub to reconnect both devices and merge automatically.`;
+            return `Offline edits are queued locally (${state.metrics.pendingOpsTotal} pending). Bring both devices back online or click Sync via Hub to merge automatically.`;
         }
-        return `Both devices are online with ${state.metrics.pendingOpsTotal} queued ${state.metrics.pendingOpsTotal === 1 ? "change" : "changes"} ready. Click Sync via Hub to converge.`;
+        return `Both devices are online with ${state.metrics.pendingOpsTotal} queued ${state.metrics.pendingOpsTotal === 1 ? "change" : "changes"} ready. Click Sync Devices to converge.`;
     }
     if (!allOnline) {
-        return "Devices are currently offline. Edit or check off items on either device, then click Sync via Hub to test offline merging.";
+        return "Devices are currently offline — edits stay queued locally on each device until connectivity returns.";
     }
-    return "Kitchen Mac and Pocket iPhone are in sync with identical local SQLite state. Take a device offline or switch scenarios above to test concurrent edits.";
+    return "Live-synced through Homeberry Hub — edits, check-offs, and new items propagate automatically between Kitchen Mac and Pocket iPhone. Toggle either device Offline to test offline edits and conflicts.";
 }
 
 interface DevicePaneProps {
@@ -413,6 +413,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                     : `Rust/WASM Main v${runtime.version}`,
             );
             const next = await runtime.buildLocalSyncPreset(preset);
+            stateRef.current = next;
             setSyncState(next);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to initialize Rust/WASM sync engine.");
@@ -435,6 +436,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                         ? `Rust/WASM Worker v${runtime.version}`
                         : `Rust/WASM Main v${runtime.version}`,
                 );
+                stateRef.current = next;
                 setSyncState(next);
             } catch (err) {
                 if (!cancelled) {
@@ -462,7 +464,17 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
         setError(null);
         try {
             const runtime = await getStudioWasmRuntime();
-            const next = await runtime.applyLocalSyncAction(current, action);
+            let next = await runtime.applyLocalSyncAction(current, action);
+            // When both devices are online and there are queued operations (from an online edit,
+            // check-off, add, conflict resolution, or coming back online), propagate live via Hub.
+            if (
+                action.type !== "reconcile" &&
+                next.devices.every((d) => d.online) &&
+                next.metrics.pendingOpsTotal > 0
+            ) {
+                next = await runtime.applyLocalSyncAction(next, { type: "reconcile" });
+            }
+            stateRef.current = next;
             setSyncState(next);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to execute sync action.");
@@ -485,6 +497,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                 ? current
                 : await runtime.applyLocalSyncAction(current, { type: "toggle_link", online: true });
             const reconciled = await runtime.applyLocalSyncAction(onlineState, { type: "reconcile" });
+            stateRef.current = reconciled;
             setSyncState(reconciled);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to reconcile devices.");
@@ -576,7 +589,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                         <Button
                             type="button"
                             size="sm"
-                            variant="primary"
+                            variant={syncState?.metrics.converged && allOnline ? "secondary" : "primary"}
                             disabled={busy || !syncState}
                             onClick={() => void handleReconnectAndReconcile()}
                             data-testid="sync-reconcile-btn"
@@ -588,10 +601,16 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                     className="text-accent-ink"
                                     label="Syncing devices"
                                 />
+                            ) : syncState?.metrics.converged && allOnline ? (
+                                <CheckCircle2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                             ) : (
                                 <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
-                            {allOnline ? "Sync Devices" : "Sync via Hub"}
+                            {syncState?.metrics.converged && allOnline
+                                ? "Live Sync On"
+                                : allOnline
+                                  ? "Sync Devices"
+                                  : "Sync via Hub"}
                         </Button>
                         <Button
                             type="button"

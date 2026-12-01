@@ -117,15 +117,22 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         await expect(page.getByTestId("sync-fingerprint-status")).toHaveText("Identical");
         await expect(page.getByTestId("sync-conflicts-badge")).toContainText(/1 conflict copy preserved/);
 
-        // Adopt the preserved conflict copy on iPhone and reconcile across both devices
+        // Adopt the preserved conflict copy on iPhone — while online it auto-propagates immediately without clicking Sync again
         await page.getByTestId("adopt-conflict-iphone").click();
-        await page.getByTestId("sync-reconcile-btn").click();
         await expect(page.getByTestId("sync-convergence-badge")).toContainText(/Converged/, {
             timeout: 5_000,
         });
         await expect(page.getByTestId("sync-conflicts-badge")).toHaveCount(0);
         await expect(page.getByTestId("block-text-mac-b2")).toContainText("pasture eggs");
         await expect(page.getByTestId("block-text-iphone-b2")).toContainText("pasture eggs");
+
+        // Adding an item while online propagates to the other device automatically
+        await page.getByTestId("add-input-mac").fill("Pick up fresh basil");
+        await page.getByTestId("add-btn-mac").click();
+        await expect(page.getByTestId("sync-device-iphone")).toContainText("Pick up fresh basil", {
+            timeout: 5_000,
+        });
+        await expect(page.getByTestId("sync-convergence-badge")).toContainText(/Converged/);
     });
 
     test("serves Open Graph PNG cards and scopes KaTeX CSS strictly to math routes", async ({
@@ -250,10 +257,50 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
             await page.getByTestId("mobile-more-nav-btn").click();
             await expect(page.getByTestId("mobile-more-sheet")).toBeVisible();
 
-            // Swipe down on the More drawer handle to dismiss it
+            // Wait for open animation to settle, then swipe UP to expand medium -> large detent
+            await page.waitForTimeout(380);
+            const mediumTop = await page
+                .getByTestId("mobile-more-sheet")
+                .evaluate((el) => el.getBoundingClientRect().top);
+
             await page.getByTestId("mobile-more-handle").evaluate((el) => {
-                const startTouch = new Touch({ identifier: 1, target: el, clientX: 180, clientY: 160 });
-                const moveTouch = new Touch({ identifier: 1, target: el, clientX: 180, clientY: 320 });
+                const startTouch = new Touch({ identifier: 10, target: el, clientX: 180, clientY: 260 });
+                const moveTouch = new Touch({ identifier: 10, target: el, clientX: 180, clientY: 140 });
+                el.dispatchEvent(
+                    new TouchEvent("touchstart", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [startTouch],
+                        changedTouches: [startTouch],
+                    }),
+                );
+                el.dispatchEvent(
+                    new TouchEvent("touchmove", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [moveTouch],
+                        changedTouches: [moveTouch],
+                    }),
+                );
+                el.dispatchEvent(
+                    new TouchEvent("touchend", {
+                        bubbles: true,
+                        cancelable: true,
+                        touches: [],
+                        changedTouches: [moveTouch],
+                    }),
+                );
+            });
+            await page.waitForTimeout(380);
+            const largeTop = await page
+                .getByTestId("mobile-more-sheet")
+                .evaluate((el) => el.getBoundingClientRect().top);
+            expect(largeTop).toBeLessThan(mediumTop);
+
+            // Swipe down generously on the More drawer handle to dismiss it from large detent
+            await page.getByTestId("mobile-more-handle").evaluate((el) => {
+                const startTouch = new Touch({ identifier: 1, target: el, clientX: 180, clientY: 120 });
+                const moveTouch = new Touch({ identifier: 1, target: el, clientX: 180, clientY: 360 });
                 el.dispatchEvent(
                     new TouchEvent("touchstart", {
                         bubbles: true,
