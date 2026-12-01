@@ -11,7 +11,7 @@ featured: true
 relatedProduct: "homeberry"
 relatedOpenWorks:
   - "homeberry-sync"
-  - "homeberry-relay"
+  - "homeberry-hub"
 relatedArticles:
   - "software-for-the-things-that-matter"
 modelDisclaimer: "This Lab demonstration implements an illustrative Lamport-clock and conflict-copy synchronization model compiled to WebAssembly. It demonstrates causal ordering, field-level auto-merge, deterministic tie-breaking, and non-destructive conflict preservation — not Homeberry's full production CRDT/CloudKit sync engine."

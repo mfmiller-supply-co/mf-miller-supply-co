@@ -51,8 +51,8 @@ export default function AboutPage() {
                         <strong>{company.founder.name}</strong> is an end-to-end software engineer, systems
                         builder, and product founder working across native Apple platforms (Swift 6, SwiftUI,
                         UIKit, AppKit, Apple Maps Metal, Vision OCR), Rust systems programming (local-first
-                        SQLite/CRDT storage engines, numerical simulation, HomeKit HAP-IP bridges,
-                        zero-knowledge TLS relays), command-line tools, and web architecture.
+                        SQLite/CRDT storage engines, numerical simulation, HomeKit HAP-IP bridges, self-hosted
+                        household sync hubs), command-line tools, and web architecture.
                     </p>
                     <p>
                         His personal site and older technical notes remain at{" "}

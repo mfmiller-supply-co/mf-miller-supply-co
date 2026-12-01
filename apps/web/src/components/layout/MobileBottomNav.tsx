@@ -35,7 +35,7 @@ const MORE_LINKS = [
     {
         href: "/open-works",
         label: "Open Works",
-        description: "MIT libraries, specs, and relays",
+        description: "Open libraries, hubs, and specs",
         icon: Code2,
     },
     {

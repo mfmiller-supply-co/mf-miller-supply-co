@@ -16,7 +16,7 @@ const REQUIRED_FILES = [
     "open-works/dispersion-math.html",
     "open-works/course-atlas-spec.html",
     "open-works/homeberry-sync.html",
-    "open-works/homeberry-relay.html",
+    "open-works/homeberry-hub.html",
     "lab.html",
     "lab/shot-dispersion-explorer.html",
     "lab/local-first-sync.html",
@@ -53,7 +53,7 @@ const REQUIRED_FILES = [
     "og/lab-local-first-sync.png",
     "og/field-notes-why-golf-averages-lie.png",
     "og/open-works-homeberry-sync.png",
-    "og/open-works-homeberry-relay.png",
+    "og/open-works-homeberry-hub.png",
 ];
 
 function walkBytes(dir: string): { totalFiles: number; totalBytes: number } {

@@ -88,8 +88,8 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         Inspectable parts, zero artificial lock-in.
                     </h3>
                     <p className="text-sm leading-relaxed text-ink-secondary">
-                        Foundational probability math, course geometry specs, E2E CRDT crates, and relay
-                        protocols ship in the open under MIT and Apache-2.0 so you can audit how every piece
+                        Foundational probability math, course geometry specs, E2E CRDT crates, and self-hosted
+                        sync hubs ship in the open under MIT and Apache-2.0 so you can audit how every piece
                         works.
                     </p>
                 </div>

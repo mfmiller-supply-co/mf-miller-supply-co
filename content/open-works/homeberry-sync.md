@@ -32,7 +32,7 @@ lastVerifiedAt: "2026-11-30"
 - **Memory-safe key hygiene:** `RootKey` and `ChannelKeys` automatically wipe key material from memory on drop via `zeroize`.
 - **True offline-first CRDTs:** Built on `yrs` (Yjs v1 binary format) with ordered UUID blocks, character-level concurrent text merging, state-vector diffs, and bounded payload limits.
 - **Live encrypted presence:** Ephemeral 15-second TTL presence rooms carry encrypted cursors, typing indicators, and block drag states without persisting presence history.
-- **Embeddable or standalone:** Mount `homeberry_sync_relay::router(state)` inside any Axum server (as Homeberry Hub does in production), or run `homeberry-sync-relay` as a single self-hosted binary alongside [homeberry-relay](/open-works/homeberry-relay).
+- **Embeddable or standalone:** Mount `homeberry_sync_relay::router(state)` inside any Axum server (as [homeberry-hub](/open-works/homeberry-hub) does in production), or run `homeberry-sync-relay` as a standalone self-hosted binary.
 
 ## Workspace Crates
 

@@ -28,7 +28,7 @@ export const PRODUCT_PACKAGE_META: Record<ProductFrontmatter["accentTheme"], Pro
         inTheBox: [
             "Native SwiftUI apps (iPhone, iPad, Mac)",
             "On-device SQLite document & checklist store",
-            "Optional end-to-end encrypted relay sync",
+            "Optional self-hosted Homeberry Hub (E2EE sync)",
             "Zero accounts, trackers, or cloud lock-in",
         ],
         accentHex: "#d86e8f",

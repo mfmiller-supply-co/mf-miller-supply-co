@@ -18,7 +18,8 @@ relatedProducts:
   - "dispersion"
   - "sentinel"
 relatedOpenWorks:
-  - "homeberry-relay"
+  - "homeberry-sync"
+  - "homeberry-hub"
 relatedExperiments: []
 featured: true
 ---

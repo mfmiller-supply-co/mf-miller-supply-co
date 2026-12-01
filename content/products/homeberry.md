@@ -17,15 +17,15 @@ platforms:
   - "Optional Self-Hosted Hub"
 audience: "Families and individuals who want a calm, dependable home for notes, checklists, documents, routines, and shared household context without surrendering ownership to a subscription cloud."
 problemStatement: "Everyday family information ends up fractured across messaging threads, cloud note apps built for corporate teams, paper packets on the counter, and services that hold personal history behind accounts and monthly fees."
-engineeringSummary: "Built natively in Swift 6 across SwiftUI, UIKit, AppKit, and TextKit on top of a shared Rust document, Markdown, CRDT, and SQLite core. Sync works locally over Wi-Fi or through an optional self-hosted Homeberry Hub and open-source zero-knowledge relay."
+engineeringSummary: "Built natively in Swift 6 across SwiftUI, UIKit, AppKit, and TextKit on top of a shared Rust document, Markdown, CRDT, and SQLite core. Sync works locally over Wi-Fi or through the open-source self-hosted Homeberry Hub powered by homeberry-sync."
 website: "https://homeberry.app"
 documentationUrl: "https://homeberry.app/how-it-works"
 publicRepositories:
   - label: "homeberry-sync (MIT / Apache-2.0)"
     url: "https://github.com/homeberry-app/homeberry-sync"
     kind: "repository"
-  - label: "homeberry-relay (MIT)"
-    url: "https://github.com/homeberry-app/homeberry-relay"
+  - label: "homeberry-hub (MIT / Apache-2.0)"
+    url: "https://github.com/homeberry-app/homeberry-hub"
     kind: "repository"
 features:
   - title: "Today & Shared Family Spaces"
@@ -48,8 +48,8 @@ relatedExperiments:
   - "local-first-sync"
 relatedOpenWorks:
   - "homeberry-sync"
-  - "homeberry-relay"
-licensing: "Proprietary native Apple applications and core workspace; homeberry-sync (MIT OR Apache-2.0) and homeberry-relay (MIT) are published as open source."
+  - "homeberry-hub"
+licensing: "Proprietary native Apple applications and core workspace; homeberry-sync and homeberry-hub (MIT OR Apache-2.0) are published as open source."
 lastVerifiedAt: "2026-11-30"
 ---
 
@@ -65,6 +65,5 @@ Underneath its calm interface sits a shared Rust document and storage layer pair
 
 - **SQLite on every device:** Stable block identities, revision guards, conflict preservation, and clean Markdown export mean your family's history is never trapped in a proprietary format.
 - **Open-source E2EE CRDT sync:** Live collaboration, offline state-vector merging, and encrypted presence are powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT + `HBSYNC01` ChaCha20-Poly1305 envelopes).
-- **Direct local and self-hosted sync:** Devices synchronize over local Wi-Fi or through an optional single-binary **Homeberry Hub** you control.
-- **Zero-knowledge transport:** When syncing away from home, the open-source MIT [homeberry-relay](/open-works/homeberry-relay) carries an already-encrypted household TLS session without ever being able to inspect its contents.
+- **Self-hosted zero-knowledge Hub:** Devices synchronize over local Wi-Fi or through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access.
 - **Native Apple capabilities first:** Apple Vision OCR runs offline on-device; Calendar, Reminders, Share extensions, and Safari capture integrate directly with the operating system rather than duplicating it.

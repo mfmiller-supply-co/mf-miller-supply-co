@@ -206,7 +206,7 @@ export default function HomePage() {
                             <div>
                                 <div className="font-medium text-ink">Open Works</div>
                                 <p className="mt-1 text-sm text-ink-muted">
-                                    Open CRDT sync, relays, math &amp; schemas
+                                    Open CRDT sync, hubs, math &amp; schemas
                                 </p>
                             </div>
                         </Link>
