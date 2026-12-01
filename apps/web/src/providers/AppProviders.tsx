@@ -276,6 +276,12 @@ export function AppProviders({ children }: { children: ReactNode }) {
                     const currentPath = pathname.replace(/\/$/, "") || "/";
                     if (nextPath !== currentPath) {
                         window.dispatchEvent(new CustomEvent("studio:nav-start"));
+                    } else {
+                        const reduced =
+                            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                            document.documentElement.dataset.reducedMotion === "reduce";
+                        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+                        return;
                     }
                 }
                 router.push(href);

@@ -116,6 +116,15 @@ export function MobileBottomNav() {
                                 key={tab.href}
                                 href={tab.href}
                                 aria-current={active ? "page" : undefined}
+                                onClick={(event) => {
+                                    if (pathname === tab.href) {
+                                        event.preventDefault();
+                                        const reduced =
+                                            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                                            document.documentElement.dataset.reducedMotion === "reduce";
+                                        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+                                    }
+                                }}
                                 className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[0.74rem] font-medium transition-all duration-200 ease-[var(--ease-standard)] active:scale-[0.94] ${
                                     active
                                         ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_25%,transparent)]"

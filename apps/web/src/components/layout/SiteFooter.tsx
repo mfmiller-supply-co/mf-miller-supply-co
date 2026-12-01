@@ -5,6 +5,7 @@ import type { CompanyInfo } from "@studio/contracts";
 import { StudioMark } from "@studio/ui";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useStudioCommands } from "@/providers/AppProviders";
 import {
     type FontScalePreference,
@@ -13,6 +14,7 @@ import {
 } from "@/stores/preferences-store";
 
 export function SiteFooter({ company }: { company: CompanyInfo }) {
+    const pathname = usePathname() || "/";
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const fontScale = usePreferencesStore((s) => s.fontScale);
@@ -29,12 +31,22 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
             <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-12">
                 <div className="grid gap-10 md:grid-cols-12">
                     <div className="space-y-3 md:col-span-5">
-                        <div className="flex items-center gap-2.5">
+                        <Link
+                            href="/"
+                            onClick={(event) => {
+                                if (pathname === "/" && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+                                    event.preventDefault();
+                                    const reduced =
+                                        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                                        document.documentElement.dataset.reducedMotion === "reduce";
+                                    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+                                }
+                            }}
+                            className="inline-flex items-center gap-2.5 text-ink transition-colors hover:text-accent"
+                        >
                             <StudioMark size={20} className="text-ink" />
-                            <span className="font-editorial text-lg font-medium text-ink">
-                                {company.name}
-                            </span>
-                        </div>
+                            <span className="font-editorial text-lg font-medium">{company.name}</span>
+                        </Link>
                         <p className="max-w-sm text-sm leading-relaxed text-ink-secondary">
                             {company.positioning} Based in the {company.location.display}.
                         </p>

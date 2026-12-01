@@ -17,6 +17,13 @@ const NAV_ITEMS = [
     { href: "/about", label: "About" },
 ] as const;
 
+function scrollPageToTop() {
+    const reduced =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.documentElement.dataset.reducedMotion === "reduce";
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+}
+
 export function SiteHeader() {
     const pathname = usePathname() || "/";
     const { executeCommand } = useStudioCommands();
@@ -39,6 +46,11 @@ export function SiteHeader() {
             event.preventDefault();
             markClicksRef.current = [];
             window.dispatchEvent(new CustomEvent("studio:inspection-ticket"));
+            return;
+        }
+        if (pathname === "/" && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+            event.preventDefault();
+            scrollPageToTop();
         }
     };
 
@@ -67,6 +79,17 @@ export function SiteHeader() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={active ? "page" : undefined}
+                                onClick={(event) => {
+                                    if (
+                                        pathname === item.href &&
+                                        !event.metaKey &&
+                                        !event.ctrlKey &&
+                                        !event.shiftKey
+                                    ) {
+                                        event.preventDefault();
+                                        scrollPageToTop();
+                                    }
+                                }}
                                 className={`rounded-[var(--radius-sm)] px-3 py-1.5 text-[0.84rem] transition-all duration-200 ease-[var(--ease-standard)] active:scale-[0.97] ${
                                     active
                                         ? "bg-accent-soft font-medium text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_32%,transparent)]"
