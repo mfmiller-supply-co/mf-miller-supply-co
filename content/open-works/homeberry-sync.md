@@ -17,7 +17,7 @@ relatedExperiments:
 relatedArticles:
   - "software-for-the-things-that-matter"
 highlights:
-  - "Four-crate Rust 2024 workspace: homeberry-sync-core, homeberry-sync-crdt, homeberry-sync-relay, and homeberry-sync-client."
+  - "Four-crate Rust 2024 workspace with #![forbid(unsafe_code)]: homeberry-sync-core, homeberry-sync-crdt, homeberry-sync-relay (optional server feature), and homeberry-sync-client."
   - "Zero-knowledge HBSYNC01 binary envelopes using HKDF-SHA256 domain separation, ChaCha20-Poly1305 AEAD, SHA-256 capability channel IDs, and automatic key zeroization on drop."
   - "Offline-first block CRDT document engine built on yrs (Yjs v1 binary format) with ordered UUID blocks, character-level concurrent text merging, and state-vector diffs."
   - "Embeddable Axum + SQLite relay (or standalone self-hosted binary) with monotonic opaque mailboxes, long-poll /wait wakeups, and ephemeral 15-second TTL encrypted presence rooms."

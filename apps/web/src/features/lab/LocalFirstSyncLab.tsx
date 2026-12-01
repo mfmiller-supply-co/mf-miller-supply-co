@@ -15,8 +15,11 @@ import {
     ArrowLeftRight,
     Check,
     CheckCircle2,
+    ChevronDown,
     Download,
     Laptop,
+    Lock,
+    Pencil,
     Plus,
     RotateCcw,
     Smartphone,
@@ -32,28 +35,11 @@ import { useStudioCommands } from "@/providers/AppProviders";
 const PRESET_OPTIONS: Array<{
     id: SyncPreset;
     label: string;
-    detail: string;
 }> = [
-    {
-        id: "concurrent_same_block_conflict",
-        label: "Concurrent Conflict",
-        detail: "Both devices edit block b2 offline from the same base revision.",
-    },
-    {
-        id: "orthogonal_field_merge",
-        label: "Orthogonal Fields",
-        detail: "Mac edits text while iPhone checks off the same item offline.",
-    },
-    {
-        id: "clean_offline_merge",
-        label: "Clean Offline Merge",
-        detail: "Non-overlapping edit on Mac plus a new item added on iPhone.",
-    },
-    {
-        id: "fresh_baseline",
-        label: "Fresh Baseline",
-        detail: "Both devices online and converged at Lamport clock t=3.",
-    },
+    { id: "concurrent_same_block_conflict", label: "Same-Item Conflict" },
+    { id: "orthogonal_field_merge", label: "Edit + Check Off" },
+    { id: "clean_offline_merge", label: "Independent Edits" },
+    { id: "fresh_baseline", label: "Start Fresh" },
 ];
 
 function summarizeOperation(op: SyncOperation): string {
@@ -96,14 +82,29 @@ function logLabel(severity: SyncLogSeverity): string {
     }
 }
 
+function describeSituation(state: LocalSyncState, allOnline: boolean): string {
+    if (state.metrics.activeConflicts > 0) {
+        return "Both devices converged without losing data. The overlapping offline edit was preserved inline as a Conflict Copy — pick Adopt this copy or Keep primary on either device, then sync.";
+    }
+    if (!state.metrics.converged) {
+        if (!allOnline) {
+            return `Offline edits are queued locally (${state.metrics.pendingOpsTotal} pending). Click Sync via Hub to reconnect both devices and merge automatically.`;
+        }
+        return `Both devices are online with ${state.metrics.pendingOpsTotal} queued ${state.metrics.pendingOpsTotal === 1 ? "change" : "changes"} ready. Click Sync via Hub to converge.`;
+    }
+    if (!allOnline) {
+        return "Devices are currently offline. Edit or check off items on either device, then click Sync via Hub to test offline merging.";
+    }
+    return "Kitchen Mac and Pocket iPhone are in sync with identical local SQLite state. Take a device offline or switch scenarios above to test concurrent edits.";
+}
+
 interface DevicePaneProps {
     device: SyncDeviceReplica;
-    convergedFingerprint: boolean;
     busy: boolean;
     onAction: (action: LocalSyncAction) => void;
 }
 
-function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePaneProps) {
+function DevicePane({ device, busy, onAction }: DevicePaneProps) {
     const [editingBlockId, setEditingBlockId] = useState<string | null>(null);
     const [draftText, setDraftText] = useState("");
     const [newBlockText, setNewBlockText] = useState("");
@@ -139,24 +140,31 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
         <section
             aria-label={`${device.label} local replica`}
             data-testid={`sync-device-${device.id}`}
-            className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface/90 shadow-[var(--shadow-subtle)]"
+            className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface/95 shadow-[var(--shadow-subtle)]"
         >
-            {/* Device masthead */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-subtle px-3.5 py-2.5 sm:px-4 sm:py-3">
+            {/* Calm Homeberry device header */}
+            <div className="flex items-center justify-between gap-2 border-b border-border bg-surface-subtle/70 px-4 py-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                    <DeviceIcon className="h-4 w-4 shrink-0 text-ink-secondary" aria-hidden="true" />
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-ink-secondary">
+                        <DeviceIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                     <div className="min-w-0">
-                        <h3 className="truncate text-sm font-medium text-ink">{device.label}</h3>
-                        <p className="truncate font-mono text-[0.68rem] text-ink-muted">
-                            replica: {device.id} · local SQLite store
+                        <h3 className="truncate text-sm font-semibold text-ink">{device.label}</h3>
+                        <p className="truncate text-[0.72rem] text-ink-muted">
+                            {device.outbox.length > 0 ? (
+                                <span className="text-copper font-medium">
+                                    {device.outbox.length} unsynced{" "}
+                                    {device.outbox.length === 1 ? "change" : "changes"}
+                                </span>
+                            ) : (
+                                "Up to date · local SQLite"
+                            )}
                         </p>
                     </div>
                 </div>
 
-                <Button
+                <button
                     type="button"
-                    size="sm"
-                    variant={device.online ? "secondary" : "subtle"}
                     disabled={busy}
                     onClick={() =>
                         onAction({
@@ -167,65 +175,38 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                     }
                     aria-pressed={device.online}
                     data-testid={`toggle-online-${device.id}`}
+                    className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[0.7rem] font-medium transition-colors cursor-pointer ${
+                        device.online
+                            ? "border-accent-border bg-accent-soft text-accent hover:bg-accent-soft/80"
+                            : "border-copper-border bg-copper-soft text-copper hover:bg-copper-soft/80"
+                    }`}
                 >
                     {device.online ? (
                         <>
-                            <Wifi className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                            <Wifi className="h-3 w-3" aria-hidden="true" />
                             Online
                         </>
                     ) : (
                         <>
-                            <WifiOff className="h-3.5 w-3.5 text-copper" aria-hidden="true" />
+                            <WifiOff className="h-3 w-3" aria-hidden="true" />
                             Offline
                         </>
                     )}
-                </Button>
+                </button>
             </div>
 
-            {/* Telemetry strip */}
-            <div className="grid grid-cols-3 divide-x divide-border border-b border-border bg-surface text-xs">
-                <div className="min-w-0 px-2.5 py-2 sm:px-3">
-                    <span className="block truncate font-mono text-[0.6rem] uppercase tracking-wider text-ink-muted sm:text-[0.64rem]">
-                        Lamport
+            {/* Clean Homeberry checklist page */}
+            <div className="flex-1 divide-y divide-border/70">
+                <div className="px-4 py-2.5 bg-bg/25 flex items-center justify-between">
+                    <span className="font-editorial text-xs font-medium text-ink-secondary">
+                        Saturday Groceries &amp; Errands
                     </span>
-                    <span
-                        className="font-mono text-xs font-medium tabular-nums text-ink"
-                        data-testid={`clock-${device.id}`}
-                    >
-                        t = {device.lamportClock}
+                    <span className="font-mono text-[0.64rem] text-ink-muted">
+                        {visibleBlocks.filter((b) => b.conflictOf === null && b.checked).length}/
+                        {visibleBlocks.filter((b) => b.conflictOf === null).length} done
                     </span>
                 </div>
-                <div className="min-w-0 px-2.5 py-2 sm:px-3">
-                    <span className="block truncate font-mono text-[0.6rem] uppercase tracking-wider text-ink-muted sm:text-[0.64rem]">
-                        Outbox
-                    </span>
-                    <span
-                        className={`font-mono text-xs font-medium tabular-nums ${
-                            device.outbox.length > 0 ? "text-copper" : "text-ink-secondary"
-                        }`}
-                        data-testid={`outbox-count-${device.id}`}
-                    >
-                        {device.outbox.length} {device.outbox.length === 1 ? "op" : "ops"}
-                    </span>
-                </div>
-                <div className="min-w-0 px-2.5 py-2 sm:px-3">
-                    <span className="block truncate font-mono text-[0.6rem] uppercase tracking-wider text-ink-muted sm:text-[0.64rem]">
-                        FNV-1a
-                    </span>
-                    <span
-                        className={`block truncate font-mono text-[0.7rem] tabular-nums sm:text-xs ${
-                            convergedFingerprint ? "text-accent" : "text-copper"
-                        }`}
-                        title={device.stateFingerprint}
-                        data-testid={`fingerprint-${device.id}`}
-                    >
-                        {device.stateFingerprint.slice(0, 10)}
-                    </span>
-                </div>
-            </div>
 
-            {/* Document blocks */}
-            <div className="flex-1 divide-y divide-border">
                 {visibleBlocks.map((block) => {
                     const isConflict = block.conflictOf !== null;
                     const isEditing = editingBlockId === block.id;
@@ -235,19 +216,17 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                             <div
                                 key={block.id}
                                 data-testid={`conflict-block-${device.id}-${block.id}`}
-                                className="border-l-2 border-l-copper bg-copper-soft/55 px-4 py-3 space-y-2"
+                                className="border-l-2 border-l-copper bg-copper-soft/45 px-4 py-3.5 space-y-2.5"
                             >
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <div className="flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-wider text-copper">
-                                        <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                                        Conflict copy · preserved from {block.textBy} (t={block.textLamport})
-                                    </div>
-                                    <span className="font-mono text-[0.66rem] text-ink-muted">
-                                        parent: {block.conflictOf}
-                                    </span>
+                                <div className="flex items-center gap-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-wider text-copper">
+                                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                    Saved conflict copy from{" "}
+                                    {block.textBy === "iphone" ? "Pocket iPhone" : "Kitchen Mac"}
                                 </div>
-                                <p className="text-sm text-ink leading-snug">{block.text}</p>
-                                <div className="flex flex-wrap items-center gap-2 pt-1">
+                                <p className="text-sm font-medium text-ink leading-snug">
+                                    &ldquo;{block.text}&rdquo;
+                                </p>
+                                <div className="flex flex-wrap items-center gap-2 pt-0.5">
                                     <Button
                                         type="button"
                                         size="sm"
@@ -286,8 +265,11 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                     }
 
                     return (
-                        <div key={block.id} className="px-3.5 py-3 space-y-1.5 sm:px-4">
-                            <div className="flex items-start gap-2.5">
+                        <div
+                            key={block.id}
+                            className="group/row px-4 py-3 transition-colors hover:bg-surface-subtle/40"
+                        >
+                            <div className="flex items-start gap-3">
                                 <button
                                     type="button"
                                     disabled={busy}
@@ -301,10 +283,10 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                                     aria-label={`${block.checked ? "Uncheck" : "Check"} ${block.text}`}
                                     aria-pressed={block.checked}
                                     data-testid={`check-${device.id}-${block.id}`}
-                                    className="-m-2.5 flex h-10 w-10 shrink-0 items-center justify-center cursor-pointer sm:-m-1 sm:h-7 sm:w-7"
+                                    className="-m-2 flex h-9 w-9 shrink-0 items-center justify-center cursor-pointer sm:-m-1 sm:h-7 sm:w-7"
                                 >
                                     <span
-                                        className={`flex h-4.5 w-4.5 items-center justify-center rounded-[2px] border transition-colors sm:h-4 sm:w-4 ${
+                                        className={`flex h-4.5 w-4.5 items-center justify-center rounded-[5px] border transition-colors sm:h-4 sm:w-4 ${
                                             block.checked
                                                 ? "border-accent bg-accent text-accent-ink"
                                                 : "border-border-strong bg-surface hover:border-accent"
@@ -331,7 +313,7 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                                                 onChange={(e) => setDraftText(e.target.value)}
                                                 aria-label={`Edit ${block.id} on ${device.label}`}
                                                 data-testid={`edit-input-${device.id}-${block.id}`}
-                                                className="min-h-[42px] min-w-0 flex-1 rounded-[var(--radius-xs)] border border-accent bg-surface px-2.5 py-1.5 text-base text-ink focus:outline-none sm:min-h-0 sm:px-2 sm:py-1 sm:text-sm"
+                                                className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-accent bg-surface px-2.5 py-1.5 text-base text-ink focus:outline-none sm:min-h-0 sm:px-2.5 sm:py-1 sm:text-sm"
                                             />
                                             <div className="flex items-center gap-1.5">
                                                 <Button type="submit" size="sm" variant="primary">
@@ -362,18 +344,14 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                                                 disabled={busy}
                                                 onClick={() => startEditing(block)}
                                                 data-testid={`edit-btn-${device.id}-${block.id}`}
-                                                className="-my-1.5 -mr-2 inline-flex min-h-[36px] shrink-0 items-center px-2 font-mono text-[0.72rem] text-ink-muted hover:text-accent hover:underline underline-offset-2 cursor-pointer sm:my-0 sm:mr-0 sm:min-h-0 sm:px-0 sm:text-[0.68rem]"
+                                                aria-label={`Edit ${block.text}`}
+                                                className="inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded px-2 font-mono text-[0.68rem] text-ink-muted opacity-80 transition-colors hover:bg-surface-subtle hover:text-accent cursor-pointer sm:min-h-0 sm:py-0.5 sm:opacity-60 sm:group-hover/row:opacity-100"
                                             >
+                                                <Pencil className="h-3 w-3" aria-hidden="true" />
                                                 Edit
                                             </button>
                                         </div>
                                     )}
-
-                                    <p className="mt-1 font-mono text-[0.66rem] text-ink-muted tabular-nums">
-                                        {block.id} · r{block.textRevision} · text by {block.textBy} (t=
-                                        {block.textLamport}) · status by {block.checkedBy} (t=
-                                        {block.checkedLamport})
-                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -384,16 +362,16 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
             {/* Add new block form */}
             <form
                 onSubmit={handleAddSubmit}
-                className="flex items-center gap-2 border-t border-border bg-surface-subtle/60 px-3.5 py-2.5 sm:px-4"
+                className="flex items-center gap-2 border-t border-border bg-surface-subtle/40 px-4 py-2.5"
             >
                 <input
                     type="text"
                     value={newBlockText}
                     onChange={(e) => setNewBlockText(e.target.value)}
-                    placeholder={`Add note on ${device.label}…`}
+                    placeholder={`Add item on ${device.label}…`}
                     aria-label={`Add household note on ${device.label}`}
                     data-testid={`add-input-${device.id}`}
-                    className="min-h-[42px] min-w-0 flex-1 rounded-[var(--radius-xs)] border border-border bg-surface px-2.5 py-1.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none sm:min-h-0 sm:text-xs"
+                    className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none sm:min-h-0 sm:text-xs"
                 />
                 <Button
                     type="submit"
@@ -406,32 +384,6 @@ function DevicePane({ device, convergedFingerprint, busy, onAction }: DevicePane
                     Add
                 </Button>
             </form>
-
-            {/* Local outbox inspector */}
-            <div className="border-t border-border bg-surface-subtle px-4 py-2.5">
-                <p className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
-                    Local Outbox ({device.outbox.length})
-                </p>
-                {device.outbox.length === 0 ? (
-                    <p className="mt-1 font-mono text-[0.7rem] text-ink-muted">
-                        Empty — all local writes acknowledged.
-                    </p>
-                ) : (
-                    <ul className="mt-1.5 space-y-1">
-                        {device.outbox.map((op) => (
-                            <li
-                                key={op.opId}
-                                className="flex items-center justify-between gap-2 font-mono text-[0.7rem] text-ink-secondary"
-                            >
-                                <span className="truncate">
-                                    <span className="text-copper">{op.opId}</span> · {summarizeOperation(op)}
-                                </span>
-                                <span className="shrink-0 text-ink-muted tabular-nums">t={op.lamport}</span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
         </section>
     );
 }
@@ -440,6 +392,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
     const { setActiveDemoHandlers } = useStudioCommands();
     const [syncState, setSyncState] = useState<LocalSyncState | null>(null);
     const [mobileView, setMobileView] = useState<"both" | "mac" | "iphone">("both");
+    const [showInternals, setShowInternals] = useState<boolean>(false);
     const [runtimeLabel, setRuntimeLabel] = useState<string>("Initializing Rust/WASM…");
     const [busy, setBusy] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -575,11 +528,21 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
 
     return (
         <div className="glass-panel overflow-hidden rounded-2xl" data-testid="local-first-sync-lab">
-            {/* Top instrument bar */}
-            <div className="flex flex-col gap-4 border-b border-border bg-surface/50 px-4 py-4 sm:px-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                        <Badge tone="accent" data-testid="sync-runtime-badge">
+            {/* Clean Homeberry workbench header */}
+            <div className="space-y-4 border-b border-border bg-surface/55 px-4 py-4 sm:px-6 sm:py-5">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+                        <img
+                            src="/products/homeberry/symbol.svg"
+                            alt="Homeberry mark"
+                            width={24}
+                            height={24}
+                            className="shrink-0 rounded"
+                        />
+                        <span className="font-editorial text-base font-semibold text-ink">
+                            Homeberry Sync
+                        </span>
+                        <Badge tone="neutral" data-testid="sync-runtime-badge">
                             {!syncState ? <StudioSpinner size={11} label="Booting sync runtime" /> : null}
                             {runtimeLabel}
                         </Badge>
@@ -596,7 +559,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                 ) : (
                                     <>
                                         <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                                        Diverged · {syncState.metrics.pendingOpsTotal} queued
+                                        Diverged · {syncState.metrics.pendingOpsTotal} pending
                                     </>
                                 )}
                             </Badge>
@@ -609,7 +572,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                         ) : null}
                     </div>
 
-                    <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+                    <div className="flex flex-wrap items-center gap-2">
                         <Button
                             type="button"
                             size="sm"
@@ -617,18 +580,18 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                             disabled={busy || !syncState}
                             onClick={() => void handleReconnectAndReconcile()}
                             data-testid="sync-reconcile-btn"
-                            className="w-full sm:order-2 sm:w-auto"
+                            className="w-full sm:w-auto"
                         >
                             {busy ? (
                                 <StudioSpinner
                                     size={14}
                                     className="text-accent-ink"
-                                    label="Reconciling replicas"
+                                    label="Syncing devices"
                                 />
                             ) : (
-                                <ArrowLeftRight className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                                <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
-                            {allOnline ? "Reconcile Devices" : "Reconnect & Reconcile"}
+                            {allOnline ? "Sync Devices" : "Sync via Hub"}
                         </Button>
                         <Button
                             type="button"
@@ -637,52 +600,40 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                             disabled={busy || !syncState}
                             onClick={() => void dispatchAction({ type: "toggle_link", online: !allOnline })}
                             data-testid="sync-toggle-link-btn"
-                            className="flex-1 sm:order-1 sm:flex-none"
                         >
                             {allOnline ? (
                                 <>
-                                    <WifiOff className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                                    Partition Offline
+                                    <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+                                    Go Offline
                                 </>
                             ) : (
                                 <>
-                                    <Wifi className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                                    Restore Link
+                                    <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
+                                    Go Online
                                 </>
                             )}
                         </Button>
                         {!compact ? (
-                            <>
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    disabled={busy}
-                                    onClick={() => void loadPreset(DEFAULT_LOCAL_SYNC_PRESET)}
-                                    data-testid="sync-reset-btn"
-                                    className="sm:order-3"
-                                >
-                                    <RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                                    Reset
-                                </Button>
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    disabled={!syncState}
-                                    onClick={handleExportJson}
-                                    className="sm:order-4"
-                                >
-                                    <Download className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                                    Export JSON
-                                </Button>
-                            </>
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                disabled={busy}
+                                onClick={() => void loadPreset(DEFAULT_LOCAL_SYNC_PRESET)}
+                                data-testid="sync-reset-btn"
+                            >
+                                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                                Reset
+                            </Button>
                         ) : null}
                     </div>
                 </div>
 
-                {/* Preset bar */}
-                <div className="grid grid-cols-2 gap-1.5 sm:gap-2 lg:grid-cols-4">
+                {/* Compact scenario selector pills */}
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Sync scenarios">
+                    <span className="mr-1 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted">
+                        Scenario:
+                    </span>
                     {PRESET_OPTIONS.map((preset) => {
                         const active = syncState?.preset === preset.id;
                         return (
@@ -692,22 +643,24 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                 disabled={busy}
                                 onClick={() => void loadPreset(preset.id)}
                                 data-testid={`sync-preset-${preset.id}`}
-                                className={`min-h-[44px] rounded-xl border px-2.5 py-2 text-left transition-all cursor-pointer sm:px-3 ${
+                                className={`min-h-[34px] rounded-full border px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
                                     active
-                                        ? "border-accent/60 bg-accent-soft text-ink shadow-[inset_0_1px_0_var(--glass-highlight)]"
+                                        ? "border-accent-border bg-accent-soft text-accent"
                                         : "border-border bg-surface/60 text-ink-secondary hover:border-border-strong hover:text-ink"
                                 }`}
                             >
-                                <span className="block font-mono text-[0.68rem] font-medium uppercase tracking-wider sm:text-[0.72rem]">
-                                    {preset.label}
-                                </span>
-                                <span className="mt-0.5 hidden text-xs leading-snug text-ink-muted sm:block">
-                                    {preset.detail}
-                                </span>
+                                {preset.label}
                             </button>
                         );
                     })}
                 </div>
+
+                {/* Single plain-English guidance line */}
+                {syncState ? (
+                    <p className="rounded-xl border border-border/80 bg-bg/55 px-3.5 py-2.5 text-sm leading-relaxed text-ink-secondary">
+                        {describeSituation(syncState, allOnline)}
+                    </p>
+                ) : null}
             </div>
 
             <IndeterminateBar active={busy || !syncState} />
@@ -721,9 +674,66 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                 </div>
             ) : null}
 
-            {/* Two-replica workbench */}
+            {/* Workbench body */}
             {syncState ? (
-                <div className="studio-panel-enter p-4 sm:p-5 space-y-5">
+                <div className="studio-panel-enter p-4 sm:p-6 space-y-5">
+                    {/* Clear 3-node Homeberry Hub topology bar */}
+                    <div className="flex flex-col items-stretch justify-between gap-2.5 rounded-xl border border-border bg-bg/45 px-4 py-3 sm:flex-row sm:items-center">
+                        <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                            <span
+                                className={`h-2 w-2 rounded-full ${
+                                    syncState.devices[0]?.online ? "bg-accent" : "bg-copper"
+                                }`}
+                                aria-hidden="true"
+                            />
+                            <span>Kitchen Mac</span>
+                            <span className="font-mono text-[0.68rem] text-ink-muted">
+                                ({syncState.devices[0]?.online ? "online" : "offline"})
+                            </span>
+                        </div>
+
+                        <div className="flex items-center gap-2 font-mono text-[0.68rem] text-ink-secondary sm:justify-center">
+                            <span
+                                className={`hidden h-px w-8 sm:block ${
+                                    allOnline ? "bg-accent/60" : "border-t border-dashed border-copper/70"
+                                }`}
+                                aria-hidden="true"
+                            />
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-ink">
+                                <Lock className="h-3 w-3 text-accent" aria-hidden="true" />
+                                <span>Homeberry Hub · HBSYNC01</span>
+                                <span aria-hidden="true" className="text-border-strong">
+                                    ·
+                                </span>
+                                <span
+                                    className={fingerprintsMatch ? "text-accent" : "text-copper"}
+                                    data-testid="sync-fingerprint-status"
+                                >
+                                    {fingerprintsMatch ? "Identical" : "Diverged"}
+                                </span>
+                            </span>
+                            <span
+                                className={`hidden h-px w-8 sm:block ${
+                                    allOnline ? "bg-accent/60" : "border-t border-dashed border-copper/70"
+                                }`}
+                                aria-hidden="true"
+                            />
+                        </div>
+
+                        <div className="flex items-center gap-2 text-xs font-medium text-ink sm:justify-end">
+                            <span
+                                className={`h-2 w-2 rounded-full ${
+                                    syncState.devices[1]?.online ? "bg-accent" : "bg-copper"
+                                }`}
+                                aria-hidden="true"
+                            />
+                            <span>Pocket iPhone</span>
+                            <span className="font-mono text-[0.68rem] text-ink-muted">
+                                ({syncState.devices[1]?.online ? "online" : "offline"})
+                            </span>
+                        </div>
+                    </div>
+
                     {/* Mobile thumb replica focus switcher */}
                     <div
                         className="grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-surface/80 p-1 lg:hidden"
@@ -732,9 +742,9 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                     >
                         {(
                             [
-                                ["both", "Both Devices"],
-                                ["mac", "Kitchen Mac"],
-                                ["iphone", "Pocket iPhone"],
+                                ["both", "Both"],
+                                ["mac", "Mac"],
+                                ["iphone", "iPhone"],
                             ] as const
                         ).map(([viewKey, label]) => (
                             <button
@@ -742,9 +752,9 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                                 type="button"
                                 onClick={() => setMobileView(viewKey)}
                                 aria-pressed={mobileView === viewKey}
-                                className={`min-h-[44px] rounded-lg px-2 font-mono text-xs font-medium transition-all cursor-pointer ${
+                                className={`min-h-[40px] rounded-lg px-2 font-mono text-xs font-medium transition-all cursor-pointer ${
                                     mobileView === viewKey
-                                        ? "border border-accent-border bg-accent-fill text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                                        ? "border border-accent-border bg-accent-fill text-accent-ink"
                                         : "text-ink-secondary hover:text-ink"
                                 }`}
                             >
@@ -753,6 +763,7 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                         ))}
                     </div>
 
+                    {/* Two calm Homeberry device panes */}
                     <div className="grid gap-5 lg:grid-cols-2">
                         {syncState.devices.map((device) => (
                             <div
@@ -765,7 +776,6 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                             >
                                 <DevicePane
                                     device={device}
-                                    convergedFingerprint={fingerprintsMatch}
                                     busy={busy}
                                     onAction={(action) => void dispatchAction(action)}
                                 />
@@ -773,98 +783,191 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
                         ))}
                     </div>
 
-                    {/* Metrics ledger strip */}
-                    <dl className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
-                        <div className="bg-surface px-3.5 py-2.5">
-                            <dt className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
-                                Reconciliations
-                            </dt>
-                            <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-ink">
-                                {syncState.metrics.reconciliations}
-                            </dd>
-                        </div>
-                        <div className="bg-surface px-3.5 py-2.5">
-                            <dt className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
-                                Clean Auto-Merges
-                            </dt>
-                            <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-accent">
-                                {syncState.metrics.autoMerges}
-                            </dd>
-                        </div>
-                        <div className="bg-surface px-3.5 py-2.5">
-                            <dt className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
-                                Conflict Copies Created
-                            </dt>
-                            <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-copper">
-                                {syncState.metrics.conflictCopiesCreated}
-                            </dd>
-                        </div>
-                        <div className="bg-surface px-3.5 py-2.5">
-                            <dt className="font-mono text-[0.66rem] uppercase tracking-wider text-ink-muted">
-                                Fingerprint Match
-                            </dt>
-                            <dd
-                                className={`mt-0.5 font-mono text-base font-medium ${
-                                    fingerprintsMatch ? "text-accent" : "text-copper"
-                                }`}
-                                data-testid="sync-fingerprint-status"
-                            >
-                                {fingerprintsMatch ? "Identical" : "Diverged"}
-                            </dd>
-                        </div>
-                    </dl>
-
+                    {/* Progressive disclosure: Protocol Internals & Event Log */}
                     {!compact ? (
-                        <section
-                            aria-label="Causal merge audit log"
-                            className="border border-border bg-surface"
-                        >
-                            <div className="flex items-center justify-between border-b border-border bg-surface-subtle px-4 py-2.5">
-                                <h3 className="font-mono text-xs uppercase tracking-wider text-ink-secondary">
-                                    Causal Sync &amp; Reconciliation Log
-                                </h3>
-                                <span className="font-mono text-[0.7rem] text-ink-muted tabular-nums">
-                                    {syncState.mergeLog.length} entries
-                                </span>
+                        <div className="overflow-hidden rounded-xl border border-border bg-surface/70">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowInternals((prev) => !prev)}
+                                    aria-expanded={showInternals}
+                                    className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary transition-colors hover:text-ink cursor-pointer"
+                                >
+                                    <ChevronDown
+                                        className={`h-4 w-4 transition-transform duration-200 ${
+                                            showInternals ? "rotate-180" : ""
+                                        }`}
+                                        aria-hidden="true"
+                                    />
+                                    <span>
+                                        Protocol Inspector · Lamport Clocks, Outboxes &amp; Event Log (
+                                        {syncState.mergeLog.length})
+                                    </span>
+                                </button>
+
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="ghost"
+                                    disabled={!syncState}
+                                    onClick={handleExportJson}
+                                >
+                                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                                    Export JSON
+                                </Button>
                             </div>
-                            <div className="max-h-72 overflow-y-auto divide-y divide-border">
-                                {[...syncState.mergeLog].reverse().map((entry) => (
-                                    <div
-                                        key={entry.seq}
-                                        className="grid gap-1.5 px-4 py-2.5 text-xs sm:grid-cols-12 sm:items-baseline"
-                                    >
-                                        <div className="flex items-center gap-2 sm:col-span-3">
-                                            <span className="font-mono text-[0.7rem] text-ink-muted tabular-nums">
-                                                t={entry.lamport}
-                                            </span>
-                                            <Badge tone={logTone(entry.severity)}>
-                                                {logLabel(entry.severity)}
-                                            </Badge>
-                                        </div>
-                                        <div className="sm:col-span-9">
-                                            <p className="font-medium text-ink">
-                                                <span className="font-mono text-[0.72rem] text-ink-muted">
-                                                    [{entry.actor}]
-                                                </span>{" "}
-                                                {entry.summary}
-                                            </p>
-                                            <p className="mt-0.5 text-ink-secondary">{entry.detail}</p>
-                                        </div>
+
+                            {showInternals ? (
+                                <div className="border-t border-border p-4 space-y-4">
+                                    {/* Per-device clocks, fingerprints & outboxes */}
+                                    <div className="grid gap-3 md:grid-cols-2">
+                                        {syncState.devices.map((device) => (
+                                            <div
+                                                key={device.id}
+                                                className="rounded-lg border border-border bg-bg/50 p-3.5 space-y-2 font-mono text-xs"
+                                            >
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className="font-medium text-ink">
+                                                        {device.label}
+                                                    </span>
+                                                    <span
+                                                        className="text-ink-muted tabular-nums"
+                                                        data-testid={`clock-${device.id}`}
+                                                    >
+                                                        Lamport t={device.lamportClock}
+                                                    </span>
+                                                </div>
+                                                <div className="flex items-center justify-between gap-2 text-[0.7rem] text-ink-muted">
+                                                    <span>FNV-1a Fingerprint</span>
+                                                    <span
+                                                        className={
+                                                            fingerprintsMatch ? "text-accent" : "text-copper"
+                                                        }
+                                                        data-testid={`fingerprint-${device.id}`}
+                                                    >
+                                                        {device.stateFingerprint.slice(0, 12)}
+                                                    </span>
+                                                </div>
+                                                <div className="border-t border-border/70 pt-2">
+                                                    <div
+                                                        className="text-[0.66rem] uppercase tracking-wider text-ink-muted"
+                                                        data-testid={`outbox-count-${device.id}`}
+                                                    >
+                                                        Encrypted Outbox ({device.outbox.length})
+                                                    </div>
+                                                    {device.outbox.length === 0 ? (
+                                                        <p className="mt-1 text-[0.7rem] text-ink-muted">
+                                                            Empty — all writes synced.
+                                                        </p>
+                                                    ) : (
+                                                        <ul className="mt-1 space-y-1">
+                                                            {device.outbox.map((op) => (
+                                                                <li
+                                                                    key={op.opId}
+                                                                    className="flex items-center justify-between gap-2 text-[0.7rem] text-ink-secondary"
+                                                                >
+                                                                    <span className="truncate">
+                                                                        <span className="text-copper">
+                                                                            {op.opId}
+                                                                        </span>{" "}
+                                                                        · {summarizeOperation(op)}
+                                                                    </span>
+                                                                    <span className="shrink-0 text-ink-muted">
+                                                                        t={op.lamport}
+                                                                    </span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        ))}
                                     </div>
-                                ))}
-                            </div>
-                        </section>
+
+                                    {/* Metrics strip */}
+                                    <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-border bg-border text-xs">
+                                        <div className="bg-surface px-3 py-2">
+                                            <dt className="font-mono text-[0.64rem] uppercase tracking-wider text-ink-muted">
+                                                Reconciliations
+                                            </dt>
+                                            <dd className="mt-0.5 font-mono text-sm font-medium text-ink">
+                                                {syncState.metrics.reconciliations}
+                                            </dd>
+                                        </div>
+                                        <div className="bg-surface px-3 py-2">
+                                            <dt className="font-mono text-[0.64rem] uppercase tracking-wider text-ink-muted">
+                                                Clean Auto-Merges
+                                            </dt>
+                                            <dd className="mt-0.5 font-mono text-sm font-medium text-accent">
+                                                {syncState.metrics.autoMerges}
+                                            </dd>
+                                        </div>
+                                        <div className="bg-surface px-3 py-2">
+                                            <dt className="font-mono text-[0.64rem] uppercase tracking-wider text-ink-muted">
+                                                Conflict Copies
+                                            </dt>
+                                            <dd className="mt-0.5 font-mono text-sm font-medium text-copper">
+                                                {syncState.metrics.conflictCopiesCreated}
+                                            </dd>
+                                        </div>
+                                    </dl>
+
+                                    {/* Causal Event Log */}
+                                    <div className="max-h-60 overflow-y-auto divide-y divide-border rounded-lg border border-border bg-bg/40">
+                                        {[...syncState.mergeLog].reverse().map((entry) => (
+                                            <div
+                                                key={entry.seq}
+                                                className="grid gap-1.5 px-3.5 py-2.5 text-xs sm:grid-cols-12 sm:items-baseline"
+                                            >
+                                                <div className="flex items-center gap-2 sm:col-span-3">
+                                                    <span className="font-mono text-[0.68rem] text-ink-muted tabular-nums">
+                                                        t={entry.lamport}
+                                                    </span>
+                                                    <Badge tone={logTone(entry.severity)}>
+                                                        {logLabel(entry.severity)}
+                                                    </Badge>
+                                                </div>
+                                                <div className="sm:col-span-9">
+                                                    <p className="font-medium text-ink">
+                                                        <span className="font-mono text-[0.7rem] text-ink-muted">
+                                                            [{entry.actor}]
+                                                        </span>{" "}
+                                                        {entry.summary}
+                                                    </p>
+                                                    <p className="mt-0.5 text-ink-secondary">
+                                                        {entry.detail}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ) : null}
+                        </div>
                     ) : (
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-xs text-ink-muted">
                             <span>
-                                Showing live Rust/WASM two-device workbench. Open the dedicated view for the
-                                full causal merge log and mathematical notes.
+                                Live Rust/WASM two-device workbench modeled on{" "}
+                                <Link
+                                    href="/open-works/homeberry-sync"
+                                    className="text-accent hover:underline"
+                                >
+                                    homeberry-sync
+                                </Link>{" "}
+                                and{" "}
+                                <Link
+                                    href="/open-works/homeberry-hub"
+                                    className="text-accent hover:underline"
+                                >
+                                    homeberry-hub
+                                </Link>
+                                .
                             </span>
                             <Link
                                 href="/lab/local-first-sync"
                                 className="font-mono text-accent hover:underline underline-offset-4"
                             >
-                                Inspect full merge log →
+                                Open full workbench →
                             </Link>
                         </div>
                     )}

@@ -64,6 +64,6 @@ Homeberry keeps complexity out of the way. Open it on iPhone in the grocery aisl
 Underneath its calm interface sits a shared Rust document and storage layer paired with native Swift 6 interfaces across iPhone, iPad, and Mac:
 
 - **SQLite on every device:** Stable block identities, revision guards, conflict preservation, and clean Markdown export mean your family's history is never trapped in a proprietary format.
-- **Open-source E2EE CRDT sync:** Live collaboration, offline state-vector merging, and encrypted presence are powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT + `HBSYNC01` ChaCha20-Poly1305 envelopes).
+- **Open-source E2EE CRDT sync:** Live collaboration across pages, Purchase Lists, Tables, and live links is powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT, `HBSYNC01` ChaCha20-Poly1305 envelopes, `#![forbid(unsafe_code)]`).
 - **Self-hosted zero-knowledge Hub:** Devices synchronize over local Wi-Fi or through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access.
 - **Native Apple capabilities first:** Apple Vision OCR runs offline on-device; Calendar, Reminders, Share extensions, and Safari capture integrate directly with the operating system rather than duplicating it.

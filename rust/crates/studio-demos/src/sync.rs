@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
-pub const LOCAL_SYNC_MODEL_DISCLAIMER: &str = "Illustrative public Lamport-clock and conflict-copy synchronization simulator compiled to WebAssembly. Demonstrates causal ordering, field-level auto-merge, deterministic tie-breaking, and non-destructive conflict preservation — not Homeberry's full production CRDT/CloudKit sync engine.";
+pub const LOCAL_SYNC_MODEL_DISCLAIMER: &str = "Illustrative Lamport-clock and conflict-copy synchronization simulator compiled to WebAssembly. Demonstrates causal ordering, field-level auto-merge, and non-destructive conflict preservation. Homeberry's full production yrs CRDT engine, HBSYNC01 E2EE envelopes, and self-hosted server are open source in homeberry-sync and homeberry-hub.";
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[serde(rename_all = "snake_case")]
@@ -401,7 +401,7 @@ fn new_fresh_state(preset: SyncPreset) -> LocalSyncState {
         merge_log: vec![SyncLogEntry {
             seq: 1,
             lamport: 3,
-            actor: "Studio Relay".to_string(),
+            actor: "Homeberry Hub".to_string(),
             severity: SyncLogSeverity::Info,
             summary: "Both devices initialized at Lamport clock t=3".to_string(),
             detail: "Kitchen Mac and Pocket iPhone share identical local SQLite snapshots with matching state fingerprints.".to_string(),
@@ -613,7 +613,7 @@ fn reconcile_devices(state: &mut LocalSyncState) {
         push_log(
             state,
             max_clock,
-            "Sync Relay",
+            "Homeberry Hub",
             SyncLogSeverity::Warning,
             format!("Sync deferred — {} offline", offline_names.join(" & ")),
             "Operations remain durably queued in each device's local outbox until connectivity returns.".to_string(),
@@ -635,7 +635,7 @@ fn reconcile_devices(state: &mut LocalSyncState) {
         push_log(
             state,
             max_clock,
-            "Sync Relay",
+            "Homeberry Hub",
             SyncLogSeverity::Info,
             "Reconciliation check: already converged".to_string(),
             "Both devices report zero queued operations and identical state fingerprints."
@@ -691,7 +691,7 @@ fn reconcile_devices(state: &mut LocalSyncState) {
         push_log(
             state,
             max_clock,
-            "Sync Relay",
+            "Homeberry Hub",
             SyncLogSeverity::ConflictPreserved,
             format!(
                 "Reconciled {} ops — {} concurrent edit preserved as conflict copy",
@@ -706,7 +706,7 @@ fn reconcile_devices(state: &mut LocalSyncState) {
         push_log(
             state,
             max_clock,
-            "Sync Relay",
+            "Homeberry Hub",
             SyncLogSeverity::AutoMerge,
             format!(
                 "Auto-merged {} queued operations cleanly",

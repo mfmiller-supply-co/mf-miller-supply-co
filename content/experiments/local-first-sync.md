@@ -14,7 +14,7 @@ relatedOpenWorks:
   - "homeberry-hub"
 relatedArticles:
   - "software-for-the-things-that-matter"
-modelDisclaimer: "This Lab demonstration implements an illustrative Lamport-clock and conflict-copy synchronization model compiled to WebAssembly. It demonstrates causal ordering, field-level auto-merge, deterministic tie-breaking, and non-destructive conflict preservation — not Homeberry's full production CRDT/CloudKit sync engine."
+modelDisclaimer: "This Lab workbench runs an illustrative Lamport-clock and conflict-copy synchronization engine compiled from Rust to WebAssembly. Homeberry's full production yrs CRDT engine (supporting realtime pages, Purchase Lists, and Tables), HBSYNC01 ChaCha20-Poly1305 envelopes, and self-hosted server are open source in homeberry-sync and homeberry-hub."
 sourceCrates:
   - "studio-demos"
   - "studio-wasm"
@@ -46,4 +46,4 @@ $$
 
 After reconciliation, both devices compute an FNV-1a 64-bit fingerprint over their canonical block state. Matching fingerprints confirm exact byte-for-byte convergence without a central coordinator.
 
-To inspect Homeberry's production end-to-end encrypted `yrs` CRDT and zero-knowledge relay implementation in Rust, see [homeberry-sync](/open-works/homeberry-sync).
+To inspect Homeberry's production end-to-end encrypted `yrs` CRDT engine and self-hosted zero-knowledge server in Rust (`#![forbid(unsafe_code)]`), see [homeberry-sync](/open-works/homeberry-sync) and [homeberry-hub](/open-works/homeberry-hub).

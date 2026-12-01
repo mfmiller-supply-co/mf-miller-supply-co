@@ -3,4 +3,4 @@
  * Appended as ?v=... when loading WASM assets so browser and Cloudflare edge caches bust automatically
  * whenever new Rust/WASM exports are compiled. Verified by tooling/deployment/verify-export.ts.
  */
-export const STUDIO_WASM_BUILD_ID = "20b481e20e6e";
+export const STUDIO_WASM_BUILD_ID = "b453063ebc5f";
