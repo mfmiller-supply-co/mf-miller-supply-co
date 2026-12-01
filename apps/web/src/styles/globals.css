@@ -85,11 +85,9 @@ textarea,
     display: none;
 }
 
-/* Restrained optical glass surfaces tuned for zero WebRender/Gecko flicker */
+/* Matte smoked-glass cards (no backdrop-filter on static cards to prevent WebRender flicker) */
 .glass-panel {
     background: var(--glass-bg);
-    backdrop-filter: blur(12px) saturate(120%);
-    -webkit-backdrop-filter: blur(12px) saturate(120%);
     border: 1px solid var(--glass-border);
     box-shadow:
         inset 0 1px 0 var(--glass-highlight),
@@ -150,21 +148,36 @@ textarea,
     );
 }
 
-/* GPU-composited subtle cursor specular orb (static rasterized gradient, translate3d only) */
+/* Pre-rasterized GPU-composited cursor orb (eased multi-stop gradient, zero clip mask) */
 .studio-cursor-glow {
-    width: 560px;
-    height: 560px;
-    border-radius: 9999px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 520px;
+    height: 520px;
+    contain: strict;
     background: radial-gradient(
         circle closest-side,
-        color-mix(in srgb, var(--copper) 4.5%, transparent) 0%,
-        color-mix(in srgb, var(--accent) 2.5%, transparent) 44%,
-        transparent 74%
+        rgba(207, 151, 84, 0.08) 0%,
+        rgba(116, 169, 136, 0.055) 26%,
+        rgba(27, 67, 48, 0.035) 50%,
+        rgba(27, 67, 48, 0.012) 68%,
+        transparent 85%
     );
     will-change: transform;
     transform: translate3d(-9999px, -9999px, 0);
     opacity: 0;
-    transition: opacity 280ms ease-out;
+    transition: opacity 320ms ease-out;
+}
+
+[data-theme="light"] .studio-cursor-glow {
+    background: radial-gradient(
+        circle closest-side,
+        rgba(155, 99, 39, 0.055) 0%,
+        rgba(29, 77, 53, 0.04) 30%,
+        rgba(29, 77, 53, 0.015) 58%,
+        transparent 82%
+    );
 }
 
 /* Hidden Easter Egg: CAD Blueprint Schematic Overlay (⌘K → blueprint) */

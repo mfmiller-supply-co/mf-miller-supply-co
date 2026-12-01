@@ -25,7 +25,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
     };
 
     return (
-        <footer className="mt-16 border-t border-border pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:mt-24 md:pb-0">
+        <footer className="relative z-10 mt-16 border-t border-border pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:mt-24 md:pb-0">
             <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-12">
                 <div className="grid gap-10 md:grid-cols-12">
                     <div className="space-y-3 md:col-span-5">

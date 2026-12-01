@@ -101,7 +101,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     <CounterSpotlight />
                     <RouteTransitionBar />
                     <SiteHeader />
-                    <main id="main-content" className="flex-1">
+                    <main id="main-content" className="relative z-10 flex-1">
                         <RouteStage>{children}</RouteStage>
                     </main>
                     <SiteFooter company={company} />
