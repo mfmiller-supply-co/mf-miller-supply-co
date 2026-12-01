@@ -42,7 +42,12 @@
             "label": "Dispersion",
             "url": "https://dispersion.mfmillersupplyco.com",
             "kind": "website"
+        },
+        {
+            "label": "Sentinel (GitHub)",
+            "url": "https://github.com/thesandybridge/sentinel",
+            "kind": "repository"
         }
     ],
-    "lastVerifiedAt": "2026-11-30"
+    "lastVerifiedAt": "2026-12-01"
 }

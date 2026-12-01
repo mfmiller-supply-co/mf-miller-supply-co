@@ -111,6 +111,16 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                                 {p.website.replace(/^https?:\/\//, "")}
                                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
+                        ) : p.publicRepositories[0] ? (
+                            <a
+                                href={p.publicRepositories[0].url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                            >
+                                {p.publicRepositories[0].url.replace(/^https?:\/\//, "")}
+                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
                         ) : null}
                         {p.documentationUrl ? (
                             <a
@@ -119,7 +129,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-ink"
                             >
-                                How it works
+                                {p.documentationUrl.includes("getting-started")
+                                    ? "Self-hosting guide"
+                                    : "How it works"}
                                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                         ) : null}

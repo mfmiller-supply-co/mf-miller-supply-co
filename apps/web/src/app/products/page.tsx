@@ -103,6 +103,19 @@ export default function ProductsPage() {
                                                     aria-hidden="true"
                                                 />
                                             </a>
+                                        ) : p.publicRepositories[0] ? (
+                                            <a
+                                                href={p.publicRepositories[0].url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex min-h-[44px] items-center gap-1 font-mono text-sm text-ink-muted hover:text-ink sm:min-h-0 sm:text-xs"
+                                            >
+                                                {p.publicRepositories[0].url.replace(/^https?:\/\//, "")}
+                                                <ArrowUpRight
+                                                    className="h-4 w-4 sm:h-3.5 sm:w-3.5"
+                                                    aria-hidden="true"
+                                                />
+                                            </a>
                                         ) : null}
                                     </div>
                                 </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ProductFrontmatter } from "@studio/contracts";
-import { ArrowRight, Check, FlaskConical, PackageOpen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, FlaskConical, PackageOpen } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
@@ -233,6 +233,16 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                     <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                                     Open Live Lab →
                                 </Link>
+                            ) : !activeProduct.website && activeProduct.publicRepositories[0] ? (
+                                <a
+                                    href={activeProduct.publicRepositories[0].url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-[44px] items-center gap-1 font-mono text-xs text-accent transition-colors hover:underline underline-offset-4 sm:min-h-0"
+                                >
+                                    View on GitHub
+                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
                             ) : null}
                         </div>
                     </div>

@@ -132,7 +132,7 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
                     <img src="/products/sentinel/symbol.svg" alt="Sentinel crest" width={18} height={18} />
                     <span className="tracking-wider text-[#ebdbb2]">SENTINEL · LOCAL CONTROL PLANE</span>
                 </div>
-                <span className="text-[#b8bb26]">LAN ONLY</span>
+                <span className="text-[#b8bb26]">APACHE-2.0 · V0.1.0</span>
             </div>
 
             <div className="grid gap-px bg-[#3c3836] sm:grid-cols-2">
@@ -187,7 +187,7 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#3c3836] bg-[#282828] px-5 py-3 font-mono text-[0.7rem] text-[#a89984]">
                 <span>Single Rust binary · Zero mandatory clouds</span>
-                <span className="text-[#d5c4a1]">Sanitized architectural view</span>
+                <span className="text-[#d5c4a1]">Self-hosted · Open source</span>
             </div>
         </figure>
     );
