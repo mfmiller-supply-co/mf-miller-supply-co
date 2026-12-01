@@ -223,7 +223,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
             {
                 ok: false,
                 message:
-                    "Contact storage is not configured in this environment. Please email mattmillerf@pm.me directly.",
+                    "Contact storage is not configured in this environment. Please email matt@sandybridge.io directly.",
             },
             503,
         );
@@ -245,7 +245,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
             {
                 ok: false,
                 message:
-                    "Too many recent messages from this network. Please wait a bit or email mattmillerf@pm.me directly.",
+                    "Too many recent messages from this network. Please wait a bit or email matt@sandybridge.io directly.",
             },
             429,
             { "Retry-After": "3600" },

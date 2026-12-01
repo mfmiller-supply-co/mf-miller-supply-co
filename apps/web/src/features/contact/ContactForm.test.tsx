@@ -17,7 +17,7 @@ describe("ContactForm (TanStack Form + Cloudflare API)", () => {
     });
 
     it("surfaces inline validation errors when required fields are invalid", async () => {
-        renderWithQuery(<ContactForm directEmail="mattmillerf@pm.me" />);
+        renderWithQuery(<ContactForm directEmail="matt@sandybridge.io" />);
 
         fireEvent.click(screen.getByTestId("contact-submit-btn"));
 
@@ -41,7 +41,7 @@ describe("ContactForm (TanStack Form + Cloudflare API)", () => {
             ),
         );
 
-        renderWithQuery(<ContactForm directEmail="mattmillerf@pm.me" />);
+        renderWithQuery(<ContactForm directEmail="matt@sandybridge.io" />);
 
         fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Jane Doe" } });
         fireEvent.change(screen.getByLabelText("Reply Email"), {
