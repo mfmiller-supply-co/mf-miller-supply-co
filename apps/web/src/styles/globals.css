@@ -150,6 +150,23 @@ textarea,
     );
 }
 
+/* GPU-composited subtle cursor specular orb (static rasterized gradient, translate3d only) */
+.studio-cursor-glow {
+    width: 560px;
+    height: 560px;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle closest-side,
+        color-mix(in srgb, var(--copper) 4.5%, transparent) 0%,
+        color-mix(in srgb, var(--accent) 2.5%, transparent) 44%,
+        transparent 74%
+    );
+    will-change: transform;
+    transform: translate3d(-9999px, -9999px, 0);
+    opacity: 0;
+    transition: opacity 280ms ease-out;
+}
+
 /* Hidden Easter Egg: CAD Blueprint Schematic Overlay (⌘K → blueprint) */
 html[data-blueprint="on"] body {
     background-image:

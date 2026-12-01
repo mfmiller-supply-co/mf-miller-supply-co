@@ -26,7 +26,8 @@
     --glass-bg-strong: rgba(10, 12, 11, 0.94);
     --glass-border: rgba(237, 233, 223, 0.1);
     --glass-highlight: rgba(237, 233, 223, 0.06);
-    --ambient-glow: rgba(27, 67, 48, 0.1);
+    --ambient-glow: rgba(27, 67, 48, 0.19);
+    --ambient-brass: rgba(207, 151, 84, 0.075);
     --grid-line: rgba(237, 233, 223, 0.038);
     --hero-grad-end: #aba79c;
 
@@ -90,7 +91,8 @@
     --glass-bg-strong: rgba(250, 247, 240, 0.95);
     --glass-border: rgba(21, 24, 21, 0.11);
     --glass-highlight: rgba(255, 255, 255, 0.92);
-    --ambient-glow: rgba(29, 77, 53, 0.045);
+    --ambient-glow: rgba(29, 77, 53, 0.06);
+    --ambient-brass: rgba(155, 99, 39, 0.045);
     --grid-line: rgba(21, 24, 21, 0.048);
     --hero-grad-end: #434942;
 
