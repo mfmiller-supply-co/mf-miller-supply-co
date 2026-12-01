@@ -1,0 +1,19 @@
+---
+title: "Contact · M.F. Miller Supply Co."
+description: "Reach Matt Miller and M.F. Miller Supply Co. directly."
+url: "https://mfmillersupplyco.com/contact"
+updated: "2026-12-01"
+---
+
+# Contact M.F. Miller Supply Co.
+
+Messages go directly to Matt Miller in Lehigh Valley, Pennsylvania.
+
+- **Direct Email:** `matt@sandybridge.io`
+- **Web Form:** https://mfmillersupplyco.com/contact
+- **Verified Links:**
+  - GitHub: https://github.com/thesandybridge
+  - sandybridge.io: https://sandybridge.io
+  - Homeberry: https://homeberry.app
+  - Dispersion: https://dispersion.mfmillersupplyco.com
+  - Sentinel (GitHub): https://github.com/thesandybridge/sentinel

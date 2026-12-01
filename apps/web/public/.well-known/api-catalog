@@ -1,0 +1,56 @@
+{
+    "linkset": [
+        {
+            "anchor": "https://mfmillersupplyco.com/data/",
+            "service-desc": [
+                {
+                    "href": "https://mfmillersupplyco.com/data/capabilities.json",
+                    "type": "application/json",
+                    "title": "Studio Command Capabilities Manifest"
+                },
+                {
+                    "href": "https://mfmillersupplyco.com/data/company.json",
+                    "type": "application/json",
+                    "title": "Company Metadata"
+                },
+                {
+                    "href": "https://mfmillersupplyco.com/data/products.json",
+                    "type": "application/json",
+                    "title": "Products Registry"
+                },
+                {
+                    "href": "https://mfmillersupplyco.com/data/open-works.json",
+                    "type": "application/json",
+                    "title": "Open Works Registry"
+                },
+                {
+                    "href": "https://mfmillersupplyco.com/data/experiments.json",
+                    "type": "application/json",
+                    "title": "Interactive Lab Registry"
+                },
+                {
+                    "href": "https://mfmillersupplyco.com/data/releases.json",
+                    "type": "application/json",
+                    "title": "Releases Registry"
+                },
+                {
+                    "href": "https://mfmillersupplyco.com/data/search-index.json",
+                    "type": "application/json",
+                    "title": "Local Search Index"
+                }
+            ],
+            "service-doc": [
+                {
+                    "href": "https://mfmillersupplyco.com/llms.txt",
+                    "type": "text/markdown",
+                    "title": "LLM Site Directory"
+                },
+                {
+                    "href": "https://mfmillersupplyco.com/llms-full.txt",
+                    "type": "text/markdown",
+                    "title": "Complete Studio Markdown Compendium"
+                }
+            ]
+        }
+    ]
+}

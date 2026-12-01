@@ -169,6 +169,30 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
 
         const draftPage = await request.get("/field-notes/draft-local-first-sync-notes");
         expect(draftPage.status()).toBe(404);
+
+        const robots = await request.get("/robots.txt");
+        expect(robots.status()).toBe(200);
+        expect(await robots.text()).toContain("Content-Signal: search=yes, ai-input=yes, ai-train=no");
+
+        const apiCatalog = await request.get("/.well-known/api-catalog");
+        expect(apiCatalog.status()).toBe(200);
+        const catalogJson = (await apiCatalog.json()) as { linkset: unknown[] };
+        expect(catalogJson.linkset.length).toBeGreaterThan(0);
+
+        const skillsIndex = await request.get("/.well-known/agent-skills/index.json");
+        expect(skillsIndex.status()).toBe(200);
+        const skillsJson = (await skillsIndex.json()) as { skills: Array<{ name: string }> };
+        expect(skillsJson.skills[0]?.name).toBe("studio-discovery");
+
+        const sentinelMd = await request.get("/md/products/sentinel.md");
+        expect(sentinelMd.status()).toBe(200);
+        expect(await sentinelMd.text()).toContain("github.com/thesandybridge/sentinel");
+
+        const llmsFull = await request.get("/llms-full.txt");
+        expect(llmsFull.status()).toBe(200);
+        const llmsFullText = await llmsFull.text();
+        expect(llmsFullText).toContain("M.F. Miller Supply Co.");
+        expect(llmsFullText).not.toContain("draft-local-first-sync-notes");
     });
 
     test("contact form validates via TanStack Form and submits to /api/contact", async ({ page }) => {

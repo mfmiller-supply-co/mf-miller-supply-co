@@ -1,0 +1,460 @@
+# M.F. Miller Supply Co. — Complete Site Compendium
+
+> An independent software studio building thoughtful, enduring tools for everyday life. Software for the things that matter.
+> Canonical URL: https://mfmillersupplyco.com
+> Content-Signal: search=yes, ai-input=yes, ai-train=no
+> Generated: 2026-12-01T12:00:00.000Z
+
+---
+
+## Studio Overview
+- Name: M.F. Miller Supply Co.
+- Founder: Matt Miller (@thesandybridge) — Founder & Principal Software Engineer
+- Location: Lehigh Valley, Pennsylvania
+- Contact: matt@sandybridge.io · https://mfmillersupplyco.com/contact
+- GitHub: https://github.com/thesandybridge
+- Personal Site: https://sandybridge.io
+
+End-to-end software engineer, systems builder, and product founder working across native Apple platforms, Rust systems, web applications, and local-first infrastructure.
+
+---
+
+## Products
+### Homeberry (private-beta)
+URL: https://mfmillersupplyco.com/products/homeberry
+Website: https://homeberry.app
+Repo: homeberry-sync (MIT / Apache-2.0) — https://github.com/homeberry-app/homeberry-sync
+Repo: homeberry-hub (MIT / Apache-2.0) — https://github.com/homeberry-app/homeberry-hub
+Platforms: iPhone, iPad, Mac, Optional Self-Hosted Hub
+Licensing: Proprietary native Apple applications and core workspace; homeberry-sync and homeberry-hub (MIT OR Apache-2.0) are published as open source.
+
+An offline-first, native Apple workspace for household planning, shared family pages, documents, and everyday coordination—without mandatory cloud accounts or vendor lock-in.
+
+- **Today & Shared Family Spaces:** Move calmly between today's checklists, opt-in Apple Calendar and Reminders links, and durable family pages for routines, trips, meals, and household records.
+- **Pre-Device Child Profiles & Caregiver Sheets:** Keep birthdays, clothing sizes, allergies, routines, and pediatrician details in one shared place—and print a clean caregiver sheet whenever someone watches the kids.
+- **Universal Capture & Offline Vision OCR:** Save links from Safari or scan receipts, school flyers, and documents using on-device Apple Vision OCR straight into your private SQLite library.
+- **Private Ownership by Default:** Everything lives locally on your Apple devices with exact Markdown recovery, end-to-end encrypted household sync, and zero mandatory cloud accounts.
+
+## Built for Real Households, Not Enterprise Teams
+
+Most workspace software assumes you are running a software company. Homeberry starts from a quieter, more durable premise: families need a dependable place for recipes, packing lists, pediatrician notes, school forms, home maintenance logs, and shared daily checklists—and those records belong to the family, not a third-party SaaS database.
+
+Homeberry keeps complexity out of the way. Open it on iPhone in the grocery aisle or on a Mac at the kitchen table and it behaves like a native Apple tool: fast launch, familiar typography, offline reliability, and zero account walls standing between you and your own notes.
+
+## Local-First Architecture Without Friction
+
+Underneath its calm interface sits a shared Rust document and storage layer paired with native Swift 6 interfaces across iPhone, iPad, and Mac:
+
+- **SQLite on every device:** Stable block identities, revision guards, conflict preservation, and clean Markdown export mean your family's history is never trapped in a proprietary format.
+- **Open-source E2EE CRDT sync:** Live collaboration across pages, Purchase Lists, Tables, and live links is powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT, `HBSYNC01` ChaCha20-Poly1305 envelopes, `#![forbid(unsafe_code)]`).
+- **Self-hosted zero-knowledge Hub:** Devices synchronize over local Wi-Fi or through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access.
+- **Native Apple capabilities first:** Apple Vision OCR runs offline on-device; Calendar, Reminders, Share extensions, and Safari capture integrate directly with the operating system rather than duplicating it.
+
+---
+
+### Dispersion (active-development)
+URL: https://mfmillersupplyco.com/products/dispersion
+Website: https://dispersion.mfmillersupplyco.com
+Repo: dispersion-math (MIT) — https://github.com/dispersion-app/dispersion-math
+Repo: course-atlas-spec (MIT) — https://github.com/dispersion-app/course-atlas-spec
+Platforms: iPhone, iPad, Apple Watch, Open Specifications
+Licensing: Proprietary iOS/watchOS application and compiled tactical core; dispersion-math and course-atlas-spec are published under the MIT License.
+
+An open, probability-first golf companion combining straightforward on-course GPS yardages and scoring with bivariate shot analytics, tactical aim optimization, and an open course atlas.
+
+- **Everyday On-Course Clarity:** Front, middle, and back green yardages, clean scoring, and Apple Watch round sync—usable immediately on the first tee without configuring a statistical model.
+- **Discoverable Shot Dispersion & Tactical Aim:** When you want deeper insight, overlay your true bivariate shot pattern over hazards, evaluate green vs. penalty probabilities, and see how aiming away from short-side trouble lowers expected strokes.
+- **Open Course Atlas Infrastructure:** Built on an open JSON Schema (v2) with stable ULIDs, multi-routing support, interior polygon cutouts, and per-feature provenance so course geometry can remain a shared, inspectable public good. Offline GPS bundles work for courses mapped or cached on-device.
+- **Native Hardware Leverage:** Uses Apple Maps Metal rendering, fused barometric and elevation telemetry, Pro iPhone LiDAR green/lie slope scanning, and an open BLE club grip sensor advertising specification.
+
+## Complexity Should Be Discoverable, Not Mandatory
+
+A good golf companion has to work when you are walking up the fourth fairway in light rain with two minutes to hit your shot. Dispersion begins with immediate fundamentals: crisp satellite geometry, front/middle/back yardages, club distances, and frictionless scoring on iPhone and Apple Watch.
+
+Beneath that everyday surface sits a serious quantitative engine. Every club has a two-dimensional landing distribution—longitudinal variance, lateral variance, and directional correlation. When water guards the right side of a green and a bunker guards the left, aiming directly at the flagstick is frequently a mathematical mistake. Dispersion makes those trade-offs visible directly on the hole.
+
+## Honest Offline Coverage and Open Course Infrastructure
+
+Course geometry should not belong exclusively to closed data brokers. Through [course-atlas-spec](/open-works/course-atlas-spec), Dispersion publishes an open, versioned GeoJSON bundle and incremental patch specification alongside an open Bluetooth Low Energy advertising protocol for DIY club grip sensors. Offline GPS coverage applies to courses that have been mapped or synced to the device—never represented as unverifiable global coverage claims.
+
+You can explore the underlying statistical geometry directly in the browser using our Rust/WASM [Shot Dispersion Explorer](/lab/shot-dispersion-explorer).
+
+---
+
+### Sentinel (published)
+URL: https://mfmillersupplyco.com/products/sentinel
+Repo: thesandybridge/sentinel (Apache-2.0 · v0.1.0) — https://github.com/thesandybridge/sentinel
+Platforms: Self-Hosted Linux / macOS / Docker Binary, Installable PWA (iPhone, iPad, Desktop, Wall Tablet), Apple HomeKit Bridge (HAP-IP), CLI, REST API & MCP
+Licensing: Open source under the Apache-2.0 License (v0.1.0). Self-hosted on your own LAN with ChaCha20-Poly1305 encrypted secrets and zero mandatory vendor clouds.
+
+A self-hosted, single-binary Rust and React household control plane—unifying local smart-home control, zero-transcode security cameras and doorbell intercoms, Apple HomeKit bridging, Winamp-style full-layout skins, a house operations registry, and a canonical command bus.
+
+- **Live Cameras & Full-Featured Doorbells:** Shared per-camera fMP4 live hub (-c:v copy H.264 + AAC over WebSocket) with dual-lens UniFi Protect doorbells, timeline scrubbing, MP4 clips, OLED LCD screen messages, Neural TTS, and live HTTPS two-way RTP microphone talkback.
+- **Local Smart-Home Control & Apple HomeKit Bridge:** Controls Philips Hue (local CLIP v2), cloud-free Ecobee thermostats over HomeKit HAP-IP, UniFi Network Wi-Fi presence and Guest Wi-Fi QR Pass, and appliances—while a pure-Rust HAP-IP bridge publishes non-native devices directly into Apple Home.
+- **Winamp-Style Full-Layout Skins & Installable PWA:** Switch across six full-layout skins (including Sentinel Studio, Winamp Classic 2.9, Command Deck HUD, and Field Instrument OP-1), customize with the zero-code Skin Studio, and run as an installable PWA with Face ID passkeys and an iPad Wall-Tablet View.
+- **House Operations Registry:** Relational equipment registry across Electrical, HVAC, Water, Septic, and Network systems—linking assets, two-pole panel circuit directories, full-text indexed PDF manuals, maintenance history, and lossless repeatable ZIP/JSON imports.
+- **Deterministic Automations & Offline Solar Windows:** One-tap smart-home recipes, per-device iOS-style timers, and a visual Flow Studio with dry-run testing, cooldowns, loop prevention, and built-in offline NOAA sunrise/sunset calculations.
+- **Canonical Command Bus, CLI & MCP Server:** Every state mutation and operational read routes through one typed application bus—driving the web dashboard, OpenAPI 3.1 REST API, real-time WebSocket event bus, operational CLI, and scoped stdio/Streamable HTTP MCP server.
+
+## Open-Source Household Infrastructure
+
+Sentinel started as real, single-binary software built to run an actual home reliably without mandatory vendor clouds—and is now published as open source under the **Apache-2.0 License** ([v0.1.0 on GitHub](https://github.com/thesandybridge/sentinel)).
+
+When software runs a household every day, architectural shortcuts reveal themselves quickly. Cloud polling adds latency and failure modes; fragile multi-container stacks turn simple updates into weekend chores; ad-hoc UI handlers drift out of sync with automations and APIs. Sentinel packs the entire Rust control plane and embedded React 19 SPA into one self-hosted binary backed by bundled SQLite in WAL mode.
+
+## Architectural Patterns Carried Across the Studio
+
+Several foundational patterns used throughout M.F. Miller Supply Co. originated directly in Sentinel:
+
+1. **Inward-only domain boundaries:** Core models, capabilities, commands, and events remain independent of database drivers, HTTP frameworks, and vendor SDKs.
+2. **One canonical command bus:** Navigation, shortcuts, command palettes, REST APIs, CLI commands, and MCP agent interfaces invoke the same typed command registry rather than duplicating logic across surfaces.
+3. **Single-binary operational restraint:** Bundled SQLite in WAL mode, embedded migrations, and zero mandatory external services keep self-hosting calm and predictable on Docker, Linux/Proxmox, or macOS.
+4. **Honest privacy boundaries:** Device credentials are encrypted at rest with ChaCha20-Poly1305 and stay strictly inside your own LAN.
+
+---
+
+## Open Works
+### course-atlas-spec (MIT)
+URL: https://mfmillersupplyco.com/open-works/course-atlas-spec
+Repository: https://github.com/dispersion-app/course-atlas-spec
+Languages: JSON Schema, Markdown, JavaScript
+
+Open JSON Schemas for versioned golf course GeoJSON bundles (v1 & v2), incremental course patches, and an open BLE club grip sensor advertising protocol.
+
+## Interoperable Course & Hardware Standards
+
+Golf course geometry and club sensor broadcasts are infrastructure, not proprietary secrets. `course-atlas-spec` defines durable, portable formats so mappers, researchers, hardware tinkerers, and golf applications can exchange verified course features and club-tag packets without lock-in.
+
+## Specifications Included
+
+1. **Open Course Atlas Bundle Schema v2 (`schemas/atlas-course.v2.schema.json`)** — Portable ODbL 1.0-compatible GeoJSON bundle supporting composite routings, historical renovations, inner polygon rings (such as island greens or bunker islands), and mandatory source provenance on every mapped feature.
+2. **Open Course Atlas Incremental Patch Schema v2 (`schemas/atlas-patch.v2.schema.json`)** — Compact, auditable deltas applied cleanly against a known `baseRevision` without retransmitting an entire course bundle.
+3. **Course Atlas Bundle Schema v1 (`schemas/course-bundle.v1.schema.json`)** — Preserved for backwards compatibility with early bundles.
+4. **BLE Club Grip Sensor Protocol v1 (`specs/ble-club-sensor-v1.md`)** — Open Bluetooth Low Energy advertising payload format (`D15P0001-0000-4000-8000-00805F9B34FB`) enabling low-cost open hardware club tags.
+
+---
+
+### dispersion-math (MIT)
+URL: https://mfmillersupplyco.com/open-works/dispersion-math
+Repository: https://github.com/dispersion-app/dispersion-math
+Languages: Swift, TypeScript
+
+Zero-dependency Swift and TypeScript bivariate Gaussian golf shot dispersion probability library with shared numerical parity test vectors.
+
+## Why Publish the Core Math Openly?
+
+Statistical golf advice should never be a black box. `dispersion-math` publishes the foundational bivariate Gaussian probability functions used to reason about club dispersion, safe-zone landing probabilities, and sample dispersion statistics—with zero external dependencies and shared cross-language numerical test vectors.
+
+## Included Primitives
+
+- `normalCdf(x)` — Deterministic normal cumulative distribution function with $< 7.5 \times 10^{-8}$ maximum error.
+- `gaussianBand(mean, sd, lo, hi)` — Probability mass over a bounded target corridor.
+- `probabilityInZone(club, scenario, shortSideBias)` — Bivariate target probability combining longitudinal carry spread, lateral spread, and asymmetric short-side decay.
+- `rankClubs(clubs, scenario)` — Deterministic club ordering by target zone probability.
+- `dispersionFromShots(shots)` — Sample mean bias and unbiased sample standard deviations from logged shots.
+
+## Usage Example (TypeScript)
+
+```ts
+import { probabilityInZone, rankClubs } from "./ts/src/index.mjs";
+
+const sevenIron = {
+    id: "7i",
+    name: "7 Iron",
+    carryYards: 162,
+    carrySd: 8.5,
+    lateralSd: 10.0,
+};
+
+const scenario = {
+    distanceToTargetYards: 160,
+    safeZoneWidthYards: 28,
+    safeZoneDepthYards: 26,
+};
+
+const probability = probabilityInZone(sevenIron, scenario);
+```
+
+To explore correlated bivariate distributions, polygon hazards, and aim optimization interactively, open the [Shot Dispersion Explorer](/lab/shot-dispersion-explorer) in the Lab.
+
+---
+
+### homeberry-hub (MIT OR Apache-2.0)
+URL: https://mfmillersupplyco.com/open-works/homeberry-hub
+Repository: https://github.com/homeberry-app/homeberry-hub
+Languages: Rust
+
+Self-hosted, zero-knowledge household sync, encrypted backups, and live presence hub for Homeberry in a single Rust binary.
+
+## Self-Hosted Household Sync Without a Cloud Account
+
+**Homeberry Hub** is the optional, self-hosted companion server for [Homeberry](/products/homeberry). Run it on a Mac mini, Raspberry Pi, NAS, or Linux box you control so your family's iPhone, iPad, and Mac devices stay in sync—without a Homeberry account or third-party cloud.
+
+> **Zero-knowledge by design:** Homeberry Hub only ever stores and relays end-to-end encrypted blobs and ephemeral presence ciphertexts. It never holds your decryption keys and cannot read your pages, photos, lists, or locations.
+
+## Architecture & Capabilities
+
+- **Zero-Knowledge Sync Relay:** Powered by [homeberry-sync](/open-works/homeberry-sync), holding encrypted latest-state mailboxes with monotonic sequence guards, HKDF capability verification, and long-poll wakeups.
+- **Live Presence:** Ephemeral 15-second TTL `PresenceHub` so family members see who is viewing or editing a shared page in real time without storing presence history.
+- **Encrypted Household Backups:** Bounded, retention-managed encrypted recovery snapshots stored locally in SQLite.
+- **Two Isolated Listeners:** A password-protected local admin dashboard (`127.0.0.1:8787` by default) for QR pairing, storage quotas, and SHA-256 verified updates, plus a certificate-pinned HTTPS device gateway (`0.0.0.0:8789`) for LAN or private tunnel (Tailscale / WireGuard) sync.
+
+## Quickstart
+
+Run via multi-arch Docker (`amd64` / `arm64`):
+
+```sh
+docker run -d \
+  --name homeberry-hub \
+  --restart unless-stopped \
+  -p 127.0.0.1:8787:8787 \
+  -p 8789:8789 \
+  -v homeberry-hub-data:/data \
+  ghcr.io/homeberry-app/homeberry-hub:latest
+```
+
+Or build and install directly from source on macOS (`launchd`) or Linux (`systemd`):
+
+```sh
+git clone https://github.com/homeberry-app/homeberry-hub.git
+cd homeberry-hub
+cargo build --release --locked
+./target/release/homeberry-hub serve-household ./hub-data 127.0.0.1:8787
+```
+
+---
+
+### homeberry-sync (MIT OR Apache-2.0)
+URL: https://mfmillersupplyco.com/open-works/homeberry-sync
+Repository: https://github.com/homeberry-app/homeberry-sync
+Languages: Rust
+
+End-to-end encrypted, local-first CRDT collaboration engine and zero-knowledge relay in Rust — powering live household collaboration and offline sync in Homeberry.
+
+## Architecture
+
+`homeberry-sync` lets peers edit rich block documents offline inside a local **`yrs` (Yjs)** CRDT and converge seamlessly over a **zero-knowledge relay** that never sees plaintext documents, cursors, or encryption keys. It is extracted directly from and used in production inside [Homeberry](/products/homeberry).
+
+- **Zero-knowledge by construction:** Channel IDs are derived as `SHA-256(capability_secret)`. Mailbox authorization tokens and ChaCha20-Poly1305 content keys are domain-separated via HKDF-SHA256 so the relay can authenticate writes without ever being able to decrypt a single byte.
+- **Memory-safe key hygiene:** `RootKey` and `ChannelKeys` automatically wipe key material from memory on drop via `zeroize`.
+- **True offline-first CRDTs:** Built on `yrs` (Yjs v1 binary format) with ordered UUID blocks, character-level concurrent text merging, state-vector diffs, and bounded payload limits.
+- **Live encrypted presence:** Ephemeral 15-second TTL presence rooms carry encrypted cursors, typing indicators, and block drag states without persisting presence history.
+- **Embeddable or standalone:** Mount `homeberry_sync_relay::router(state)` inside any Axum server (as [homeberry-hub](/open-works/homeberry-hub) does in production), or run `homeberry-sync-relay` as a standalone self-hosted binary.
+
+## Workspace Crates
+
+- **`homeberry-sync-core`:** `RootKey`, HKDF-SHA256 capability derivation, `HBSYNC01` ChaCha20-Poly1305 envelopes, and wire DTOs.
+- **`homeberry-sync-crdt`:** Generic block-oriented CRDT document engine built on `yrs`.
+- **`homeberry-sync-relay`:** Embeddable Axum zero-knowledge relay, SQLite mailbox store, `PresenceHub`, and standalone CLI server.
+- **`homeberry-sync-client`:** Async Rust client for encrypted mailbox sync, long-poll wakeups, and live encrypted presence.
+
+## Quickstart
+
+Run the bundled two-peer encrypted collaboration example (spins up an in-process zero-knowledge relay, pairs two peers with a shared 256-bit `RootKey`, performs concurrent offline edits, syncs `HBSYNC01` envelopes, exchanges encrypted cursor presence, and verifies convergence):
+
+```sh
+cargo run -p homeberry-sync-client --example two_peer_collab
+```
+
+Or run the standalone self-hosted relay server:
+
+```sh
+cargo run --release -p homeberry-sync-relay -- --bind 0.0.0.0:8787 --db ./relay.sqlite
+```
+
+For an interactive browser-side introduction to local-first causal clocks and conflict handling, explore the illustrative [Local-First Sync & Conflict Simulator](/lab/local-first-sync) in the Interactive Lab.
+
+---
+
+## Interactive Lab (Rust / WebAssembly)
+### Local-First Sync & Conflict Simulator
+URL: https://mfmillersupplyco.com/lab/local-first-sync
+Runtime: rust-wasm · Crates: studio-demos, studio-wasm
+
+Simulate two offline devices editing a shared household list, inspect causal outboxes and FNV-1a state fingerprints, and observe how deterministic reconciliation converges without silently discarding family notes.
+
+## Why Local-First Sync Cannot Rely on Wall Clocks
+
+In a real household, two devices rarely agree on wall-clock time to the millisecond—and one of them is frequently offline in a basement, grocery aisle, or airplane seat. Relying on naive server timestamps risks silently overwriting a spouse's grocery update or losing a note written offline.
+
+Instead, every operation in this simulator carries a monotonic **Lamport logical clock** $t$ and a replica identifier $r \in \{\text{iphone}, \text{mac}\}$. Whenever a replica generates a local operation, it increments its clock:
+
+$$
+t_{\text{local}}' = t_{\text{local}} + 1
+$$
+
+Whenever a replica receives a remote operation with timestamp $t_{\text{remote}}$, it advances its clock past both histories:
+
+$$
+t_{\text{local}}' = \max(t_{\text{local}}, t_{\text{remote}}) + 1
+$$
+
+## Three Outcomes When Devices Reconnect
+
+1. **Disjoint block edits & additions:** Changes to separate blocks or newly added items merge automatically and sort deterministically by $(\text{createdLamport}, \text{blockId})$.
+2. **Orthogonal field edits on the same block:** Text content and completion state carry independent field clocks. Checking off an item on Pocket iPhone while refining its wording on Kitchen Mac merges cleanly with zero conflict.
+3. **Concurrent edits to the same text revision:** When both replicas rewrite the same block from the same base revision, a total order over $(t, r)$ selects the canonical text identically on both devices—while the losing revision is preserved inline as a **Conflict Copy** so nothing written by a family member is ever silently erased.
+
+After reconciliation, both devices compute an FNV-1a 64-bit fingerprint over their canonical block state. Matching fingerprints confirm exact byte-for-byte convergence without a central coordinator.
+
+To inspect Homeberry's production end-to-end encrypted `yrs` CRDT engine and self-hosted zero-knowledge server in Rust (`#![forbid(unsafe_code)]`), see [homeberry-sync](/open-works/homeberry-sync) and [homeberry-hub](/open-works/homeberry-hub).
+
+---
+
+### Shot Dispersion Explorer
+URL: https://mfmillersupplyco.com/lab/shot-dispersion-explorer
+Runtime: rust-wasm · Crates: studio-math, studio-geometry, studio-demos, studio-wasm
+
+Adjust expected carry distance, longitudinal and lateral variance, directional correlation, aim line, and hazard layouts to inspect real 2D probability integrals computed in Rust/WASM inside a Web Worker.
+
+## How the Computation Works
+
+Every shot landing coordinate $(x, y)$ relative to the center of the green is modeled as a correlated bivariate normal random vector:
+
+$$
+\mathbf{p} \sim \mathcal{N}\!\left(\boldsymbol{\mu}, \Sigma\right), \qquad
+\Sigma = \begin{pmatrix}
+\sigma_x^2 & \rho \sigma_x \sigma_y \\
+\rho \sigma_x \sigma_y & \sigma_y^2
+\end{pmatrix}
+$$
+
+Rather than relying on rough circular approximations, the compiled Rust WebAssembly engine performs three exact steps in a background Web Worker:
+
+1. **Analytical Covariance Eigendecomposition (`studio-math`):** Computes exact major/minor axes and principal rotation angles for the 50% CEP, 68% Core, and 90% Envelope confidence ellipses using the two-degree-of-freedom chi-squared quantile $\chi^2_2(p) = -2\ln(1 - p)$.
+2. **Composite 2D Gauss-Legendre Quadrature (`studio-demos` + `studio-geometry`):** Integrates the bivariate PDF across $900$ weighted quadrature nodes spanning $\pm 4.5\sigma$, classifying each node against exact ray-cast hazard and putting-green polygons.
+3. **Lateral Aim Sweep & Deterministic Simulation:** Evaluates expected strokes across lateral aim lines from $-24$ to $+24$ yards to surface the mathematically optimal target line, and generates deterministic SplitMix64 + Box-Muller simulated shots for tabular inspection and JSON export.
+
+---
+
+## Field Notes
+### Software for the Things That Matter (2026-11-30)
+URL: https://mfmillersupplyco.com/field-notes/software-for-the-things-that-matter
+Category: independence · Tags: studio, independence, local-first, lehigh-valley
+
+The premise behind M.F. Miller Supply Co.: independent ownership, native platforms first, open infrastructure where it helps everyone, and software designed to outlast hype cycles.
+
+## Why "Supply Co."
+
+Software has spent two decades borrowing its vocabulary from venture capital, social feeds, and enterprise growth playbooks. Even simple tools for everyday life—keeping a family organized, planning a round of golf, controlling the lights in your own house—now arrive wrapped in accounts, monthly rent, telemetry, and cloud dependencies that exist primarily to serve someone else's business model.
+
+The name **M.F. Miller Supply Co.** is a deliberate counterweight to that trend. A supply company makes and supplies useful things. Its reputation rests on whether the tool still works five years after you put it on your shelf, whether it respects the person using it, and whether it solves an actual problem without asking for ongoing tribute.
+
+Software is our material.
+
+## Small Studio, Broad Surface Area
+
+For most of software history, building native Apple apps, compiled Rust mathematical cores, self-hosted local infrastructure, and crisp web documentation required a sizeable organization—which usually meant raising outside money, chasing rapid expansion, and compromising on product restraint.
+
+That equation has changed. Modern systems languages, mature operating-system frameworks, and human-directed agentic workflows dramatically expand what one accountable engineer can design, verify, and maintain. The point is not novelty or automation for its own sake. The point is **leverage**: using modern tools with human judgment, strict verification, and taste so an independent studio can build enduring software without needing venture scale to justify its existence.
+
+## Rooted in the Lehigh Valley
+
+M.F. Miller Supply Co. starts honestly as a single founder-operated studio in Pennsylvania's Lehigh Valley—a region with deep roots in making real things that endure.
+
+Our near-term focus is straightforward: finish and refine the products already on the workbench—[Homeberry](/products/homeberry) for private family life, [Dispersion](/products/dispersion) for thoughtful everyday and analytical golf, and [Sentinel](/products/sentinel) as our personal connected-home engineering proving ground—while publishing open specifications and libraries wherever shared infrastructure benefits everyone.
+
+Over the long horizon, the ambition is larger: build a profitable, sustainable, independent software business right here in the Lehigh Valley that can eventually hire engineers, establish paid apprenticeships, and open doors for capable builders whose talent exceeds their paper credentials.
+
+That is a destination we intend to earn through useful work, one release at a time.
+
+---
+
+### Canonical Commands as Application Architecture (2026-11-28)
+URL: https://mfmillersupplyco.com/field-notes/canonical-commands-as-application-architecture
+Category: engineering · Tags: architecture, commands, typescript, sentinel
+
+How the canonical command registry pattern developed in Sentinel eliminates duplicated UI action logic, simplifies keyboard shortcuts, and produces machine-readable capability manifests automatically.
+
+## The Quiet Cost of Scattered Actions
+
+Watch how most web applications grow over their first year. A theme toggle starts as an `onClick` callback inside the header. Three months later, someone adds a keyboard shortcut in a `useEffect` listener. Six months later, a command palette re-implements the same toggle against a store method, and a settings panel adds a fourth copy with slightly different side effects.
+
+Every surface works on its own, yet the application no longer has a single definition of what it can actually do.
+
+In [Sentinel](/products/sentinel), where the same household action can be triggered from an iPhone touch control, a keyboard shortcut, a REST API request, a CLI command, an automation rule, or a scoped MCP tool call, duplicating behavior across surfaces was untenable from day one. Every meaningful mutation and read had to pass through one canonical `CommandRegistry` and `CommandBus`.
+
+## Carrying the Pattern to a Static Studio Site
+
+A public studio website has a much smaller surface area than a home control plane, yet the same architectural hygiene pays immediate dividends. On this site, `@studio/commands` owns a pure, React-free registry of canonical capabilities:
+
+- Stable namespaced IDs (`navigation.products`, `theme.toggle`, `article.bookmark`, `demo.export`, `system.copy-page-url`).
+- Typed Zod input schemas where arguments apply.
+- Explicit availability predicates (`isAvailable(ctx)`) so article or Lab commands only activate where meaningful.
+- Side-effect classifications (`read`, `navigate`, `preference`, `clipboard`, `export`).
+- Centralized shortcut metadata bound once through an isolated TanStack Hotkeys adapter.
+
+Buttons in the header, entries in the `Mod+K` command palette, keyboard shortcuts, and toolbar controls in the [Lab](/lab/shot-dispersion-explorer) all delegate to `commandBus.execute(id, ctx, input)`.
+
+## Machine Readability as a Free Byproduct
+
+Because every discoverable action is declared once in `@studio/commands`, our build-time content pipeline exports [`/data/capabilities.json`](/data/capabilities.json) directly from the registry. We never hand-maintain a second capabilities list, and we never expose privileged or arbitrary execution surfaces.
+
+This is also what makes a codebase genuinely agent-friendly: an autonomous coding agent does not have to grep through twenty React components to discover how navigation, bookmarks, or theme switching work. There is one typed contract, one execution bus, and one test suite verifying every invariant.
+
+---
+
+### Why Single-Number Golf Averages Lie (2026-11-24)
+URL: https://mfmillersupplyco.com/field-notes/why-golf-averages-lie
+Category: engineering · Tags: statistics, dispersion, rust, wasm, golf
+
+A mathematical look at two-dimensional golf shot patterns, covariance ellipses, and asymmetric hazards—backed by open-source math and an interactive Rust/WASM demonstration.
+
+## The Illusion of a 160-Yard 7-Iron
+
+Ask most golfers how far they hit their 7-iron and they give you a single scalar: "160 yards." That single number quietly hides almost everything that determines whether a golf shot succeeds.
+
+Even a well-struck iron produces a two-dimensional landing cloud governed by longitudinal spread $\sigma_y$, lateral spread $\sigma_x$, and directional correlation $\rho$:
+
+$$
+f(x, y) = \frac{1}{2\pi \sigma_x \sigma_y \sqrt{1 - \rho^2}}
+\exp\!\left(
+-\frac{1}{2(1-\rho^2)}
+\left[
+\frac{(x-\mu_x)^2}{\sigma_x^2}
+- 2\rho\frac{(x-\mu_x)(y-\mu_y)}{\sigma_x\sigma_y}
++ \frac{(y-\mu_y)^2}{\sigma_y^2}
+\right]
+\right)
+$$
+
+For many right-handed golfers, $\rho$ is slightly negative: a slight pull closes the face, de-lofts impact, and flies long-left, while a slight push opens the face and falls short-right. That tilts the dispersion ellipse diagonally across the green.
+
+## Asymmetric Trouble Breaks Naive Aim
+
+If every miss carried identical cost, aiming directly at the flagstick would always be optimal. Real golf holes are almost never symmetric.
+
+Place a water hazard ten feet right of the green and a greenside bunker left. Missing twelve yards left leaves a routine bunker recovery; missing twelve yards right costs a penalty stroke and a drop. When you integrate expected strokes over the true landing distribution:
+
+$$
+\mathbb{E}[S \mid a] = \iint_{\mathbb{R}^2} C(x, y)\, f(x - a,\, y)\, dx\, dy
+$$
+
+shifting your aim $a$ six to ten yards away from the water frequently drops expected strokes by $0.10$ to $0.25$ strokes on a single approach shot—even if your nominal green-in-regulation probability barely changes.
+
+## Inspect the Math Yourself
+
+That is the core intuition behind [Dispersion](/products/dispersion): make simple GPS yardages effortless on every hole, while keeping honest probability math one tap away whenever trouble enters play.
+
+The foundational probability functions are published under the MIT license in [`dispersion-math`](/open-works/dispersion-math), and you can test different dispersion shapes, correlations, and hazard layouts live in the [Shot Dispersion Explorer](/lab/shot-dispersion-explorer).
+
+---
+
+## Releases & Changelog
+### Open-Sourced homeberry-sync and homeberry-hub (0.1.5 · 2026-11-30)
+Published Homeberry's Rust E2EE CRDT sync workspace (homeberry-sync) and single-binary self-hosted household server (homeberry-hub) under dual MIT / Apache-2.0 licenses, superseding the archived homeberry-relay.
+- Published homeberry-sync: four-crate Rust 2024 workspace with yrs CRDT merging, HBSYNC01 ChaCha20-Poly1305 envelopes, and embeddable Axum + SQLite zero-knowledge relay.
+- Published homeberry-hub: single-binary self-hosted household sync, live presence, and encrypted backup server with Docker, launchd, and systemd support.
+- Archived the standalone homeberry-relay repository now that zero-knowledge mailbox sync and presence live directly inside homeberry-sync and homeberry-hub.
+
+### M.F. Miller Supply Co. Studio Foundation & Interactive Lab (0.1.0 · 2026-11-30)
+Initial public foundation for M.F. Miller Supply Co., uniting product records, Open Works, Field Notes, a canonical command architecture, and the Rust/WASM Shot Dispersion Explorer.
+- Published canonical studio registry covering Homeberry, Dispersion, and Sentinel.
+- Launched the Rust/WASM Shot Dispersion Explorer running composite 2D Gauss-Legendre polygon integration inside a Web Worker.
+- Established deterministic content validation, local search indexing, RSS/Atom feeds, and machine-readable public manifests.
+
+### Published dispersion-math and course-atlas-spec (MIT) (2.0.0-spec · 2026-11-26)
+Released Dispersion's foundational bivariate Gaussian probability library and versioned Open Course Atlas + BLE grip sensor specifications under the MIT License.
+- Published zero-dependency Swift and TypeScript probability implementations with cross-runtime numerical parity vectors.
+- Published Open Course Atlas Bundle Schema v2 and Incremental Patch Schema v2 with ULID feature identities and provenance.
+- Published BLE Club Grip Sensor Protocol v1 (Service UUID D15P0001) for open DIY club tags.

@@ -1,0 +1,617 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import type { StudioContentRegistry } from "@studio/content";
+
+function yamlString(value: string): string {
+    return JSON.stringify(value);
+}
+
+function writeText(filePath: string, body: string): void {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, `${body.trimEnd()}\n`, "utf8");
+}
+
+function writeJson(filePath: string, data: unknown): void {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, `${JSON.stringify(data, null, 4)}\n`, "utf8");
+}
+
+function renderMarkdownDoc(meta: {
+    title: string;
+    description: string;
+    url: string;
+    updated: string;
+    body: string;
+}): string {
+    return `---
+title: ${yamlString(meta.title)}
+description: ${yamlString(meta.description)}
+url: ${yamlString(meta.url)}
+updated: ${yamlString(meta.updated)}
+---
+
+${meta.body.trim()}
+`;
+}
+
+export function generateAgentArtifacts(
+    content: StudioContentRegistry,
+    publicDir: string,
+    siteUrl: string,
+    generatedAt: string,
+): { markdownPages: number; wellKnownFiles: number } {
+    const mdDir = path.join(publicDir, "md");
+    const wellKnownDir = path.join(publicDir, ".well-known");
+    const updatedDate = generatedAt.slice(0, 10);
+
+    // Clean md/ directory so removed or draft pages can never linger
+    fs.rmSync(mdDir, { recursive: true, force: true });
+    fs.mkdirSync(mdDir, { recursive: true });
+
+    let markdownPages = 0;
+    const emitPage = (relPath: string, meta: Parameters<typeof renderMarkdownDoc>[0]) => {
+        writeText(path.join(mdDir, relPath), renderMarkdownDoc(meta));
+        markdownPages += 1;
+    };
+
+    const { company } = content;
+
+    // 1. Homepage (/md/index.md)
+    emitPage("index.md", {
+        title: `${company.name} — ${company.tagline}`,
+        description: company.positioning,
+        url: `${siteUrl}/`,
+        updated: updatedDate,
+        body: `# ${company.name}
+
+> ${company.tagline}
+
+${company.positioning} Founded and operated by ${company.founder.name} (${company.founder.handle}) in ${company.location.display}.
+
+## Products
+${content.products
+    .map(
+        (p) =>
+            `- **[${p.frontmatter.name}](${siteUrl}/products/${p.frontmatter.slug})** (\`${p.frontmatter.lifecycleStatus}\`) — ${p.frontmatter.tagline} ${p.frontmatter.description}`,
+    )
+    .join("\n")}
+
+## Open Works
+${content.openWorks
+    .map(
+        (w) =>
+            `- **[${w.frontmatter.name}](${siteUrl}/open-works/${w.frontmatter.slug})** (\`${w.frontmatter.license}\`) — ${w.frontmatter.summary}`,
+    )
+    .join("\n")}
+
+## Interactive Lab (Rust / WebAssembly)
+${content.experiments
+    .map(
+        (e) =>
+            `- **[${e.frontmatter.title}](${siteUrl}/lab/${e.frontmatter.slug})** — ${e.frontmatter.subtitle}`,
+    )
+    .join("\n")}
+
+## Field Notes
+${content.articles
+    .map(
+        (a) =>
+            `- **[${a.frontmatter.title}](${siteUrl}/field-notes/${a.frontmatter.slug})** (${a.frontmatter.publishedAt}) — ${a.frontmatter.summary}`,
+    )
+    .join("\n")}
+
+## Contact & Feeds
+- Direct Email: \`${company.contactEmail}\`
+- Correspondence Form: ${siteUrl}/contact
+- GitHub: ${company.founder.githubUrl}
+- Full LLM Compendium: ${siteUrl}/llms-full.txt
+- API Catalog (RFC 9727): ${siteUrl}/.well-known/api-catalog
+`,
+    });
+
+    // 2. Products index + detail pages
+    emitPage("products.md", {
+        title: `Products · ${company.name}`,
+        description: `Independent software built by ${company.name}.`,
+        url: `${siteUrl}/products`,
+        updated: updatedDate,
+        body: `# Products
+
+Independent software built by ${company.name}. Each product keeps its own name, identity, and engineering model.
+
+${content.products
+    .map((p) => {
+        const links = [
+            `Dossier: ${siteUrl}/products/${p.frontmatter.slug}`,
+            p.frontmatter.website ? `Website: ${p.frontmatter.website}` : null,
+            ...p.frontmatter.publicRepositories.map((r) => `Repo (${r.label}): ${r.url}`),
+        ]
+            .filter(Boolean)
+            .join("\n- ");
+        return `## ${p.frontmatter.name} — ${p.frontmatter.tagline}
+
+- Status: \`${p.frontmatter.lifecycleStatus}\` — ${p.frontmatter.lifecycleNote}
+- Platforms: ${p.frontmatter.platforms.join(", ")}
+- Licensing: ${p.frontmatter.licensing}
+- ${links}
+
+${p.frontmatter.description}`;
+    })
+    .join("\n\n")}
+`,
+    });
+
+    for (const p of content.products) {
+        const fm = p.frontmatter;
+        const repoLines = fm.publicRepositories.map((r) => `- ${r.label}: ${r.url}`).join("\n");
+        emitPage(path.join("products", `${fm.slug}.md`), {
+            title: `${fm.name} — ${fm.tagline}`,
+            description: fm.description,
+            url: `${siteUrl}/products/${fm.slug}`,
+            updated: fm.lastVerifiedAt,
+            body: `# ${fm.name}
+
+> ${fm.tagline}
+
+${fm.description}
+
+## Specifications
+- **Status:** ${fm.lifecycleStatus} — ${fm.lifecycleNote}
+- **Platforms:** ${fm.platforms.join(" · ")}
+- **Licensing:** ${fm.licensing}
+${fm.website ? `- **Website:** ${fm.website}` : ""}
+${fm.documentationUrl ? `- **Documentation:** ${fm.documentationUrl}` : ""}
+${repoLines ? `\n### Public Repositories\n${repoLines}` : ""}
+
+## Problem
+${fm.problemStatement}
+
+## Audience
+${fm.audience}
+
+## Engineering
+${fm.engineeringSummary}
+
+## Capabilities
+${fm.features.map((f) => `- **${f.title}:** ${f.summary}`).join("\n")}
+
+---
+
+${p.rawBody.trim()}
+`,
+        });
+    }
+
+    // 3. Open Works index + detail pages
+    emitPage("open-works.md", {
+        title: `Open Works · ${company.name}`,
+        description: "Open-source libraries, self-hosted hubs, protocols, and specifications.",
+        url: `${siteUrl}/open-works`,
+        updated: updatedDate,
+        body: `# Open Works
+
+Open-source libraries, self-hosted hubs, protocols, and specifications published by ${company.name}.
+
+${content.openWorks
+    .map(
+        (w) => `## ${w.frontmatter.name}
+
+- Kind: \`${w.frontmatter.kind}\` · License: \`${w.frontmatter.license}\` · Status: \`${w.frontmatter.lifecycleStatus}\`
+- Languages: ${w.frontmatter.languages.join(", ")}
+- Repository: ${w.frontmatter.repositoryUrl}
+- Details: ${siteUrl}/open-works/${w.frontmatter.slug}
+
+${w.frontmatter.summary}`,
+    )
+    .join("\n\n")}
+`,
+    });
+
+    for (const w of content.openWorks) {
+        const fm = w.frontmatter;
+        emitPage(path.join("open-works", `${fm.slug}.md`), {
+            title: `${fm.name} · Open Works`,
+            description: fm.summary,
+            url: `${siteUrl}/open-works/${fm.slug}`,
+            updated: fm.lastVerifiedAt,
+            body: `# ${fm.name}
+
+${fm.summary}
+
+- **Kind:** ${fm.kind}
+- **License:** ${fm.license}
+- **Status:** ${fm.lifecycleStatus}
+- **Languages:** ${fm.languages.join(", ")}
+- **Repository:** ${fm.repositoryUrl}
+${fm.parentProduct ? `- **Related Product:** ${siteUrl}/products/${fm.parentProduct}` : ""}
+
+---
+
+${w.rawBody.trim()}
+`,
+        });
+    }
+
+    // 4. Interactive Lab index + detail pages
+    emitPage("lab.md", {
+        title: `Interactive Lab · ${company.name}`,
+        description: "Real Rust and WebAssembly demonstrations executing client-side in Web Workers.",
+        url: `${siteUrl}/lab`,
+        updated: updatedDate,
+        body: `# Interactive Lab
+
+Live Rust and WebAssembly computational demonstrations executing inside browser Web Workers with zero server telemetry.
+
+${content.experiments
+    .map(
+        (e) => `## ${e.frontmatter.title}
+
+> ${e.frontmatter.subtitle}
+
+- URL: ${siteUrl}/lab/${e.frontmatter.slug}
+- Runtime: \`${e.frontmatter.runtime}\`
+- Source Crates: ${e.frontmatter.sourceCrates.join(", ")}
+
+${e.frontmatter.summary}`,
+    )
+    .join("\n\n")}
+`,
+    });
+
+    for (const e of content.experiments) {
+        const fm = e.frontmatter;
+        emitPage(path.join("lab", `${fm.slug}.md`), {
+            title: `${fm.title} · Interactive Lab`,
+            description: fm.summary,
+            url: `${siteUrl}/lab/${fm.slug}`,
+            updated: fm.lastVerifiedAt,
+            body: `# ${fm.title}
+
+> ${fm.subtitle}
+
+${fm.summary}
+
+- **Runtime:** ${fm.runtime}
+- **Source Crates:** ${fm.sourceCrates.join(", ")}
+${fm.relatedProduct ? `- **Related Product:** ${siteUrl}/products/${fm.relatedProduct}` : ""}
+
+---
+
+${e.rawBody.trim()}
+`,
+        });
+    }
+
+    // 5. Field Notes index + published articles only
+    emitPage("field-notes.md", {
+        title: `Field Notes · ${company.name}`,
+        description: "Engineering essays, design rationales, and systems architecture notes.",
+        url: `${siteUrl}/field-notes`,
+        updated: updatedDate,
+        body: `# Field Notes
+
+Engineering essays and technical architecture notes from ${company.name}.
+
+${content.articles
+    .map(
+        (a) => `## ${a.frontmatter.title}
+
+- Published: ${a.frontmatter.publishedAt} · Category: \`${a.frontmatter.category}\` · Reading time: ${a.readingTimeMinutes} min
+- URL: ${siteUrl}/field-notes/${a.frontmatter.slug}
+- Tags: ${a.frontmatter.tags.join(", ")}
+
+${a.frontmatter.summary}`,
+    )
+    .join("\n\n")}
+`,
+    });
+
+    for (const a of content.articles) {
+        const fm = a.frontmatter;
+        emitPage(path.join("field-notes", `${fm.slug}.md`), {
+            title: fm.title,
+            description: fm.summary,
+            url: `${siteUrl}/field-notes/${fm.slug}`,
+            updated: fm.updatedAt ?? fm.publishedAt,
+            body: `# ${fm.title}
+
+> ${fm.subtitle}
+
+- **Author:** ${company.founder.name}
+- **Published:** ${fm.publishedAt}${fm.updatedAt ? ` (Updated ${fm.updatedAt})` : ""}
+- **Category:** ${fm.category}
+- **Tags:** ${fm.tags.join(", ")}
+
+---
+
+${a.rawBody.trim()}
+`,
+        });
+    }
+
+    // 6. Changelog, About, Principles, Contact
+    emitPage("changelog.md", {
+        title: `Changelog · ${company.name}`,
+        description: "Published releases, open-source specifications, and studio milestones.",
+        url: `${siteUrl}/changelog`,
+        updated: updatedDate,
+        body: `# Changelog
+
+${content.releases
+    .map(
+        (r) => `## ${r.frontmatter.title} (${r.frontmatter.version} · ${r.frontmatter.date})
+
+${r.frontmatter.summary}
+
+${r.frontmatter.highlights.map((h) => `- ${h}`).join("\n")}
+
+${r.rawBody.trim()}`,
+    )
+    .join("\n\n---\n\n")}
+`,
+    });
+
+    emitPage("about.md", {
+        title: `About · ${company.name}`,
+        description: company.positioning,
+        url: `${siteUrl}/about`,
+        updated: company.lastVerifiedAt,
+        body: `# About ${company.name}
+
+${company.positioning} ${company.secondaryPositioning}
+
+- **Founder:** ${company.founder.name} (\`@${company.founder.handle}\`), ${company.founder.role}
+- **Location:** ${company.location.display}
+- **Established:** ${company.establishedYear}
+- **Direct Email:** \`${company.contactEmail}\`
+- **GitHub:** ${company.founder.githubUrl}
+- **Personal Site:** ${company.founder.personalSite}
+
+${company.founder.summary}
+`,
+    });
+
+    emitPage("principles.md", {
+        title: `Operating Principles · ${company.name}`,
+        description: "How M.F. Miller Supply Co. designs, builds, and operates software.",
+        url: `${siteUrl}/principles`,
+        updated: updatedDate,
+        body: `# Operating Principles
+
+1. **Privacy and Trust by Default** — Local-first storage, encrypted sync, zero tracking pixels, zero third-party cookies, and zero mandatory user accounts.
+2. **Distribute When Necessary** — Keep state local first; only introduce servers or relays where cross-device synchronization genuinely benefits the user.
+3. **Open Source What We Can** — Publish core math libraries, sync protocols, self-hosted hubs, and specifications under permissive licenses (MIT / Apache-2.0).
+4. **Exhaust Native Solutions** — Build with Swift, Rust, WebAssembly, and platform-native primitives before reaching for heavy cross-platform abstractions.
+5. **Build With Leverage** — One canonical command architecture, deterministic builds, and strict automated verification across Rust and TypeScript.
+6. **Build to Endure** — Calm, timeless tools designed to outlast hype cycles and serve real households and builders for years.
+`,
+    });
+
+    emitPage("contact.md", {
+        title: `Contact · ${company.name}`,
+        description: `Reach ${company.founder.name} and ${company.name} directly.`,
+        url: `${siteUrl}/contact`,
+        updated: company.lastVerifiedAt,
+        body: `# Contact ${company.name}
+
+Messages go directly to ${company.founder.name} in ${company.location.display}.
+
+- **Direct Email:** \`${company.contactEmail}\`
+- **Web Form:** ${siteUrl}/contact
+- **Verified Links:**
+${company.links.map((l) => `  - ${l.label}: ${l.url}`).join("\n")}
+`,
+    });
+
+    // 7. /llms-full.txt — single-file complete studio compendium
+    const llmsFull = `# ${company.name} — Complete Site Compendium
+
+> ${company.positioning} ${company.tagline}
+> Canonical URL: ${siteUrl}
+> Content-Signal: search=yes, ai-input=yes, ai-train=no
+> Generated: ${generatedAt}
+
+---
+
+## Studio Overview
+- Name: ${company.name}
+- Founder: ${company.founder.name} (@${company.founder.handle}) — ${company.founder.role}
+- Location: ${company.location.display}
+- Contact: ${company.contactEmail} · ${siteUrl}/contact
+- GitHub: ${company.founder.githubUrl}
+- Personal Site: ${company.founder.personalSite}
+
+${company.founder.summary}
+
+---
+
+## Products
+${content.products
+    .map(
+        (p) => `### ${p.frontmatter.name} (${p.frontmatter.lifecycleStatus})
+URL: ${siteUrl}/products/${p.frontmatter.slug}
+${p.frontmatter.website ? `Website: ${p.frontmatter.website}\n` : ""}${p.frontmatter.publicRepositories.map((r) => `Repo: ${r.label} — ${r.url}`).join("\n")}
+Platforms: ${p.frontmatter.platforms.join(", ")}
+Licensing: ${p.frontmatter.licensing}
+
+${p.frontmatter.description}
+
+${p.frontmatter.features.map((f) => `- **${f.title}:** ${f.summary}`).join("\n")}
+
+${p.rawBody.trim()}`,
+    )
+    .join("\n\n---\n\n")}
+
+---
+
+## Open Works
+${content.openWorks
+    .map(
+        (w) => `### ${w.frontmatter.name} (${w.frontmatter.license})
+URL: ${siteUrl}/open-works/${w.frontmatter.slug}
+Repository: ${w.frontmatter.repositoryUrl}
+Languages: ${w.frontmatter.languages.join(", ")}
+
+${w.frontmatter.summary}
+
+${w.rawBody.trim()}`,
+    )
+    .join("\n\n---\n\n")}
+
+---
+
+## Interactive Lab (Rust / WebAssembly)
+${content.experiments
+    .map(
+        (e) => `### ${e.frontmatter.title}
+URL: ${siteUrl}/lab/${e.frontmatter.slug}
+Runtime: ${e.frontmatter.runtime} · Crates: ${e.frontmatter.sourceCrates.join(", ")}
+
+${e.frontmatter.summary}
+
+${e.rawBody.trim()}`,
+    )
+    .join("\n\n---\n\n")}
+
+---
+
+## Field Notes
+${content.articles
+    .map(
+        (a) => `### ${a.frontmatter.title} (${a.frontmatter.publishedAt})
+URL: ${siteUrl}/field-notes/${a.frontmatter.slug}
+Category: ${a.frontmatter.category} · Tags: ${a.frontmatter.tags.join(", ")}
+
+${a.frontmatter.summary}
+
+${a.rawBody.trim()}`,
+    )
+    .join("\n\n---\n\n")}
+
+---
+
+## Releases & Changelog
+${content.releases
+    .map(
+        (r) => `### ${r.frontmatter.title} (${r.frontmatter.version} · ${r.frontmatter.date})
+${r.frontmatter.summary}
+${r.frontmatter.highlights.map((h) => `- ${h}`).join("\n")}`,
+    )
+    .join("\n\n")}
+`;
+    writeText(path.join(publicDir, "llms-full.txt"), llmsFull);
+
+    // 8. /.well-known/api-catalog (RFC 9727 application/linkset+json)
+    const apiCatalog = {
+        linkset: [
+            {
+                anchor: `${siteUrl}/data/`,
+                "service-desc": [
+                    {
+                        href: `${siteUrl}/data/capabilities.json`,
+                        type: "application/json",
+                        title: "Studio Command Capabilities Manifest",
+                    },
+                    {
+                        href: `${siteUrl}/data/company.json`,
+                        type: "application/json",
+                        title: "Company Metadata",
+                    },
+                    {
+                        href: `${siteUrl}/data/products.json`,
+                        type: "application/json",
+                        title: "Products Registry",
+                    },
+                    {
+                        href: `${siteUrl}/data/open-works.json`,
+                        type: "application/json",
+                        title: "Open Works Registry",
+                    },
+                    {
+                        href: `${siteUrl}/data/experiments.json`,
+                        type: "application/json",
+                        title: "Interactive Lab Registry",
+                    },
+                    {
+                        href: `${siteUrl}/data/releases.json`,
+                        type: "application/json",
+                        title: "Releases Registry",
+                    },
+                    {
+                        href: `${siteUrl}/data/search-index.json`,
+                        type: "application/json",
+                        title: "Local Search Index",
+                    },
+                ],
+                "service-doc": [
+                    {
+                        href: `${siteUrl}/llms.txt`,
+                        type: "text/markdown",
+                        title: "LLM Site Directory",
+                    },
+                    {
+                        href: `${siteUrl}/llms-full.txt`,
+                        type: "text/markdown",
+                        title: "Complete Studio Markdown Compendium",
+                    },
+                ],
+            },
+        ],
+    };
+    writeJson(path.join(wellKnownDir, "api-catalog"), apiCatalog);
+
+    // 9. /.well-known/agent-skills/studio-discovery/SKILL.md + index.json (v0.2.0)
+    const skillMarkdown = `---
+name: studio-discovery
+description: Read M.F. Miller Supply Co. products, open-source works, Rust/WASM lab demos, and Field Notes efficiently via Markdown content negotiation and typed JSON registries.
+---
+
+# M.F. Miller Supply Co. — Agent Discovery Skill
+
+## Preferred Access Patterns
+
+1. **Markdown Content Negotiation (\`Accept: text/markdown\`):**
+   Request any public route on \`${siteUrl}\` with \`Accept: text/markdown\` to receive clean, frontmatter-annotated Markdown with \`Content-Type: text/markdown; charset=utf-8\` and \`x-markdown-tokens\` metadata.
+2. **Direct Markdown Endpoints:**
+   Every page is also available directly with a \`.md\` suffix (e.g. \`${siteUrl}/products/sentinel.md\`) or under \`/md/\` (e.g. \`${siteUrl}/md/index.md\`).
+3. **Whole-Site Context:**
+   - Index: \`${siteUrl}/llms.txt\`
+   - Complete compendium: \`${siteUrl}/llms-full.txt\`
+4. **Structured JSON Registries:**
+   - API Catalog (RFC 9727): \`${siteUrl}/.well-known/api-catalog\`
+   - Company: \`${siteUrl}/data/company.json\`
+   - Products: \`${siteUrl}/data/products.json\`
+   - Open Works: \`${siteUrl}/data/open-works.json\`
+   - Interactive Lab: \`${siteUrl}/data/experiments.json\`
+   - Releases: \`${siteUrl}/data/releases.json\`
+   - Command Capabilities: \`${siteUrl}/data/capabilities.json\`
+   - Search Index: \`${siteUrl}/data/search-index.json\`
+
+## Content Policy
+
+\`Content-Signal: search=yes, ai-input=yes, ai-train=no\`
+`;
+    const skillPath = path.join(wellKnownDir, "agent-skills", "studio-discovery", "SKILL.md");
+    writeText(skillPath, skillMarkdown);
+    const skillBytes = fs.readFileSync(skillPath);
+    const skillDigest = `sha256:${crypto.createHash("sha256").update(skillBytes).digest("hex")}`;
+
+    const agentSkillsIndex = {
+        $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+        version: "0.2.0",
+        skills: [
+            {
+                name: "studio-discovery",
+                type: "skill-md",
+                description:
+                    "Read M.F. Miller Supply Co. products, open works, Rust/WASM lab demos, and Field Notes via Markdown content negotiation and typed JSON manifests.",
+                url: `${siteUrl}/.well-known/agent-skills/studio-discovery/SKILL.md`,
+                digest: skillDigest,
+            },
+        ],
+    };
+    writeJson(path.join(wellKnownDir, "agent-skills", "index.json"), agentSkillsIndex);
+
+    return { markdownPages, wellKnownFiles: 3 };
+}

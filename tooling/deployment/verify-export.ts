@@ -37,6 +37,16 @@ const REQUIRED_FILES = [
     "robots.txt",
     "humans.txt",
     "llms.txt",
+    "llms-full.txt",
+    "md/index.md",
+    "md/products.md",
+    "md/products/homeberry.md",
+    "md/products/dispersion.md",
+    "md/products/sentinel.md",
+    "md/field-notes/why-golf-averages-lie.md",
+    ".well-known/api-catalog",
+    ".well-known/agent-skills/index.json",
+    ".well-known/agent-skills/studio-discovery/SKILL.md",
     "data/company.json",
     "data/products.json",
     "data/open-works.json",
@@ -103,7 +113,21 @@ function main(): number {
         errors.push(`Draft OG image leaked into static export: ${draftOg}`);
     }
 
-    for (const manifest of ["data/search-index.json", "feed.xml", "atom.xml", "sitemap.xml", "llms.txt"]) {
+    const draftMd = path.join(OUT_DIR, "md", "field-notes", `${forbiddenDraftMarker}.md`);
+    if (fs.existsSync(draftMd)) {
+        errors.push(`Draft markdown twin leaked into static export: ${draftMd}`);
+    }
+
+    for (const manifest of [
+        "data/search-index.json",
+        "feed.xml",
+        "atom.xml",
+        "sitemap.xml",
+        "llms.txt",
+        "llms-full.txt",
+        "md/index.md",
+        "md/field-notes.md",
+    ]) {
         const full = path.join(OUT_DIR, manifest);
         if (fs.existsSync(full)) {
             const content = fs.readFileSync(full, "utf8");

@@ -4,6 +4,7 @@ import { createStudioCommandRegistry } from "@studio/commands";
 import { loadStudioContent, validateStudioContent } from "@studio/content";
 import { SCHEMA_VERSION, type SearchDocument } from "@studio/contracts";
 import { buildSearchIndex } from "@studio/search";
+import { generateAgentArtifacts } from "./agent-artifacts";
 import { generateOpenGraphImages } from "./og";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
@@ -336,16 +337,19 @@ ${routes
     fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), sitemapXml, "utf8");
 
     const robotsTxt = `User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;
     fs.writeFileSync(path.join(PUBLIC_DIR, "robots.txt"), robotsTxt, "utf8");
 
-    // 6. Optional convenience llms.txt pointing to canonical public content & manifests
+    // 6. Agent-ready Markdown twins, llms.txt, llms-full.txt, and .well-known discovery manifests
     const llmsTxt = `# ${content.company.name}
 
 > ${content.company.positioning} ${content.company.tagline} Based in ${content.company.location.display}.
+> Content-Signal: search=yes, ai-input=yes, ai-train=no
+> Tip: Request any page with \`Accept: text/markdown\` (or append \`.md\`) for clean Markdown, or fetch [llms-full.txt](${siteUrl}/llms-full.txt) for the complete studio compendium.
 
 ## Products
 ${content.products.map((p) => `- [${p.frontmatter.name}](${siteUrl}/products/${p.frontmatter.slug}): ${p.frontmatter.tagline} (${p.frontmatter.lifecycleStatus})`).join("\n")}
@@ -359,7 +363,10 @@ ${content.experiments.map((e) => `- [${e.frontmatter.title}](${siteUrl}/lab/${e.
 ## Field Notes
 ${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes/${a.frontmatter.slug}): ${a.frontmatter.summary}`).join("\n")}
 
-## Machine-Readable Manifests
+## Agent Discovery & Machine-Readable Manifests
+- [Complete Markdown Compendium (llms-full.txt)](${siteUrl}/llms-full.txt)
+- [API Catalog (RFC 9727)](${siteUrl}/.well-known/api-catalog)
+- [Agent Skills Index](${siteUrl}/.well-known/agent-skills/index.json)
 - [Company Metadata](${siteUrl}/data/company.json)
 - [Products Registry](${siteUrl}/data/products.json)
 - [Open Works Registry](${siteUrl}/data/open-works.json)
@@ -370,11 +377,13 @@ ${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes
 `;
     fs.writeFileSync(path.join(PUBLIC_DIR, "llms.txt"), llmsTxt, "utf8");
 
+    const agentStats = generateAgentArtifacts(content, PUBLIC_DIR, siteUrl, generatedAt);
+
     // 7. Build-time editorial Open Graph social preview PNGs (1200x630)
     const ogCount = await generateOpenGraphImages(content, PUBLIC_DIR, siteUrl);
 
     console.log(
-        `Generated deterministic public manifests, search index (${searchDocs.length} records), ${ogCount} Open Graph PNG cards, feeds, sitemap, robots.txt, and llms.txt.`,
+        `Generated deterministic public manifests, search index (${searchDocs.length} records), ${ogCount} Open Graph PNG cards, ${agentStats.markdownPages} Markdown twins, ${agentStats.wellKnownFiles} .well-known discovery files, feeds, sitemap, robots.txt, llms.txt, and llms-full.txt.`,
     );
     return 0;
 }
@@ -395,6 +404,9 @@ function cmdAudit(): number {
         "/atom.xml",
         "/sitemap.xml",
         "/llms.txt",
+        "/llms-full.txt",
+        "/.well-known/api-catalog",
+        "/.well-known/agent-skills/index.json",
         "/data/company.json",
         "/data/products.json",
         "/data/open-works.json",
