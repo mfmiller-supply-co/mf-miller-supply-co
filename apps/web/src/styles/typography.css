@@ -16,9 +16,8 @@ body {
     background-color: var(--bg);
     color: var(--ink);
     line-height: 1.62;
-    background-image:
-        radial-gradient(ellipse 68% 40% at 24% -6%, var(--ambient-glow), transparent 64%),
-        radial-gradient(ellipse 52% 34% at 84% 4%, var(--copper-soft), transparent 60%);
+    background-image: radial-gradient(ellipse 68% 420px at 50% -110px, var(--ambient-glow), transparent 72%);
+    background-size: 100% 520px;
     background-repeat: no-repeat;
 }
 

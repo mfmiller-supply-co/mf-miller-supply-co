@@ -3,6 +3,7 @@
 import type { ThemePreference } from "@studio/commands";
 import type { CompanyInfo } from "@studio/contracts";
 import { StudioMark } from "@studio/ui";
+import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { useStudioCommands } from "@/providers/AppProviders";
 import {
@@ -37,10 +38,33 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                         <p className="max-w-sm text-sm leading-relaxed text-ink-secondary">
                             {company.positioning} Based in the {company.location.display}.
                         </p>
-                        <p className="text-xs leading-relaxed text-ink-muted">
-                            No analytics scripts, no cookies, no user accounts. Display preferences stay in
-                            your browser.
-                        </p>
+
+                        <div
+                            aria-label="Direct contact information"
+                            className="max-w-sm space-y-2 border-t border-border/80 pt-3.5"
+                        >
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+                                <a
+                                    href={`mailto:${company.contactEmail}`}
+                                    data-testid="footer-contact-email"
+                                    className="inline-flex min-h-[40px] items-center gap-2 font-mono text-xs text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent sm:min-h-0"
+                                >
+                                    <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                                    {company.contactEmail}
+                                </a>
+                                <Link
+                                    href="/contact"
+                                    className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs text-ink-secondary transition-colors hover:text-ink sm:min-h-0"
+                                >
+                                    Write a note
+                                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                                </Link>
+                            </div>
+                            <p className="text-xs leading-relaxed text-ink-muted">
+                                {company.founder.name} · {company.location.display}. No analytics scripts, no
+                                cookies, no user accounts.
+                            </p>
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">

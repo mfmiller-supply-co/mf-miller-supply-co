@@ -22,11 +22,11 @@
     --focus-ring: #74a988;
 
     /* Optical smoked-glass & matte anodized surfaces */
-    --glass-bg: rgba(15, 18, 16, 0.8);
-    --glass-bg-strong: rgba(10, 12, 11, 0.93);
+    --glass-bg: rgba(15, 18, 16, 0.88);
+    --glass-bg-strong: rgba(10, 12, 11, 0.94);
     --glass-border: rgba(237, 233, 223, 0.1);
-    --glass-highlight: rgba(237, 233, 223, 0.07);
-    --ambient-glow: rgba(27, 67, 48, 0.26);
+    --glass-highlight: rgba(237, 233, 223, 0.06);
+    --ambient-glow: rgba(27, 67, 48, 0.1);
     --grid-line: rgba(237, 233, 223, 0.038);
     --hero-grad-end: #aba79c;
 
@@ -86,11 +86,11 @@
     --focus-ring: #1d4d35;
 
     /* Archival matte & frosted tokens */
-    --glass-bg: rgba(250, 247, 240, 0.84);
-    --glass-bg-strong: rgba(250, 247, 240, 0.94);
+    --glass-bg: rgba(250, 247, 240, 0.9);
+    --glass-bg-strong: rgba(250, 247, 240, 0.95);
     --glass-border: rgba(21, 24, 21, 0.11);
     --glass-highlight: rgba(255, 255, 255, 0.92);
-    --ambient-glow: rgba(29, 77, 53, 0.075);
+    --ambient-glow: rgba(29, 77, 53, 0.045);
     --grid-line: rgba(21, 24, 21, 0.048);
     --hero-grad-end: #434942;
 
