@@ -1,0 +1,20 @@
+/* TEAM */
+Founder & Engineer: Matt Miller (@thesandybridge)
+Studio: M.F. Miller Supply Co.
+Location: Lehigh Valley, Pennsylvania, USA
+Site: https://mfmillersupplyco.com
+Source: https://github.com/thesandybridge/mf-miller-supply-co
+
+/* PHILOSOPHY */
+Independent by design. Built to endure.
+No venture capital. No tracking pixels. No third-party cookies. No dark patterns.
+
+/* CRAFT */
+Frontend: Next.js 16 (Static Export), React 19, TypeScript, Tailwind CSS v4
+Computation: Rust + WebAssembly (wasm-bindgen + wasm-opt) running in Web Workers
+Edge: Cloudflare Pages, D1, Turnstile, and Cloudflare Email Sending
+Typography: Newsreader, Geist, Geist Mono (self-hosted)
+
+/* BENCH NOTES */
+Try typing "blueprint", "ticket", "baseline", or "audio" in the Command Palette (⌘K).
+Or click the latch, focus dial, and switches on the hardware shelf.

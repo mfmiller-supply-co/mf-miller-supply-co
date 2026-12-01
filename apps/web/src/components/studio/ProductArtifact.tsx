@@ -1,16 +1,30 @@
 "use client";
 
 import type { ProductFrontmatter } from "@studio/contracts";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
 import { getVerifiedQrSpec } from "@/components/studio/QrCode";
+import { playDetentClick } from "@/lib/detent-audio";
+
+const DISPERSION_SHOTS = [
+    { readout: "162 YD · −8 L", dotX: -4, dotY: -2, pinX: 5, pinY: 1, rot: -18 },
+    { readout: "110 YD · PEBBLE #7", dotX: -1, dotY: -5, pinX: 2, pinY: -2, rot: -8 },
+    { readout: "258 YD · +4 R", dotX: 5, dotY: -3, pinX: -2, pinY: 2, rot: 14 },
+] as const;
+
+const SENTINEL_KEYS = [
+    { x: 56, label: "WEB", led: "#74a988", cls: "artifact-led-a", status: "WEB CONSOLE · LAN" },
+    { x: 110, label: "HAP-IP", led: "#cf9754", cls: "artifact-led-b", status: "HAP-IP BRIDGE OK" },
+    { x: 164, label: "CLI", led: "#74a988", cls: "artifact-led-c", status: "CLI · LOCAL ONLY" },
+    { x: 218, label: "MCP", led: "#cf9754", cls: "artifact-led-a", status: "MCP · READ-ONLY" },
+] as const;
 
 /**
  * Abstract, bespoke physical industrial objects for M.F. Miller Supply Co.
  * Each software product is represented as a clever, modern physical artifact—not a generic box:
- * - Homeberry (MFM-001): Anodized magnetic family data cartridge / pocket vault with dual sync reels
- * - Dispersion (MFM-002): Filson pine & knurled-brass field optical rangefinder with bivariate reticle
- * - Sentinel (MFM-003): Low-profile CNC-louvered desktop LAN control deck with tactile hardware switches
+ * - Homeberry (MFM-001): Anodized magnetic family data cartridge / pocket vault with clickable shutter latch
+ * - Dispersion (MFM-002): Filson pine & knurled-brass field optical rangefinder with clickable focus dial
+ * - Sentinel (MFM-003): Low-profile CNC-louvered desktop LAN control deck with clickable hardware switches
  */
 export function ProductArtifact({
     accentTheme,
@@ -24,6 +38,19 @@ export function ProductArtifact({
     const uid = useId().replace(/:/g, "");
     const meta = PRODUCT_PACKAGE_META[accentTheme];
     const qrSpec = getVerifiedQrSpec(website);
+
+    // Subtle interactive hardware Easter egg states
+    const [cartridgeUnlocked, setCartridgeUnlocked] = useState(false);
+    const [shotIndex, setShotIndex] = useState(0);
+    const [sentinelStatus, setSentinelStatus] = useState<string>("ZERO CLOUD RELAY");
+    const [activeKeys, setActiveKeys] = useState<Record<string, boolean>>({
+        WEB: true,
+        "HAP-IP": true,
+        CLI: true,
+        MCP: true,
+    });
+
+    const currentShot = DISPERSION_SHOTS[shotIndex % DISPERSION_SHOTS.length] ?? DISPERSION_SHOTS[0];
 
     return (
         <div
@@ -88,29 +115,51 @@ export function ProductArtifact({
                             ))}
                         </g>
 
-                        {/* Brushed metal top sliding shutter tab */}
-                        <rect
-                            x="156"
-                            y="20"
-                            width="68"
-                            height="18"
-                            rx="2"
-                            fill={`url(#hb-shutter-${uid})`}
-                            stroke="rgba(237,233,223,0.2)"
-                            strokeWidth="0.9"
-                        />
-                        <circle cx="166" cy="29" r="2.2" fill="#d86e8f" className="artifact-led-a" />
-                        <text
-                            x="174"
-                            y="31.5"
-                            fill="#ede9df"
-                            fillOpacity="0.85"
-                            fontSize="6.5"
-                            fontFamily="var(--font-mono)"
-                            letterSpacing="1"
+                        {/* Brushed metal top sliding shutter tab (clickable Easter egg latch) */}
+                        <g
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setCartridgeUnlocked((prev) => !prev);
+                                playDetentClick("latch");
+                            }}
+                            style={{
+                                cursor: "pointer",
+                                transform: cartridgeUnlocked ? "translateX(6px)" : "translateX(0px)",
+                                transition: "transform 180ms cubic-bezier(0.22, 1, 0.36, 1)",
+                            }}
                         >
-                            LOCKED
-                        </text>
+                            <title>Slide cartridge shutter latch</title>
+                            <rect
+                                x="156"
+                                y="20"
+                                width="68"
+                                height="18"
+                                rx="2"
+                                fill={`url(#hb-shutter-${uid})`}
+                                stroke={
+                                    cartridgeUnlocked ? "rgba(116,169,136,0.55)" : "rgba(237,233,223,0.2)"
+                                }
+                                strokeWidth="0.9"
+                            />
+                            <circle
+                                cx="166"
+                                cy="29"
+                                r="2.2"
+                                fill={cartridgeUnlocked ? "#74a988" : "#d86e8f"}
+                                className="artifact-led-a"
+                            />
+                            <text
+                                x="174"
+                                y="31.5"
+                                fill="#ede9df"
+                                fillOpacity="0.88"
+                                fontSize="6.5"
+                                fontFamily="var(--font-mono)"
+                                letterSpacing="1"
+                            >
+                                {cartridgeUnlocked ? "OWNED" : "LOCKED"}
+                            </text>
+                        </g>
 
                         {/* Recessed magnetic sync reel window */}
                         <rect
@@ -305,12 +354,13 @@ export function ProductArtifact({
                         <text
                             x="47"
                             y="142"
-                            fill="#6b655c"
-                            fontSize="6.6"
+                            fill={cartridgeUnlocked ? "#1b4330" : "#6b655c"}
+                            fontSize={cartridgeUnlocked ? "5.8" : "6.6"}
+                            fontWeight={cartridgeUnlocked ? "700" : "400"}
                             fontFamily="var(--font-mono)"
-                            letterSpacing="0.7"
+                            letterSpacing="0.55"
                         >
-                            LOCAL SQLITE · CRDT
+                            {cartridgeUnlocked ? "YOUR FILES · NEVER OUR CLOUD" : "LOCAL SQLITE · CRDT"}
                         </text>
 
                         {/* Real ISO-18004 scannable QR code printed on right side of cartridge label */}
@@ -354,12 +404,29 @@ export function ProductArtifact({
                             </radialGradient>
                         </defs>
 
-                        {/* Top machined knurled rangefinder focus wheel */}
-                        <rect x="58" y="16" width="46" height="10" rx="2.5" fill={`url(#dp-brass-${uid})`} />
-                        <g stroke="#2a1c0b" strokeOpacity="0.45" strokeWidth="1">
-                            {[64, 70, 76, 82, 88, 94, 100].map((x) => (
-                                <line key={x} x1={x} y1="16" x2={x} y2="26" />
-                            ))}
+                        {/* Top machined knurled rangefinder focus wheel (clickable Easter egg dial) */}
+                        <g
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setShotIndex((prev) => (prev + 1) % DISPERSION_SHOTS.length);
+                                playDetentClick("dial");
+                            }}
+                            style={{ cursor: "pointer" }}
+                        >
+                            <title>Click knurled brass dial to cycle rangefinder shot</title>
+                            <rect
+                                x="58"
+                                y="16"
+                                width="46"
+                                height="10"
+                                rx="2.5"
+                                fill={`url(#dp-brass-${uid})`}
+                            />
+                            <g stroke="#2a1c0b" strokeOpacity="0.45" strokeWidth="1">
+                                {[64, 70, 76, 82, 88, 94, 100].map((x) => (
+                                    <line key={x} x1={x} y1="16" x2={x} y2="26" />
+                                ))}
+                            </g>
                         </g>
 
                         {/* Right shutter release / trigger button */}
@@ -435,8 +502,17 @@ export function ProductArtifact({
                             </g>
                         ))}
 
-                        {/* Machined Knurled Brass Optical Lens Assembly */}
-                        <g transform="translate(88 92)">
+                        {/* Machined Knurled Brass Optical Lens Assembly (also clickable to cycle shot) */}
+                        <g
+                            transform="translate(88 92)"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setShotIndex((prev) => (prev + 1) % DISPERSION_SHOTS.length);
+                                playDetentClick("dial");
+                            }}
+                            style={{ cursor: "pointer" }}
+                        >
+                            <title>Cycle rangefinder optic target</title>
                             {/* Outer brass knurled bezel */}
                             <circle r="48" fill={`url(#dp-brass-${uid})`} />
                             <circle r="44" fill="#0f1f16" stroke="#09130d" strokeWidth="1.5" />
@@ -467,7 +543,7 @@ export function ProductArtifact({
                                     strokeOpacity="0.22"
                                     strokeWidth="0.7"
                                 />
-                                <g transform="rotate(-18)">
+                                <g transform={`rotate(${currentShot.rot})`}>
                                     <ellipse
                                         cx="0"
                                         cy="0"
@@ -491,8 +567,14 @@ export function ProductArtifact({
                                         strokeWidth="1.1"
                                     />
                                 </g>
-                                <circle cx="-4" cy="-2" r="2.2" fill="#cf9754" className="artifact-led-b" />
-                                <circle cx="5" cy="1" r="1.6" fill="#ede9df" />
+                                <circle
+                                    cx={currentShot.dotX}
+                                    cy={currentShot.dotY}
+                                    r="2.2"
+                                    fill="#cf9754"
+                                    className="artifact-led-b"
+                                />
+                                <circle cx={currentShot.pinX} cy={currentShot.pinY} r="1.6" fill="#ede9df" />
                             </g>
                             {/* Coated glass specular arc */}
                             <path
@@ -547,8 +629,8 @@ export function ProductArtifact({
                             strokeWidth="0.8"
                         />
                         {/* Mini rangefinder vernier scale + real QR tag */}
-                        <text x="156" y="95" fill="#8ec4a2" fontSize="6.8" fontFamily="var(--font-mono)">
-                            162 YD · −8 L
+                        <text x="156" y="95" fill="#8ec4a2" fontSize="6.4" fontFamily="var(--font-mono)">
+                            {currentShot.readout}
                         </text>
                         <text
                             x="156"
@@ -666,22 +748,34 @@ export function ProductArtifact({
                             )}
                         </g>
 
-                        {/* Top-right stamped LAN-ONLY brass status plate */}
-                        <rect x="184" y="37" width="62" height="19" rx="3" fill="#cf9754" />
-                        <text
-                            x="215"
-                            y="49.5"
-                            textAnchor="middle"
-                            fill="#12100c"
-                            fontSize="7"
-                            fontWeight="700"
-                            fontFamily="var(--font-mono)"
-                            letterSpacing="1"
+                        {/* Top-right stamped LAN-ONLY brass status plate (clickable Easter egg) */}
+                        <g
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setSentinelStatus((prev) =>
+                                    prev === "LOCAL SUBNET ONLY" ? "ZERO CLOUD RELAY" : "LOCAL SUBNET ONLY",
+                                );
+                                playDetentClick("switch");
+                            }}
+                            style={{ cursor: "pointer" }}
                         >
-                            LAN ONLY
-                        </text>
+                            <title>Local LAN control plane</title>
+                            <rect x="184" y="37" width="62" height="19" rx="3" fill="#cf9754" />
+                            <text
+                                x="215"
+                                y="49.5"
+                                textAnchor="middle"
+                                fill="#12100c"
+                                fontSize="7"
+                                fontWeight="700"
+                                fontFamily="var(--font-mono)"
+                                letterSpacing="1"
+                            >
+                                LAN ONLY
+                            </text>
+                        </g>
 
-                        {/* Middle Recessed Control Switch Strip (4 Hardware Modules) */}
+                        {/* Middle Recessed Control Switch Strip (4 Clickable Hardware Modules) */}
                         <rect
                             x="28"
                             y="68"
@@ -692,40 +786,58 @@ export function ProductArtifact({
                             stroke="rgba(237,233,223,0.12)"
                             strokeWidth="0.9"
                         />
-                        {[
-                            { x: 56, label: "WEB", led: "#74a988", cls: "artifact-led-a" },
-                            { x: 110, label: "HAP-IP", led: "#cf9754", cls: "artifact-led-b" },
-                            { x: 164, label: "CLI", led: "#74a988", cls: "artifact-led-c" },
-                            { x: 218, label: "MCP", led: "#cf9754", cls: "artifact-led-a" },
-                        ].map((sw) => (
-                            <g key={sw.label} transform={`translate(${sw.x} 86)`}>
-                                {/* Recessed tactile switch housing */}
-                                <rect
-                                    x="-18"
-                                    y="-12"
-                                    width="36"
-                                    height="24"
-                                    rx="4"
-                                    fill="#1c1f1c"
-                                    stroke="rgba(237,233,223,0.18)"
-                                    strokeWidth="0.9"
-                                />
-                                {/* Subtle status LED pip */}
-                                <circle cx="0" cy="-5" r="2.2" fill={sw.led} className={sw.cls} />
-                                <text
-                                    x="0"
-                                    y="7"
-                                    textAnchor="middle"
-                                    fill="#ede9df"
-                                    fillOpacity="0.82"
-                                    fontSize="6.3"
-                                    fontFamily="var(--font-mono)"
-                                    letterSpacing="0.8"
+                        {SENTINEL_KEYS.map((sw) => {
+                            const isLit = activeKeys[sw.label] ?? true;
+                            return (
+                                <g
+                                    key={sw.label}
+                                    transform={`translate(${sw.x} 86)`}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        setActiveKeys((prev) => ({
+                                            ...prev,
+                                            [sw.label]: !(prev[sw.label] ?? true),
+                                        }));
+                                        setSentinelStatus(sw.status);
+                                        playDetentClick("switch");
+                                    }}
+                                    style={{ cursor: "pointer" }}
                                 >
-                                    {sw.label}
-                                </text>
-                            </g>
-                        ))}
+                                    <title>Toggle {sw.label} hardware switch</title>
+                                    {/* Recessed tactile switch housing */}
+                                    <rect
+                                        x="-18"
+                                        y="-12"
+                                        width="36"
+                                        height="24"
+                                        rx="4"
+                                        fill={isLit ? "#1c1f1c" : "#111311"}
+                                        stroke={isLit ? "rgba(237,233,223,0.2)" : "rgba(237,233,223,0.08)"}
+                                        strokeWidth="0.9"
+                                    />
+                                    {/* Subtle status LED pip */}
+                                    <circle
+                                        cx="0"
+                                        cy="-5"
+                                        r="2.2"
+                                        fill={isLit ? sw.led : "#3a3e3a"}
+                                        className={isLit ? sw.cls : undefined}
+                                    />
+                                    <text
+                                        x="0"
+                                        y="7"
+                                        textAnchor="middle"
+                                        fill="#ede9df"
+                                        fillOpacity={isLit ? "0.86" : "0.42"}
+                                        fontSize="6.3"
+                                        fontFamily="var(--font-mono)"
+                                        letterSpacing="0.8"
+                                    >
+                                        {sw.label}
+                                    </text>
+                                </g>
+                            );
+                        })}
 
                         {/* Bottom Silk-Screened Serial & Spec Bar */}
                         <text
@@ -755,11 +867,11 @@ export function ProductArtifact({
                             y="145"
                             textAnchor="end"
                             fill="#9fa39b"
-                            fontSize="6.8"
+                            fontSize="6.5"
                             fontFamily="var(--font-mono)"
-                            letterSpacing="0.8"
+                            letterSpacing="0.7"
                         >
-                            ZERO CLOUD RELAY
+                            {sentinelStatus}
                         </text>
                     </svg>
                 )}

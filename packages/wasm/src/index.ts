@@ -9,6 +9,8 @@ import type {
 } from "@studio/contracts";
 import { STUDIO_WASM_BUILD_ID } from "./wasm-build-id";
 
+export { STUDIO_WASM_BUILD_ID };
+
 export const DEFAULT_LOCAL_SYNC_PRESET: SyncPreset = "concurrent_same_block_conflict";
 
 export const DEFAULT_SHOT_DISPERSION_INPUT: ShotDispersionInput = {

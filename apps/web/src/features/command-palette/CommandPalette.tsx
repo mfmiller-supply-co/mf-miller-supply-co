@@ -21,6 +21,7 @@ import {
     Mail,
     RotateCcw,
     Search,
+    Sparkles,
     SunMoon,
     Target,
     X,
@@ -33,6 +34,45 @@ import { formatShortcutLabel, resolveCommandHotkey } from "@/hooks/useStudioHotk
 import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { usePreferencesStore } from "@/stores/preferences-store";
+
+interface HiddenBenchCommand {
+    id: string;
+    label: string;
+    description: string;
+    eventName: string;
+    triggers: string[];
+}
+
+const HIDDEN_BENCH_COMMANDS: HiddenBenchCommand[] = [
+    {
+        id: "bench.blueprint",
+        label: "Toggle Blueprint Schematic Mode",
+        description: "Overlay architectural drafting grid and container boundaries",
+        eventName: "studio:toggle-blueprint",
+        triggers: ["blueprint", "xray", "wireframe", "cad", "grid"],
+    },
+    {
+        id: "bench.ticket",
+        label: "Open Quality Inspection Slip",
+        description: "Inspect lot number, live WASM build hash, and zero-tracker stamp",
+        eventName: "studio:inspection-ticket",
+        triggers: ["ticket", "inspect", "colophon", "slip", "pass", "lot"],
+    },
+    {
+        id: "bench.baseline",
+        label: "Run Lehigh Valley Baseline Check",
+        description: "Verify studio atmosphere and zero-tracker baseline integrity",
+        eventName: "studio:baseline-check",
+        triggers: ["baseline", "voight", "blade", "2049", "replicant", "interlinked"],
+    },
+    {
+        id: "bench.audio",
+        label: "Toggle Tactile Detent Audio",
+        description: "Synthesized Web Audio mechanical clicks for shelf hardware switches",
+        eventName: "studio:toggle-audio",
+        triggers: ["audio", "sound", "detent", "click", "leica", "mute"],
+    },
+];
 
 async function fetchSearchIndex(): Promise<SearchIndex> {
     const res = await fetch("/data/search-index.json");
@@ -146,6 +186,16 @@ export function CommandPalette() {
             .filter((cmd): cmd is NonNullable<typeof cmd> => Boolean(cmd))
             .slice(0, 3);
     }, [recentCommandIds, executableCommands, debouncedQuery]);
+
+    const hiddenMatches = useMemo(() => {
+        const q = debouncedQuery.trim().toLowerCase();
+        if (q.length < 3) {
+            return [];
+        }
+        return HIDDEN_BENCH_COMMANDS.filter((cmd) =>
+            cmd.triggers.some((t) => t.startsWith(q) || q.includes(t)),
+        );
+    }, [debouncedQuery]);
 
     const contentMatches = useMemo(() => {
         const docs = searchIndex?.documents ?? [];
@@ -323,6 +373,43 @@ export function CommandPalette() {
                             <Command.Empty className="px-3 py-8 text-center text-sm text-ink-muted">
                                 No matching commands or studio records found.
                             </Command.Empty>
+
+                            {hiddenMatches.length > 0 ? (
+                                <Command.Group
+                                    heading="Hidden Bench Tools"
+                                    className="mb-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[0.68rem] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-copper"
+                                >
+                                    {hiddenMatches.map((cmd) => (
+                                        <Command.Item
+                                            key={cmd.id}
+                                            value={cmd.id}
+                                            onSelect={() => {
+                                                closeAndReset();
+                                                window.dispatchEvent(new CustomEvent(cmd.eventName));
+                                            }}
+                                            className="flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-base transition-colors duration-150 aria-selected:bg-surface-subtle aria-selected:shadow-[inset_2px_0_0_var(--copper)] sm:min-h-0 sm:px-2.5 sm:py-2 sm:text-sm"
+                                        >
+                                            <div className="flex min-w-0 items-center gap-2.5">
+                                                <Sparkles
+                                                    className="h-4 w-4 shrink-0 text-copper"
+                                                    aria-hidden="true"
+                                                />
+                                                <div className="min-w-0">
+                                                    <div className="truncate font-medium text-ink">
+                                                        {cmd.label}
+                                                    </div>
+                                                    <div className="truncate text-xs text-ink-muted">
+                                                        {cmd.description}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span className="shrink-0 rounded border border-copper-border bg-copper-soft px-1.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-wider text-copper">
+                                                Bench
+                                            </span>
+                                        </Command.Item>
+                                    ))}
+                                </Command.Group>
+                            ) : null}
 
                             {recentCommands.length > 0 ? (
                                 <Command.Group

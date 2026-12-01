@@ -11,6 +11,7 @@ import { RouteStage } from "@/components/layout/RouteStage";
 import { RouteTransitionBar } from "@/components/layout/RouteTransitionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { StudioEasterEggs } from "@/components/layout/StudioEasterEggs";
 import { StudioEntrance } from "@/components/layout/StudioEntrance";
 import { CommandPalette } from "@/features/command-palette/CommandPalette";
 import { ShortcutsDialog } from "@/features/shortcuts/ShortcutsDialog";
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 </a>
                 <AppProviders>
                     <StudioEntrance />
+                    <StudioEasterEggs />
                     <CounterSpotlight />
                     <RouteTransitionBar />
                     <SiteHeader />

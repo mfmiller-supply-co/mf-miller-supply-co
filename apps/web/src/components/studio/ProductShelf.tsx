@@ -9,6 +9,7 @@ import { ProductArtifact } from "@/components/studio/ProductArtifact";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
 import { ProductQrPlate } from "@/components/studio/QrCode";
 import { Badge, Button } from "@/components/ui/primitives";
+import { playDetentClick } from "@/lib/detent-audio";
 
 function formatStatus(status: ProductFrontmatter["lifecycleStatus"]): string {
     switch (status) {
@@ -78,7 +79,10 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                 type="button"
                                 aria-pressed={selected}
                                 aria-controls={`shelf-dossier-${p.slug}`}
-                                onClick={() => setSelectedSlug(p.slug)}
+                                onClick={() => {
+                                    setSelectedSlug(p.slug);
+                                    playDetentClick("switch");
+                                }}
                                 className="flex w-full flex-col text-left cursor-pointer"
                             >
                                 <div className="flex w-full items-center justify-between gap-2">
@@ -123,7 +127,10 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                     </div>
                                     <button
                                         type="button"
-                                        onClick={() => setSelectedSlug(p.slug)}
+                                        onClick={() => {
+                                            setSelectedSlug(p.slug);
+                                            playDetentClick("switch");
+                                        }}
                                         className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[0.66rem] uppercase tracking-wider transition-colors cursor-pointer ${
                                             selected
                                                 ? "border-accent-border bg-accent-soft text-accent"

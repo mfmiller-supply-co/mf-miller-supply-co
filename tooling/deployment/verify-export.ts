@@ -35,6 +35,7 @@ const REQUIRED_FILES = [
     "atom.xml",
     "sitemap.xml",
     "robots.txt",
+    "humans.txt",
     "llms.txt",
     "data/company.json",
     "data/products.json",

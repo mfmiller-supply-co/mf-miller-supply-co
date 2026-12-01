@@ -4,6 +4,7 @@ import { StudioMark } from "@studio/ui";
 import { Moon, Search, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
 import { formatShortcutLabel } from "@/hooks/useStudioHotkeys";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
@@ -22,12 +23,31 @@ export function SiteHeader() {
     const theme = usePreferencesStore((s) => s.theme);
     const hydrated = usePreferencesStore((s) => s.hasHydrated);
     const effectiveTheme = hydrated ? resolveEffectiveTheme(theme) : "dark";
+    const markClicksRef = useRef<number[]>([]);
+
+    const handleMarkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+        if (event.altKey) {
+            event.preventDefault();
+            window.dispatchEvent(new CustomEvent("studio:inspection-ticket"));
+            return;
+        }
+        const now = Date.now();
+        const recent = markClicksRef.current.filter((t) => now - t < 2200);
+        recent.push(now);
+        markClicksRef.current = recent;
+        if (recent.length >= 5) {
+            event.preventDefault();
+            markClicksRef.current = [];
+            window.dispatchEvent(new CustomEvent("studio:inspection-ticket"));
+        }
+    };
 
     return (
         <header className="glass-bar sticky top-0 z-40 border-b border-border pt-[env(safe-area-inset-top)]">
             <div className="mx-auto flex max-w-[var(--studio-max-width)] items-center justify-between gap-2 px-4 py-1.5 sm:gap-4 sm:px-6 md:py-2.5">
                 <Link
                     href="/"
+                    onClick={handleMarkClick}
                     className="group flex min-h-[48px] min-w-0 items-center gap-2.5 text-ink no-underline md:min-h-0"
                 >
                     <StudioMark
