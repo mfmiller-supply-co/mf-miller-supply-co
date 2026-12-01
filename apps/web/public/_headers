@@ -38,7 +38,7 @@
   Content-Type: application/linkset+json; charset=utf-8
   Cache-Control: public, max-age=600
 
-/.well-known/agent-skills/*
+/.well-known/agent-skills/studio-discovery/*
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=600
 
