@@ -1,0 +1,254 @@
+/* ==========================================================================
+   1897 AMERICANA GENERAL STORE / SEARS MAIL-ORDER CATALOGUE EDITION
+   Activated exclusively when <html data-view-mode="catalog"> is toggled on.
+   Leaves the primary M.F. Miller Supply Co. dark/light design 100% untouched.
+   ========================================================================== */
+
+html[data-view-mode="catalog"],
+html[data-view-mode="catalog"][data-theme="dark"],
+html[data-view-mode="catalog"][data-theme="light"] {
+    color-scheme: light;
+
+    /* Aged 1897 newsprint stock, lampblack ink, barn-red rubber stamp & brass */
+    --bg: #ede0c2;
+    --surface: #f6ecd4;
+    --surface-subtle: #e4d3ae;
+    --ink: #1b140d;
+    --ink-secondary: #3c2e1f;
+    --ink-muted: #65503a;
+    --accent: #8f1d14;
+    --accent-fill: #8f1d14;
+    --accent-border: rgba(143, 29, 20, 0.72);
+    --accent-ink: #fbf4e2;
+    --accent-soft: rgba(143, 29, 20, 0.11);
+    --copper: #7c4d10;
+    --copper-border: rgba(124, 77, 16, 0.55);
+    --copper-soft: rgba(124, 77, 16, 0.12);
+    --border: rgba(27, 20, 13, 0.34);
+    --border-strong: rgba(27, 20, 13, 0.78);
+    --focus-ring: #8f1d14;
+
+    /* Newsprint plate surfaces (solid letterpress stock, zero glass blur) */
+    --glass-bg: #f6ecd4;
+    --glass-bg-strong: #f2e5c5;
+    --glass-border: rgba(27, 20, 13, 0.75);
+    --glass-highlight: rgba(255, 250, 236, 0.85);
+    --ambient-glow: transparent;
+    --ambient-brass: transparent;
+    --grid-line: rgba(27, 20, 13, 0.08);
+    --hero-grad-end: #1b140d;
+
+    /* Vintage 1904 surveying-plate chart palette for the live Rust/WASM Lab */
+    --viz-canvas: #e8d8b3;
+    --viz-grid: rgba(27, 20, 13, 0.16);
+    --viz-green: #214e34;
+    --viz-green-fill: rgba(33, 78, 52, 0.24);
+    --viz-bunker: #9b6116;
+    --viz-bunker-fill: rgba(155, 97, 22, 0.28);
+    --viz-water: #234c6b;
+    --viz-water-fill: rgba(35, 76, 107, 0.25);
+    --viz-ob: #8f1d14;
+    --viz-ob-fill: rgba(143, 29, 20, 0.22);
+    --viz-ellipse-50: #1b140d;
+    --viz-ellipse-68: #214e34;
+    --viz-ellipse-90: #8f1d14;
+    --viz-optimal: #8f1d14;
+
+    /* Print shadows (hard letterpress ink drop) */
+    --shadow-glass: 3px 3px 0 rgba(27, 20, 13, 0.15);
+    --shadow-panel: 5px 5px 0 rgba(27, 20, 13, 0.22);
+    --shadow-device: 4px 4px 0 rgba(27, 20, 13, 0.2);
+    --shadow-subtle: 2px 2px 0 rgba(27, 20, 13, 0.12);
+
+    /* Switch body + display typography to Newsreader Variable letterpress serif */
+    --font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+    --font-sans: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+    --radius-xs: 1px;
+    --radius-sm: 2px;
+    --radius-md: 2px;
+    --radius-lg: 2px;
+}
+
+/* Aged pulp newsprint texture (static CSS grain, zero flicker) */
+html[data-view-mode="catalog"] body {
+    background-color: var(--bg);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(27, 20, 13, 0.018) 0px,
+            rgba(27, 20, 13, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(27, 20, 13, 0.012) 0px,
+            rgba(27, 20, 13, 0.012) 1px,
+            transparent 1px,
+            transparent 6px
+        ),
+        radial-gradient(ellipse 100% 60% at 50% 0%, rgba(255, 248, 226, 0.45), transparent 72%);
+    background-size:
+        auto,
+        auto,
+        100% 720px;
+    background-repeat: repeat, repeat, no-repeat;
+}
+
+html[data-view-mode="catalog"] .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+}
+
+html[data-view-mode="catalog"] .hero-display-gradient {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--ink);
+}
+
+/* Engraved double-ruled letterpress boxes on panels, headers, and bentos */
+html[data-view-mode="catalog"] .glass-panel {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    box-shadow:
+        inset 0 0 0 2px var(--surface),
+        inset 0 0 0 3px rgba(27, 20, 13, 0.48),
+        3px 3px 0 rgba(27, 20, 13, 0.16);
+}
+
+html[data-view-mode="catalog"] .glass-bar,
+html[data-view-mode="catalog"] .glass-sheet {
+    background: var(--glass-bg-strong);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--ink);
+}
+
+html[data-view-mode="catalog"] header.glass-bar {
+    border-bottom: 3px double var(--ink);
+    box-shadow: 0 2px 0 rgba(27, 20, 13, 0.12);
+}
+
+html[data-view-mode="catalog"] .heritage-bento {
+    background-color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(27, 20, 13, 0.18);
+}
+
+html[data-view-mode="catalog"] .heritage-cell {
+    background-color: var(--surface);
+    background-image: none;
+}
+
+html[data-view-mode="catalog"] .section-kicker {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+}
+
+html[data-view-mode="catalog"] .section-kicker::before {
+    content: "✦ ";
+}
+
+html[data-view-mode="catalog"] .section-kicker::after {
+    content: " ✦";
+}
+
+html[data-view-mode="catalog"] .hero-grid-bg {
+    display: none;
+}
+
+/* Vintage letterpress drop-cap on essay prose */
+html[data-view-mode="catalog"] .studio-prose > p:first-of-type::first-letter {
+    float: left;
+    margin: 0.08em 0.18em 0 0;
+    padding: 0.06em 0.16em;
+    border: 2px solid var(--ink);
+    background: var(--surface-subtle);
+    font-family: var(--font-serif);
+    font-size: 3.1rem;
+    font-weight: 700;
+    line-height: 0.85;
+    color: var(--accent);
+}
+
+/* Subtle aged print-plate tint on photos and exhibits */
+html[data-view-mode="catalog"] figure img {
+    filter: sepia(0.18) contrast(1.05);
+}
+
+/* Show light-theme product captures in catalog mode */
+html[data-view-mode="catalog"] .theme-img-light {
+    display: block;
+}
+
+html[data-view-mode="catalog"] .theme-img-dark {
+    display: none;
+}
+
+/* ==========================================================================
+   Dedicated 1897 Sears Mail-Order Catalogue Primitives
+   ========================================================================== */
+
+.catalog-double-frame {
+    border: 2.5px solid #1b140d;
+    background: #f6ecd4;
+    box-shadow:
+        inset 0 0 0 3px #f6ecd4,
+        inset 0 0 0 4.5px #1b140d,
+        5px 5px 0 rgba(27, 20, 13, 0.18);
+}
+
+.catalog-coupon {
+    border: 2px dashed #1b140d;
+    background: #fbf3de;
+    box-shadow: 4px 4px 0 rgba(27, 20, 13, 0.14);
+}
+
+.catalog-price-ribbon {
+    border: 1.5px solid #1b140d;
+    background: #8f1d14;
+    color: #fbf4e2;
+    box-shadow: 2px 2px 0 #1b140d;
+}
+
+.catalog-rubber-stamp {
+    border: 3px double #8f1d14;
+    color: #8f1d14;
+    background: rgba(246, 236, 212, 0.88);
+    transform: rotate(-5deg);
+    box-shadow: inset 0 0 0 1px rgba(143, 29, 20, 0.35);
+}
+
+.catalog-rule-heavy {
+    height: 5px;
+    border-top: 2px solid #1b140d;
+    border-bottom: 1px solid #1b140d;
+}
+
+.catalog-woodtype {
+    font-family: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.catalog-engraving-plate {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 250, 234, 0.72), rgba(228, 211, 174, 0.52)),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(27, 20, 13, 0.03) 0px,
+            rgba(27, 20, 13, 0.03) 1px,
+            transparent 1px,
+            transparent 5px
+        );
+    border: 1.5px solid #1b140d;
+    box-shadow:
+        inset 0 0 0 2px #f6ecd4,
+        inset 0 0 0 3px rgba(27, 20, 13, 0.35);
+}

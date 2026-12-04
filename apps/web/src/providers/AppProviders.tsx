@@ -59,6 +59,7 @@ export function useStudioCommands(): StudioCommandContextValue {
 
 function ThemeAndPreferenceSynchronizer() {
     const theme = usePreferencesStore((s) => s.theme);
+    const viewMode = usePreferencesStore((s) => s.viewMode);
     const hasHydrated = usePreferencesStore((s) => s.hasHydrated);
     const readingWidth = usePreferencesStore((s) => s.readingWidth);
     const fontScale = usePreferencesStore((s) => s.fontScale);
@@ -107,10 +108,11 @@ function ThemeAndPreferenceSynchronizer() {
 
     useEffect(() => {
         const root = document.documentElement;
+        root.dataset.viewMode = viewMode;
         root.dataset.readingWidth = readingWidth;
         root.dataset.fontScale = fontScale;
         root.dataset.reducedMotion = reducedMotion;
-    }, [readingWidth, fontScale, reducedMotion]);
+    }, [viewMode, readingWidth, fontScale, reducedMotion]);
 
     return null;
 }
@@ -296,6 +298,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
             },
             setTheme: prefs.setTheme,
             toggleTheme: prefs.toggleTheme,
+            setViewMode: prefs.setViewMode,
+            toggleViewMode: prefs.toggleViewMode,
             resetPreferences: prefs.resetAll,
             toggleBookmark: prefs.toggleBookmark,
             openCommandPalette: () => setCommandPaletteOpen((open) => !open),

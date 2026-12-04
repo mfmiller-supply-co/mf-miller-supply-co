@@ -5,6 +5,7 @@ import "@/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { CatalogMasthead } from "@/components/layout/CatalogMasthead";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { RouteStage } from "@/components/layout/RouteStage";
 import { RouteTransitionBar } from "@/components/layout/RouteTransitionBar";
@@ -74,8 +75,8 @@ export const viewport: Viewport = {
     ],
 };
 
-// Synchronous pre-paint script prevents light/dark theme flash on hydration (defaults to dark).
-const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("mf-miller-supply.preferences");var parsed=raw?JSON.parse(raw):null;var s=parsed&&parsed.state?parsed.state:{};var pref=s.theme||"dark";var dark=pref==="dark"||(pref==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=dark?"dark":"light";if(s.readingWidth)r.dataset.readingWidth=s.readingWidth;if(s.fontScale)r.dataset.fontScale=s.fontScale;if(s.reducedMotion)r.dataset.reducedMotion=s.reducedMotion;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
+// Synchronous pre-paint script prevents light/dark/catalog flash on hydration (defaults to dark studio).
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("mf-miller-supply.preferences");var parsed=raw?JSON.parse(raw):null;var s=parsed&&parsed.state?parsed.state:{};var pref=s.theme||"dark";var dark=pref==="dark"||(pref==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=dark?"dark":"light";r.dataset.viewMode=s.viewMode==="catalog"?"catalog":"studio";if(s.readingWidth)r.dataset.readingWidth=s.readingWidth;if(s.fontScale)r.dataset.fontScale=s.fontScale;if(s.reducedMotion)r.dataset.reducedMotion=s.reducedMotion;}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.viewMode="studio";}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     const { company } = getStudioContent();
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     <StudioEntrance />
                     <StudioEasterEggs />
                     <RouteTransitionBar />
+                    <CatalogMasthead />
                     <SiteHeader />
                     <main id="main-content" className="relative z-10 flex-1">
                         <RouteStage>{children}</RouteStage>

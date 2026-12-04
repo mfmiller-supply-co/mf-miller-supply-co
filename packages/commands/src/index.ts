@@ -8,6 +8,7 @@ import {
 import { z } from "zod";
 
 export type ThemePreference = "light" | "dark" | "system";
+export type ViewModePreference = "studio" | "catalog";
 export type ShortcutScope = "global" | "navigation" | "article" | "lab";
 
 export interface CommandExecutionContext {
@@ -18,6 +19,8 @@ export interface CommandExecutionContext {
     copyText: (text: string) => Promise<void>;
     setTheme: (theme: ThemePreference) => void;
     toggleTheme: () => ThemePreference;
+    setViewMode?: (mode: ViewModePreference) => void;
+    toggleViewMode?: () => ViewModePreference;
     resetPreferences: () => void;
     toggleBookmark: (slug: string) => boolean;
     openCommandPalette: () => void;
@@ -447,6 +450,36 @@ export function createStudioCommandRegistry(): CommandRegistry {
                 const next = ctx.toggleTheme();
                 ctx.notify(`Switched appearance to ${next}.`);
                 return { ok: true, commandId: "theme.toggle", data: next };
+            },
+        })
+        .register({
+            id: "view.toggle-catalog",
+            label: "Toggle 1897 General Store Catalog",
+            description:
+                "Switch between the primary studio design and the 1897 Sears mail-order general store catalog edition",
+            category: "appearance",
+            keywords: [
+                "sears",
+                "catalog",
+                "catalogue",
+                "general store",
+                "americana",
+                "mail order",
+                "vintage",
+                "alt view",
+            ],
+            icon: "book-open",
+            defaultShortcut: "Alt+G",
+            shortcutScope: "global",
+            sideEffect: "preference",
+            execute: (ctx) => {
+                const next = ctx.toggleViewMode ? ctx.toggleViewMode() : "studio";
+                ctx.notify(
+                    next === "catalog"
+                        ? "Opened 1897 General Store Mail-Order Catalogue Edition."
+                        : "Returned to primary M.F. Miller Supply Co. Studio view.",
+                );
+                return { ok: true, commandId: "view.toggle-catalog", data: next };
             },
         })
         .register({

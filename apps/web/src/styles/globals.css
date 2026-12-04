@@ -4,6 +4,7 @@
 @import "./typography.css";
 @import "./motion.css";
 @import "./content.css";
+@import "./catalog.css";
 
 @theme inline {
     --color-bg: var(--bg);

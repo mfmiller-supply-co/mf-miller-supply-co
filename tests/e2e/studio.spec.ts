@@ -38,6 +38,37 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         expect(persistedTheme).toBe(toggledTheme);
     });
 
+    test("1897 General Store Catalog alt view toggles cleanly, persists, and returns to primary studio", async ({
+        page,
+    }) => {
+        await page.goto("/");
+        const toggle = page.getByTestId("catalog-mode-toggle");
+        await expect(toggle).toBeVisible();
+
+        await toggle.click();
+        await expect(page.getByTestId("catalog-masthead")).toBeVisible();
+        await expect(page.getByTestId("catalog-home-spread")).toBeVisible();
+        const modeAfterClick = await page.evaluate(() => document.documentElement.dataset.viewMode);
+        expect(modeAfterClick).toBe("catalog");
+
+        // Zero horizontal overflow in catalog mode across desktop and mobile
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow).toBeLessThanOrEqual(1);
+
+        // Interactive order crate + rubber stamp
+        await page.getByTestId("catalog-crate-btn-dispersion").click();
+        await page.getByTestId("catalog-stamp-order-btn").click();
+        await expect(page.getByTestId("catalog-order-stamped")).toBeVisible();
+
+        // Persists across reload and exits cleanly back to primary studio
+        await page.reload();
+        await expect(page.getByTestId("catalog-masthead")).toBeVisible();
+        await page.getByTestId("catalog-mode-toggle").click();
+        await expect(page.getByTestId("catalog-masthead")).toHaveCount(0);
+        const restoredMode = await page.evaluate(() => document.documentElement.dataset.viewMode);
+        expect(restoredMode).toBe("studio");
+    });
+
     test("command palette searches locally and navigates to product pages", async ({ page }) => {
         await page.goto("/");
         await page.getByTestId("open-command-palette-btn").click();

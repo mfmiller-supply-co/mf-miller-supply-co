@@ -1,7 +1,7 @@
 "use client";
 
 import { StudioMark } from "@studio/ui";
-import { Moon, Search, Sun } from "lucide-react";
+import { BookOpen, Moon, Search, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
@@ -28,8 +28,10 @@ export function SiteHeader() {
     const pathname = usePathname() || "/";
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
+    const viewMode = usePreferencesStore((s) => s.viewMode);
     const hydrated = usePreferencesStore((s) => s.hasHydrated);
     const effectiveTheme = hydrated ? resolveEffectiveTheme(theme) : "dark";
+    const isCatalog = hydrated && viewMode === "catalog";
     const markClicksRef = useRef<number[]>([]);
 
     const handleMarkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -102,7 +104,31 @@ export function SiteHeader() {
                     })}
                 </nav>
 
-                <div className="flex shrink-0 items-center gap-1.5 md:gap-2">
+                <div className="flex shrink-0 items-center gap-1 md:gap-2">
+                    <button
+                        type="button"
+                        onClick={() => {
+                            void executeCommand("view.toggle-catalog");
+                        }}
+                        aria-pressed={isCatalog}
+                        data-testid="catalog-mode-toggle"
+                        title={
+                            isCatalog
+                                ? "Return to primary studio view (Alt+G)"
+                                : "Open 1897 General Store Mail-Order Catalog edition (Alt+G)"
+                        }
+                        className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full border px-2.5 font-mono text-[0.7rem] tracking-wide transition-all duration-200 active:scale-[0.96] cursor-pointer md:h-8 md:px-3 ${
+                            isCatalog
+                                ? "border-[#8f1d14] bg-[#8f1d14] text-[#fbf4e1] hover:bg-[#72140d]"
+                                : "border-copper-border/70 bg-copper-soft/55 text-copper hover:border-copper hover:bg-copper-soft"
+                        }`}
+                    >
+                        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span className="hidden sm:inline">
+                            {isCatalog ? "Exit 1897 Catalog" : "1897 Catalog"}
+                        </span>
+                    </button>
+
                     <button
                         type="button"
                         onClick={() => {
@@ -110,9 +136,12 @@ export function SiteHeader() {
                         }}
                         data-testid="open-command-palette-btn"
                         aria-label="Open command palette and search"
-                        className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.96] cursor-pointer md:h-8 md:w-auto md:gap-2.5 md:border md:border-border md:bg-surface-subtle/60 md:px-3 md:text-xs md:hover:border-border-strong"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.96] cursor-pointer md:h-8 md:w-auto md:gap-2.5 md:border md:border-border md:bg-surface-subtle/60 md:px-3 md:text-xs md:hover:border-border-strong"
                     >
-                        <Search className="h-5 w-5 md:h-3.5 md:w-3.5 md:text-ink-muted" aria-hidden="true" />
+                        <Search
+                            className="h-[18px] w-[18px] md:h-3.5 md:w-3.5 md:text-ink-muted"
+                            aria-hidden="true"
+                        />
                         <span className="hidden md:inline">Search</span>
                         <span className="hidden rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.65rem] text-ink-muted md:inline">
                             {hydrated ? formatShortcutLabel("Mod+K") : "⌘K"}
@@ -126,7 +155,7 @@ export function SiteHeader() {
                         }}
                         data-testid="theme-toggle-btn"
                         aria-label="Toggle light and dark appearance"
-                        className="group relative inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.94] cursor-pointer md:h-8 md:w-8 md:border md:border-border md:bg-surface-subtle/60 md:hover:border-border-strong"
+                        className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.94] cursor-pointer md:h-8 md:w-8 md:border md:border-border md:bg-surface-subtle/60 md:hover:border-border-strong"
                     >
                         <Sun
                             className={`h-5 w-5 transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${

@@ -69,6 +69,8 @@ export function MobileBottomNav() {
     const [sheetOpen, setSheetOpen] = useState(false);
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
+    const viewMode = usePreferencesStore((s) => s.viewMode);
+    const setViewMode = usePreferencesStore((s) => s.setViewMode);
     const fontScale = usePreferencesStore((s) => s.fontScale);
     const setFontScale = usePreferencesStore((s) => s.setFontScale);
 
@@ -278,6 +280,41 @@ export function MobileBottomNav() {
                             </ul>
 
                             <div className="space-y-4 pt-1">
+                                <div className="space-y-2">
+                                    <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                                        Store Edition
+                                    </p>
+                                    <div
+                                        className="grid grid-cols-2 gap-2"
+                                        role="group"
+                                        aria-label="Store edition view mode"
+                                    >
+                                        {(
+                                            [
+                                                ["studio", "Modern Studio"],
+                                                ["catalog", "1897 Catalog"],
+                                            ] as const
+                                        ).map(([value, label]) => (
+                                            <button
+                                                key={value}
+                                                type="button"
+                                                onClick={() => {
+                                                    setViewMode(value);
+                                                    swipe.dismissAnimated();
+                                                }}
+                                                aria-pressed={viewMode === value}
+                                                className={`min-h-[46px] rounded-xl border font-mono text-sm transition-all cursor-pointer ${
+                                                    viewMode === value
+                                                        ? "border-accent-border bg-accent-fill text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                                                        : "border-border-strong bg-bg/60 text-ink-secondary"
+                                                }`}
+                                            >
+                                                {label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
                                 <div className="space-y-2">
                                     <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                                         Appearance

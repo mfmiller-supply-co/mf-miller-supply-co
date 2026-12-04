@@ -1,6 +1,6 @@
 "use client";
 
-import type { ThemePreference } from "@studio/commands";
+import type { ThemePreference, ViewModePreference } from "@studio/commands";
 import type { ShotDispersionInput } from "@studio/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -14,6 +14,7 @@ export const PREFERENCES_SCHEMA_VERSION = 1;
 
 export interface PersistedPreferences {
     theme: ThemePreference;
+    viewMode: ViewModePreference;
     readingWidth: ReadingWidthPreference;
     fontScale: FontScalePreference;
     reducedMotion: ReducedMotionPreference;
@@ -28,6 +29,8 @@ export interface PreferencesState extends PersistedPreferences {
     setHasHydrated: (hydrated: boolean) => void;
     setTheme: (theme: ThemePreference) => void;
     toggleTheme: () => ThemePreference;
+    setViewMode: (mode: ViewModePreference) => void;
+    toggleViewMode: () => ViewModePreference;
     setReadingWidth: (width: ReadingWidthPreference) => void;
     setFontScale: (scale: FontScalePreference) => void;
     setReducedMotion: (motion: ReducedMotionPreference) => void;
@@ -40,6 +43,7 @@ export interface PreferencesState extends PersistedPreferences {
 
 export const DEFAULT_PREFERENCES: PersistedPreferences = {
     theme: "dark",
+    viewMode: "studio",
     readingWidth: "standard",
     fontScale: "default",
     reducedMotion: "system",
@@ -75,6 +79,7 @@ export function migratePersistedPreferences(persistedState: unknown, version: nu
                 raw.theme === "light" || raw.theme === "dark" || raw.theme === "system"
                     ? raw.theme
                     : "system",
+            viewMode: raw.viewMode === "catalog" ? "catalog" : "studio",
             readingWidth: raw.readingWidth === "wide" ? "wide" : "standard",
             fontScale:
                 raw.fontScale === "comfortable" || raw.fontScale === "large" ? raw.fontScale : "default",
@@ -119,6 +124,12 @@ export const usePreferencesStore = create<PreferencesState>()(
                 set({ theme: next });
                 return next;
             },
+            setViewMode: (viewMode) => set({ viewMode }),
+            toggleViewMode: () => {
+                const next: ViewModePreference = get().viewMode === "catalog" ? "studio" : "catalog";
+                set({ viewMode: next });
+                return next;
+            },
             setReadingWidth: (readingWidth) => set({ readingWidth }),
             setFontScale: (fontScale) => set({ fontScale }),
             setReducedMotion: (reducedMotion) => set({ reducedMotion }),
@@ -159,6 +170,7 @@ export const usePreferencesStore = create<PreferencesState>()(
             migrate: migratePersistedPreferences,
             partialize: (state): PersistedPreferences => ({
                 theme: state.theme,
+                viewMode: state.viewMode,
                 readingWidth: state.readingWidth,
                 fontScale: state.fontScale,
                 reducedMotion: state.reducedMotion,

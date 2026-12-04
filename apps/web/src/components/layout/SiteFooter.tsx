@@ -17,6 +17,8 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
     const pathname = usePathname() || "/";
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
+    const viewMode = usePreferencesStore((s) => s.viewMode);
+    const setViewMode = usePreferencesStore((s) => s.setViewMode);
     const fontScale = usePreferencesStore((s) => s.fontScale);
     const readingWidth = usePreferencesStore((s) => s.readingWidth);
     const setFontScale = usePreferencesStore((s) => s.setFontScale);
@@ -171,6 +173,33 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                         <div className="col-span-2 space-y-2.5 sm:col-span-1">
                             <h2 className="section-kicker">Display</h2>
                             <div className="space-y-1.5 text-xs sm:space-y-2.5">
+                                <div
+                                    className="flex flex-wrap gap-1 font-mono sm:gap-2"
+                                    role="group"
+                                    aria-label="Store edition view"
+                                >
+                                    {(
+                                        [
+                                            ["studio", "Studio"],
+                                            ["catalog", "1897 Catalog"],
+                                        ] as const
+                                    ).map(([value, label]) => (
+                                        <button
+                                            key={value}
+                                            type="button"
+                                            onClick={() => setViewMode(value)}
+                                            aria-pressed={viewMode === value}
+                                            className={`inline-flex min-h-[40px] items-center px-2 transition-colors cursor-pointer sm:min-h-0 sm:px-0 ${
+                                                viewMode === value
+                                                    ? "text-ink underline underline-offset-4"
+                                                    : "text-ink-muted hover:text-ink"
+                                            }`}
+                                        >
+                                            {label}
+                                        </button>
+                                    ))}
+                                </div>
+
                                 <div
                                     className="flex flex-wrap gap-1 font-mono sm:gap-2"
                                     role="group"
