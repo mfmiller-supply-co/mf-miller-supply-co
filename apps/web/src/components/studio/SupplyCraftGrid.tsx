@@ -1,7 +1,14 @@
 "use client";
 
-import { ArrowRight, Check, Cpu, HardDrive, KeyRound, PackageCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import Link from "next/link";
+import {
+    ArrowRightIcon,
+    ChipCoreIcon,
+    DiskVaultIcon,
+    OpenPartKeyIcon,
+    PackingSealIcon,
+} from "@/components/ui/icons";
 import { Kbd } from "@/components/ui/primitives";
 import { useStudioCommands } from "@/providers/AppProviders";
 
@@ -21,7 +28,9 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-copper">
                             STD-01 // OWNERSHIP
                         </span>
-                        <HardDrive className="h-4 w-4 text-accent" aria-hidden="true" />
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface-subtle/70 text-accent">
+                            <DiskVaultIcon className="h-[16px] w-[16px]" />
+                        </span>
                     </div>
                     <h3 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-ink">
                         Your files live on your disk first.
@@ -40,7 +49,7 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         className="inline-flex items-center gap-1 text-accent hover:underline underline-offset-4"
                     >
                         Inspect sync engine
-                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Link>
                 </div>
             </div>
@@ -52,7 +61,9 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-copper">
                             STD-02 // CONSTRUCTION
                         </span>
-                        <Cpu className="h-4 w-4 text-accent" aria-hidden="true" />
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface-subtle/70 text-accent">
+                            <ChipCoreIcon className="h-[16px] w-[16px]" />
+                        </span>
                     </div>
                     <h3 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-ink">
                         Heavy-duty native &amp; Rust internals.
@@ -70,7 +81,7 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         className="inline-flex items-center gap-1 text-accent hover:underline underline-offset-4"
                     >
                         Test live WASM lab
-                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Link>
                 </div>
             </div>
@@ -82,7 +93,9 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-copper">
                             STD-03 // OPEN PARTS
                         </span>
-                        <KeyRound className="h-4 w-4 text-accent" aria-hidden="true" />
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface-subtle/70 text-accent">
+                            <OpenPartKeyIcon className="h-[16px] w-[16px]" />
+                        </span>
                     </div>
                     <h3 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-ink">
                         Inspectable parts, zero artificial lock-in.
@@ -101,7 +114,7 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         className="inline-flex items-center gap-1 text-accent hover:underline underline-offset-4"
                     >
                         Browse Open Works
-                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Link>
                 </div>
             </div>
@@ -113,7 +126,9 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-copper">
                             STD-04 // PACKING TICKET
                         </span>
-                        <PackageCheck className="h-4 w-4 text-accent" aria-hidden="true" />
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface-subtle/70 text-accent">
+                            <PackingSealIcon className="h-[16px] w-[16px]" />
+                        </span>
                     </div>
                     <h3 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-ink">
                         Packed in Pennsylvania&rsquo;s Lehigh Valley.
@@ -145,14 +160,14 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors hover:text-ink cursor-pointer"
                     >
                         <span>Open Command Bus</span>
-                        <Kbd>⌘K</Kbd>
+                        <Kbd size="sm">⌘K</Kbd>
                     </button>
                     <Link
                         href="/about"
                         className="inline-flex items-center gap-1 text-accent hover:underline underline-offset-4"
                     >
                         About the studio
-                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Link>
                 </div>
             </div>

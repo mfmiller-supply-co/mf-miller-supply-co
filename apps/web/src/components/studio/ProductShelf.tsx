@@ -1,13 +1,14 @@
 "use client";
 
 import type { ProductFrontmatter } from "@studio/contracts";
-import { ArrowRight, ArrowUpRight, Check, FlaskConical, PackageOpen } from "lucide-react";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
 import { ProductArtifact } from "@/components/studio/ProductArtifact";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
 import { ProductQrPlate } from "@/components/studio/QrCode";
+import { ArrowRightIcon, ArrowUpRightIcon, LabBeakerIcon, ProductsStackIcon } from "@/components/ui/icons";
 import { Badge, Button } from "@/components/ui/primitives";
 import { playDetentClick } from "@/lib/detent-audio";
 
@@ -165,7 +166,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                     <div className="min-w-0 space-y-5 lg:col-span-5">
                         <div className="flex flex-wrap items-center gap-2.5">
                             <span className="inline-flex items-center gap-1.5 rounded border border-copper-border bg-copper-soft px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-copper">
-                                <PackageOpen className="h-3 w-3" aria-hidden="true" />
+                                <ProductsStackIcon className="h-3.5 w-3.5" />
                                 {activeMeta.sku} · {activeMeta.edition}
                             </span>
                             <Badge tone="accent">{formatStatus(activeProduct.lifecycleStatus)}</Badge>
@@ -221,7 +222,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                             <Button asChild variant="primary" size="md">
                                 <Link href={`/products/${activeProduct.slug}`}>
                                     Open Full Dossier
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                    <ArrowRightIcon className="h-4 w-4" />
                                 </Link>
                             </Button>
 
@@ -230,7 +231,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                     href={`/lab/${activeProduct.relatedExperiments[0]}`}
                                     className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-accent transition-colors hover:underline underline-offset-4 sm:min-h-0"
                                 >
-                                    <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <LabBeakerIcon className="h-4 w-4" />
                                     Open Live Lab →
                                 </Link>
                             ) : !activeProduct.website && activeProduct.publicRepositories[0] ? (
@@ -241,7 +242,7 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                     className="inline-flex min-h-[44px] items-center gap-1 font-mono text-xs text-accent transition-colors hover:underline underline-offset-4 sm:min-h-0"
                                 >
                                     View on GitHub
-                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
                                 </a>
                             ) : null}
                         </div>

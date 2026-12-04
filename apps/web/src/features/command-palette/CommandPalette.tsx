@@ -6,28 +6,24 @@ import { searchDocuments } from "@studio/search";
 import { useDebouncedValue } from "@tanstack/react-pacer";
 import { useQuery } from "@tanstack/react-query";
 import { Command } from "cmdk";
-import {
-    BookOpen,
-    Boxes,
-    Code2,
-    Compass,
-    Copy,
-    Download,
-    FlaskConical,
-    History,
-    Home,
-    Keyboard,
-    Landmark,
-    Mail,
-    RotateCcw,
-    Search,
-    Sparkles,
-    SunMoon,
-    Target,
-    X,
-} from "lucide-react";
+import { Copy, Download, RotateCcw, Sparkles, Target } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
+import {
+    CatalogBookIcon,
+    CloseIcon,
+    CompassIcon,
+    HistoryIcon,
+    HomeIcon,
+    KeyboardIcon,
+    LabBeakerIcon,
+    LandmarkIcon,
+    MailIcon,
+    OpenWorksCodeIcon,
+    ProductsStackIcon,
+    SearchIcon,
+    SunIcon,
+} from "@/components/ui/icons";
 import { IndeterminateBar, SkeletonBlock, StudioSpinner } from "@/components/ui/loaders";
 import { Kbd } from "@/components/ui/primitives";
 import { formatShortcutLabel, resolveCommandHotkey } from "@/hooks/useStudioHotkeys";
@@ -83,45 +79,45 @@ async function fetchSearchIndex(): Promise<SearchIndex> {
 }
 
 function CommandIcon({ name }: { name?: string }) {
-    const cls = "h-4 w-4 shrink-0 text-ink-muted";
+    const cls = "h-[17px] w-[17px] shrink-0 text-ink-muted";
     switch (name) {
         case "home":
-            return <Home className={cls} />;
+            return <HomeIcon className={cls} />;
         case "boxes":
         case "package":
-            return <Boxes className={cls} />;
+            return <ProductsStackIcon className={cls} />;
         case "code-2":
-            return <Code2 className={cls} />;
+            return <OpenWorksCodeIcon className={cls} />;
         case "flask-conical":
-            return <FlaskConical className={cls} />;
+            return <LabBeakerIcon className={cls} />;
         case "book-open":
         case "file-text":
         case "bookmark":
-            return <BookOpen className={cls} />;
+            return <CatalogBookIcon className={cls} />;
         case "history":
-            return <History className={cls} />;
+            return <HistoryIcon className={cls} />;
         case "compass":
-            return <Compass className={cls} />;
+            return <CompassIcon className={cls} />;
         case "landmark":
-            return <Landmark className={cls} />;
+            return <LandmarkIcon className={cls} />;
         case "mail":
-            return <Mail className={cls} />;
+            return <MailIcon className={cls} />;
         case "sun-moon":
         case "palette":
-            return <SunMoon className={cls} />;
+            return <SunIcon className={cls} />;
         case "keyboard":
-            return <Keyboard className={cls} />;
+            return <KeyboardIcon className={cls} />;
         case "target":
-            return <Target className={cls} />;
+            return <Target className="h-4 w-4 shrink-0 text-ink-muted" />;
         case "download":
-            return <Download className={cls} />;
+            return <Download className="h-4 w-4 shrink-0 text-ink-muted" />;
         case "rotate-ccw":
-            return <RotateCcw className={cls} />;
+            return <RotateCcw className="h-4 w-4 shrink-0 text-ink-muted" />;
         case "copy":
         case "link":
-            return <Copy className={cls} />;
+            return <Copy className="h-4 w-4 shrink-0 text-ink-muted" />;
         default:
-            return <Search className={cls} />;
+            return <SearchIcon className={cls} />;
     }
 }
 
@@ -313,10 +309,7 @@ export function CommandPalette() {
                                     {isSearching ? (
                                         <StudioSpinner size={16} label="Searching studio index" />
                                     ) : (
-                                        <Search
-                                            className="h-4 w-4 shrink-0 text-ink-muted"
-                                            aria-hidden="true"
-                                        />
+                                        <SearchIcon className="h-[17px] w-[17px] shrink-0 text-ink-muted" />
                                     )}
                                     <Command.Input
                                         value={rawQuery}
@@ -332,7 +325,7 @@ export function CommandPalette() {
                                             aria-label="Clear search text"
                                             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer"
                                         >
-                                            <X className="h-3.5 w-3.5" />
+                                            <CloseIcon className="h-3.5 w-3.5" />
                                         </button>
                                     ) : null}
                                 </div>
@@ -343,7 +336,7 @@ export function CommandPalette() {
                                     className="inline-flex h-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] px-2.5 font-mono text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8 sm:px-0"
                                 >
                                     <span className="sm:hidden">Done</span>
-                                    <X className="hidden h-4 w-4 sm:block" />
+                                    <CloseIcon className="hidden h-4 w-4 sm:block" />
                                 </button>
                             </div>
                             <IndeterminateBar
@@ -536,15 +529,18 @@ export function CommandPalette() {
 
                         <div className="flex items-center justify-between border-t border-border bg-bg/60 px-3.5 py-2 text-[0.72rem] text-ink-muted">
                             <span className="font-mono">Canonical Command Bus · Local Search</span>
-                            <div className="hidden items-center gap-2 sm:flex">
-                                <span>
-                                    <Kbd>↑↓</Kbd> Navigate
+                            <div className="hidden items-center gap-3 sm:flex">
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Kbd size="sm">↑↓</Kbd>
+                                    <span>Navigate</span>
                                 </span>
-                                <span>
-                                    <Kbd>↵</Kbd> Execute
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Kbd size="sm">↵</Kbd>
+                                    <span>Execute</span>
                                 </span>
-                                <span>
-                                    <Kbd>Esc</Kbd> Close
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Kbd size="sm">Esc</Kbd>
+                                    <span>Close</span>
                                 </span>
                             </div>
                         </div>

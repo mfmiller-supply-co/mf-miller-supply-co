@@ -3,9 +3,9 @@
 import type { ThemePreference } from "@studio/commands";
 import type { CompanyInfo } from "@studio/contracts";
 import { StudioMark } from "@studio/ui";
-import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRightIcon, MailIcon } from "@/components/ui/icons";
 import { useStudioCommands } from "@/providers/AppProviders";
 import {
     type FontScalePreference,
@@ -63,7 +63,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     data-testid="footer-contact-email"
                                     className="inline-flex min-h-[40px] items-center gap-2 font-mono text-xs text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent sm:min-h-0"
                                 >
-                                    <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                                    <MailIcon className="h-4 w-4 text-accent" />
                                     {company.contactEmail}
                                 </a>
                                 <Link
@@ -71,7 +71,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs text-ink-secondary transition-colors hover:text-ink sm:min-h-0"
                                 >
                                     Write a note
-                                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
                                 </Link>
                             </div>
                             <p className="text-xs leading-relaxed text-ink-muted">

@@ -1,10 +1,11 @@
 "use client";
 
 import { StudioMark } from "@studio/ui";
-import { BookOpen, Moon, Search, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { CatalogBookIcon, MoonIcon, SearchIcon, SunIcon } from "@/components/ui/icons";
+import { Kbd } from "@/components/ui/primitives";
 import { formatShortcutLabel } from "@/hooks/useStudioHotkeys";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
@@ -123,7 +124,7 @@ export function SiteHeader() {
                                 : "border-copper-border/70 bg-copper-soft/55 text-copper hover:border-copper hover:bg-copper-soft"
                         }`}
                     >
-                        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <CatalogBookIcon className="h-[15px] w-[15px] shrink-0" />
                         <span className="hidden sm:inline">
                             {isCatalog ? "Exit 1897 Catalog" : "1897 Catalog"}
                         </span>
@@ -136,16 +137,13 @@ export function SiteHeader() {
                         }}
                         data-testid="open-command-palette-btn"
                         aria-label="Open command palette and search"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.96] cursor-pointer md:h-8 md:w-auto md:gap-2.5 md:border md:border-border md:bg-surface-subtle/60 md:px-3 md:text-xs md:hover:border-border-strong"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.96] cursor-pointer md:h-8 md:w-auto md:gap-2 md:border md:border-border md:bg-surface-subtle/60 md:pl-2.5 md:pr-1.5 md:text-xs md:hover:border-border-strong"
                     >
-                        <Search
-                            className="h-[18px] w-[18px] md:h-3.5 md:w-3.5 md:text-ink-muted"
-                            aria-hidden="true"
-                        />
+                        <SearchIcon className="h-[18px] w-[18px] md:h-[15px] md:w-[15px] md:text-ink-muted" />
                         <span className="hidden md:inline">Search</span>
-                        <span className="hidden rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.65rem] text-ink-muted md:inline">
+                        <Kbd size="sm" className="hidden md:inline-flex">
                             {hydrated ? formatShortcutLabel("Mod+K") : "⌘K"}
-                        </span>
+                        </Kbd>
                     </button>
 
                     <button
@@ -157,21 +155,19 @@ export function SiteHeader() {
                         aria-label="Toggle light and dark appearance"
                         className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.94] cursor-pointer md:h-8 md:w-8 md:border md:border-border md:bg-surface-subtle/60 md:hover:border-border-strong"
                     >
-                        <Sun
-                            className={`h-5 w-5 transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
+                        <SunIcon
+                            className={`h-[19px] w-[19px] transition-all duration-300 ease-[var(--ease-out-expo)] md:h-[16px] md:w-[16px] ${
                                 effectiveTheme === "dark"
                                     ? "rotate-0 scale-100 opacity-100"
                                     : "pointer-events-none absolute rotate-90 scale-50 opacity-0"
                             }`}
-                            aria-hidden="true"
                         />
-                        <Moon
-                            className={`h-5 w-5 transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
+                        <MoonIcon
+                            className={`h-[19px] w-[19px] transition-all duration-300 ease-[var(--ease-out-expo)] md:h-[15px] md:w-[15px] ${
                                 effectiveTheme === "light"
                                     ? "rotate-0 scale-100 opacity-100"
                                     : "pointer-events-none absolute -rotate-90 scale-50 opacity-0"
                             }`}
-                            aria-hidden="true"
                         />
                     </button>
                 </div>

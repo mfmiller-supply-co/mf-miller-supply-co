@@ -1,9 +1,9 @@
-import { ArrowRight, Code2, FlaskConical, Layers } from "lucide-react";
 import Link from "next/link";
 import { HomePageViewSwitch } from "@/components/studio/HomePageViewSwitch";
 import { ProductShelf } from "@/components/studio/ProductShelf";
 import { SupplyCraftGrid } from "@/components/studio/SupplyCraftGrid";
 import { OpenWorkChipCard } from "@/components/studio/SupplyModules";
+import { ArrowRightIcon, LabBeakerIcon, OpenWorksCodeIcon, ProductsStackIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/primitives";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
 import { formatDateLong, getStudioContent } from "@/lib/studio-data";
@@ -114,15 +114,12 @@ export default function HomePage() {
                                 >
                                     <Link href="/products">
                                         Explore Products
-                                        <ArrowRight
-                                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                                            aria-hidden="true"
-                                        />
+                                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                                     </Link>
                                 </Button>
                                 <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
                                     <Link href="/lab">
-                                        <FlaskConical className="h-4 w-4 text-accent" aria-hidden="true" />
+                                        <LabBeakerIcon className="h-[17px] w-[17px] text-accent" />
                                         Interactive Rust / WASM Lab
                                     </Link>
                                 </Button>
@@ -179,7 +176,7 @@ export default function HomePage() {
                             >
                                 <div className="flex items-center justify-between">
                                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent transition-transform duration-200 group-hover:scale-105">
-                                        <Layers className="h-4 w-4" aria-hidden="true" />
+                                        <ProductsStackIcon className="h-[17px] w-[17px]" />
                                     </span>
                                     <span className="font-mono text-[0.68rem] text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
                                         01 →
@@ -199,7 +196,7 @@ export default function HomePage() {
                             >
                                 <div className="flex items-center justify-between">
                                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent transition-transform duration-200 group-hover:scale-105">
-                                        <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                                        <LabBeakerIcon className="h-[17px] w-[17px]" />
                                     </span>
                                     <span className="font-mono text-[0.68rem] text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
                                         02 →
@@ -219,7 +216,7 @@ export default function HomePage() {
                             >
                                 <div className="flex items-center justify-between">
                                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent transition-transform duration-200 group-hover:scale-105">
-                                        <Code2 className="h-4 w-4" aria-hidden="true" />
+                                        <OpenWorksCodeIcon className="h-[17px] w-[17px]" />
                                     </span>
                                     <span className="font-mono text-[0.68rem] text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
                                         03 →
@@ -254,7 +251,7 @@ export default function HomePage() {
                                 className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent sm:min-h-0"
                             >
                                 Full catalog
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                <ArrowRightIcon className="h-3.5 w-3.5" />
                             </Link>
                         </div>
 
@@ -280,7 +277,7 @@ export default function HomePage() {
                                 className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent sm:min-h-0"
                             >
                                 Operating principles
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                <ArrowRightIcon className="h-3.5 w-3.5" />
                             </Link>
                         </div>
 
@@ -307,7 +304,7 @@ export default function HomePage() {
                                 className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent sm:min-h-0"
                             >
                                 All specifications
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                <ArrowRightIcon className="h-3.5 w-3.5" />
                             </Link>
                         </div>
 
@@ -346,7 +343,7 @@ export default function HomePage() {
                                     className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent sm:min-h-0"
                                 >
                                     Full workbench
-                                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <ArrowRightIcon className="h-3.5 w-3.5" />
                                 </Link>
                             </div>
 
@@ -373,7 +370,7 @@ export default function HomePage() {
                                 className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent sm:min-h-0"
                             >
                                 Archive &amp; RSS
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                <ArrowRightIcon className="h-3.5 w-3.5" />
                             </Link>
                         </div>
 
@@ -436,7 +433,7 @@ export default function HomePage() {
                                 className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent sm:min-h-0"
                             >
                                 Read in full
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                <ArrowRightIcon className="h-3.5 w-3.5" />
                             </Link>
                         </div>
 

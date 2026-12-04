@@ -234,6 +234,14 @@ html[data-view-mode="catalog"] .section-kicker::after {
     content: " ✦";
 }
 
+html[data-view-mode="catalog"] .studio-keycap {
+    border-radius: 2px;
+    border-color: var(--cat-rule);
+    background: var(--cat-page-bright);
+    color: var(--cat-ink);
+    box-shadow: 0 1.5px 0 var(--cat-rule);
+}
+
 html[data-view-mode="catalog"] .hero-grid-bg {
     display: none;
 }

@@ -63,6 +63,11 @@
     top: 0.75rem;
 }
 
+/* Consistent optical weight for all Lucide icons across secondary pages */
+svg.lucide {
+    stroke-width: 1.6;
+}
+
 /* Mobile-first scrolling, touch ergonomics, and range slider polish */
 html,
 body {

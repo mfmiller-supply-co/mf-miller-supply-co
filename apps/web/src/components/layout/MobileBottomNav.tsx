@@ -2,33 +2,33 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import type { ThemePreference } from "@studio/commands";
-import {
-    ArrowRight,
-    BookOpen,
-    Boxes,
-    Code2,
-    Compass,
-    FlaskConical,
-    History,
-    Home,
-    Landmark,
-    Mail,
-    Menu,
-    Search,
-    X,
-} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useState } from "react";
+import {
+    ArrowRightIcon,
+    CatalogBookIcon,
+    CloseIcon,
+    CompassIcon,
+    HistoryIcon,
+    HomeIcon,
+    LabBeakerIcon,
+    LandmarkIcon,
+    MailIcon,
+    MenuGridIcon,
+    OpenWorksCodeIcon,
+    ProductsStackIcon,
+    SearchIcon,
+} from "@/components/ui/icons";
 import { useSwipeToDismiss, useSwipeUpToOpen } from "@/hooks/useSwipeToDismiss";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { type FontScalePreference, usePreferencesStore } from "@/stores/preferences-store";
 
 const PRIMARY_TABS = [
-    { href: "/", label: "Studio", icon: Home, exact: true },
-    { href: "/products", label: "Products", icon: Boxes, exact: false },
-    { href: "/lab", label: "Lab", icon: FlaskConical, exact: false },
-    { href: "/field-notes", label: "Notes", icon: BookOpen, exact: false },
+    { href: "/", label: "Studio", icon: HomeIcon, exact: true },
+    { href: "/products", label: "Products", icon: ProductsStackIcon, exact: false },
+    { href: "/lab", label: "Lab", icon: LabBeakerIcon, exact: false },
+    { href: "/field-notes", label: "Notes", icon: CatalogBookIcon, exact: false },
 ] as const;
 
 const MORE_LINKS = [
@@ -36,31 +36,31 @@ const MORE_LINKS = [
         href: "/open-works",
         label: "Open Works",
         description: "Open libraries, hubs, and specs",
-        icon: Code2,
+        icon: OpenWorksCodeIcon,
     },
     {
         href: "/principles",
         label: "Operating Principles",
         description: "How we design and build software",
-        icon: Compass,
+        icon: CompassIcon,
     },
     {
         href: "/about",
         label: "About the Studio",
         description: "Founder, mission, Lehigh Valley",
-        icon: Landmark,
+        icon: LandmarkIcon,
     },
     {
         href: "/changelog",
         label: "Changelog",
         description: "Published releases and milestones",
-        icon: History,
+        icon: HistoryIcon,
     },
     {
         href: "/contact",
         label: "Contact",
         description: "Write directly to Matt Miller",
-        icon: Mail,
+        icon: MailIcon,
     },
 ] as const;
 
@@ -151,9 +151,8 @@ export function MobileBottomNav() {
                                 : "text-ink-muted hover:text-ink"
                         }`}
                     >
-                        <Menu
+                        <MenuGridIcon
                             className={`h-[20px] w-[20px] transition-transform duration-200 ${sheetOpen ? "rotate-90 scale-90" : ""}`}
-                            aria-hidden="true"
                         />
                         <span className="leading-none">More</span>
                     </button>
@@ -213,7 +212,7 @@ export function MobileBottomNav() {
                                     aria-label="Close navigation menu"
                                     className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
                                 >
-                                    <X className="h-5 w-5" />
+                                    <CloseIcon className="h-5 w-5" />
                                 </button>
                             </div>
                         </div>
@@ -231,10 +230,10 @@ export function MobileBottomNav() {
                                 className="flex min-h-[52px] w-full items-center justify-between rounded-xl border border-border-strong bg-bg/70 px-4 text-base font-medium text-ink transition-colors hover:border-accent/50 cursor-pointer"
                             >
                                 <span className="inline-flex items-center gap-3">
-                                    <Search className="h-5 w-5 text-accent" aria-hidden="true" />
+                                    <SearchIcon className="h-5 w-5 text-accent" />
                                     Search &amp; Commands
                                 </span>
-                                <ArrowRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                                <ArrowRightIcon className="h-4 w-4 text-ink-muted" />
                             </button>
 
                             <ul className="divide-y divide-border border-y border-border">
@@ -269,10 +268,7 @@ export function MobileBottomNav() {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <ArrowRight
-                                                    className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent"
-                                                    aria-hidden="true"
-                                                />
+                                                <ArrowRightIcon className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent" />
                                             </Link>
                                         </li>
                                     );

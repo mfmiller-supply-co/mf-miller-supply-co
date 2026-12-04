@@ -2,8 +2,9 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import type { CommandDefinition } from "@studio/commands";
-import { AlertTriangle, Keyboard, RotateCcw, X } from "lucide-react";
+import { AlertTriangle, RotateCcw } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
+import { CloseIcon, KeyboardIcon } from "@/components/ui/icons";
 import { Button, Kbd } from "@/components/ui/primitives";
 import {
     detectStudioShortcutConflicts,
@@ -120,8 +121,10 @@ export function ShortcutsDialog() {
                         </div>
                         <div className="flex items-start justify-between gap-3">
                             <div>
-                                <Dialog.Title className="flex items-center gap-2 font-editorial text-xl font-medium text-ink">
-                                    <Keyboard className="h-4 w-4 text-accent" aria-hidden="true" />
+                                <Dialog.Title className="flex items-center gap-2.5 font-editorial text-xl font-medium text-ink">
+                                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
+                                        <KeyboardIcon className="h-[17px] w-[17px]" />
+                                    </span>
                                     Keyboard Shortcuts
                                 </Dialog.Title>
                                 <Dialog.Description className="mt-0.5 text-xs text-ink-muted">
@@ -135,7 +138,7 @@ export function ShortcutsDialog() {
                                 aria-label="Close keyboard shortcuts dialog"
                                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer sm:h-8 sm:w-8"
                             >
-                                <X className="h-4 w-4" />
+                                <CloseIcon className="h-4 w-4" />
                             </button>
                         </div>
                     </div>
