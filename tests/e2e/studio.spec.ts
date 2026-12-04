@@ -55,10 +55,74 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow).toBeLessThanOrEqual(1);
 
-        // Interactive order crate + rubber stamp
-        await page.getByTestId("catalog-crate-btn-dispersion").click();
-        await page.getByTestId("catalog-stamp-order-btn").click();
-        await expect(page.getByTestId("catalog-order-stamped")).toBeVisible();
+        // Light / Dark toggle works cleanly inside 1897 Catalog mode (Gaslight Walnut <-> Sunlit Newsprint)
+        const themeBefore = await page.evaluate(() => ({
+            theme: document.documentElement.dataset.theme,
+            catBg: getComputedStyle(document.documentElement).getPropertyValue("--cat-bg").trim(),
+        }));
+        await page.getByTestId("theme-toggle-btn").click();
+        await expect(async () => {
+            const themeAfter = await page.evaluate(() => ({
+                theme: document.documentElement.dataset.theme,
+                catBg: getComputedStyle(document.documentElement).getPropertyValue("--cat-bg").trim(),
+            }));
+            expect(themeAfter.theme).not.toBe(themeBefore.theme);
+            expect(themeAfter.catBg).not.toBe("");
+            expect(themeAfter.catBg).not.toBe(themeBefore.catBg);
+        }).toPass({ timeout: 2_000 });
+
+        const viewport = page.viewportSize();
+        if (viewport && viewport.width < 768) {
+            const swipeLeft = async () => {
+                await page.getByTestId("catalog-mobile-page").evaluate((el) => {
+                    const start = new Touch({ identifier: 7, target: el, clientX: 300, clientY: 320 });
+                    const move = new Touch({ identifier: 7, target: el, clientX: 110, clientY: 322 });
+                    el.dispatchEvent(
+                        new TouchEvent("touchstart", {
+                            bubbles: true,
+                            cancelable: true,
+                            touches: [start],
+                            changedTouches: [start],
+                        }),
+                    );
+                    el.dispatchEvent(
+                        new TouchEvent("touchmove", {
+                            bubbles: true,
+                            cancelable: true,
+                            touches: [move],
+                            changedTouches: [move],
+                        }),
+                    );
+                    el.dispatchEvent(
+                        new TouchEvent("touchend", {
+                            bubbles: true,
+                            cancelable: true,
+                            touches: [],
+                            changedTouches: [move],
+                        }),
+                    );
+                });
+            };
+
+            // Mobile: swipe left twice (Cover Page 01 -> Homeberry Page 02 -> Dispersion Page 03), then jump to Order Blank
+            await expect(page.getByTestId("catalog-mobile-page")).toContainText("Page 01 / 06");
+            await swipeLeft();
+            await expect(page.getByTestId("catalog-mobile-page")).toContainText("Page 02 / 06");
+            await expect(page.getByTestId("catalog-mobile-page")).toContainText("Homeberry");
+
+            await swipeLeft();
+            await expect(page.getByTestId("catalog-mobile-page")).toContainText("Page 03 / 06");
+            await expect(page.getByTestId("catalog-mobile-page")).toContainText("Dispersion");
+
+            await page.getByTestId("catalog-page-tab-5").click();
+            await page.getByTestId("catalog-mobile-stamp-btn").click();
+            await expect(page.getByTestId("catalog-mobile-stamped")).toBeVisible();
+        } else {
+            // Desktop: interactive order crate + rubber stamp
+            await page.getByTestId("catalog-crate-btn-dispersion").click();
+            await page.getByTestId("catalog-stamp-order-btn").click();
+            await expect(page.getByTestId("catalog-order-stamped")).toBeVisible();
+        }
 
         // Persists across reload and exits cleanly back to primary studio
         await page.reload();

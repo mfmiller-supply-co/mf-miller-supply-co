@@ -3,15 +3,15 @@
 import type { ProductFrontmatter } from "@studio/contracts";
 
 /**
- * Custom 1897 Sears mail-order copperplate / woodcut line-engraving illustrations
- * for the Americana General Store Catalogue Edition.
+ * Theme-aware 1897 copperplate / woodcut line-engraving illustrations
+ * (renders in lampblack on sunlit newsprint in light mode, or parchment on walnut in dark mode).
  */
 export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentTheme"] }) {
     if (theme === "homeberry") {
         return (
             <svg
                 viewBox="0 0 280 170"
-                className="h-auto w-full max-w-[260px] text-[#1b140d]"
+                className="h-auto w-full max-w-[260px] text-[var(--cat-ink)]"
                 role="img"
                 aria-label="Woodcut engraving of Homeberry family ledger, brass padlock, and fountain pen"
             >
@@ -37,12 +37,10 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         <path d="M0 3H6M3 0V6" stroke="currentColor" strokeWidth="0.55" opacity="0.22" />
                     </pattern>
                 </defs>
-                {/* Ground shadow hatching */}
                 <ellipse cx="140" cy="146" rx="108" ry="12" fill="url(#hb-hatch)" />
-                {/* Open thick ledger book */}
                 <path
                     d="M36 42 Q88 32 140 46 Q192 32 244 42 L250 132 Q196 122 140 138 Q84 122 30 132 Z"
-                    fill="#fbf3de"
+                    fill="var(--cat-page-bright)"
                     stroke="currentColor"
                     strokeWidth="2"
                 />
@@ -52,7 +50,6 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     stroke="currentColor"
                     strokeWidth="1.6"
                 />
-                {/* Center spine crease */}
                 <path d="M140 46 L140 138" stroke="currentColor" strokeWidth="1.8" />
                 <path
                     d="M137 46 L137 136 M143 46 L143 136"
@@ -61,14 +58,13 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     opacity="0.45"
                 />
 
-                {/* Left ledger page: Household Checklist */}
                 <text
                     x="52"
                     y="61"
                     fontFamily="serif"
                     fontSize="8.5"
                     fontWeight="700"
-                    fill="#8f1d14"
+                    fill="var(--cat-crimson)"
                     letterSpacing="0.8"
                 >
                     SATURDAY LIST
@@ -89,7 +85,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                             <path
                                 d={`M53.5 ${y - 2.5} L55.5 ${y - 0.5} L58.5 ${y - 5}`}
                                 fill="none"
-                                stroke="#8f1d14"
+                                stroke="var(--cat-crimson)"
                                 strokeWidth="1.4"
                             />
                         ) : null}
@@ -105,14 +101,18 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     </g>
                 ))}
 
-                {/* Right ledger page: Engraved Brass Padlock ("LOCAL SQLITE") */}
                 <path
                     d="M178 72 V60 A14 14 0 0 1 206 60 V72"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="3.2"
                 />
-                <path d="M181 72 V60 A11 11 0 0 1 203 60 V72" fill="none" stroke="#fbf3de" strokeWidth="1" />
+                <path
+                    d="M181 72 V60 A11 11 0 0 1 203 60 V72"
+                    fill="none"
+                    stroke="var(--cat-page-bright)"
+                    strokeWidth="1"
+                />
                 <rect
                     x="170"
                     y="72"
@@ -129,7 +129,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     width="36"
                     height="28"
                     rx="1.5"
-                    fill="#fbf3de"
+                    fill="var(--cat-page-bright)"
                     stroke="currentColor"
                     strokeWidth="0.9"
                 />
@@ -147,24 +147,22 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     LOCAL SQLITE · E2EE
                 </text>
 
-                {/* Ribbon bookmark + dipping fountain pen */}
                 <path
                     d="M134 137 L134 156 L140 151 L146 156 L146 137 Z"
-                    fill="#8f1d14"
+                    fill="var(--accent-fill)"
                     stroke="currentColor"
                     strokeWidth="1.2"
                 />
                 <g transform="translate(216 28) rotate(32)">
-                    <path d="M0 0 L6 46 L3 58 L0 46 Z" fill="#1b140d" />
+                    <path d="M0 0 L6 46 L3 58 L0 46 Z" fill="currentColor" />
                     <path
                         d="M1.5 46 L4.5 46 L3 58 Z"
-                        fill="#fbf3de"
+                        fill="var(--cat-page-bright)"
                         stroke="currentColor"
                         strokeWidth="0.8"
                     />
                 </g>
 
-                {/* Plate figure caption */}
                 <text
                     x="140"
                     y="166"
@@ -175,7 +173,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     fill="currentColor"
                     opacity="0.8"
                 >
-                    Fig. I. — Warranted Free of Cloud Landlords &amp; Monthly Rent
+                    Fig. I. — Local SQLite &amp; End-to-End Encrypted Hub
                 </text>
             </svg>
         );
@@ -185,7 +183,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
         return (
             <svg
                 viewBox="0 0 280 170"
-                className="h-auto w-full max-w-[260px] text-[#1b140d]"
+                className="h-auto w-full max-w-[260px] text-[var(--cat-ink)]"
                 role="img"
                 aria-label="Woodcut engraving of Dispersion brass surveying compass, golf ball, and Gaussian ellipses"
             >
@@ -208,10 +206,8 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         />
                     </pattern>
                 </defs>
-                {/* Ground hatching */}
                 <ellipse cx="140" cy="144" rx="112" ry="13" fill="url(#dp-hatch)" />
 
-                {/* Left: 2D Gaussian Dispersion Ellipses & Pin Flag */}
                 <g transform="translate(100 84)">
                     <line
                         x1="-68"
@@ -249,8 +245,8 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         rx="38"
                         ry="25"
                         transform="rotate(-12)"
-                        fill="#fbf3de"
-                        stroke="#214e34"
+                        fill="var(--cat-page-bright)"
+                        stroke="var(--cat-pine)"
                         strokeWidth="1.5"
                         strokeDasharray="4 2"
                     />
@@ -261,19 +257,17 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         ry="13"
                         transform="rotate(-12)"
                         fill="none"
-                        stroke="#8f1d14"
+                        stroke="var(--cat-crimson)"
                         strokeWidth="1.6"
                     />
-                    {/* Vintage flagstick */}
                     <line x1="8" y1="4" x2="8" y2="-46" stroke="currentColor" strokeWidth="1.8" />
                     <path
                         d="M8 -46 L34 -37 L8 -28 Z"
-                        fill="#8f1d14"
+                        fill="var(--accent-fill)"
                         stroke="currentColor"
                         strokeWidth="1.2"
                     />
                     <circle cx="8" cy="4" r="3" fill="currentColor" />
-                    {/* Engraved scatter dots */}
                     {[
                         [-14, -4],
                         [-6, 8],
@@ -290,9 +284,15 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     ))}
                 </g>
 
-                {/* Right: Engraved Gutta-Percha Golf Ball & Brass Dividers */}
                 <g transform="translate(214 82)">
-                    <circle cx="0" cy="0" r="28" fill="#fbf3de" stroke="currentColor" strokeWidth="2" />
+                    <circle
+                        cx="0"
+                        cy="0"
+                        r="28"
+                        fill="var(--cat-page-bright)"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                    />
                     <path
                         d="M-24 -8 Q0 -16 24 -8 M-26 0 Q0 -6 26 0 M-24 8 Q0 4 24 8 M-18 16 Q0 14 18 16"
                         fill="none"
@@ -307,8 +307,14 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         strokeWidth="0.9"
                         opacity="0.55"
                     />
-                    {/* Brass calipers / compass legs above */}
-                    <circle cx="0" cy="-42" r="5" fill="#fbf3de" stroke="currentColor" strokeWidth="1.8" />
+                    <circle
+                        cx="0"
+                        cy="-42"
+                        r="5"
+                        fill="var(--cat-page-bright)"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                    />
                     <line x1="-2" y1="-37" x2="-22" y2="-10" stroke="currentColor" strokeWidth="2" />
                     <line x1="2" y1="-37" x2="22" y2="-10" stroke="currentColor" strokeWidth="2" />
                 </g>
@@ -323,7 +329,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                     fill="currentColor"
                     opacity="0.8"
                 >
-                    Fig. II. — 32,579 Courses · Bivariate Gaussian Aim Science
+                    Fig. II. — 32,579 Courses · Bivariate Gaussian Science
                 </text>
             </svg>
         );
@@ -332,7 +338,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
     return (
         <svg
             viewBox="0 0 280 170"
-            className="h-auto w-full max-w-[260px] text-[#1b140d]"
+            className="h-auto w-full max-w-[260px] text-[var(--cat-ink)]"
             role="img"
             aria-label="Woodcut engraving of Sentinel cast-iron telegraph switchboard and local wire relay"
         >
@@ -349,10 +355,9 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
             </defs>
             <ellipse cx="140" cy="146" rx="110" ry="12" fill="url(#sn-hatch)" />
 
-            {/* Cast-iron tabletop switchboard console */}
             <path
                 d="M40 52 L240 52 L252 134 L28 134 Z"
-                fill="#fbf3de"
+                fill="var(--cat-page-bright)"
                 stroke="currentColor"
                 strokeWidth="2.2"
             />
@@ -363,7 +368,6 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                 strokeWidth="1"
             />
 
-            {/* Top telegraph insulators + brass coils */}
             {[74, 140, 206].map((cx) => (
                 <g key={cx}>
                     <rect
@@ -372,13 +376,20 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         width="16"
                         height="18"
                         rx="4"
-                        fill="#fbf3de"
+                        fill="var(--cat-page-bright)"
                         stroke="currentColor"
                         strokeWidth="1.6"
                     />
                     <line x1={cx - 8} y1="40" x2={cx + 8} y2="40" stroke="currentColor" strokeWidth="1" />
                     <line x1={cx - 8} y1="46" x2={cx + 8} y2="46" stroke="currentColor" strokeWidth="1" />
-                    <circle cx={cx} cy="31" r="3" fill="#8f1d14" stroke="currentColor" strokeWidth="1.2" />
+                    <circle
+                        cx={cx}
+                        cy="31"
+                        r="3"
+                        fill="var(--cat-crimson)"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                    />
                 </g>
             ))}
             <path
@@ -388,7 +399,6 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                 strokeWidth="1.2"
             />
 
-            {/* 4 Knife-Switch Bays (WEB / HAP-IP / CLI / MCP) */}
             {[
                 { x: 66, label: "WEB" },
                 { x: 115, label: "HAP" },
@@ -401,7 +411,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         y="68"
                         width="36"
                         height="48"
-                        fill="#fbf3de"
+                        fill="var(--cat-page-bright)"
                         stroke="currentColor"
                         strokeWidth="1.5"
                     />
@@ -409,12 +419,12 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                         cx={bay.x}
                         cy="77"
                         r="3.2"
-                        fill={i % 2 === 0 ? "#214e34" : "#8f1d14"}
+                        fill={i % 2 === 0 ? "var(--cat-pine)" : "var(--cat-crimson)"}
                         stroke="currentColor"
                         strokeWidth="1"
                     />
                     <line x1={bay.x} y1="86" x2={bay.x} y2="104" stroke="currentColor" strokeWidth="3.2" />
-                    <rect x={bay.x - 7} y={i === 1 ? "96" : "86"} width="14" height="6" fill="#1b140d" />
+                    <rect x={bay.x - 7} y={i === 1 ? "96" : "86"} width="14" height="6" fill="currentColor" />
                     <text
                         x={bay.x}
                         y="113"
@@ -429,13 +439,12 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                 </g>
             ))}
 
-            {/* Brass nameplate */}
             <rect
                 x="62"
                 y="132"
                 width="156"
                 height="12"
-                fill="#8f1d14"
+                fill="var(--accent-fill)"
                 stroke="currentColor"
                 strokeWidth="1.2"
             />
@@ -446,7 +455,7 @@ export function CatalogEngraving({ theme }: { theme: ProductFrontmatter["accentT
                 fontFamily="monospace"
                 fontSize="6.3"
                 fontWeight="700"
-                fill="#fbf3de"
+                fill="var(--cat-crimson-ink)"
                 letterSpacing="0.8"
             >
                 SINGLE RUST BINARY · LAN

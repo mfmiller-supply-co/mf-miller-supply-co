@@ -7,9 +7,9 @@ import type {
     OpenWorkFrontmatter,
     ProductFrontmatter,
 } from "@studio/contracts";
-import { ArrowRight, Check, Plus, Scissors, Stamp } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Plus, Scissors, Stamp } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CatalogEngraving } from "@/components/studio/CatalogEngravings";
 import { ShotDispersionExplorer } from "@/features/lab/ShotDispersionExplorer";
 import { playDetentClick } from "@/lib/detent-audio";
@@ -22,51 +22,56 @@ interface CatalogHomeSpreadProps {
     experiments: Array<{ frontmatter: ExperimentFrontmatter }>;
 }
 
-const SEARS_PITCH: Record<
+const CATALOG_COPY: Record<
     ProductFrontmatter["accentTheme"],
     {
         lotNo: string;
         department: string;
-        headline: string;
-        priceBanner: string;
-        shippingWeight: string;
-        pitch: string;
-        warrant: string;
+        subtitle: string;
+        price: string;
+        spec: string;
+        blurb: string;
     }
 > = {
     homeberry: {
         lotNo: "NO. 26M-001",
-        department: "DEPT. A · DOMESTIC & PANTRY",
-        headline: "THE CELEBRATED FAMILY LEDGER & HOUSEHOLD KEEPER!",
-        priceBanner: "PRIVATE BETA · $0 CLOUD RENT",
-        shippingWeight: "Native Apple · Local SQLite",
-        pitch: "NEVER AGAIN surrender your family's recipes, grocery aisles, school flyers, or caregiver instructions to a distant SaaS landlord! Built natively in Swift 6 & Rust with on-device Vision OCR, exact Markdown recovery, and an optional zero-knowledge Household Hub.",
-        warrant: "Warranted 100% Offline-Capable · Zero Mandatory Accounts",
+        department: "DOMESTIC",
+        subtitle: "Family Workspace · iPhone, iPad & Mac",
+        price: "Private Beta · $0 Cloud Rent",
+        spec: "Local SQLite · Swift 6 & Rust",
+        blurb: "Offline household pages, grocery aisles, recipes, and caregiver sheets — end-to-end encrypted with an optional self-hosted Hub.",
     },
     dispersion: {
         lotNo: "NO. 26M-002",
-        department: "DEPT. B · SPORTING & FIELD",
-        headline: "MILLER'S SCIENTIFIC GOLFING RANGEFINDER & COMPASS!",
-        priceBanner: "$0.00 / YR · GUARANTEED FREE",
-        shippingWeight: "8.8 MB Atlas · 32,579 Courses",
-        pitch: "DO NOT BE DECEIVED by reckless single-number averages! Packed with 32,579 world courses inside a single 8.8-megabyte offline SQLite atlas. Models every club as an honest two-dimensional Gaussian spread so you clear the creek and hold the green.",
-        warrant: "MIT-Licensed Math Core · Zero Subscriptions",
+        department: "SPORTING",
+        subtitle: "Offline Golf GPS · iOS",
+        price: "$0.00 / Yr · Free",
+        spec: "32,579 Courses · 8.8 MB Atlas",
+        blurb: "Models every club as a 2D Gaussian spread rather than a single optimistic yardage — bundled completely offline.",
     },
     sentinel: {
         lotNo: "NO. 26M-003",
-        department: "DEPT. C · TELEGRAPH & WIRE",
-        headline: "THE CAST-IRON HOUSEHOLD CONTROL DECK & BRIDGE!",
-        priceBanner: "FREE & OPEN · APACHE 2.0",
-        shippingWeight: "1 Rust Binary · v0.1.0 Live",
-        pitch: "ONE STURDY SELF-HOSTED BINARY commands your parlor lamps, thermostats, zero-transcode doorbell cameras, Apple HomeKit bridge, 6 Winamp-style skins, and house operations ledger over your own local wire — with zero cloud tether!",
-        warrant: "Open Source v0.1.0 on GitHub · ChaCha20 Encrypted",
+        department: "TELEGRAPH",
+        subtitle: "Household Control Plane · Linux & macOS",
+        price: "Open Source · Apache 2.0",
+        spec: "Single Rust Binary · v0.1.0",
+        blurb: "Local smart-home control, zero-transcode doorbell cameras, Apple HomeKit bridging, and a house registry over your own LAN.",
     },
 };
 
 const SHIPPING_METHODS = [
-    { id: "wire", label: "Direct HTTPS Wire (Instant · $0.00)" },
-    { id: "lan", label: "Air-Gapped Parlor LAN (Zero Cloud · $0.00)" },
-    { id: "boxcar", label: "Self-Hosted Docker Boxcar (Multi-Arch · $0.00)" },
+    { id: "wire", label: "Direct Wire (HTTPS) · Free" },
+    { id: "lan", label: "Local LAN · Zero Cloud" },
+    { id: "boxcar", label: "Self-Hosted Docker · Free" },
+] as const;
+
+const MOBILE_PAGES = [
+    { numeral: "I", label: "Cover" },
+    { numeral: "II", label: "Homeberry" },
+    { numeral: "III", label: "Dispersion" },
+    { numeral: "IV", label: "Sentinel" },
+    { numeral: "V", label: "Index" },
+    { numeral: "VI", label: "Order" },
 ] as const;
 
 export function CatalogHomeSpread({
@@ -80,6 +85,171 @@ export function CatalogHomeSpread({
     const [shipping, setShipping] = useState<string>("wire");
     const [stamped, setStamped] = useState(false);
 
+    // Mobile flip-book state
+    const [pageIndex, setPageIndex] = useState(0);
+    const [turnDir, setTurnDir] = useState<"next" | "prev">("next");
+    const stageRef = useRef<HTMLDivElement | null>(null);
+    const pageCardRef = useRef<HTMLDivElement | null>(null);
+    const pageIndexRef = useRef(pageIndex);
+
+    useEffect(() => {
+        pageIndexRef.current = pageIndex;
+    }, [pageIndex]);
+
+    const goToPage = useCallback((nextIdx: number) => {
+        const clamped = Math.max(0, Math.min(MOBILE_PAGES.length - 1, nextIdx));
+        if (clamped === pageIndexRef.current) {
+            return;
+        }
+        playDetentClick("dial");
+        setTurnDir(clamped > pageIndexRef.current ? "next" : "prev");
+        pageIndexRef.current = clamped;
+        setPageIndex(clamped);
+    }, []);
+
+    // Native 120fps horizontal swipe physics for turning catalog pages on mobile
+    useEffect(() => {
+        const stage = stageRef.current;
+        if (!stage) {
+            return;
+        }
+
+        let startX = 0;
+        let startY = 0;
+        let lastX = 0;
+        let lastTime = 0;
+        let velocityX = 0;
+        let active = false;
+        let lockedAxis: "x" | "y" | null = null;
+        let currentDx = 0;
+        let rafId: number | null = null;
+
+        const commitFrame = () => {
+            rafId = null;
+            const card = pageCardRef.current;
+            if (!card) {
+                return;
+            }
+            const idx = pageIndexRef.current;
+            const atStart = idx === 0 && currentDx > 0;
+            const atEnd = idx === MOBILE_PAGES.length - 1 && currentDx < 0;
+            const dampedDx = atStart || atEnd ? currentDx * 0.24 : currentDx;
+            const rotateY = Math.max(-14, Math.min(14, (dampedDx / 280) * 11));
+            card.style.transform = `translate3d(${dampedDx.toFixed(1)}px, 0, 0) rotateY(${rotateY.toFixed(2)}deg)`;
+        };
+
+        const onTouchStart = (e: TouchEvent) => {
+            if (e.touches.length !== 1) {
+                return;
+            }
+            const t = e.touches[0];
+            if (!t) {
+                return;
+            }
+            startX = t.clientX;
+            startY = t.clientY;
+            lastX = t.clientX;
+            lastTime = performance.now();
+            velocityX = 0;
+            currentDx = 0;
+            lockedAxis = null;
+            active = true;
+            if (pageCardRef.current) {
+                pageCardRef.current.style.transition = "none";
+            }
+        };
+
+        const onTouchMove = (e: TouchEvent) => {
+            if (!active) {
+                return;
+            }
+            const t = e.touches[0];
+            if (!t) {
+                return;
+            }
+            const dx = t.clientX - startX;
+            const dy = t.clientY - startY;
+
+            if (lockedAxis === null) {
+                if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+                    return;
+                }
+                lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
+                if (lockedAxis === "y") {
+                    active = false;
+                    return;
+                }
+            }
+
+            if (e.cancelable) {
+                e.preventDefault();
+            }
+
+            const now = performance.now();
+            const dt = now - lastTime;
+            if (dt >= 4) {
+                velocityX = velocityX * 0.35 + ((t.clientX - lastX) / dt) * 0.65;
+                lastX = t.clientX;
+                lastTime = now;
+            }
+
+            currentDx = dx;
+            if (rafId === null) {
+                rafId = window.requestAnimationFrame(commitFrame);
+            }
+        };
+
+        const onTouchEnd = () => {
+            if (!active) {
+                return;
+            }
+            active = false;
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+
+            const dx = currentDx;
+            const vx = velocityX;
+            currentDx = 0;
+            velocityX = 0;
+
+            const idx = pageIndexRef.current;
+            const shouldNext = (dx < -54 || (dx < -20 && vx < -0.35)) && idx < MOBILE_PAGES.length - 1;
+            const shouldPrev = (dx > 54 || (dx > 20 && vx > 0.35)) && idx > 0;
+
+            const card = pageCardRef.current;
+            if (card) {
+                card.style.transform = "";
+                card.style.transition = "";
+            }
+
+            if (shouldNext) {
+                goToPage(idx + 1);
+            } else if (shouldPrev) {
+                goToPage(idx - 1);
+            } else if (card && Math.abs(dx) > 4) {
+                card.style.transition = "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)";
+                card.style.transform = "translate3d(0, 0, 0) rotateY(0deg)";
+            }
+        };
+
+        stage.addEventListener("touchstart", onTouchStart, { passive: true });
+        stage.addEventListener("touchmove", onTouchMove, { passive: false });
+        stage.addEventListener("touchend", onTouchEnd, { passive: true });
+        stage.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
+        return () => {
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+            }
+            stage.removeEventListener("touchstart", onTouchStart);
+            stage.removeEventListener("touchmove", onTouchMove);
+            stage.removeEventListener("touchend", onTouchEnd);
+            stage.removeEventListener("touchcancel", onTouchEnd);
+        };
+    }, [goToPage]);
+
     const toggleCrateItem = (slug: string) => {
         playDetentClick("switch");
         setStamped(false);
@@ -89,385 +259,664 @@ export function CatalogHomeSpread({
     };
 
     const selectedProducts = products.filter((p) => crateSlugs.includes(p.frontmatter.slug));
+    const activeProductForMobile =
+        pageIndex >= 1 && pageIndex <= 3 ? products[pageIndex - 1]?.frontmatter : undefined;
 
     return (
         <div
             data-testid="catalog-home-spread"
-            className="mx-auto max-w-[var(--studio-max-width)] px-4 py-8 sm:px-6 sm:py-10 space-y-12"
+            className="mx-auto max-w-[var(--studio-max-width)] px-4 py-3 sm:px-6 md:py-10"
         >
-            {/* FRONT-COVER BROADSHEET BANNER */}
-            <section className="catalog-double-frame relative overflow-hidden p-5 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1b140d] pb-3 font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#3c2e1f]">
-                    <span>VOL. I · NO. 26 · AUTUMN &amp; WINTER SUPPLY BOOK</span>
-                    <span className="text-[#8f1d14]">ALL GOODS PACKED IN LEHIGH VALLEY, PENNA.</span>
-                </div>
-
-                <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-center">
-                    <div className="space-y-4 lg:col-span-8">
-                        <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8f1d14]">
-                            ☛ READ THIS BEFORE PAYING ANOTHER MONTHLY SUBSCRIPTION!
-                        </p>
-                        <h1 className="catalog-woodtype text-3xl leading-[1.04] text-[#1b140d] sm:text-5xl">
-                            Software for the Things That Matter — Built Like Dry Goods Worth Keeping!
-                        </h1>
-                        <p className="font-editorial text-base leading-relaxed text-[#3c2e1f] sm:text-lg">
-                            {company.positioning} Crafted by proprietor{" "}
-                            <Link
-                                href="/about"
-                                className="font-semibold text-[#1b140d] underline decoration-[#8f1d14] underline-offset-4 hover:text-[#8f1d14]"
-                            >
-                                {company.founder.name}
-                            </Link>{" "}
-                            in {company.location.display}. Examine our wares below, test our live Rust &amp;
-                            WebAssembly demonstration apparatus, or clip the mail-order blank at the bottom of
-                            the sheet.
-                        </p>
-                        <div className="flex flex-wrap items-center gap-3 pt-1">
-                            <a
-                                href="#sears-department-goods"
-                                className="catalog-price-ribbon inline-flex min-h-[44px] items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] transition-transform active:translate-y-0.5 sm:min-h-0"
-                            >
-                                Browse Staple Goods ↓
-                            </a>
-                            <a
-                                href="#sears-order-blank"
-                                className="inline-flex min-h-[44px] items-center gap-2 border-2 border-dashed border-[#1b140d] bg-[#fbf3de] px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#1b140d] hover:bg-[#e4d3ae] sm:min-h-0"
-                            >
-                                <Scissors className="h-3.5 w-3.5 text-[#8f1d14]" aria-hidden="true" />
-                                Jump to Order Blank ({crateSlugs.length})
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Authentic Sears "OUR IRON-CLAD GUARANTEE" sidebar plaque */}
-                    <aside className="border-2 border-[#1b140d] bg-[#efe0be] p-4 text-center space-y-2.5 lg:col-span-4">
-                        <div className="border-b border-[#1b140d] pb-1.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#8f1d14]">
-                            ★ Our Iron-Clad Guarantee ★
-                        </div>
-                        <p className="font-editorial text-sm italic leading-snug text-[#1b140d]">
-                            &ldquo;Every piece of software listed in this catalogue is warranted free of
-                            tracking pixels, cookie peddlers, and artificial cloud rent.&rdquo;
-                        </p>
-                        <dl className="grid grid-cols-2 gap-2 border-t border-[#1b140d]/40 pt-2.5 font-mono text-[0.66rem] uppercase">
-                            <div className="border border-[#1b140d]/40 bg-[#f6ecd4] p-1.5">
-                                <dt className="text-[#65503a]">Trackers</dt>
-                                <dd className="font-bold text-[#1b140d]">ZERO (0)</dd>
-                            </div>
-                            <div className="border border-[#1b140d]/40 bg-[#f6ecd4] p-1.5">
-                                <dt className="text-[#65503a]">Open Repos</dt>
-                                <dd className="font-bold text-[#8f1d14]">{openWorks.length} GRATIS</dd>
-                            </div>
-                        </dl>
-                    </aside>
-                </div>
-            </section>
-
-            {/* DEPARTMENT I — 3-COLUMN SEARS CATALOGUE MERCHANDISE SPREAD */}
-            <section id="sears-department-goods" className="space-y-6">
-                <div className="text-center space-y-1.5">
-                    <div className="catalog-rule-heavy" />
-                    <p className="pt-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#8f1d14]">
-                        ✦ Department I · Staple Software &amp; Household Apparatus ✦
-                    </p>
-                    <h2 className="catalog-woodtype text-2xl text-[#1b140d] sm:text-4xl">
-                        First-Class Tools Sold Direct From the Workbench
-                    </h2>
-                    <p className="font-editorial text-sm italic text-[#3c2e1f]">
-                        Every article pictured below is engraved from actual working machinery — click any
-                        item to clip it into your Mail-Order Crate or inspect its full specification sheet.
-                    </p>
-                    <div className="catalog-rule-heavy" />
-                </div>
-
-                <div className="grid gap-6 lg:grid-cols-3">
-                    {products.map(({ frontmatter: p }) => {
-                        const meta = SEARS_PITCH[p.accentTheme];
-                        const inCrate = crateSlugs.includes(p.slug);
+            {/* =================================================================
+                MOBILE: TACTILE SWIPE-THROUGH PRINTED CATALOG BOOKLET (< 768px)
+                ================================================================= */}
+            <div className="space-y-2.5 md:hidden" data-testid="catalog-mobile-book">
+                {/* Compact Roman-numeral page index strip */}
+                <div
+                    className="grid grid-cols-6 gap-1 border border-[var(--cat-rule)] bg-[var(--cat-inset)] p-1 font-mono text-[0.64rem] uppercase"
+                    role="tablist"
+                    aria-label="Catalog pages"
+                >
+                    {MOBILE_PAGES.map((pg, idx) => {
+                        const active = pageIndex === idx;
                         return (
-                            <article
-                                key={p.slug}
-                                data-testid={`catalog-item-${p.slug}`}
-                                className="catalog-double-frame flex flex-col justify-between p-4 sm:p-5"
+                            <button
+                                key={pg.numeral}
+                                type="button"
+                                role="tab"
+                                aria-selected={active}
+                                data-testid={`catalog-page-tab-${idx}`}
+                                onClick={() => goToPage(idx)}
+                                className={`min-h-[34px] border transition-colors cursor-pointer ${
+                                    active
+                                        ? "border-[var(--cat-rule)] bg-[var(--accent-fill)] font-bold text-[var(--cat-crimson-ink)]"
+                                        : "border-transparent text-[var(--cat-ink-soft)] hover:bg-[var(--cat-page)]"
+                                }`}
                             >
-                                <div className="space-y-3.5">
-                                    {/* Top Lot + Dept strip */}
-                                    <div className="flex items-center justify-between gap-2 border-b border-[#1b140d] pb-2 font-mono text-[0.64rem] font-bold uppercase tracking-[0.12em]">
-                                        <span className="text-[#8f1d14]">{meta.lotNo}</span>
-                                        <span className="text-[#3c2e1f]">{meta.department}</span>
-                                    </div>
-
-                                    {/* Woodcut copperplate illustration */}
-                                    <div className="catalog-engraving-plate flex items-center justify-center p-3">
-                                        <CatalogEngraving theme={p.accentTheme} />
-                                    </div>
-
-                                    {/* Headline & Price Ribbon */}
-                                    <div className="space-y-2 text-center">
-                                        <h3 className="catalog-woodtype text-xl leading-tight text-[#1b140d]">
-                                            <Link
-                                                href={`/products/${p.slug}`}
-                                                className="hover:text-[#8f1d14] hover:underline"
-                                            >
-                                                {p.name}
-                                            </Link>
-                                        </h3>
-                                        <p className="font-mono text-[0.68rem] font-bold uppercase leading-snug tracking-[0.06em] text-[#3c2e1f]">
-                                            {meta.headline}
-                                        </p>
-                                        <div className="inline-block catalog-price-ribbon px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.1em]">
-                                            {meta.priceBanner}
-                                        </div>
-                                    </div>
-
-                                    {/* Dense authentic mail-order copy */}
-                                    <p className="font-editorial text-sm leading-relaxed text-[#1b140d]">
-                                        {meta.pitch}
-                                    </p>
-
-                                    <ul className="space-y-1 border-y border-dashed border-[#1b140d]/60 py-2.5 font-mono text-[0.68rem] text-[#3c2e1f]">
-                                        <li>
-                                            <strong className="text-[#1b140d]">SPEC:</strong>{" "}
-                                            {meta.shippingWeight}
-                                        </li>
-                                        <li>
-                                            <strong className="text-[#1b140d]">WARRANT:</strong>{" "}
-                                            {meta.warrant}
-                                        </li>
-                                        <li>
-                                            <strong className="text-[#1b140d]">PLATFORMS:</strong>{" "}
-                                            {p.platforms.slice(0, 3).join(" · ")}
-                                        </li>
-                                    </ul>
-                                </div>
-
-                                {/* Actions */}
-                                <div className="mt-4 space-y-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => toggleCrateItem(p.slug)}
-                                        data-testid={`catalog-crate-btn-${p.slug}`}
-                                        className={`flex min-h-[42px] w-full items-center justify-center gap-2 border-2 border-[#1b140d] px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
-                                            inCrate
-                                                ? "bg-[#214e34] text-[#fbf4e2]"
-                                                : "bg-[#efe0be] text-[#1b140d] hover:bg-[#e4d3ae]"
-                                        }`}
-                                    >
-                                        {inCrate ? (
-                                            <>
-                                                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                                                Clipped in Order Crate
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                                                Clip to Order Crate
-                                            </>
-                                        )}
-                                    </button>
-                                    <Link
-                                        href={`/products/${p.slug}`}
-                                        className="flex min-h-[38px] w-full items-center justify-center gap-1.5 border border-[#1b140d] bg-[#fbf3de] px-3 py-1.5 font-mono text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#8f1d14] hover:bg-[#8f1d14] hover:text-[#fbf4e2]"
-                                    >
-                                        Inspect Full Spec Sheet ☛
-                                    </Link>
-                                </div>
-                            </article>
+                                {pg.numeral}
+                            </button>
                         );
                     })}
                 </div>
-            </section>
 
-            {/* DEPARTMENT II — OPEN-SOURCE HARDWARE PARTS & SPECIFICATIONS */}
-            <section className="space-y-5">
-                <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#1b140d] pb-2">
-                    <div>
-                        <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#8f1d14]">
-                            ✦ Department II · Replacement Parts, Sync Hubs &amp; Math Gears ✦
-                        </p>
-                        <h2 className="catalog-woodtype mt-1 text-2xl text-[#1b140d] sm:text-3xl">
-                            Open-Source Components (Supplied Gratis!)
-                        </h2>
-                    </div>
-                    <Link
-                        href="/open-works"
-                        className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#8f1d14] underline underline-offset-4 hover:text-[#1b140d]"
+                {/* Physical paper page stage */}
+                <div ref={stageRef} className="catalog-book-stage overflow-x-clip pr-2 pb-2">
+                    <div
+                        ref={pageCardRef}
+                        key={pageIndex}
+                        data-testid="catalog-mobile-page"
+                        className={`catalog-book-page ${
+                            pageIndex < MOBILE_PAGES.length - 1 ? "catalog-page-curl" : ""
+                        } ${
+                            turnDir === "next" ? "catalog-page-enter-next" : "catalog-page-enter-prev"
+                        } flex min-h-[480px] flex-col justify-between p-4 pl-5`}
                     >
-                        Complete Parts Ledger →
-                    </Link>
-                </div>
+                        {/* Page header folio */}
+                        <div className="flex items-center justify-between border-b border-[var(--cat-rule)]/60 pb-1.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--cat-ink-muted)]">
+                            <span className="font-bold text-[var(--cat-crimson)]">
+                                Page 0{pageIndex + 1} / 0{MOBILE_PAGES.length}
+                            </span>
+                            <span>{MOBILE_PAGES[pageIndex]?.label}</span>
+                        </div>
 
-                <div className="grid gap-4 md:grid-cols-2">
-                    {openWorks.map(({ frontmatter: w }, idx) => (
-                        <article
-                            key={w.slug}
-                            className="flex flex-col justify-between border-2 border-[#1b140d] bg-[#f6ecd4] p-4 shadow-[3px_3px_0_rgba(27,20,13,0.14)]"
-                        >
-                            <div className="space-y-2">
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#1b140d]/60 pb-1.5 font-mono text-[0.66rem] font-bold uppercase">
-                                    <span className="text-[#8f1d14]">PART NO. OS-0{idx + 1}</span>
-                                    <span className="border border-[#1b140d] bg-[#efe0be] px-1.5 py-0.5 text-[#1b140d]">
-                                        {w.license} · FREE
-                                    </span>
-                                </div>
-                                <h3 className="font-mono text-base font-bold text-[#1b140d]">
-                                    <Link
-                                        href={`/open-works/${w.slug}`}
-                                        className="hover:text-[#8f1d14] hover:underline"
-                                    >
-                                        {w.name}
-                                    </Link>
-                                </h3>
-                                <p className="font-editorial text-sm leading-relaxed text-[#3c2e1f]">
-                                    {w.summary}
+                        {/* PAGE 1: COVER */}
+                        {pageIndex === 0 ? (
+                            <div className="my-auto py-4 text-center space-y-4">
+                                <p className="font-mono text-[0.66rem] font-bold uppercase tracking-[0.2em] text-[var(--cat-crimson)]">
+                                    Catalogue No. 26 · Est. 2026
                                 </p>
+                                <h1 className="catalog-woodtype text-3xl leading-[1.06] text-[var(--cat-ink)]">
+                                    M. F. Miller Supply Co.
+                                </h1>
+                                <div className="mx-auto w-24 catalog-rule-heavy" />
+                                <p className="font-editorial text-lg italic leading-snug text-[var(--cat-ink)]">
+                                    {company.tagline}
+                                </p>
+                                <p className="mx-auto max-w-[30ch] font-editorial text-sm leading-relaxed text-[var(--cat-ink-soft)]">
+                                    Independent local-first software built by {company.founder.name} in
+                                    Pennsylvania&rsquo;s Lehigh Valley. Zero trackers, zero cloud rent.
+                                </p>
+                                <div className="mx-auto inline-grid grid-cols-3 divide-x divide-[var(--cat-rule)]/40 border border-[var(--cat-rule)] bg-[var(--cat-inset)] font-mono text-[0.62rem] uppercase">
+                                    <div className="px-3 py-1.5">
+                                        <div className="font-bold text-[var(--cat-ink)]">3</div>
+                                        <div className="text-[var(--cat-ink-muted)]">Goods</div>
+                                    </div>
+                                    <div className="px-3 py-1.5">
+                                        <div className="font-bold text-[var(--cat-crimson)]">
+                                            {openWorks.length}
+                                        </div>
+                                        <div className="text-[var(--cat-ink-muted)]">Open</div>
+                                    </div>
+                                    <div className="px-3 py-1.5">
+                                        <div className="font-bold text-[var(--cat-pine)]">0</div>
+                                        <div className="text-[var(--cat-ink-muted)]">Trackers</div>
+                                    </div>
+                                </div>
+                                <div className="pt-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => goToPage(1)}
+                                        className="catalog-price-ribbon inline-flex min-h-[40px] items-center gap-2 px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
+                                    >
+                                        Open Catalogue →
+                                    </button>
+                                </div>
                             </div>
-                            <div className="mt-3 flex items-center justify-between border-t border-[#1b140d]/30 pt-2 font-mono text-[0.68rem]">
-                                <span className="text-[#65503a]">{w.languages.join(" · ")}</span>
-                                <Link
-                                    href={`/open-works/${w.slug}`}
-                                    className="font-bold uppercase text-[#8f1d14] hover:underline"
-                                >
-                                    Examine Part ☛
-                                </Link>
-                            </div>
-                        </article>
-                    ))}
-                </div>
-            </section>
+                        ) : null}
 
-            {/* DEPARTMENT III — LIVE PARLOR DEMONSTRATION APPARATUS */}
-            {experiments[0] ? (
-                <section className="space-y-5">
-                    <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#1b140d] pb-2">
-                        <div>
-                            <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#8f1d14]">
-                                ✦ Department III · Working Mechanical Demonstrator ✦
+                        {/* PAGES 2–4: MERCHANDISE PLATES */}
+                        {activeProductForMobile
+                            ? (() => {
+                                  const p = activeProductForMobile;
+                                  const meta = CATALOG_COPY[p.accentTheme];
+                                  const inCrate = crateSlugs.includes(p.slug);
+                                  return (
+                                      <div className="my-auto py-2.5 space-y-2.5">
+                                          <div className="flex items-center justify-between font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em]">
+                                              <span className="text-[var(--cat-crimson)]">{meta.lotNo}</span>
+                                              <span className="text-[var(--cat-ink-soft)]">
+                                                  {meta.department}
+                                              </span>
+                                          </div>
+
+                                          <div className="catalog-engraving-plate flex items-center justify-center p-2 [&_svg]:max-h-[124px]">
+                                              <CatalogEngraving theme={p.accentTheme} />
+                                          </div>
+
+                                          <div className="space-y-1 text-center">
+                                              <h2 className="catalog-woodtype text-2xl leading-none text-[var(--cat-ink)]">
+                                                  {p.name}
+                                              </h2>
+                                              <p className="font-editorial text-xs italic text-[var(--cat-ink-soft)]">
+                                                  {meta.subtitle}
+                                              </p>
+                                              <div className="pt-0.5">
+                                                  <span className="catalog-price-ribbon inline-block px-3 py-0.5 font-mono text-[0.65rem] font-bold uppercase tracking-[0.1em]">
+                                                      {meta.price}
+                                                  </span>
+                                              </div>
+                                          </div>
+
+                                          <p className="text-center font-editorial text-[0.84rem] leading-snug text-[var(--cat-ink)]">
+                                              {meta.blurb}
+                                          </p>
+
+                                          <div className="border-y border-dashed border-[var(--cat-rule)]/50 py-1 text-center font-mono text-[0.62rem] text-[var(--cat-ink-muted)]">
+                                              {meta.spec}
+                                          </div>
+
+                                          <div className="grid grid-cols-2 gap-2">
+                                              <button
+                                                  type="button"
+                                                  onClick={() => toggleCrateItem(p.slug)}
+                                                  data-testid={`catalog-mobile-crate-btn-${p.slug}`}
+                                                  className={`flex min-h-[38px] items-center justify-center gap-1.5 border border-[var(--cat-rule)] px-2 font-mono text-[0.66rem] font-bold uppercase tracking-[0.06em] cursor-pointer ${
+                                                      inCrate
+                                                          ? "bg-[var(--cat-pine)] text-[var(--cat-bg)]"
+                                                          : "bg-[var(--cat-inset)] text-[var(--cat-ink)]"
+                                                  }`}
+                                              >
+                                                  {inCrate ? (
+                                                      <>
+                                                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                                          Clipped
+                                                      </>
+                                                  ) : (
+                                                      <>
+                                                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                                          Clip Item
+                                                      </>
+                                                  )}
+                                              </button>
+                                              <Link
+                                                  href={`/products/${p.slug}`}
+                                                  className="flex min-h-[38px] items-center justify-center border border-[var(--cat-rule)] bg-[var(--cat-page-bright)] px-2 font-mono text-[0.66rem] font-bold uppercase tracking-[0.06em] text-[var(--cat-crimson)]"
+                                              >
+                                                  Spec Sheet →
+                                              </Link>
+                                          </div>
+                                      </div>
+                                  );
+                              })()
+                            : null}
+
+                        {/* PAGE 5: OPEN PARTS, LAB & ALMANAC */}
+                        {pageIndex === 4 ? (
+                            <div className="my-auto py-4 space-y-5">
+                                <div className="space-y-2">
+                                    <h2 className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[var(--cat-crimson)]">
+                                        ✦ Open-Source Parts (Gratis)
+                                    </h2>
+                                    <ul className="divide-y divide-dashed divide-[var(--cat-rule)]/45 border-y border-[var(--cat-rule)]">
+                                        {openWorks.map(({ frontmatter: w }) => (
+                                            <li key={w.slug} className="py-2">
+                                                <Link
+                                                    href={`/open-works/${w.slug}`}
+                                                    className="flex items-center justify-between gap-2 font-mono text-xs font-bold text-[var(--cat-ink)]"
+                                                >
+                                                    <span>{w.name}</span>
+                                                    <span className="text-[0.62rem] text-[var(--cat-crimson)]">
+                                                        {w.license} →
+                                                    </span>
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <h2 className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[var(--cat-crimson)]">
+                                        ✦ Bench Almanac &amp; Lab
+                                    </h2>
+                                    <ul className="space-y-1.5 font-editorial text-sm">
+                                        {articles.map(({ frontmatter: a }) => (
+                                            <li key={a.slug}>
+                                                <Link
+                                                    href={`/field-notes/${a.slug}`}
+                                                    className="text-[var(--cat-ink)] underline decoration-[var(--cat-rule)]/40 underline-offset-4 hover:text-[var(--cat-crimson)]"
+                                                >
+                                                    {a.title}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <Link
+                                        href="/lab"
+                                        className="mt-2 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 border border-[var(--cat-rule)] bg-[var(--cat-inset)] font-mono text-[0.68rem] font-bold uppercase tracking-[0.1em] text-[var(--cat-ink)]"
+                                    >
+                                        Try Live Rust / WASM Demonstrators →
+                                    </Link>
+                                </div>
+                            </div>
+                        ) : null}
+
+                        {/* PAGE 6: SCISSOR-CUT ORDER BLANK */}
+                        {pageIndex === 5 ? (
+                            <div className="my-auto py-4 space-y-4">
+                                <div className="flex items-center justify-between border-b border-dashed border-[var(--cat-rule)] pb-2 font-mono text-[0.66rem] font-bold uppercase text-[var(--cat-crimson)]">
+                                    <span className="inline-flex items-center gap-1">
+                                        <Scissors className="h-3.5 w-3.5" aria-hidden="true" />
+                                        Order Blank No. 26
+                                    </span>
+                                    <span>$0.00 Due</span>
+                                </div>
+
+                                {selectedProducts.length === 0 ? (
+                                    <p className="py-3 text-center font-editorial text-sm italic text-[var(--cat-ink-soft)]">
+                                        Flip back to Pages II–IV to clip items into your crate.
+                                    </p>
+                                ) : (
+                                    <ul className="divide-y divide-dashed divide-[var(--cat-rule)]/45 border-y border-[var(--cat-rule)] font-mono text-xs">
+                                        {selectedProducts.map(({ frontmatter: p }) => (
+                                            <li
+                                                key={p.slug}
+                                                className="flex items-center justify-between py-2"
+                                            >
+                                                <span className="font-bold text-[var(--cat-ink)]">
+                                                    {p.name}
+                                                </span>
+                                                <div className="flex items-center gap-2.5">
+                                                    <span className="text-[var(--cat-pine)]">$0.00</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => toggleCrateItem(p.slug)}
+                                                        className="text-[0.62rem] uppercase text-[var(--cat-crimson)] underline cursor-pointer"
+                                                    >
+                                                        Drop
+                                                    </button>
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+
+                                {stamped ? (
+                                    <div
+                                        data-testid="catalog-mobile-stamped"
+                                        className="catalog-rubber-stamp p-2.5 text-center font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em]"
+                                    >
+                                        ★ Paid in Full · Warranted Genuine ★
+                                    </div>
+                                ) : null}
+
+                                <div className="space-y-2">
+                                    <button
+                                        type="button"
+                                        data-testid="catalog-mobile-stamp-btn"
+                                        onClick={() => {
+                                            playDetentClick("stamp");
+                                            setStamped(true);
+                                        }}
+                                        className="catalog-price-ribbon flex min-h-[44px] w-full items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.1em] cursor-pointer"
+                                    >
+                                        <Stamp className="h-4 w-4" aria-hidden="true" />
+                                        {stamped ? "Stamped!" : "Stamp Order"}
+                                    </button>
+                                    <Link
+                                        href="/contact"
+                                        className="flex min-h-[40px] w-full items-center justify-center border border-[var(--cat-rule)] bg-[var(--cat-inset)] px-3 py-2 text-center font-mono text-[0.64rem] font-bold uppercase tracking-[0.08em] text-[var(--cat-ink)]"
+                                    >
+                                        Write Proprietor · {company.contactEmail}
+                                    </Link>
+                                </div>
+                            </div>
+                        ) : null}
+
+                        {/* Bottom page turn bar */}
+                        <div className="flex items-center justify-between border-t border-[var(--cat-rule)]/50 pt-2.5 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-[var(--cat-ink-muted)]">
+                            <button
+                                type="button"
+                                disabled={pageIndex === 0}
+                                onClick={() => goToPage(pageIndex - 1)}
+                                data-testid="catalog-prev-page"
+                                className="inline-flex min-h-[36px] items-center gap-1 font-bold text-[var(--cat-ink)] disabled:opacity-30 cursor-pointer"
+                            >
+                                <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                                Prev
+                            </button>
+                            <span className="italic normal-case font-editorial text-xs">
+                                Swipe to turn page
+                            </span>
+                            <button
+                                type="button"
+                                disabled={pageIndex === MOBILE_PAGES.length - 1}
+                                onClick={() => goToPage(pageIndex + 1)}
+                                data-testid="catalog-next-page"
+                                className="inline-flex min-h-[36px] items-center gap-1 pr-3 font-bold text-[var(--cat-crimson)] disabled:opacity-30 cursor-pointer"
+                            >
+                                Next
+                                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* =================================================================
+                DESKTOP: REFINED 1897 EDITORIAL MAIL-ORDER FOLIO (>= 768px)
+                ================================================================= */}
+            <div className="hidden space-y-12 md:block">
+                {/* Restrained Front-Cover Plate */}
+                <section className="catalog-double-frame p-7 lg:p-9">
+                    <div className="flex items-center justify-between border-b border-[var(--cat-rule)] pb-2.5 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--cat-ink-muted)]">
+                        <span>Vol. I · Catalogue No. 26</span>
+                        <span className="font-bold text-[var(--cat-crimson)]">
+                            Lehigh Valley, Pennsylvania
+                        </span>
+                    </div>
+
+                    <div className="mt-6 grid items-center gap-8 lg:grid-cols-12">
+                        <div className="space-y-4 lg:col-span-8">
+                            <h1 className="catalog-woodtype text-4xl leading-[1.04] text-[var(--cat-ink)] lg:text-5xl">
+                                {company.tagline}
+                            </h1>
+                            <p className="max-w-xl font-editorial text-lg leading-relaxed text-[var(--cat-ink-soft)]">
+                                Independent, local-first software built by{" "}
+                                <Link
+                                    href="/about"
+                                    className="font-semibold text-[var(--cat-ink)] underline decoration-[var(--cat-crimson)] underline-offset-4 hover:text-[var(--cat-crimson)]"
+                                >
+                                    {company.founder.name}
+                                </Link>
+                                . Single binaries, local SQLite, zero trackers, and zero cloud rent.
                             </p>
-                            <h2 className="catalog-woodtype mt-1 text-2xl text-[#1b140d] sm:text-3xl">
-                                Fig. IV — Live Rust &amp; WebAssembly Ballistics Table
+                            <div className="flex flex-wrap items-center gap-3 pt-1">
+                                <a
+                                    href="#sears-department-goods"
+                                    className="catalog-price-ribbon inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em]"
+                                >
+                                    Browse Goods ↓
+                                </a>
+                                <a
+                                    href="#sears-order-blank"
+                                    className="inline-flex items-center gap-1.5 border border-dashed border-[var(--cat-rule)] bg-[var(--cat-page-bright)] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[var(--cat-ink)] hover:bg-[var(--cat-bg)]"
+                                >
+                                    <Scissors
+                                        className="h-3.5 w-3.5 text-[var(--cat-crimson)]"
+                                        aria-hidden="true"
+                                    />
+                                    Order Blank ({crateSlugs.length})
+                                </a>
+                            </div>
+                        </div>
+
+                        <aside className="border border-[var(--cat-rule)] bg-[var(--cat-inset)] p-4 text-center space-y-2 lg:col-span-4">
+                            <div className="font-mono text-[0.64rem] font-bold uppercase tracking-[0.16em] text-[var(--cat-crimson)]">
+                                ✦ Warranted Genuine ✦
+                            </div>
+                            <p className="font-editorial text-sm italic text-[var(--cat-ink)]">
+                                Local-first tools shipped without subscriptions, tracking pixels, or mandatory
+                                accounts.
+                            </p>
+                            <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-[0.64rem] uppercase">
+                                <div className="border border-[var(--cat-rule)]/40 bg-[var(--cat-page)] py-1">
+                                    <strong className="text-[var(--cat-ink)]">0</strong> Trackers
+                                </div>
+                                <div className="border border-[var(--cat-rule)]/40 bg-[var(--cat-page)] py-1">
+                                    <strong className="text-[var(--cat-crimson)]">{openWorks.length}</strong>{" "}
+                                    Open Repos
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                {/* Department I — 3-Column Merchandise Plates (Crisp & Concise) */}
+                <section id="sears-department-goods" className="space-y-6">
+                    <div className="flex items-end justify-between border-b-2 border-[var(--cat-rule)] pb-2">
+                        <div>
+                            <p className="font-mono text-[0.66rem] font-bold uppercase tracking-[0.18em] text-[var(--cat-crimson)]">
+                                ✦ Dept. I · Staple Goods
+                            </p>
+                            <h2 className="catalog-woodtype mt-0.5 text-3xl text-[var(--cat-ink)]">
+                                Software Built to Keep
                             </h2>
                         </div>
                         <Link
-                            href="/lab"
-                            className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#8f1d14] underline underline-offset-4 hover:text-[#1b140d]"
+                            href="/products"
+                            className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[var(--cat-crimson)] underline underline-offset-4 hover:text-[var(--cat-ink)]"
                         >
-                            All {experiments.length} Demonstrators →
+                            All Specifications →
                         </Link>
                     </div>
-                    <ShotDispersionExplorer compact />
-                </section>
-            ) : null}
 
-            {/* DEPARTMENT IV — ALMANAC & BENCH NOTES */}
-            <section className="space-y-5">
-                <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#1b140d] pb-2">
-                    <div>
-                        <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#8f1d14]">
-                            ✦ Department IV · The Lehigh Valley Almanac ✦
-                        </p>
-                        <h2 className="catalog-woodtype mt-1 text-2xl text-[#1b140d] sm:text-3xl">
-                            Essays, Treatises &amp; Bench Dispatches
-                        </h2>
-                    </div>
-                    <Link
-                        href="/field-notes"
-                        className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#8f1d14] underline underline-offset-4 hover:text-[#1b140d]"
-                    >
-                        All Field Notes →
-                    </Link>
-                </div>
+                    <div className="grid gap-6 lg:grid-cols-3">
+                        {products.map(({ frontmatter: p }) => {
+                            const meta = CATALOG_COPY[p.accentTheme];
+                            const inCrate = crateSlugs.includes(p.slug);
+                            return (
+                                <article
+                                    key={p.slug}
+                                    data-testid={`catalog-item-${p.slug}`}
+                                    className="catalog-double-frame flex flex-col justify-between p-5"
+                                >
+                                    <div className="space-y-3.5">
+                                        <div className="flex items-center justify-between border-b border-[var(--cat-rule)] pb-1.5 font-mono text-[0.64rem] font-bold uppercase tracking-[0.12em]">
+                                            <span className="text-[var(--cat-crimson)]">{meta.lotNo}</span>
+                                            <span className="text-[var(--cat-ink-muted)]">
+                                                {meta.department}
+                                            </span>
+                                        </div>
 
-                <div className="grid gap-4 md:grid-cols-3">
-                    {articles.map(({ frontmatter: a, readingTimeMinutes }) => (
-                        <article
-                            key={a.slug}
-                            className="flex flex-col justify-between border-2 border-[#1b140d] bg-[#f6ecd4] p-4"
-                        >
-                            <div className="space-y-2">
-                                <div className="font-mono text-[0.64rem] font-bold uppercase tracking-[0.12em] text-[#65503a]">
-                                    {a.publishedAt} · {readingTimeMinutes} Min Read
-                                </div>
-                                <h3 className="font-editorial text-xl font-bold leading-snug text-[#1b140d]">
-                                    <Link
-                                        href={`/field-notes/${a.slug}`}
-                                        className="hover:text-[#8f1d14] hover:underline"
-                                    >
-                                        {a.title}
-                                    </Link>
-                                </h3>
-                                <p className="font-editorial text-sm leading-relaxed text-[#3c2e1f]">
-                                    {a.summary}
-                                </p>
-                            </div>
-                            <Link
-                                href={`/field-notes/${a.slug}`}
-                                className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-[#8f1d14] hover:underline"
-                            >
-                                Read Dispatch
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </Link>
-                        </article>
-                    ))}
-                </div>
-            </section>
+                                        <div className="catalog-engraving-plate flex items-center justify-center p-3">
+                                            <CatalogEngraving theme={p.accentTheme} />
+                                        </div>
 
-            {/* DEPARTMENT V — INTERACTIVE SCISSOR-CUT MAIL-ORDER COUPON */}
-            <section id="sears-order-blank" className="catalog-coupon relative overflow-hidden p-5 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#1b140d] pb-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8f1d14]">
-                    <span className="inline-flex items-center gap-1.5">
-                        <Scissors className="h-4 w-4" aria-hidden="true" />
-                        Cut Along Dotted Line · Mail-Order Blank No. 26
-                    </span>
-                    <span className="text-[#1b140d]">POSTAGE PREPAID · SEND NO MONEY</span>
-                </div>
-
-                <div className="mt-5 grid gap-6 lg:grid-cols-12">
-                    <div className="space-y-4 lg:col-span-7">
-                        <h2 className="catalog-woodtype text-2xl text-[#1b140d]">
-                            Your Dry Goods &amp; Software Crate
-                        </h2>
-                        {selectedProducts.length === 0 ? (
-                            <p className="border border-dashed border-[#1b140d]/60 bg-[#f6ecd4] p-4 font-editorial text-sm italic text-[#3c2e1f]">
-                                Your crate is empty! Clip any apparatus from Department I above to fill your
-                                mail-order blank.
-                            </p>
-                        ) : (
-                            <ul className="divide-y divide-dashed divide-[#1b140d]/50 border-y border-[#1b140d] bg-[#f6ecd4]">
-                                {selectedProducts.map(({ frontmatter: p }) => {
-                                    const meta = SEARS_PITCH[p.accentTheme];
-                                    return (
-                                        <li
-                                            key={p.slug}
-                                            className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-xs"
-                                        >
-                                            <div>
-                                                <span className="font-bold text-[#8f1d14]">{meta.lotNo}</span>{" "}
-                                                — <span className="font-bold text-[#1b140d]">{p.name}</span>
-                                                <span className="ml-2 text-[#65503a]">
-                                                    ({meta.shippingWeight})
+                                        <div className="space-y-1.5 text-center">
+                                            <h3 className="catalog-woodtype text-2xl leading-none text-[var(--cat-ink)]">
+                                                <Link
+                                                    href={`/products/${p.slug}`}
+                                                    className="hover:text-[var(--cat-crimson)] hover:underline"
+                                                >
+                                                    {p.name}
+                                                </Link>
+                                            </h3>
+                                            <p className="font-editorial text-xs italic text-[var(--cat-ink-soft)]">
+                                                {meta.subtitle}
+                                            </p>
+                                            <div className="pt-1">
+                                                <span className="catalog-price-ribbon inline-block px-2.5 py-0.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.1em]">
+                                                    {meta.price}
                                                 </span>
                                             </div>
-                                            <div className="flex items-center gap-3">
-                                                <span className="font-bold text-[#214e34]">$0.00 RENT</span>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => toggleCrateItem(p.slug)}
-                                                    className="text-[0.68rem] uppercase text-[#8f1d14] underline cursor-pointer"
-                                                >
-                                                    Remove
-                                                </button>
-                                            </div>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        )}
+                                        </div>
 
-                        <fieldset className="space-y-2">
-                            <legend className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#3c2e1f]">
-                                Select Dispatch Conveyance:
-                            </legend>
-                            <div className="grid gap-2 sm:grid-cols-3">
+                                        <p className="font-editorial text-sm leading-relaxed text-[var(--cat-ink)]">
+                                            {meta.blurb}
+                                        </p>
+
+                                        <p className="border-t border-dashed border-[var(--cat-rule)]/50 pt-2 font-mono text-[0.66rem] text-[var(--cat-ink-muted)]">
+                                            {meta.spec}
+                                        </p>
+                                    </div>
+
+                                    <div className="mt-4 grid grid-cols-2 gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleCrateItem(p.slug)}
+                                            data-testid={`catalog-crate-btn-${p.slug}`}
+                                            className={`flex min-h-[38px] items-center justify-center gap-1.5 border border-[var(--cat-rule)] px-2 font-mono text-[0.66rem] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer ${
+                                                inCrate
+                                                    ? "bg-[var(--cat-pine)] text-[var(--cat-bg)]"
+                                                    : "bg-[var(--cat-inset)] text-[var(--cat-ink)] hover:bg-[var(--cat-bg)]"
+                                            }`}
+                                        >
+                                            {inCrate ? (
+                                                <>
+                                                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                                    Clipped
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                                    Clip Item
+                                                </>
+                                            )}
+                                        </button>
+                                        <Link
+                                            href={`/products/${p.slug}`}
+                                            className="flex min-h-[38px] items-center justify-center border border-[var(--cat-rule)] bg-[var(--cat-page-bright)] px-2 font-mono text-[0.66rem] font-bold uppercase tracking-[0.06em] text-[var(--cat-crimson)] hover:bg-[var(--accent-fill)] hover:text-[var(--cat-crimson-ink)]"
+                                        >
+                                            Spec Sheet →
+                                        </Link>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                {/* Department II & III — Open Works + Almanac Side by Side */}
+                <section className="grid gap-8 lg:grid-cols-12">
+                    <div className="space-y-4 lg:col-span-7">
+                        <div className="flex items-end justify-between border-b-2 border-[var(--cat-rule)] pb-2">
+                            <h2 className="catalog-woodtype text-xl text-[var(--cat-ink)]">
+                                Dept. II · Open-Source Parts
+                            </h2>
+                            <Link
+                                href="/open-works"
+                                className="font-mono text-[0.68rem] font-bold uppercase text-[var(--cat-crimson)] hover:underline"
+                            >
+                                All Parts →
+                            </Link>
+                        </div>
+                        <ul className="divide-y divide-[var(--cat-rule)]/35 border-2 border-[var(--cat-rule)] bg-[var(--cat-page)]">
+                            {openWorks.map(({ frontmatter: w }, idx) => (
+                                <li
+                                    key={w.slug}
+                                    className="flex items-baseline justify-between gap-4 px-4 py-3"
+                                >
+                                    <div className="min-w-0">
+                                        <Link
+                                            href={`/open-works/${w.slug}`}
+                                            className="font-mono text-sm font-bold text-[var(--cat-ink)] hover:text-[var(--cat-crimson)] hover:underline"
+                                        >
+                                            <span className="mr-2 text-[0.68rem] text-[var(--cat-crimson)]">
+                                                OS-0{idx + 1}
+                                            </span>
+                                            {w.name}
+                                        </Link>
+                                        <p className="mt-0.5 truncate font-editorial text-xs text-[var(--cat-ink-soft)]">
+                                            {w.summary}
+                                        </p>
+                                    </div>
+                                    <span className="shrink-0 font-mono text-[0.64rem] uppercase text-[var(--cat-ink-muted)]">
+                                        {w.license}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div className="space-y-4 lg:col-span-5">
+                        <div className="flex items-end justify-between border-b-2 border-[var(--cat-rule)] pb-2">
+                            <h2 className="catalog-woodtype text-xl text-[var(--cat-ink)]">
+                                Dept. III · Field Almanac
+                            </h2>
+                            <Link
+                                href="/field-notes"
+                                className="font-mono text-[0.68rem] font-bold uppercase text-[var(--cat-crimson)] hover:underline"
+                            >
+                                All Notes →
+                            </Link>
+                        </div>
+                        <ul className="divide-y divide-[var(--cat-rule)]/35 border-2 border-[var(--cat-rule)] bg-[var(--cat-page)]">
+                            {articles.map(({ frontmatter: a, readingTimeMinutes }) => (
+                                <li key={a.slug} className="px-4 py-3">
+                                    <Link
+                                        href={`/field-notes/${a.slug}`}
+                                        className="group flex items-start justify-between gap-3"
+                                    >
+                                        <div>
+                                            <div className="font-editorial text-base font-bold leading-snug text-[var(--cat-ink)] group-hover:text-[var(--cat-crimson)]">
+                                                {a.title}
+                                            </div>
+                                            <div className="mt-0.5 font-mono text-[0.64rem] uppercase text-[var(--cat-ink-muted)]">
+                                                {a.publishedAt} · {readingTimeMinutes} min read
+                                            </div>
+                                        </div>
+                                        <ArrowRight
+                                            className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--cat-crimson)]"
+                                            aria-hidden="true"
+                                        />
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* Department IV — Live Working Demonstrator */}
+                {experiments[0] ? (
+                    <section className="space-y-4">
+                        <div className="flex items-end justify-between border-b-2 border-[var(--cat-rule)] pb-2">
+                            <h2 className="catalog-woodtype text-xl text-[var(--cat-ink)]">
+                                Fig. IV · Live Rust &amp; WebAssembly Demonstrator
+                            </h2>
+                            <Link
+                                href="/lab"
+                                className="font-mono text-[0.68rem] font-bold uppercase text-[var(--cat-crimson)] hover:underline"
+                            >
+                                Open Lab →
+                            </Link>
+                        </div>
+                        <ShotDispersionExplorer compact />
+                    </section>
+                ) : null}
+
+                {/* Department V — Compact Scissor-Cut Mail-Order Blank */}
+                <section id="sears-order-blank" className="catalog-coupon p-6">
+                    <div className="flex items-center justify-between border-b border-dashed border-[var(--cat-rule)] pb-2.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[var(--cat-crimson)]">
+                        <span className="inline-flex items-center gap-1.5">
+                            <Scissors className="h-3.5 w-3.5" aria-hidden="true" />
+                            Mail-Order Blank No. 26
+                        </span>
+                        <span className="text-[var(--cat-ink)]">Postage Prepaid · Send No Money</span>
+                    </div>
+
+                    <div className="mt-5 grid items-start gap-6 lg:grid-cols-12">
+                        <div className="space-y-4 lg:col-span-7">
+                            {selectedProducts.length === 0 ? (
+                                <p className="font-editorial text-sm italic text-[var(--cat-ink-soft)]">
+                                    Clip any item in Department I to add it to your order blank.
+                                </p>
+                            ) : (
+                                <ul className="divide-y divide-dashed divide-[var(--cat-rule)]/45 border-y border-[var(--cat-rule)] bg-[var(--cat-page)] font-mono text-xs">
+                                    {selectedProducts.map(({ frontmatter: p }) => {
+                                        const meta = CATALOG_COPY[p.accentTheme];
+                                        return (
+                                            <li
+                                                key={p.slug}
+                                                className="flex items-center justify-between px-3.5 py-2"
+                                            >
+                                                <span>
+                                                    <strong className="text-[var(--cat-crimson)]">
+                                                        {meta.lotNo}
+                                                    </strong>{" "}
+                                                    —{" "}
+                                                    <strong className="text-[var(--cat-ink)]">
+                                                        {p.name}
+                                                    </strong>
+                                                </span>
+                                                <div className="flex items-center gap-3">
+                                                    <span className="font-bold text-[var(--cat-pine)]">
+                                                        $0.00
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => toggleCrateItem(p.slug)}
+                                                        className="text-[0.64rem] uppercase text-[var(--cat-crimson)] underline cursor-pointer"
+                                                    >
+                                                        Remove
+                                                    </button>
+                                                </div>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            )}
+
+                            <div className="flex flex-wrap gap-2">
                                 {SHIPPING_METHODS.map((m) => (
                                     <button
                                         key={m.id}
@@ -477,77 +926,59 @@ export function CatalogHomeSpread({
                                             setShipping(m.id);
                                         }}
                                         aria-pressed={shipping === m.id}
-                                        className={`border border-[#1b140d] px-3 py-2 text-left font-mono text-[0.68rem] transition-colors cursor-pointer ${
+                                        className={`border border-[var(--cat-rule)] px-3 py-1.5 font-mono text-[0.66rem] transition-colors cursor-pointer ${
                                             shipping === m.id
-                                                ? "bg-[#1b140d] font-bold text-[#fbf4e2]"
-                                                : "bg-[#f6ecd4] text-[#1b140d] hover:bg-[#e4d3ae]"
+                                                ? "bg-[var(--cat-ink)] font-bold text-[var(--cat-bg)]"
+                                                : "bg-[var(--cat-page)] text-[var(--cat-ink)] hover:bg-[var(--cat-bg)]"
                                         }`}
                                     >
                                         {m.label}
                                     </button>
                                 ))}
                             </div>
-                        </fieldset>
-                    </div>
-
-                    <div className="relative flex flex-col justify-between border-2 border-[#1b140d] bg-[#f6ecd4] p-4 lg:col-span-5">
-                        <div className="space-y-2 font-mono text-xs">
-                            <div className="border-b border-[#1b140d] pb-2 text-center font-bold uppercase tracking-[0.14em] text-[#1b140d]">
-                                Remittance Ledger
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-[#3c2e1f]">Items Clipped</span>
-                                <span className="font-bold">{selectedProducts.length}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-[#3c2e1f]">Cloud Subscription Tax</span>
-                                <span className="font-bold text-[#214e34]">$0.00</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-[#3c2e1f]">Tracking Pixels Enclosed</span>
-                                <span className="font-bold text-[#214e34]">NONE (0)</span>
-                            </div>
-                            <div className="flex justify-between border-t-2 border-[#1b140d] pt-2 text-sm font-bold">
-                                <span>TOTAL DUE</span>
-                                <span className="text-[#8f1d14]">$0.00</span>
-                            </div>
                         </div>
 
-                        {stamped ? (
-                            <div
-                                data-testid="catalog-order-stamped"
-                                className="my-4 catalog-rubber-stamp p-3 text-center font-mono text-xs font-bold uppercase tracking-[0.14em]"
-                            >
-                                ★ PAID IN FULL · WARRANTED GENUINE ★
-                                <div className="mt-1 text-[0.64rem] font-normal tracking-[0.1em]">
-                                    PACKED IN LEHIGH VALLEY, PENNA. · ZERO TRACKERS
+                        <div className="border-2 border-[var(--cat-rule)] bg-[var(--cat-page)] p-4 space-y-3 lg:col-span-5">
+                            <div className="flex items-baseline justify-between border-b border-[var(--cat-rule)] pb-2 font-mono text-xs">
+                                <span className="uppercase text-[var(--cat-ink-soft)]">
+                                    Total Due ({selectedProducts.length} items)
+                                </span>
+                                <span className="text-base font-bold text-[var(--cat-crimson)]">$0.00</span>
+                            </div>
+
+                            {stamped ? (
+                                <div
+                                    data-testid="catalog-order-stamped"
+                                    className="catalog-rubber-stamp p-2 text-center font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em]"
+                                >
+                                    ★ Paid in Full · Warranted Genuine ★
                                 </div>
-                            </div>
-                        ) : null}
+                            ) : null}
 
-                        <div className="mt-4 space-y-2">
-                            <button
-                                type="button"
-                                data-testid="catalog-stamp-order-btn"
-                                onClick={() => {
-                                    playDetentClick("stamp");
-                                    setStamped(true);
-                                }}
-                                className="catalog-price-ribbon flex min-h-[44px] w-full items-center justify-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
-                            >
-                                <Stamp className="h-4 w-4" aria-hidden="true" />
-                                {stamped ? "Order Stamped — Stamp Again!" : "Stamp & Dispatch Order ☛"}
-                            </button>
-                            <Link
-                                href="/contact"
-                                className="flex min-h-[38px] w-full items-center justify-center border border-[#1b140d] bg-[#efe0be] px-3 py-1.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.1em] text-[#1b140d] hover:bg-[#e4d3ae]"
-                            >
-                                Or Telegraph Proprietor Directly ({company.contactEmail}) →
-                            </Link>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    data-testid="catalog-stamp-order-btn"
+                                    onClick={() => {
+                                        playDetentClick("stamp");
+                                        setStamped(true);
+                                    }}
+                                    className="catalog-price-ribbon flex min-h-[40px] flex-1 items-center justify-center gap-2 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.1em] cursor-pointer"
+                                >
+                                    <Stamp className="h-3.5 w-3.5" aria-hidden="true" />
+                                    {stamped ? "Stamped" : "Stamp Order"}
+                                </button>
+                                <Link
+                                    href="/contact"
+                                    className="flex min-h-[40px] items-center justify-center border border-[var(--cat-rule)] bg-[var(--cat-inset)] px-3 font-mono text-[0.68rem] font-bold uppercase text-[var(--cat-ink)] hover:bg-[var(--cat-bg)]"
+                                >
+                                    Write →
+                                </Link>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
         </div>
     );
 }
