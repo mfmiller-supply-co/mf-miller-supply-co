@@ -1,7 +1,7 @@
 # M.F. MILLER SUPPLY CO. — STUDIO ENGINEERING & DESIGN PREFERENCES
 # Canonical URL (public-safe, noindex): https://mfmillersupplyco.com/preferences.txt
 # Owner: Matt Miller (@thesandybridge) · Lehigh Valley, Pennsylvania
-# Version: 1.0.0 (2026-12-08)
+# Version: 1.1.0 (2026-12-08)
 # Policy: Public-safe documentation only (no secrets, private repo names, or
 #         internal LAN details). Kept concise (<300 lines) for full-context load.
 # ==============================================================================
@@ -215,16 +215,32 @@ onto Tier 1 static sites.
   (`375x812`) views, inspect them directly, and fix spacing, contrast, icon, or
   clipping defects before presenting work as complete.
 
-### 4.3 Authority & Git/Security Governance (MUST)
+### 4.3 Linear — Source of Record & Reconciliation (SHOULD)
+- When Linear tooling (MCP server or CLI) is available and authenticated, treat
+  Linear as the studio's authoritative source of record for projects, triage,
+  issue tracking, and release progress.
+- Reconcile cleanly throughout the lifecycle of substantive work:
+  - Query existing teams, projects, and issues before creating new ones to
+    avoid duplicates; create projects, milestones, or follow-up issues when
+    spinning up new initiatives or uncovering out-of-scope bugs/tech debt.
+  - Triage incoming items (status, priority, labels, project assignment) and
+    keep issue states synchronized (In Progress -> Done/Canceled) with brief,
+    factual comments linking shipped commits, PRs, or verification outcomes.
+  - Never hardcode private Linear workspace/project/issue IDs into public repos;
+    if Linear is unavailable or unauthenticated, state that reconciliation was
+    skipped rather than failing silently.
+
+### 4.4 Authority & Git/Security Governance (MUST)
 - Default branch `main`; concise commits; org `SECURITY.md` with GitHub Private
   Vulnerability Reporting; Dependabot, Secret Scanning, and Push Protection on.
 - Authority boundaries:
-  - Autonomous: local file edits, builds, tests, static audits, screenshots.
+  - Autonomous: local file edits, builds, tests, static audits, screenshots,
+    and routine Linear triage/status/comment reconciliation.
   - Per task / `AGENTS.md`: `git commit`, flipping `status: "draft"` -> `"published"`.
   - Explicit human approval required: `git push`, remote production deploys,
     App Store / TestFlight uploads, domain registration, and DNS changes.
-- Versioning: SemVer (`1.0.0`). Updating this document does NOT authorize
+- Versioning: SemVer (`1.1.0`). Updating this document does NOT authorize
   retroactive refactoring of existing repositories unless explicitly requested.
 
 ---
-# END OF STUDIO PREFERENCES SPECIFICATION (v1.0.0)
+# END OF STUDIO PREFERENCES SPECIFICATION (v1.1.0)
