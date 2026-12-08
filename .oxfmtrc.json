@@ -12,6 +12,8 @@
         "rust/target",
         "apps/web/public/wasm",
         "apps/web/public/data",
+        "apps/web/public/md",
+        "apps/web/public/.well-known",
         "playwright-report",
         "test-results",
         "pnpm-lock.yaml"
