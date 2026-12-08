@@ -12,17 +12,17 @@ description: Read M.F. Miller Supply Co. products, open-source works, Rust/WASM 
 2. **Direct Markdown Endpoints:**
    Every page is also available directly with a `.md` suffix (e.g. `https://mfmillersupplyco.com/products/sentinel.md`) or under `/md/` (e.g. `https://mfmillersupplyco.com/md/index.md`).
 3. **Whole-Site Context:**
-   - Index: `https://mfmillersupplyco.com/llms.txt`
-   - Complete compendium: `https://mfmillersupplyco.com/llms-full.txt`
+    - Index: `https://mfmillersupplyco.com/llms.txt`
+    - Complete compendium: `https://mfmillersupplyco.com/llms-full.txt`
 4. **Structured JSON Registries:**
-   - API Catalog (RFC 9727): `https://mfmillersupplyco.com/.well-known/api-catalog`
-   - Company: `https://mfmillersupplyco.com/data/company.json`
-   - Products: `https://mfmillersupplyco.com/data/products.json`
-   - Open Works: `https://mfmillersupplyco.com/data/open-works.json`
-   - Interactive Lab: `https://mfmillersupplyco.com/data/experiments.json`
-   - Releases: `https://mfmillersupplyco.com/data/releases.json`
-   - Command Capabilities: `https://mfmillersupplyco.com/data/capabilities.json`
-   - Search Index: `https://mfmillersupplyco.com/data/search-index.json`
+    - API Catalog (RFC 9727): `https://mfmillersupplyco.com/.well-known/api-catalog`
+    - Company: `https://mfmillersupplyco.com/data/company.json`
+    - Products: `https://mfmillersupplyco.com/data/products.json`
+    - Open Works: `https://mfmillersupplyco.com/data/open-works.json`
+    - Interactive Lab: `https://mfmillersupplyco.com/data/experiments.json`
+    - Releases: `https://mfmillersupplyco.com/data/releases.json`
+    - Command Capabilities: `https://mfmillersupplyco.com/data/capabilities.json`
+    - Search Index: `https://mfmillersupplyco.com/data/search-index.json`
 
 ## Content Policy
 

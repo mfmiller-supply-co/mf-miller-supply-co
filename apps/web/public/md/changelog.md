@@ -2,7 +2,7 @@
 title: "Changelog · M.F. Miller Supply Co."
 description: "Published releases, open-source specifications, and studio milestones."
 url: "https://mfmillersupplyco.com/changelog"
-updated: "2026-12-01"
+updated: "2026-12-08"
 ---
 
 # Changelog

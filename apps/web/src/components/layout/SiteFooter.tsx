@@ -15,6 +15,7 @@ import {
 
 export function SiteFooter({ company }: { company: CompanyInfo }) {
     const pathname = usePathname() || "/";
+    const studioGithubUrl = company.links.find((l) => l.label === "GitHub")?.url ?? company.founder.githubUrl;
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const viewMode = usePreferencesStore((s) => s.viewMode);
@@ -149,7 +150,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                 </li>
                                 <li>
                                     <a
-                                        href={company.founder.githubUrl}
+                                        href={studioGithubUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"

@@ -2,7 +2,7 @@
 title: "Products · M.F. Miller Supply Co."
 description: "Independent software built by M.F. Miller Supply Co.."
 url: "https://mfmillersupplyco.com/products"
-updated: "2026-12-01"
+updated: "2026-12-08"
 ---
 
 # Products
@@ -18,6 +18,7 @@ Independent software built by M.F. Miller Supply Co.. Each product keeps its own
 - Website: https://homeberry.app
 - Repo (homeberry-sync (MIT / Apache-2.0)): https://github.com/homeberry-app/homeberry-sync
 - Repo (homeberry-hub (MIT / Apache-2.0)): https://github.com/homeberry-app/homeberry-hub
+- Repo (homeberry-relay (Blind TLS 1.3 Relay)): https://github.com/homeberry-app/homeberry-relay
 
 An offline-first, native Apple workspace for household planning, shared family pages, documents, and everyday coordination—without mandatory cloud accounts or vendor lock-in.
 
@@ -39,6 +40,6 @@ An open, probability-first golf companion combining straightforward on-course GP
 - Platforms: Self-Hosted Linux / macOS / Docker Binary, Installable PWA (iPhone, iPad, Desktop, Wall Tablet), Apple HomeKit Bridge (HAP-IP), CLI, REST API & MCP
 - Licensing: Open source under the Apache-2.0 License (v0.1.0). Self-hosted on your own LAN with ChaCha20-Poly1305 encrypted secrets and zero mandatory vendor clouds.
 - Dossier: https://mfmillersupplyco.com/products/sentinel
-- Repo (thesandybridge/sentinel (Apache-2.0 · v0.1.0)): https://github.com/thesandybridge/sentinel
+- Repo (mfmiller-supply-co/sentinel (Apache-2.0 · v0.1.0)): https://github.com/mfmiller-supply-co/sentinel
 
 A self-hosted, single-binary Rust and React household control plane—unifying local smart-home control, zero-transcode security cameras and doorbell intercoms, Apple HomeKit bridging, Winamp-style full-layout skins, a house operations registry, and a canonical command bus.

@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
     const { company } = getStudioContent();
+    const studioGithubUrl =
+        company.links.find((l) => l.label === "GitHub")?.url ?? "https://github.com/mfmiller-supply-co";
 
     return (
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
@@ -90,7 +92,16 @@ export default function AboutPage() {
                             <div className="py-3">
                                 <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Founder</dt>
                                 <dd className="mt-1 text-ink">
-                                    {company.founder.name} · {company.founder.role}
+                                    {company.founder.name} (
+                                    <a
+                                        href={company.founder.githubUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-mono text-xs text-accent hover:underline"
+                                    >
+                                        @{company.founder.handle}
+                                    </a>
+                                    ) · {company.founder.role}
                                 </dd>
                             </div>
                             <div className="py-3">
@@ -109,12 +120,12 @@ export default function AboutPage() {
                                 <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Links</dt>
                                 <dd className="mt-2 flex flex-col gap-1.5 font-mono text-xs">
                                     <a
-                                        href={company.founder.githubUrl}
+                                        href={studioGithubUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-1 text-accent hover:underline"
                                     >
-                                        github.com/thesandybridge
+                                        {studioGithubUrl.replace(/^https?:\/\//, "")}
                                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                                     </a>
                                     <a

@@ -25,7 +25,7 @@
     "links": [
         {
             "label": "GitHub",
-            "url": "https://github.com/thesandybridge",
+            "url": "https://github.com/mfmiller-supply-co",
             "kind": "profile"
         },
         {
@@ -45,9 +45,9 @@
         },
         {
             "label": "Sentinel (GitHub)",
-            "url": "https://github.com/thesandybridge/sentinel",
+            "url": "https://github.com/mfmiller-supply-co/sentinel",
             "kind": "repository"
         }
     ],
-    "lastVerifiedAt": "2026-12-01"
+    "lastVerifiedAt": "2026-12-08"
 }

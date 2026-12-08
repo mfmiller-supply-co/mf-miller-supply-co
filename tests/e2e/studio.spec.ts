@@ -281,7 +281,7 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
 
         const sentinelMd = await request.get("/md/products/sentinel.md");
         expect(sentinelMd.status()).toBe(200);
-        expect(await sentinelMd.text()).toContain("github.com/thesandybridge/sentinel");
+        expect(await sentinelMd.text()).toContain("github.com/mfmiller-supply-co/sentinel");
 
         const llmsFull = await request.get("/llms-full.txt");
         expect(llmsFull.status()).toBe(200);

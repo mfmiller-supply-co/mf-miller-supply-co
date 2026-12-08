@@ -2,7 +2,7 @@
 title: "Operating Principles · M.F. Miller Supply Co."
 description: "How M.F. Miller Supply Co. designs, builds, and operates software."
 url: "https://mfmillersupplyco.com/principles"
-updated: "2026-12-01"
+updated: "2026-12-08"
 ---
 
 # Operating Principles

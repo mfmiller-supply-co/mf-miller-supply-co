@@ -56,6 +56,7 @@ export function generateAgentArtifacts(
     };
 
     const { company } = content;
+    const studioGithubUrl = company.links.find((l) => l.label === "GitHub")?.url ?? company.founder.githubUrl;
 
     // 1. Homepage (/md/index.md)
     emitPage("index.md", {
@@ -104,7 +105,7 @@ ${content.articles
 ## Contact & Feeds
 - Direct Email: \`${company.contactEmail}\`
 - Correspondence Form: ${siteUrl}/contact
-- GitHub: ${company.founder.githubUrl}
+- GitHub: ${studioGithubUrl}
 - Full LLM Compendium: ${siteUrl}/llms-full.txt
 - API Catalog (RFC 9727): ${siteUrl}/.well-known/api-catalog
 `,
@@ -365,7 +366,8 @@ ${company.positioning} ${company.secondaryPositioning}
 - **Location:** ${company.location.display}
 - **Established:** ${company.establishedYear}
 - **Direct Email:** \`${company.contactEmail}\`
-- **GitHub:** ${company.founder.githubUrl}
+- **Studio GitHub:** ${studioGithubUrl}
+- **Founder GitHub:** ${company.founder.githubUrl}
 - **Personal Site:** ${company.founder.personalSite}
 
 ${company.founder.summary}
@@ -419,7 +421,8 @@ ${company.links.map((l) => `  - ${l.label}: ${l.url}`).join("\n")}
 - Founder: ${company.founder.name} (@${company.founder.handle}) — ${company.founder.role}
 - Location: ${company.location.display}
 - Contact: ${company.contactEmail} · ${siteUrl}/contact
-- GitHub: ${company.founder.githubUrl}
+- Studio GitHub: ${studioGithubUrl}
+- Founder GitHub: ${company.founder.githubUrl}
 - Personal Site: ${company.founder.personalSite}
 
 ${company.founder.summary}

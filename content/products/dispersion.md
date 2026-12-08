@@ -53,7 +53,7 @@ relatedOpenWorks:
   - "dispersion-math"
   - "course-atlas-spec"
 licensing: "Proprietary iOS/watchOS application and compiled tactical core; dispersion-math and course-atlas-spec are published under the MIT License."
-lastVerifiedAt: "2026-11-30"
+lastVerifiedAt: "2026-12-08"
 ---
 
 ## Complexity Should Be Discoverable, Not Mandatory

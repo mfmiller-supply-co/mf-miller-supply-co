@@ -47,7 +47,7 @@ export function StudioEasterEggs() {
             "color:#cf9754;padding:3px 0;",
         );
         console.log(
-            `%cWASM build: ${STUDIO_WASM_BUILD_ID} · 0 trackers · 0 cookies · https://github.com/thesandybridge/mf-miller-supply-co\nHint: try typing "blueprint", "ticket", "baseline", or "audio" in ⌘K — or click the hardware switches on the product shelf.`,
+            `%cWASM build: ${STUDIO_WASM_BUILD_ID} · 0 trackers · 0 cookies · https://github.com/mfmiller-supply-co/mf-miller-supply-co\nHint: try typing "blueprint", "ticket", "baseline", or "audio" in ⌘K — or click the hardware switches on the product shelf.`,
             "color:#8d9189;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;",
         );
     }, []);

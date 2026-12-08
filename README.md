@@ -9,7 +9,7 @@
 
   <p>
     <a href="https://mfmillersupplyco.com"><img src="https://img.shields.io/badge/live-mfmillersupplyco.com-1b4330?style=flat-square" alt="Live site" /></a>
-    <a href="https://github.com/thesandybridge/mf-miller-supply-co/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/thesandybridge/mf-miller-supply-co/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
+    <a href="https://github.com/mfmiller-supply-co/mf-miller-supply-co/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mfmiller-supply-co/mf-miller-supply-co/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
     <img src="https://img.shields.io/badge/Next.js_16-Static_Export-0f1210?style=flat-square" alt="Next.js 16 Static Export" />
     <img src="https://img.shields.io/badge/Rust-WebAssembly-cf9754?style=flat-square" alt="Rust WebAssembly" />
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-314b3c?style=flat-square" alt="MIT License" /></a>

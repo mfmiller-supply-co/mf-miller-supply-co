@@ -3,7 +3,7 @@
 > An independent software studio building thoughtful, enduring tools for everyday life. Software for the things that matter.
 > Canonical URL: https://mfmillersupplyco.com
 > Content-Signal: search=yes, ai-input=yes, ai-train=no
-> Generated: 2026-12-01T12:00:00.000Z
+> Generated: 2026-12-08T12:00:00.000Z
 
 ---
 
@@ -12,7 +12,8 @@
 - Founder: Matt Miller (@thesandybridge) — Founder & Principal Software Engineer
 - Location: Lehigh Valley, Pennsylvania
 - Contact: matt@sandybridge.io · https://mfmillersupplyco.com/contact
-- GitHub: https://github.com/thesandybridge
+- Studio GitHub: https://github.com/mfmiller-supply-co
+- Founder GitHub: https://github.com/thesandybridge
 - Personal Site: https://sandybridge.io
 
 End-to-end software engineer, systems builder, and product founder working across native Apple platforms, Rust systems, web applications, and local-first infrastructure.
@@ -25,6 +26,7 @@ URL: https://mfmillersupplyco.com/products/homeberry
 Website: https://homeberry.app
 Repo: homeberry-sync (MIT / Apache-2.0) — https://github.com/homeberry-app/homeberry-sync
 Repo: homeberry-hub (MIT / Apache-2.0) — https://github.com/homeberry-app/homeberry-hub
+Repo: homeberry-relay (Blind TLS 1.3 Relay) — https://github.com/homeberry-app/homeberry-relay
 Platforms: iPhone, iPad, Mac, Optional Self-Hosted Hub
 Licensing: Proprietary native Apple applications and core workspace; homeberry-sync and homeberry-hub (MIT OR Apache-2.0) are published as open source.
 
@@ -47,7 +49,7 @@ Underneath its calm interface sits a shared Rust document and storage layer pair
 
 - **SQLite on every device:** Stable block identities, revision guards, conflict preservation, and clean Markdown export mean your family's history is never trapped in a proprietary format.
 - **Open-source E2EE CRDT sync:** Live collaboration across pages, Purchase Lists, Tables, and live links is powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT, `HBSYNC01` ChaCha20-Poly1305 envelopes, `#![forbid(unsafe_code)]`).
-- **Self-hosted zero-knowledge Hub:** Devices synchronize over local Wi-Fi or through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access.
+- **Self-hosted zero-knowledge Hub & blind relay:** Devices synchronize over local Wi-Fi, through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access, or remotely via [homeberry-relay](https://github.com/homeberry-app/homeberry-relay) (a stateless zero-knowledge blind TLS 1.3 relay).
 - **Native Apple capabilities first:** Apple Vision OCR runs offline on-device; Calendar, Reminders, Share extensions, and Safari capture integrate directly with the operating system rather than duplicating it.
 
 ---
@@ -83,7 +85,7 @@ You can explore the underlying statistical geometry directly in the browser usin
 
 ### Sentinel (published)
 URL: https://mfmillersupplyco.com/products/sentinel
-Repo: thesandybridge/sentinel (Apache-2.0 · v0.1.0) — https://github.com/thesandybridge/sentinel
+Repo: mfmiller-supply-co/sentinel (Apache-2.0 · v0.1.0) — https://github.com/mfmiller-supply-co/sentinel
 Platforms: Self-Hosted Linux / macOS / Docker Binary, Installable PWA (iPhone, iPad, Desktop, Wall Tablet), Apple HomeKit Bridge (HAP-IP), CLI, REST API & MCP
 Licensing: Open source under the Apache-2.0 License (v0.1.0). Self-hosted on your own LAN with ChaCha20-Poly1305 encrypted secrets and zero mandatory vendor clouds.
 
@@ -98,7 +100,7 @@ A self-hosted, single-binary Rust and React household control plane—unifying l
 
 ## Open-Source Household Infrastructure
 
-Sentinel started as real, single-binary software built to run an actual home reliably without mandatory vendor clouds—and is now published as open source under the **Apache-2.0 License** ([v0.1.0 on GitHub](https://github.com/thesandybridge/sentinel)).
+Sentinel started as real, single-binary software built to run an actual home reliably without mandatory vendor clouds—and is now published as open source under the **Apache-2.0 License** ([v0.1.0 on GitHub](https://github.com/mfmiller-supply-co/sentinel)).
 
 When software runs a household every day, architectural shortcuts reveal themselves quickly. Cloud polling adds latency and failure modes; fragile multi-container stacks turn simple updates into weekend chores; ad-hoc UI handlers drift out of sync with automations and APIs. Sentinel packs the entire Rust control plane and embedded React 19 SPA into one self-hosted binary backed by bundled SQLite in WAL mode.
 

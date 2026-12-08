@@ -27,6 +27,9 @@ publicRepositories:
   - label: "homeberry-hub (MIT / Apache-2.0)"
     url: "https://github.com/homeberry-app/homeberry-hub"
     kind: "repository"
+  - label: "homeberry-relay (Blind TLS 1.3 Relay)"
+    url: "https://github.com/homeberry-app/homeberry-relay"
+    kind: "repository"
 features:
   - title: "Today & Shared Family Spaces"
     summary: "Move calmly between today's checklists, opt-in Apple Calendar and Reminders links, and durable family pages for routines, trips, meals, and household records."
@@ -50,7 +53,7 @@ relatedOpenWorks:
   - "homeberry-sync"
   - "homeberry-hub"
 licensing: "Proprietary native Apple applications and core workspace; homeberry-sync and homeberry-hub (MIT OR Apache-2.0) are published as open source."
-lastVerifiedAt: "2026-11-30"
+lastVerifiedAt: "2026-12-08"
 ---
 
 ## Built for Real Households, Not Enterprise Teams
@@ -65,5 +68,5 @@ Underneath its calm interface sits a shared Rust document and storage layer pair
 
 - **SQLite on every device:** Stable block identities, revision guards, conflict preservation, and clean Markdown export mean your family's history is never trapped in a proprietary format.
 - **Open-source E2EE CRDT sync:** Live collaboration across pages, Purchase Lists, Tables, and live links is powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT, `HBSYNC01` ChaCha20-Poly1305 envelopes, `#![forbid(unsafe_code)]`).
-- **Self-hosted zero-knowledge Hub:** Devices synchronize over local Wi-Fi or through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access.
+- **Self-hosted zero-knowledge Hub & blind relay:** Devices synchronize over local Wi-Fi, through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access, or remotely via [homeberry-relay](https://github.com/homeberry-app/homeberry-relay) (a stateless zero-knowledge blind TLS 1.3 relay).
 - **Native Apple capabilities first:** Apple Vision OCR runs offline on-device; Calendar, Reminders, Share extensions, and Safari capture integrate directly with the operating system rather than duplicating it.

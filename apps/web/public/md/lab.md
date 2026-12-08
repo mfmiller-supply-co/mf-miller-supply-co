@@ -2,7 +2,7 @@
 title: "Interactive Lab · M.F. Miller Supply Co."
 description: "Real Rust and WebAssembly demonstrations executing client-side in Web Workers."
 url: "https://mfmillersupplyco.com/lab"
-updated: "2026-12-01"
+updated: "2026-12-08"
 ---
 
 # Interactive Lab
