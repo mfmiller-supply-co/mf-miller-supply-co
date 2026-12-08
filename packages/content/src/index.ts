@@ -136,7 +136,7 @@ export function renderMarkdown(rawBody: string): {
 
 function readMarkdownCollection<T extends { status: "draft" | "published" }>(
     dirPath: string,
-    schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+    schema: z.ZodType<T>,
     includeDrafts: boolean,
 ): RenderedDocument<T>[] {
     if (!fs.existsSync(dirPath)) {

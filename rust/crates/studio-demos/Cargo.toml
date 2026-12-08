@@ -4,6 +4,7 @@ edition.workspace = true
 version.workspace = true
 license.workspace = true
 authors.workspace = true
+repository.workspace = true
 description = "Computational demonstration models and deterministic scenario evaluation for the M.F. Miller Supply Co. Lab."
 
 [dependencies]

@@ -4,6 +4,7 @@ edition.workspace = true
 version.workspace = true
 license.workspace = true
 authors.workspace = true
+repository.workspace = true
 description = "Pure Rust 2D spatial geometry, polygon validation, and point-in-polygon queries for M.F. Miller Supply Co. Lab demonstrations."
 
 [dependencies]
