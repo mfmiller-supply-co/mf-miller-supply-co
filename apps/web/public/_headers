@@ -56,3 +56,9 @@
 /atom.xml
   Content-Type: application/atom+xml; charset=utf-8
   Cache-Control: public, max-age=600
+
+/preferences.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Signal: search=no, ai-input=yes, ai-train=no
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600

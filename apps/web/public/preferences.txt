@@ -1,0 +1,223 @@
+# M.F. MILLER SUPPLY CO. — STUDIO ENGINEERING & DESIGN PREFERENCES
+# Canonical URL (public-safe, noindex): https://mfmillersupplyco.com/preferences.txt
+# Owner: Matt Miller (@thesandybridge) · Lehigh Valley, Pennsylvania
+# Version: 1.0.0 (2026-12-08)
+# Policy: Public-safe documentation only (no secrets, private repo names, or
+#         internal LAN details). Kept concise (<300 lines) for full-context load.
+# ==============================================================================
+
+## 0. INSTRUCTION SEMANTICS, PRECEDENCE & SCOPE
+
+Normative keywords:
+- MUST / MUST NOT : Non-negotiable studio invariant.
+- SHOULD / DEFAULT: Standing studio preference; override only with justification.
+- MAY / PREFER    : Approved optional pattern or selection guidance.
+
+Conflict precedence (highest wins):
+1. Explicit instructions for the current task.
+2. Project-local `AGENTS.md`, `branding/` spec, or established repo architecture.
+3. Studio `MUST / MUST NOT` invariants (security, privacy, accessibility, deploy
+   authority — MUST NOT be silently waived).
+4. Studio `SHOULD / DEFAULT` preferences.
+5. Agent implementation choice.
+
+Existing-repo guardrail (MUST):
+- In existing repositories, match the repo's established package manager,
+  formatter, linter, CSS approach, and architecture. NEVER reformat or refactor
+  unrelated files solely to match this baseline.
+- If sandboxed without network access, prefer a pinned local copy or project
+  `AGENTS.md` rather than guessing changes from this URL.
+
+Quick-check NEVER list:
+- NEVER add analytics, tracking pixels, third-party cookies, or SaaS waitlist embeds.
+- NEVER hardcode brand hex colors in JSX/UI components (use semantic tokens).
+- NEVER apply `backdrop-filter` to static/repeated cards or live `<canvas>` HUDs.
+- NEVER write SaaS hype copy, fake traction, or fabricated screenshots/specs.
+- NEVER leak `status: "draft"` items, secrets, private repos, or LAN IPs.
+- NEVER push, deploy, upload to App Store/TestFlight, or change DNS unapproved.
+
+---
+
+## 1. STUDIO CONSTITUTION (UNIVERSAL INVARIANTS)
+
+1. PRIVACY & OWNERSHIP FIRST (MUST)
+   - Default to local-first storage (SQLite WAL, plain files, Markdown, JSON)
+     and zero mandatory accounts before introducing servers.
+   - Optional sync/remote access SHOULD use on-device end-to-end encryption
+     where decryption keys never leave the user's devices.
+   - Provide lossless export/recovery formats (Markdown, JSON, encrypted backup).
+
+2. SIMPLICITY & NATIVE LEVERAGE (SHOULD)
+   - Choose the least complex approved technology that satisfies functional,
+     operational, and long-term maintenance requirements.
+   - Exhaust static HTML/CSS/browser primitives, native Apple frameworks, and
+     compiled Rust before adding runtime servers or cross-platform wrappers.
+   - Complexity SHOULD be discoverable, not mandatory.
+
+3. CALM, AUTHORED EDITORIAL VOICE (MUST)
+   - Tone: restrained, plain-spoken, factual craftsman / industrial outfitter.
+   - Cut wordiness aggressively; prefer crisp, scannable prose.
+   - MUST NOT use SaaS clichés ("revolutionize", "supercharge", "seamless",
+     "unlock the power of", "AI-powered magic") or unverified claims.
+
+4. ACCESSIBILITY AS A PRODUCT REQUIREMENT (MUST)
+   - Meet WCAG 2.2 AA contrast across interactive text, borders, and focus rings
+     (`:focus-visible` 2px solid `var(--focus-ring)` with 2px offset).
+   - Use semantic HTML, complete keyboard navigation, predictable focus
+     management, accessible names/ARIA, screen-reader/VoiceOver support,
+     Dynamic Type / browser zoom resilience, and alternatives to gesture-only UI.
+   - Honor `prefers-reduced-motion` and `prefers-reduced-transparency`.
+
+---
+
+## 2. UNIVERSAL DESIGN GUARDRAILS vs. STUDIO BRAND SYSTEM
+
+### 2.1 Universal Visual & Interaction Guardrails (All Products)
+- Dual themes (SHOULD): Ship both Dark (default) and Light appearances with
+  complete semantic token parity — including inside any alternate UI edition.
+- Zero FOUC (MUST on web): Include a synchronous pre-paint inline `<script>` in
+  `<head>` setting `data-theme` from `localStorage` before first paint.
+- Browser compositor / GPU safety (MUST):
+  - MUST NOT place `backdrop-filter: blur(...)` on static/repeated cards or
+    floating HUD pills over animated `<canvas>` / maps (causes Firefox/Zen
+    WebRender flickering and pan/zoom stalls).
+  - MUST NOT use cursor-following glow orbs or animated radial background meshes.
+  - Reserve `backdrop-filter` strictly for sticky chrome (`header`, bottom dock)
+    and modal sheets, with an opaque/high-opacity fallback for reduced transparency.
+- Self-hosted fonts (MUST): Zero runtime requests to Google Fonts or external
+  font CDNs. PREFER `@fontsource-variable/*` for offline-reproducible builds.
+- Optical iconography & keycaps (SHOULD):
+  - Avoid chunky default `strokeWidth={2}` Lucide icons at 14px–16px (`Sun`,
+    `Keyboard`, `Cpu`, `HardDrive`, `Boxes`). Use a 20x20 `1.5px` optical SVG
+    kit (subtle duotone fill `0.08`–`0.12`), or share a studio UI package; set
+    `svg.lucide { stroke-width: 1.6; }` globally for remaining Lucide icons.
+  - Render keyboard shortcuts as discrete sculpted keycaps (`[⇧] [⌘] [L]`,
+    `[↑] [↓]`) using pixel-aligned 16x16 vector SVGs for modifier/arrow glyphs
+    (never raw fallback unicode dumped in one `<kbd>`), with `sr-only` / `aria-label`.
+- Motion & mobile ergonomics (MUST / SHOULD):
+  - Primary easing: `cubic-bezier(0.22, 1, 0.36, 1)` (crisp, physical, no bounce).
+  - Clicking Home or the active nav item SHOULD smoothly scroll to top.
+  - At `375px` mobile width: MUST maintain zero horizontal overflow
+    (`scrollWidth <= innerWidth`) and SHOULD enforce `>= 44px` touch targets.
+  - Prefer proven gesture-sheet primitives over fragile hand-rolled iOS scroll
+    locks; adapt dense desktop layouts into tactile mobile views.
+
+### 2.2 Studio Brand System (DEFAULT for M.F. Miller Supply Co. & Unbranded Tools)
+Independent child products (e.g., Homeberry, Dispersion, Sentinel) keep their
+own palette and typography via project `branding/` or `AGENTS.md` while
+inheriting §2.1 guardrails.
+
+Dark ("Oiled Charcoal, Field Pine & Heritage Brass"):
+  --bg:             #080a09   --surface:        #0f1210   --surface-subtle: #151a17
+  --ink:            #ede9df   --ink-secondary:  #9fa39b   --ink-muted:      #6e736b
+  --accent:         #74a988   --accent-fill:    #1b4330   --accent-ink:     #f2eee5
+  --copper:         #cf9754   --focus-ring:     #74a988
+  --success:        #74a988   --warning:        #cf9754   --danger:         #cc726c
+  --border:         rgba(237, 233, 223, 0.085)  --border-strong: rgba(237, 233, 223, 0.16)
+
+Light ("Archival Field Paper, Deep Pine & Aged Bronze"):
+  --bg:             #f2eee5   --surface:        #faf7f0   --surface-subtle: #e9e3d5
+  --ink:            #151815   --ink-secondary:  #434942   --ink-muted:      #686d64
+  --accent:         #1d4d35   --accent-fill:    #1b4630   --accent-ink:     #faf7f0
+  --copper:         #9b6327   --focus-ring:     #1d4d35
+  --success:        #1d4d35   --warning:        #9b6327   --danger:         #a33e38
+  --border:         rgba(21, 24, 21, 0.10)      --border-strong: rgba(21, 24, 21, 0.18)
+
+Studio Typeface & Geometry Defaults:
+- Sans: Geist Variable · Mono: Geist Mono Variable · Editorial: Newsreader Variable.
+- Reading measure: `~66ch` (`~78ch` wide). Use `tabular-nums` on all numeric data.
+- Machined radii: `--radius-xs: 4px`, `sm: 6px`, `md: 10px`, `lg: 12px`; 1px
+  hairline bento grids (`gap-px` over `var(--border)`).
+
+---
+
+## 3. APPLICABILITY PROFILES & ARCHITECTURE
+
+Apply ONLY the profile matching the project. Do not force Tier 2 abstractions
+onto Tier 1 static sites.
+
+### 3.1 Universal Architectural Invariants (All Profiles)
+- Inward-only dependencies: domain models & contracts NEVER import UI, HTTP, or
+  DB drivers. Import workspace packages only via public entrypoints (`@scope/*`).
+- Versioned schemas (`schema_version` semver), forward-only migrations, and
+  `checksums.sha256` manifests for portable bundles and binary releases.
+- Explicit state ownership (never duplicate state across layers):
+  URL (routes/shareable params) · Query cache (async/worker) · Persisted store
+  (visitor prefs only) · Form store · React state (transient UI) · `content/`
+  (canonical Zod-validated data) · Rust/WASM (substantive domain compute).
+
+### 3.2 Profile A — Public Static, Editorial & Marketing Sites
+- DEFAULT: Static HTML export (Next.js `output: "export"` or Vite) on Cloudflare
+  Pages, readable without JS. Minimal Pages Functions only for contact/forms.
+- Keep zero state libraries or CommandBus unless the site is genuinely interactive.
+- Zero-Cost Agent-Ready Web Standard (SHOULD on public marketing/docs sites):
+  - Generate static Markdown twins (`/md/*.md`) from canonical content; serve
+    via edge middleware on `Accept: text/markdown` (`Vary: Accept`,
+    `Content-Signal: search=yes, ai-input=yes, ai-train=no`).
+  - Ship `/robots.txt`, `/llms.txt`, `/llms-full.txt`, and (where capabilities
+    exist) RFC 9727 `/.well-known/api-catalog` + `/.well-known/agent-skills`.
+  - Non-indexed reference files (like this file): serve `X-Robots-Tag: noindex,
+    nofollow, noarchive` + `Content-Signal: search=no, ai-input=yes, ai-train=no`,
+    exclude from `sitemap.xml`/`llms*.txt`/search, and omit from `robots.txt` so
+    crawlers can observe `X-Robots-Tag` without advertising the path.
+
+### 3.3 Profile B — Interactive Web Applications & Studio Portals
+- DEFAULT Web Stack: TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`),
+  React 19, Tailwind CSS v4, Radix UI / Base UI, VoidZero (`Oxfmt`, `Oxlint`,
+  `Vitest`) via `pnpm`. Greenfield formatting: 4 spaces, semicolons, double quotes
+  (in existing repos, obey `.oxfmtrc.json` / local config).
+- Canonical Command Bus (SHOULD when exposing >=2 invocation surfaces): declare
+  every meaningful action once in a React-free `CommandRegistry`/`CommandBus`;
+  wire header, `⌘K` (`cmdk`), shortcuts (`@tanstack/react-hotkeys` adapter —
+  NEVER scattered `window.addEventListener("keydown")`), and `/data/capabilities.json`.
+- Authenticated LAN/app dashboards are exempt from Profile A Agent-Ready files.
+
+### 3.4 Profile C — Native Apple, Desktop & Rust Systems / CLIs
+- Apple (Swift 6): Strict concurrency (`Sendable`, `@MainActor`), native Apple
+  frameworks first, minimal third-party packages, Keychain items scoped to
+  `AfterFirstUnlockThisDeviceOnly` (never in backups/logs/VCS), Simulator-safe
+  builds/previews, and NEVER wipe personal device/simulator data for tests.
+- Rust (Edition 2024): `--locked` builds preserving `Cargo.lock`; enforce
+  `#![forbid(unsafe_code)]` in pure domain/math/protocol crates (isolate required
+  C-ABI/FFI/SIMD shims into a dedicated thin `*-ffi` crate); zero `unwrap()` in
+  runtime paths; bundled SQLite WAL; `cargo fmt --check` + `cargo clippy -D warnings`.
+- CLIs & Servers: Machine-readable `--json` output for agent/script use,
+  idempotent declarative configs/plans, and deterministic offline test suites.
+
+---
+
+## 4. VERIFICATION, VISUAL AUDIT & OPERATIONAL GOVERNANCE
+
+### 4.1 Verify Before Writing & Proportional Verification
+- Inspect live files, schemas, and public repo metadata before documenting
+  versions, flags, or APIs. Never guess.
+- Scale verification to change scope (content -> schema/links/draft-isolation;
+  UI -> responsive screenshots + theme parity + a11y + affected E2E; domain ->
+  unit/property tests; release -> full gate).
+- Full release gate (as applicable): formatting, lint (0 warnings/0 errors),
+  strict typecheck, Rust fmt/clippy/test, unit tests, content validation &
+  draft-leak check, static export check, and Playwright E2E (desktop + `375px`
+  mobile overflow + zero console errors). Verify all required production
+  public/edge environment bindings before shipping.
+- Honesty rule (MUST): If a check/tool (Playwright, Xcode, physical device) is
+  unavailable, report it explicitly as skipped — NEVER claim it passed. A local
+  build or `.xcarchive` is NOT proof of device acceptance or App Store release.
+
+### 4.2 Visual Self-Audit on UI Changes (SHOULD)
+- Capture 2x Retina screenshots of affected desktop (Dark + Light) and mobile
+  (`375x812`) views, inspect them directly, and fix spacing, contrast, icon, or
+  clipping defects before presenting work as complete.
+
+### 4.3 Authority & Git/Security Governance (MUST)
+- Default branch `main`; concise commits; org `SECURITY.md` with GitHub Private
+  Vulnerability Reporting; Dependabot, Secret Scanning, and Push Protection on.
+- Authority boundaries:
+  - Autonomous: local file edits, builds, tests, static audits, screenshots.
+  - Per task / `AGENTS.md`: `git commit`, flipping `status: "draft"` -> `"published"`.
+  - Explicit human approval required: `git push`, remote production deploys,
+    App Store / TestFlight uploads, domain registration, and DNS changes.
+- Versioning: SemVer (`1.0.0`). Updating this document does NOT authorize
+  retroactive refactoring of existing repositories unless explicitly requested.
+
+---
+# END OF STUDIO PREFERENCES SPECIFICATION (v1.0.0)
