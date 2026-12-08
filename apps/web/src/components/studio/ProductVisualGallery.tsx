@@ -10,6 +10,7 @@ import {
     useRef,
     useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { Kbd } from "@/components/ui/primitives";
 
 type VerifiedSlot = ProductFrontmatter["assetSlots"][number] & {
@@ -89,9 +90,18 @@ export function ProductVisualGallery({
     );
 
     useEffect(() => {
-        if (activeLightbox) {
-            dialogRef.current?.focus();
+        if (!activeLightbox) {
+            return;
         }
+        dialogRef.current?.focus();
+        const prevHtmlOverflow = document.documentElement.style.overflow;
+        const prevBodyOverflow = document.body.style.overflow;
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.documentElement.style.overflow = prevHtmlOverflow;
+            document.body.style.overflow = prevBodyOverflow;
+        };
     }, [activeLightbox]);
 
     const handleDialogKeyDown = useCallback(
@@ -272,85 +282,90 @@ export function ProductVisualGallery({
                 </div>
             ) : null}
 
-            {activeLightbox ? (
-                <div
-                    ref={dialogRef}
-                    tabIndex={-1}
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={activeLightbox.alt ?? activeLightbox.caption}
-                    onClick={closeLightbox}
-                    onKeyDown={handleDialogKeyDown}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 outline-none sm:p-6"
-                >
-                    <div
-                        onClick={(event) => event.stopPropagation()}
-                        className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
-                    >
-                        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-                            <span className="font-mono text-xs text-ink-muted">
-                                {activeLightbox.group ? `${activeLightbox.group} · ` : ""}
-                                {lightboxIndex + 1} / {visibleSlots.length}
-                            </span>
-                            <div className="flex items-center gap-1.5">
-                                {visibleSlots.length > 1 ? (
-                                    <>
-                                        <button
-                                            type="button"
-                                            onClick={() => stepLightbox(-1)}
-                                            aria-label="Previous screenshot"
-                                            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-surface-subtle text-ink hover:border-border-strong cursor-pointer"
-                                        >
-                                            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => stepLightbox(1)}
-                                            aria-label="Next screenshot"
-                                            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-surface-subtle text-ink hover:border-border-strong cursor-pointer"
-                                        >
-                                            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                                        </button>
-                                    </>
-                                ) : null}
-                                <button
-                                    type="button"
-                                    onClick={closeLightbox}
-                                    aria-label="Close screenshot viewer"
-                                    className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-surface-subtle text-ink hover:border-border-strong cursor-pointer"
-                                >
-                                    <X className="h-4 w-4" aria-hidden="true" />
-                                </button>
-                            </div>
-                        </div>
+            {activeLightbox && typeof document !== "undefined"
+                ? createPortal(
+                      <div
+                          ref={dialogRef}
+                          tabIndex={-1}
+                          role="dialog"
+                          aria-modal="true"
+                          aria-label={activeLightbox.alt ?? activeLightbox.caption}
+                          onClick={closeLightbox}
+                          onKeyDown={handleDialogKeyDown}
+                          className="fixed inset-0 z-[100] flex flex-col bg-black/95 outline-none"
+                      >
+                          <div
+                              onClick={(event) => event.stopPropagation()}
+                              className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 py-3 sm:px-6"
+                          >
+                              <span className="font-mono text-xs text-ink-muted">
+                                  {activeLightbox.group ? `${activeLightbox.group} · ` : ""}
+                                  {lightboxIndex + 1} / {visibleSlots.length}
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                  {visibleSlots.length > 1 ? (
+                                      <>
+                                          <button
+                                              type="button"
+                                              onClick={() => stepLightbox(-1)}
+                                              aria-label="Previous screenshot"
+                                              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-surface-subtle text-ink hover:border-border-strong cursor-pointer sm:h-9 sm:w-9"
+                                          >
+                                              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                                          </button>
+                                          <button
+                                              type="button"
+                                              onClick={() => stepLightbox(1)}
+                                              aria-label="Next screenshot"
+                                              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-surface-subtle text-ink hover:border-border-strong cursor-pointer sm:h-9 sm:w-9"
+                                          >
+                                              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                          </button>
+                                      </>
+                                  ) : null}
+                                  <button
+                                      type="button"
+                                      onClick={closeLightbox}
+                                      aria-label="Close screenshot viewer"
+                                      className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-surface-subtle text-ink hover:border-border-strong cursor-pointer sm:h-9 sm:w-9"
+                                  >
+                                      <X className="h-4 w-4" aria-hidden="true" />
+                                  </button>
+                              </div>
+                          </div>
 
-                        <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-bg p-3 sm:p-5">
-                            <img
-                                src={activeLightbox.path}
-                                alt={activeLightbox.alt ?? activeLightbox.caption}
-                                width={activeLightbox.width ?? 1600}
-                                height={activeLightbox.height ?? 1000}
-                                className="max-h-[72vh] w-auto max-w-full rounded-lg border border-border object-contain"
-                            />
-                        </div>
+                          <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-3 sm:p-6">
+                              <img
+                                  src={activeLightbox.path}
+                                  alt={activeLightbox.alt ?? activeLightbox.caption}
+                                  width={activeLightbox.width ?? 1600}
+                                  height={activeLightbox.height ?? 1000}
+                                  onClick={(event) => event.stopPropagation()}
+                                  className="block h-auto max-h-full w-auto max-w-full rounded-lg border border-border object-contain shadow-2xl"
+                              />
+                          </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-4 py-3 text-xs leading-relaxed text-ink-secondary">
-                            <span>{activeLightbox.caption}</span>
-                            <span className="hidden items-center gap-2 font-mono text-[0.68rem] text-ink-muted sm:inline-flex">
-                                <span className="inline-flex items-center gap-1">
-                                    <Kbd size="sm">←</Kbd>
-                                    <Kbd size="sm">→</Kbd>
-                                    <span>step</span>
-                                </span>
-                                <span className="inline-flex items-center gap-1">
-                                    <Kbd size="sm">Esc</Kbd>
-                                    <span>close</span>
-                                </span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            ) : null}
+                          <div
+                              onClick={(event) => event.stopPropagation()}
+                              className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-surface/95 px-4 py-3 text-xs leading-relaxed text-ink-secondary sm:px-6"
+                          >
+                              <span className="max-w-4xl">{activeLightbox.caption}</span>
+                              <span className="hidden items-center gap-3 font-mono text-[0.68rem] text-ink-muted sm:inline-flex">
+                                  <span className="inline-flex items-center gap-1">
+                                      <Kbd size="sm">←</Kbd>
+                                      <Kbd size="sm">→</Kbd>
+                                      <span>step</span>
+                                  </span>
+                                  <span className="inline-flex items-center gap-1">
+                                      <Kbd size="sm">Esc</Kbd>
+                                      <span>close</span>
+                                  </span>
+                              </span>
+                          </div>
+                      </div>,
+                      document.body,
+                  )
+                : null}
         </section>
     );
 }
