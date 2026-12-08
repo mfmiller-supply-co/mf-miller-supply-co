@@ -15,6 +15,7 @@ parentProduct: "homeberry"
 relatedExperiments:
   - "local-first-sync"
 relatedArticles:
+  - "blind-tls-relay-prly0001-in-rust"
   - "software-for-the-things-that-matter"
 highlights:
   - "Blind outer TLS 1.3 rendezvous tunnel (PRLY0001) connecting an outbound household Homeberry Hub connector to authorized Homeberry clients without VPNs, dynamic DNS, or open router ports."

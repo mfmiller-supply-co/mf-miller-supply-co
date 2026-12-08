@@ -293,6 +293,14 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         expect(openWorksMdText).toContain("github.com/homeberry-app/homeberry-relay");
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel");
 
+        const nowMd = await request.get("/md/now.md");
+        expect(nowMd.status()).toBe(200);
+        expect(await nowMd.text()).toContain("On the Bench");
+
+        const colophonMd = await request.get("/md/colophon.md");
+        expect(colophonMd.status()).toBe(200);
+        expect(await colophonMd.text()).toContain("Accept: text/markdown");
+
         const llmsFull = await request.get("/llms-full.txt");
         expect(llmsFull.status()).toBe(200);
         const llmsFullText = await llmsFull.text();
@@ -301,6 +309,13 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
     });
 
     test("contact form validates via TanStack Form and submits to /api/contact", async ({ page }) => {
+        // Verify product beta deep-link pre-selects topic and displays TestFlight/Beta banner
+        await page.goto("/products/homeberry");
+        await page.getByTestId("product-beta-link").click();
+        await expect(page).toHaveURL(/\/contact\?topic=homeberry&intent=beta/);
+        await expect(page.getByTestId("contact-beta-banner")).toBeVisible();
+        await expect(page.getByRole("button", { name: "Homeberry" })).toHaveAttribute("aria-pressed", "true");
+
         await page.goto("/contact");
         await page.getByTestId("contact-submit-btn").click();
         await expect(page.getByText(/Please enter your name/i)).toBeVisible();
@@ -326,6 +341,8 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
             "/lab/shot-dispersion-explorer",
             "/lab/local-first-sync",
             "/field-notes/why-golf-averages-lie",
+            "/now",
+            "/colophon",
             "/contact",
         ];
 

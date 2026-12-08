@@ -5,7 +5,7 @@ import { revalidateLogic, useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import Script from "next/script";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { StudioSpinner } from "@/components/ui/loaders";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
 
@@ -48,6 +48,18 @@ function validateField(field: "name" | "email" | "topic" | "message", value: str
     return partial.error.issues[0]?.message;
 }
 
+function subscribeNoop(): () => void {
+    return () => {};
+}
+
+function getClientSearch(): string {
+    return typeof window === "undefined" ? "" : window.location.search;
+}
+
+function getServerSearch(): string {
+    return "";
+}
+
 export function ContactForm({
     directEmail,
     turnstileSitekey,
@@ -67,6 +79,15 @@ export function ContactForm({
     const [turnstileReady, setTurnstileReady] = useState(false);
     const [receipt, setReceipt] = useState<{ id: string; receivedAt: string; message: string } | null>(null);
     const [serverError, setServerError] = useState<string | null>(null);
+
+    const searchString = useSyncExternalStore(subscribeNoop, getClientSearch, getServerSearch);
+    const urlParams = new URLSearchParams(searchString);
+    const urlTopicParam = urlParams.get("topic");
+    const urlIntentParam = urlParams.get("intent");
+    const betaIntent: "homeberry" | "dispersion" | null =
+        urlIntentParam === "beta" && (urlTopicParam === "homeberry" || urlTopicParam === "dispersion")
+            ? urlTopicParam
+            : null;
 
     useEffect(() => {
         mountedAtRef.current = Date.now();
@@ -175,6 +196,17 @@ export function ContactForm({
         },
     });
 
+    // Sync deep-linked ?topic= param into TanStack Form store
+    useEffect(() => {
+        if (!urlTopicParam) {
+            return;
+        }
+        const parsed = ContactSubmissionSchema.shape.topic.safeParse(urlTopicParam);
+        if (parsed.success) {
+            form.setFieldValue("topic", parsed.data);
+        }
+    }, [form, urlTopicParam]);
+
     if (receipt) {
         return (
             <div
@@ -245,6 +277,22 @@ export function ContactForm({
                 }}
                 className="glass-panel space-y-7 rounded-2xl p-5 sm:p-7"
             >
+                {betaIntent ? (
+                    <div
+                        data-testid="contact-beta-banner"
+                        className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-xs leading-relaxed text-ink"
+                    >
+                        <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-accent">
+                            TestFlight / Beta Access ·{" "}
+                            {betaIntent === "homeberry" ? "Homeberry" : "Dispersion"}
+                        </p>
+                        <p className="mt-1 text-ink-secondary">
+                            {betaIntent === "homeberry"
+                                ? "Notes go directly to Matt (no third-party waitlist). Share which Apple devices you use (iPhone, iPad, Mac) and whether you plan to test iCloud Sync, self-hosted Hub, or Cloud Hub."
+                                : "Notes go directly to Matt (no third-party waitlist). Share your Apple devices (iPhone, Apple Watch) and a quick note on how you play."}
+                        </p>
+                    </div>
+                ) : null}
                 {/* Invisible honeypot field for automated spam filtering */}
                 <div className="sr-only" aria-hidden="true">
                     <form.Field name="website">
@@ -417,7 +465,13 @@ export function ContactForm({
                                     onChange={(e) => field.handleChange(e.target.value)}
                                     aria-invalid={Boolean(error)}
                                     aria-describedby={error ? "contact-message-error" : undefined}
-                                    placeholder="Write your note here…"
+                                    placeholder={
+                                        betaIntent === "homeberry"
+                                            ? "Tell Matt which Apple devices you use (e.g. iPhone + Mac) and what you'd like to test in Homeberry…"
+                                            : betaIntent === "dispersion"
+                                              ? "Tell Matt your Apple devices (iPhone / Apple Watch) and a quick note on your golf setup…"
+                                              : "Write your note here…"
+                                    }
                                     className="w-full resize-y rounded-xl border border-border-strong bg-bg/70 px-3.5 py-3 text-base leading-relaxed text-ink placeholder:text-ink-muted/70 transition-colors focus:border-accent focus:outline-none sm:text-sm"
                                 />
                                 {error ? (

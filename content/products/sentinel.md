@@ -43,6 +43,7 @@ assetSlots:
     kind: "architecture-diagram"
     status: "implemented-diagram"
 relatedArticles:
+  - "zero-transcode-cameras-and-hap-ip-in-one-binary"
   - "canonical-commands-as-application-architecture"
 relatedExperiments: []
 relatedOpenWorks:

@@ -282,6 +282,22 @@ export function createStudioCommandRegistry(): CommandRegistry {
             icon: "landmark",
         },
         {
+            id: "navigation.now",
+            label: "Go to Now (On the Bench)",
+            description: "See what M.F. Miller Supply Co. is actively building right now",
+            href: "/now",
+            keywords: ["now", "bench", "current", "active", "status", "working on"],
+            icon: "compass",
+        },
+        {
+            id: "navigation.colophon",
+            label: "Go to Colophon",
+            description: "Inspect how this site is built: static export, Rust/WASM, and Agent-Ready Markdown",
+            href: "/colophon",
+            keywords: ["colophon", "stack", "architecture", "wasm", "fonts", "zero trackers"],
+            icon: "code-2",
+        },
+        {
             id: "navigation.contact",
             label: "Go to Contact",
             description: "View direct contact details and verified public links",

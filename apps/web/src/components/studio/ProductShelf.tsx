@@ -245,6 +245,16 @@ export function ProductShelf({ products }: { products: Array<{ frontmatter: Prod
                                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
                                 </a>
                             ) : null}
+
+                            {activeProduct.lifecycleStatus === "private-beta" ||
+                            activeProduct.lifecycleStatus === "active-development" ? (
+                                <Link
+                                    href={`/contact?topic=${activeProduct.slug}&intent=beta`}
+                                    className="inline-flex min-h-[44px] items-center gap-1 font-mono text-xs text-ink-secondary underline decoration-border-strong underline-offset-4 transition-colors hover:text-ink sm:min-h-0"
+                                >
+                                    Request Beta →
+                                </Link>
+                            ) : null}
                         </div>
                     </div>
 

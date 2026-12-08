@@ -15,6 +15,7 @@ documentationUrl: "https://github.com/mfmiller-supply-co/sentinel/blob/main/docs
 parentProduct: "sentinel"
 relatedExperiments: []
 relatedArticles:
+  - "zero-transcode-cameras-and-hap-ip-in-one-binary"
   - "canonical-commands-as-application-architecture"
 highlights:
   - "Single Rust Edition 2024 binary embedding a React 19 + Three.js PBR web interface, backed by bundled SQLite in WAL mode and ChaCha20-Poly1305 encrypted local credentials."

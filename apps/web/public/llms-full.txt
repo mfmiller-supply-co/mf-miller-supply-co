@@ -517,6 +517,185 @@ Rather than relying on rough circular approximations, the compiled Rust WebAssem
 ---
 
 ## Field Notes
+### Designing a Stateless Zero-Knowledge Blind TLS 1.3 Relay (PRLY0001) in Rust (2026-12-08)
+URL: https://mfmillersupplyco.com/field-notes/blind-tls-relay-prly0001-in-rust
+Category: engineering · Tags: rust, cryptography, networking, homeberry, local-first
+
+Why Homeberry Relay uses a fixed 73-byte preface over outer TLS 1.3 to splice raw bytes between an outbound Hub connector and a client—while keeping certificate-pinned inner TLS and end-to-end encryption strictly between household devices.
+
+## The Last-Mile Problem of Self-Hosted Software
+
+Running a self-hosted household server like [homeberry-hub](/open-works/homeberry-hub) on local Wi-Fi is effortless: Bonjour/mDNS discovers the binary automatically, a QR scan pins its self-signed TLS certificate, and every family device syncs over LAN.
+
+The friction begins the moment someone leaves the house and opens their grocery list on cellular data. Traditionally, self-hosted apps hand families three bad choices:
+
+1. **Port forwarding + dynamic DNS** — brittle on residential ISPs (especially CGNAT) and unsafe to ask non-technical households to maintain.
+2. **A full-device VPN** — reliable for engineers, but disruptive when another family member just wants their iPhone to sync checklists without managing VPN profiles.
+3. **A traditional cloud backend** — easy to use, but usually terminates TLS on a third-party server that can inspect or index household data.
+
+[Homeberry Relay](/open-works/homeberry-relay) (`PRLY0001`) is our fourth option: a tiny, open-source (MIT) Rust binary that acts as a **blind TLS 1.3 rendezvous switch**. It lets a household Hub open an outbound connection to a relay so authorized devices can reach it from anywhere in one click—without ever letting the relay terminate inner Hub TLS or decrypt a single byte of household state.
+
+## Double-Wrapped Transport: Why the Relay Cannot Read Anything
+
+```text
+Homeberry Client (iPhone on LTE)                     Household Homeberry Hub (behind NAT)
+  │                                                                         │
+  ├── Outer TLS 1.3 ──▶ [ 73-byte PRLY0001 preface ] ◀── Outer TLS 1.3 ────┤
+  │                              │                                          │
+  │                     Blind Byte Splice (16 KiB buf)                      │
+  │                              │                                          │
+  ╞════════════ Inner Certificate-Pinned Hub TLS 1.3 Session ═══════════════╡
+  ╞═══════════════ HBSYNC01 ChaCha20-Poly1305 E2EE Payloads ════════════════╡
+```
+
+Every connection carries **two nested layers of TLS plus application-layer encryption**:
+
+1. **Outer TLS 1.3:** Protects the 73-byte rendezvous preface between each endpoint and the relay.
+2. **Inner certificate-pinned Hub TLS:** Immediately after the relay splices the two sockets, Homeberry performs its exact same pinned TLS handshake directly against the household Hub, validating the Hub's saved hostname and exact leaf certificate.
+3. **End-to-end encrypted payloads:** Inside that inner TLS session, [homeberry-sync](/open-works/homeberry-sync) transfers `HBSYNC01` ChaCha20-Poly1305 envelopes whose keys never leave household devices.
+
+Even a completely compromised relay server cannot impersonate a household Hub, read pages, inspect live presence, or inject forged writes. A relay capability token authorizes *rendezvous only*—never Hub access.
+
+## The Exact 73-Byte Wire Preface (`PRLY0001`)
+
+We deliberately avoided HTTP upgrades, WebSockets, JSON headers, or discovery protocols on the data path. Keeping the wire framing tiny shrinks the attack surface and makes the entire protocol auditable in one sitting:
+
+| Offset | Length | Field |
+| :--- | :--- | :--- |
+| `0` | `8` bytes | ASCII magic & version `PRLY0001` |
+| `8` | `1` byte | Role: Hub connector (`1`) or client (`2`) |
+| `9` | `32` bytes | Raw opaque route identifier |
+| `41` | `32` bytes | Raw role capability secret |
+
+When a socket connects over outer TLS 1.3, the relay reads those exact 73 bytes within a strict 5-second deadline, looks up the route, and **constant-time compares** `SHA-256(capability)` against the stored hash for that role. Invalid magic, unknown routes, bad roles, or mismatched hashes simply close the socket with zero descriptive error messages.
+
+From there, the entire rendezvous state machine fits in three single-byte signals:
+
+- **Hub connector flow:** The relay sends `1` (`READY`) and parks the waiting connector. When a client arrives for the same route, the relay sends `2` (`MATCHED`). The connector opens its fixed local Hub address (never client-supplied—zero SSRF surface) and replies `1` only after the local TCP connect succeeds.
+- **Client flow:** After sending its 73-byte preface, the client waits for `1` (`READY`). If no connector is waiting, the relay sends `3` and closes cleanly.
+- **Unframed forwarding:** Once `READY` is sent to the client, the relay switches into raw bidirectional byte forwarding with 16 KiB buffers and gets out of the way.
+
+## Bounded by Default, Stateless by Design
+
+A public or self-hosted relay must survive abusive traffic, stalled cellular links, and restarts without accumulating state or leaking memory. `PRLY0001` specifies explicit operational ceilings:
+
+- **Connection & rate caps:** Hard limits on configured routes, global sockets, per-route connectors, and TLS admissions per second.
+- **Strict deadlines:** 5-second TLS/preface/match deadlines, 30-second pending connector wait, 60-second aggregate inactivity timeout, 600-second maximum stream lifetime, and 128 MiB per-direction stream ceiling.
+- **No delivery receipts:** If a stream hits a lifetime cap or the relay restarts, active sockets close and household durable state is completely unaffected. Connectors reconnect with capped exponential backoff plus jitter (up to 30 seconds), and Homeberry's CRDT sync layer preserves idempotency above the transport.
+
+## Auditable Alone, Easy to Self-Host
+
+`homeberry-relay` compiles independently with Cargo using zero Homeberry application code or private dependencies. Households can use one-click Away-from-Home Access out of the box, or spin up their own private relay in Docker or Railway in two minutes and paste its HTTPS URL into **Homeberry Hub → Settings → Remote Access**.
+
+The full wire specification and threat model are open under MIT in [`homeberry-app/homeberry-relay`](https://github.com/homeberry-app/homeberry-relay/blob/main/PROTOCOL.md).
+
+---
+
+### Why We Built a Terminal-First CDP Browser Debugger Backed by SQLite (2026-12-08)
+URL: https://mfmillersupplyco.com/field-notes/terminal-first-cdp-debugging-with-sqlite
+Category: engineering · Tags: rust, faro, devtools, sqlite, cli
+
+How Faro separates browser control from observation persistence—streaming Chrome DevTools Protocol traffic into a local SQLite database so humans and MCP agents share one debugging substrate.
+
+## Browser DevTools Are Ephemeral by Default
+
+Browser DevTools are remarkable interactive instruments, yet they treat debugging observations as disposable UI state. Reload a page without remembering to toggle preserve-log and the failing request vanishes. Try to compare two WebSocket frames from ten minutes ago, diff headers across three retries, or hand a coding agent the exact failing request and console trace without pasting four screenshots, and the workflow collapses into manual copy-paste.
+
+We built [Faro](/open-works/faro) (`mfmiller-supply-co/faro`, MIT) around a different mental model: **control a real Chromium-family browser over the Chrome DevTools Protocol (CDP), but capture every observation into a durable local SQLite database.**
+
+```text
+Browser -> Chrome DevTools Protocol -> Faro capture -> SQLite -> TUI / CLI / MCP
+```
+
+Faro does not embed Chromium and never tries to render web pages inside a terminal. Your app runs in real Chrome, Chromium, or Brave while Faro acts as an out-of-process flight recorder and keyboard-first workbench.
+
+## Five Focused Rust Crates
+
+Keeping the capture pipeline, storage schema, and terminal interface cleanly separated inside a Rust 2024 workspace keeps Faro fast and composable:
+
+- **`crates/core`:** Shared domain records for HTTP exchanges, WebSocket frames, SSE events, console entries, page errors, storage snapshots, and replay attempts.
+- **`crates/cdp`:** Async Chrome DevTools Protocol client built on `tokio` and `tokio-tungstenite`, supporting both managed browser launch (`faro --launch-on-start`) and attaching to an already running debug port (`--attach-port 9222`).
+- **`crates/capture`:** Normalizes raw CDP event streams—correlating request starts, headers, query parameters, bounded text response bodies, SSE chunks, WebSocket sent/received frames, and live cookie/storage mutations.
+- **`crates/store`:** Bundled SQLite persistence via `rusqlite`, storing every session locally so captures can be reopened offline (`faro tui ~/.config/faro/faro.db`) and queried with read-only SQL.
+- **`crates/app`:** The `ratatui` + `crossterm` terminal workbench, CLI inspection commands, and MCP server entrypoint.
+
+## Designing for Both Keyboard Muscle Memory and `$EDITOR`
+
+Terminal tools feel cramped when they try to re-implement text editors poorly. Faro handles high-speed navigation and filtering natively inside the TUI—switching across Network, Console, WebSockets, Scripts, Storage, and Cookies with `1`–`6`, drilling into route trees with `j`/`k`/`enter`, copying `curl` commands with `y`, and replaying captured requests with `r`—while handing real editing work straight to your configured `$EDITOR`:
+
+- Press `R` to open a captured request in `nvim`, `code --wait`, or `zed --wait`, tweak headers or payload JSON, save, and replay it through `curl` with full replay status and response metadata saved back into SQLite.
+- Open read-only SQL queries, JavaScript console scratch evaluations, and storage/cookie edits in your real editor with your own keybindings.
+
+## One Substrate for Humans and Agents
+
+The unexpected payoff of putting SQLite between the browser and the UI is how cleanly it bridges human debugging and AI-assisted troubleshooting:
+
+1. **Redacted Markdown share bundles:** Select a failing request in the TUI and copy a structured, redacted Markdown bundle containing the route, status, headers, sanitized context, and response excerpt—ready to paste into an issue or chat without leaking auth cookies.
+2. **Direct CLI and MCP inspection:** Because the exact same SQLite database backs the TUI, CLI, and MCP server, a coding agent can inspect captured network failures, run read-only SQL across recent requests, or verify a replay after editing code—without brittle headless-browser scraping scripts.
+
+When browser state becomes durable local data instead of transient pixels inside a DevTools panel, debugging stops resetting every time you hit refresh.
+
+---
+
+### Zero-Transcode Doorbell Cameras & Pure-Rust HomeKit HAP-IP in One Binary (2026-12-08)
+URL: https://mfmillersupplyco.com/field-notes/zero-transcode-cameras-and-hap-ip-in-one-binary
+Category: engineering · Tags: rust, sentinel, video, homekit, self-hosting
+
+Inside Sentinel's single-binary Rust architecture: shared per-camera fMP4 live hubs over WebSocket, HTTPS two-way RTP doorbell talkback, and a pure-Rust Apple HomeKit HAP-IP bridge running alongside SQLite WAL.
+
+## The Multi-Container Tax on Self-Hosted Homes
+
+Most self-hosted smart-home stacks start simple and end up looking like a miniature cloud region: one container for an automation hub, a second for camera transcoding, a third for a HomeKit bridge, a fourth for a reverse proxy, and a fifth for a database. Every upgrade breaks an integration boundary, and the moment two people open the front doorbell feed at the same time, the host CPU spikes to 100% re-encoding H.264 frames that were already H.264 when they left the camera.
+
+When building [Sentinel](/products/sentinel) ([mfmiller-supply-co/sentinel](/open-works/sentinel)), we treated single-binary operational restraint as a hard architectural requirement: one compiled Rust 2024 executable, bundled SQLite in WAL mode, an embedded React 19 SPA, zero external databases, and zero unnecessary video transcoding.
+
+```text
+Camera RTSPS (H.264 + AAC)
+   │
+   ▼
+Shared Per-Camera fMP4 Hub (-c:v copy, 1 upstream ingest per camera)
+   ├──▶ WebSocket fMP4 Stream ──▶ Safari ManagedMediaSource / MSE (iPhone, iPad, Desktop)
+   ├──▶ SWR RAM Snapshot Cache ──▶ Sub-50ms thumbnail / dashboard cards
+   └──▶ crates/homekit (HAP-IP + SRP-6a + Ed25519 + mDNS) ──▶ Apple Home app
+```
+
+## One Shared fMP4 Hub Per Camera (`-c:v copy`)
+
+The most common mistake in browser camera viewers is spawning a fresh transcode pipeline for every connected browser tab. On a small fanless Linux box or Mac mini, transcoding two 4K doorbell streams can saturate the machine and add seconds of latency right when someone is standing at the front door.
+
+Instead, Sentinel's `crates/api` and `crates/integration-protect` run a **shared per-camera fMP4 hub**:
+
+1. **Copy, don't re-encode:** Upstream camera streams already carry H.264 video and AAC audio. Repackaging the stream into fragmented MP4 (`-c:v copy`) preserves original quality while dropping CPU overhead to a rounding error.
+2. **Fan-out from a single ingest:** If an iPhone, an iPad wall tablet, and a desktop browser all open the driveway camera simultaneously, Sentinel maintains one upstream connection and fans out the fragmented initialization segment and media chunks over WebSocket.
+3. **Hardware decoding in the browser:** Feeding fragmented MP4 directly into Safari's `ManagedMediaSource` (and standard `MediaSource` on desktop browsers) hands decoding straight to Apple Silicon / GPU video blocks—delivering smooth live playback, Picture-in-Picture, and timeline scrubbing without WebRTC relay infrastructure.
+4. **SWR RAM snapshot cache:** Dashboard camera tiles pull from an in-memory stale-while-revalidate snapshot cache warmed in the background by `crates/runtime`, so opening the app never stalls waiting on cold camera round-trips.
+
+## Two-Way Doorbell Talkback Without Vendor Clouds
+
+Viewing a doorbell camera locally is only half the job; answering it from an iPhone requires reliable two-way audio. Sentinel pairs the live WebSocket fMP4 video feed with an HTTPS microphone capture bar in the browser that streams live audio back through the Rust server and out to the doorbell over RTP—alongside UniFi Protect OLED LCD screen messages, Neural TTS announcements, and Range-streamed MP4 event clips.
+
+Because modern browsers restrict microphone access to secure contexts, running Sentinel behind local HTTPS (or privately over Tailscale Serve `wss://`) unlocks two-way talkback and installable iOS PWA support without opening a single router port to the public internet.
+
+## Pure-Rust Apple HomeKit Bridging (`crates/homekit`)
+
+Even households that love a dedicated dashboard still use Apple Home, Siri, and iOS Control Center every day. Rather than asking users to install a separate Node.js bridge process and keep two device registries in sync, Sentinel embeds a **pure-Rust HAP-IP bridge** directly in `crates/homekit`:
+
+- **Cryptographic pairing in-process:** Implements HomeKit Accessory Protocol over IP with SRP-6a pairing verification, Ed25519 long-term identity keys, encrypted session transport, and mDNS service advertisement.
+- **One source of truth:** Non-native LAN devices managed by Sentinel—such as UniFi Protect cameras, sensors, and local adapters—publish straight into Apple Home from the same domain model and event bus (`crates/core`) that drives the web UI, CLI, and MCP server.
+- **No cloud round-trips for climate either:** The same local HAP-IP discipline works in reverse for Ecobee thermostats, allowing Sentinel to control heating, cooling, and room sensors locally over LAN with zero Ecobee cloud dependency.
+
+## Why Crate Boundaries Matter Inside a Single Binary
+
+Packing a camera hub, a HomeKit bridge, a deterministic automation engine (`crates/automation`), an interactive Three.js PBR 3D digital twin (`.stwin`), and an MCP server into one binary only stays maintainable if dependencies point strictly inward:
+
+- `crates/core` knows nothing about Axum, Diesel, or vendor HTTP payloads.
+- `crates/storage` owns bundled SQLite WAL migrations and ChaCha20-Poly1305 encryption for local device credentials.
+- `crates/application` owns canonical commands so a light toggle, circuit check, or doorbell broadcast executes identically whether triggered by a tap, a Flow Studio rule, a CLI command, or a scoped MCP token.
+
+The operational payoff is quiet and durable: one binary to upgrade, one encrypted SQLite file to back up to your NAS, and a home control plane that keeps working when the internet goes out.
+
+---
+
 ### Software for the Things That Matter (2026-11-30)
 URL: https://mfmillersupplyco.com/field-notes/software-for-the-things-that-matter
 Category: independence · Tags: studio, independence, local-first, lehigh-valley

@@ -12,7 +12,8 @@ languages:
 repositoryUrl: "https://github.com/mfmiller-supply-co/faro"
 documentationUrl: "https://github.com/mfmiller-supply-co/faro#readme"
 relatedExperiments: []
-relatedArticles: []
+relatedArticles:
+  - "terminal-first-cdp-debugging-with-sqlite"
 highlights:
   - "Controls a real Chromium-family browser over Chrome DevTools Protocol (CDP) and writes structured captures into a durable local SQLite database (Browser -> CDP -> Faro capture -> SQLite -> TUI / CLI / MCP)."
   - "Network request tree with route drilldown, filters, presets, SSE parsing, WebSocket frame stream inspection, curl export, and persisted curl replay history."

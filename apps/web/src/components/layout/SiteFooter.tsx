@@ -126,6 +126,22 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                 </li>
                                 <li>
                                     <Link
+                                        href="/now"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
+                                        Now
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/colophon"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
+                                        Colophon
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
                                         href="/contact"
                                         className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
                                     >

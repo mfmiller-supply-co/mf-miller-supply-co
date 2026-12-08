@@ -135,6 +135,19 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                         ) : null}
+                        {p.lifecycleStatus === "private-beta" ||
+                        p.lifecycleStatus === "active-development" ? (
+                            <Link
+                                href={`/contact?topic=${p.slug}&intent=beta`}
+                                data-testid="product-beta-link"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-accent-border bg-accent-soft px-3.5 py-1.5 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent-fill hover:text-accent-ink sm:min-h-0"
+                            >
+                                {p.lifecycleStatus === "private-beta"
+                                    ? "Request Beta / TestFlight"
+                                    : "Request Beta Access"}
+                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                        ) : null}
                         {relatedExperiments.map((exp) => (
                             <Link
                                 key={exp.frontmatter.slug}

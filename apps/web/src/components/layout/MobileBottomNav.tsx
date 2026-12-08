@@ -51,6 +51,18 @@ const MORE_LINKS = [
         icon: LandmarkIcon,
     },
     {
+        href: "/now",
+        label: "On the Bench (Now)",
+        description: "What we are actively building right now",
+        icon: CompassIcon,
+    },
+    {
+        href: "/colophon",
+        label: "Colophon",
+        description: "Static export, Rust/WASM, zero trackers",
+        icon: OpenWorksCodeIcon,
+    },
+    {
         href: "/changelog",
         label: "Changelog",
         description: "Published releases and milestones",

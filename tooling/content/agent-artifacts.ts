@@ -401,8 +401,51 @@ Messages go directly to ${company.founder.name} in ${company.location.display}.
 
 - **Direct Email:** \`${company.contactEmail}\`
 - **Web Form:** ${siteUrl}/contact
+- **Beta Requests:** ${siteUrl}/contact?topic=homeberry&intent=beta · ${siteUrl}/contact?topic=dispersion&intent=beta
 - **Verified Links:**
 ${company.links.map((l) => `  - ${l.label}: ${l.url}`).join("\n")}
+`,
+    });
+
+    emitPage("now.md", {
+        title: `Now (On the Bench) · ${company.name}`,
+        description: `What ${company.founder.name} and ${company.name} are actively building right now.`,
+        url: `${siteUrl}/now`,
+        updated: updatedDate,
+        body: `# On the Bench (Now)
+
+A dated snapshot of active work at ${company.name} in ${company.location.display}.
+
+## Active Focus
+- **Homeberry (Build 242):** Polishing encrypted iCloud Shared Sync, optional zero-knowledge Cloud Hub, Family Map & Apple Maps Co-Pilot, and single-executable native Hub installers ahead of wider release.
+- **Sentinel (v0.4.0 + .stwin Ecosystem):** Expanding the open-source single-binary Rust control plane, Three.js PBR 3D digital twin and House X-Ray mode, alongside companion macOS/iOS authoring tooling and modular PoE weather hardware.
+- **Dispersion:** Iterating on native iOS & Apple Watch caddie workflows built on MIT-licensed \`dispersion-math\` and Open Course Atlas v2 specifications.
+- **Open Works & Field Notes:** Maintaining our 8 public repositories (including \`faro\` and \`prism\`) and writing systems engineering notes.
+
+## Recently Shipped
+${content.releases
+    .slice(0, 3)
+    .map(
+        (r) =>
+            `- **${r.frontmatter.title}** (\`${r.frontmatter.version}\` · ${r.frontmatter.date}) — ${r.frontmatter.summary}`,
+    )
+    .join("\n")}
+`,
+    });
+
+    emitPage("colophon.md", {
+        title: `Colophon · ${company.name}`,
+        description:
+            "How mfmillersupplyco.com is engineered: static export, Rust/WASM, Command Bus, zero trackers, and Agent-Ready Markdown.",
+        url: `${siteUrl}/colophon`,
+        updated: updatedDate,
+        body: `# Colophon — How ${company.name} Is Built
+
+- **Static Export & Edge:** Next.js 16 static HTML export hosted on Cloudflare Pages; zero trackers, zero cookies, zero analytics pixels. Direct contact runs via Cloudflare Pages Functions + Turnstile + D1 + Cloudflare Email Sending.
+- **Rust / WebAssembly Lab:** Four Rust 2024 crates (\`studio-math\`, \`studio-geometry\`, \`studio-demos\`, \`studio-wasm\`) compiled via \`wasm-bindgen\` + \`wasm-opt\` and run off-thread in a Web Worker.
+- **Canonical Command Bus:** One React-free \`@studio/commands\` registry powering header buttons, \`⌘K\`, keyboard shortcuts, and \`/data/capabilities.json\`.
+- **Agent-Ready Markdown:** Zero-cost Cloudflare middleware serves deterministic \`/md/*\` twins on \`Accept: text/markdown\`, paired with \`/llms.txt\`, \`/llms-full.txt\`, \`/.well-known/api-catalog\`, and \`/.well-known/agent-skills/index.json\`.
+- **Typography & Source:** Self-hosted variable Geist, Geist Mono, and Newsreader; public source at https://github.com/mfmiller-supply-co/mf-miller-supply-co.
 `,
     });
 

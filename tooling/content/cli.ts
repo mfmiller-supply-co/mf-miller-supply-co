@@ -217,6 +217,30 @@ async function cmdBuild(): Promise<number> {
             category: r.frontmatter.scope,
             date: r.frontmatter.date,
         })),
+        {
+            id: "page:now",
+            kind: "page",
+            title: "On the Bench (Now)",
+            subtitle: "Current studio focus & recently shipped work",
+            summary:
+                "What Matt Miller and M.F. Miller Supply Co. are actively building right now across Homeberry, Sentinel, Dispersion, and Open Works.",
+            href: "/now",
+            keywords: ["now", "bench", "current", "active", "status", "working on"],
+            category: "studio",
+            date: deterministicDate,
+        },
+        {
+            id: "page:colophon",
+            kind: "page",
+            title: "Colophon — How This Site Is Built",
+            subtitle: "Static export, Rust/WASM Web Workers, Command Bus & Agent-Ready Markdown",
+            summary:
+                "Technical colophon covering Next.js 16 static export, zero trackers, Rust/WASM labs, typography, and Accept: text/markdown content negotiation.",
+            href: "/colophon",
+            keywords: ["colophon", "architecture", "stack", "wasm", "markdown", "zero trackers"],
+            category: "studio",
+            date: deterministicDate,
+        },
     ];
 
     writeJson(path.join(DATA_DIR, "search-index.json"), buildSearchIndex(searchDocs, generatedAt));
@@ -302,6 +326,8 @@ ${feedItems
         { path: "/field-notes", lastmod: deterministicDate },
         { path: "/changelog", lastmod: deterministicDate },
         { path: "/about", lastmod: deterministicDate },
+        { path: "/now", lastmod: deterministicDate },
+        { path: "/colophon", lastmod: deterministicDate },
         { path: "/principles", lastmod: deterministicDate },
         { path: "/contact", lastmod: deterministicDate },
         ...content.products.map((p) => ({
@@ -363,6 +389,14 @@ ${content.experiments.map((e) => `- [${e.frontmatter.title}](${siteUrl}/lab/${e.
 ## Field Notes
 ${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes/${a.frontmatter.slug}): ${a.frontmatter.summary}`).join("\n")}
 
+## Studio Pages
+- [On the Bench (/now)](${siteUrl}/now): What we are actively building right now
+- [Colophon (/colophon)](${siteUrl}/colophon): How this site is built — static export, Rust/WASM, Command Bus, zero trackers
+- [About](${siteUrl}/about): Studio background and founder Matt Miller
+- [Operating Principles](${siteUrl}/principles): Six engineering constraints
+- [Changelog](${siteUrl}/changelog): Published cross-product releases
+- [Contact](${siteUrl}/contact): Direct correspondence form and email
+
 ## Agent Discovery & Machine-Readable Manifests
 - [Complete Markdown Compendium (llms-full.txt)](${siteUrl}/llms-full.txt)
 - [API Catalog (RFC 9727)](${siteUrl}/.well-known/api-catalog)
@@ -398,6 +432,8 @@ function cmdAudit(): number {
         "/field-notes",
         "/changelog",
         "/about",
+        "/now",
+        "/colophon",
         "/principles",
         "/contact",
         "/feed.xml",

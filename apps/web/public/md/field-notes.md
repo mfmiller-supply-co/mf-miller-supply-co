@@ -9,6 +9,30 @@ updated: "2026-12-08"
 
 Engineering essays and technical architecture notes from M.F. Miller Supply Co..
 
+## Designing a Stateless Zero-Knowledge Blind TLS 1.3 Relay (PRLY0001) in Rust
+
+- Published: 2026-12-08 · Category: `engineering` · Reading time: 4 min
+- URL: https://mfmillersupplyco.com/field-notes/blind-tls-relay-prly0001-in-rust
+- Tags: rust, cryptography, networking, homeberry, local-first
+
+Why Homeberry Relay uses a fixed 73-byte preface over outer TLS 1.3 to splice raw bytes between an outbound Hub connector and a client—while keeping certificate-pinned inner TLS and end-to-end encryption strictly between household devices.
+
+## Why We Built a Terminal-First CDP Browser Debugger Backed by SQLite
+
+- Published: 2026-12-08 · Category: `engineering` · Reading time: 3 min
+- URL: https://mfmillersupplyco.com/field-notes/terminal-first-cdp-debugging-with-sqlite
+- Tags: rust, faro, devtools, sqlite, cli
+
+How Faro separates browser control from observation persistence—streaming Chrome DevTools Protocol traffic into a local SQLite database so humans and MCP agents share one debugging substrate.
+
+## Zero-Transcode Doorbell Cameras & Pure-Rust HomeKit HAP-IP in One Binary
+
+- Published: 2026-12-08 · Category: `engineering` · Reading time: 4 min
+- URL: https://mfmillersupplyco.com/field-notes/zero-transcode-cameras-and-hap-ip-in-one-binary
+- Tags: rust, sentinel, video, homekit, self-hosting
+
+Inside Sentinel's single-binary Rust architecture: shared per-camera fMP4 live hubs over WebSocket, HTTPS two-way RTP doorbell talkback, and a pure-Rust Apple HomeKit HAP-IP bridge running alongside SQLite WAL.
+
 ## Software for the Things That Matter
 
 - Published: 2026-11-30 · Category: `independence` · Reading time: 2 min
