@@ -129,6 +129,15 @@ export default function AboutPage() {
                                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                                     </a>
                                     <a
+                                        href="https://github.com/mfmiller-supply-co/mf-miller-supply-co"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-accent hover:underline"
+                                    >
+                                        mfmiller-supply-co/mf-miller-supply-co
+                                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
+                                    <a
                                         href={company.founder.personalSite}
                                         target="_blank"
                                         rel="noopener noreferrer"

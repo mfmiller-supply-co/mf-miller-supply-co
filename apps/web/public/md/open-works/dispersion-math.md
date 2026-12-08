@@ -2,7 +2,7 @@
 title: "dispersion-math · Open Works"
 description: "Zero-dependency Swift and TypeScript bivariate Gaussian golf shot dispersion probability library with shared numerical parity test vectors."
 url: "https://mfmillersupplyco.com/open-works/dispersion-math"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 
 # dispersion-math

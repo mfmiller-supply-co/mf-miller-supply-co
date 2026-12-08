@@ -13,16 +13,20 @@ An independent software studio building thoughtful, enduring tools for everyday 
 
 ## Products
 
-- **[Homeberry](https://mfmillersupplyco.com/products/homeberry)** (`private-beta`) — A private workspace for family life. An offline-first, native Apple workspace for household planning, shared family pages, documents, and everyday coordination—without mandatory cloud accounts or vendor lock-in.
+- **[Homeberry](https://mfmillersupplyco.com/products/homeberry)** (`private-beta`) — A private workspace for family life. An offline-first, native Apple workspace for household planning, shared family pages, Family Map, documents, and everyday coordination—with local SQLite ownership by default, optional end-to-end encrypted iCloud Sync, self-hosted Homeberry Hub, or optional zero-knowledge Cloud Hub.
 - **[Dispersion](https://mfmillersupplyco.com/products/dispersion)** (`active-development`) — An intelligent golf companion for every round. An open, probability-first golf companion combining straightforward on-course GPS yardages and scoring with bivariate shot analytics, tactical aim optimization, and an open course atlas.
-- **[Sentinel](https://mfmillersupplyco.com/products/sentinel)** (`published`) — Your home. Your infrastructure. A self-hosted, single-binary Rust and React household control plane—unifying local smart-home control, zero-transcode security cameras and doorbell intercoms, Apple HomeKit bridging, Winamp-style full-layout skins, a house operations registry, and a canonical command bus.
+- **[Sentinel](https://mfmillersupplyco.com/products/sentinel)** (`published`) — Your home. Your infrastructure. A self-hosted, single-binary Rust and React 19 household control plane—combining an interactive 3D spatial digital twin (.stwin), zero-transcode security cameras and doorbell intercoms, local smart-home control, Apple HomeKit bridging, a house operations registry, full-layout skins, and one canonical command bus.
 
 ## Open Works
 
 - **[course-atlas-spec](https://mfmillersupplyco.com/open-works/course-atlas-spec)** (`MIT`) — Open JSON Schemas for versioned golf course GeoJSON bundles (v1 & v2), incremental course patches, and an open BLE club grip sensor advertising protocol.
 - **[dispersion-math](https://mfmillersupplyco.com/open-works/dispersion-math)** (`MIT`) — Zero-dependency Swift and TypeScript bivariate Gaussian golf shot dispersion probability library with shared numerical parity test vectors.
-- **[homeberry-hub](https://mfmillersupplyco.com/open-works/homeberry-hub)** (`MIT OR Apache-2.0`) — Self-hosted, zero-knowledge household sync, encrypted backups, and live presence hub for Homeberry in a single Rust binary.
+- **[faro](https://mfmillersupplyco.com/open-works/faro)** (`MIT`) — Terminal-first browser debugging workbench in Rust 2024—capturing Chrome DevTools Protocol network, WebSocket, console, and storage observations into a durable local SQLite database for TUI, CLI, SQL, and MCP inspection.
+- **[homeberry-hub](https://mfmillersupplyco.com/open-works/homeberry-hub)** (`MIT OR Apache-2.0`) — Self-hosted, zero-knowledge household sync, encrypted backups, live presence, and certificate-pinned dashboard for Homeberry in a single native executable (macOS, Linux/Raspberry Pi, Windows—no Docker required).
+- **[homeberry-relay](https://mfmillersupplyco.com/open-works/homeberry-relay)** (`MIT`) — Stateless, zero-knowledge blind TLS 1.3 rendezvous relay (PRLY0001) in Rust enabling one-click away-from-home Homeberry Hub access with no VPN, dynamic DNS, or router port forwarding.
 - **[homeberry-sync](https://mfmillersupplyco.com/open-works/homeberry-sync)** (`MIT OR Apache-2.0`) — End-to-end encrypted, local-first CRDT collaboration engine and zero-knowledge relay in Rust — powering live household collaboration and offline sync in Homeberry.
+- **[prism](https://mfmillersupplyco.com/open-works/prism)** (`MIT`) — Fast, minimal, keyboard-driven desktop markdown vault reader built with Tauri 2, React, and Rust—running as an always-on-top sidebar for existing Obsidian, Logseq, or plain-markdown vaults.
+- **[sentinel](https://mfmillersupplyco.com/open-works/sentinel)** (`Apache-2.0`) — Open-source single-binary Rust + React 19 self-hosted household control plane (Apache-2.0, v0.4.0)—featuring an interactive 3D spatial digital twin (.stwin), zero-transcode camera hub, pure-Rust Apple HomeKit HAP-IP bridge, House Operations Registry, Flow Studio, and MCP server.
 
 ## Interactive Lab (Rust / WebAssembly)
 

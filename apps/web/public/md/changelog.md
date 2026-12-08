@@ -7,15 +7,43 @@ updated: "2026-12-08"
 
 # Changelog
 
+## Homeberry Build 242: Encrypted iCloud Shared Sync, Optional Cloud Hub, Family Map & Native Hub Installers (Build 242 · 2026-12-08)
+
+Shipped Build 242 across iPhone, iPad, and Mac—adding optional zero-knowledge Cloud Hub, end-to-end encrypted iCloud Shared Sync, Family Map background sharing & Co-Pilot, full-screen Connections graph, recurring Calendar links, native Hub installers, and a creator-only one-time Family Upgrade.
+
+- Optional zero-knowledge Cloud Hub: Sign in with Apple and StoreKit 2 handle vault/member management for households without always-on home hardware, using the exact same on-device encryption keys.
+- Multi-transport E2EE sync: Added optional end-to-end encrypted iCloud Sync (private spaces and CloudKit shared spaces encrypted on-device with the paired QR key) and encrypted .hbupdate Messages/AirDrop snapshots alongside Nearby Wi-Fi and Homeberry Hub.
+- Family Map & Apple Maps Co-Pilot: Opt-in time-boxed or low-power background location sharing and route suggestions over a paired Hub or encrypted iCloud Shared Sync, with on-device Saved Places and Mac map mirroring.
+- Connections graph, recurring Calendar links & Ask Homeberry: Full-screen interactive Connections graph across iPhone, iPad, and Mac, auto-advancing recurring event/birthday links, private on-device Ask Homeberry, AES-256-GCM .prismbackup parity, and child/guardian access policies.
+- Native single-executable Homeberry Hub & creator-only pricing: One-line SHA-256-verified Hub installers for macOS (plus Menu Bar .dmg), Linux/Raspberry Pi (.deb), and Windows (PowerShell), in-app certificate-pinned Hub Dashboard, one-click homeberry-relay Away-from-Home Access, synced Hub pause, and a creator-only one-time Family Upgrade where personal use and invited members remain free.
+
+Homeberry Build 242 expands local-first family coordination across iPhone, iPad, and Mac without retreating from zero-account defaults or on-device encryption. Personal workspaces, Private iCloud Sync, AES-256-GCM `.prismbackup` archives, and joining any shared space or Hub you are invited to remain free; only the household or Hub creator needs a one-time Family Upgrade (Apple Family Sharing eligible), while households that prefer not to maintain always-on home hardware can optionally pair zero-knowledge Homeberry Cloud Hub.
+
+Every transport—Nearby Wi-Fi, optional end-to-end encrypted iCloud Sync (private and CloudKit shared spaces), encrypted `.hbupdate` snapshots, self-hosted native [homeberry-hub](/open-works/homeberry-hub) with one-click [homeberry-relay](/open-works/homeberry-relay) away-from-home tunneling, and optional Cloud Hub—converges through the same open-source Rust [homeberry-sync](/open-works/homeberry-sync) CRDT engine with keys that never leave household devices.
+
+---
+
+## GitHub Organization Consolidation, Sentinel 3D Digital Twin (v0.4.0) & Open Works Expansion (0.4.0 · 2026-12-08)
+
+Consolidated M.F. Miller Supply Co.'s verified GitHub organizations (mfmiller-supply-co, homeberry-app, dispersion-app), updated Sentinel with its interactive 3D spatial digital twin (.stwin), and added Faro, Prism, Homeberry Relay, and Sentinel to Open Works.
+
+- Consolidated and domain-verified three GitHub organizations: mfmiller-supply-co (studio, website, Sentinel, Faro, Prism), homeberry-app (sync, hub, blind TLS 1.3 relay, SHA-256 releases), and dispersion-app (dispersion-math, course-atlas-spec).
+- Updated Sentinel's canonical dossier to v0.4.0, documenting its built-in Three.js PBR 3D spatial digital twin (.stwin), House X-Ray shutoff and circuit overlays, solar/shadow simulation, Wi-Fi heatmaps, and companion ecosystem.
+- Expanded Open Works from 4 to 8 public repositories by adding Faro (Rust CDP browser debugging workbench), Prism (Tauri 2 keyboard-driven markdown vault reader), Homeberry Relay (PRLY0001 blind TLS 1.3 tunnel), and Sentinel (Apache-2.0).
+
+All public repositories across M.F. Miller Supply Co. now live under three branded, domain-verified GitHub organizations (`mfmiller-supply-co`, `homeberry-app`, and `dispersion-app`). Alongside this consolidation, [Sentinel](/products/sentinel) has matured to `v0.4.0` with an integrated `.stwin` 3D spatial digital twin, and [Open Works](/open-works) now catalogs our full active public open-source portfolio including [faro](/open-works/faro), [prism](/open-works/prism), [homeberry-relay](/open-works/homeberry-relay), and [sentinel](/open-works/sentinel).
+
+---
+
 ## Open-Sourced homeberry-sync and homeberry-hub (0.1.5 · 2026-11-30)
 
-Published Homeberry's Rust E2EE CRDT sync workspace (homeberry-sync) and single-binary self-hosted household server (homeberry-hub) under dual MIT / Apache-2.0 licenses, superseding the archived homeberry-relay.
+Published Homeberry's Rust E2EE CRDT sync workspace (homeberry-sync) and single-binary self-hosted household server (homeberry-hub) under dual MIT / Apache-2.0 licenses, alongside the active blind TLS 1.3 homeberry-relay.
 
-- Published homeberry-sync: four-crate Rust 2024 workspace with yrs CRDT merging, HBSYNC01 ChaCha20-Poly1305 envelopes, and embeddable Axum + SQLite zero-knowledge relay.
-- Published homeberry-hub: single-binary self-hosted household sync, live presence, and encrypted backup server with Docker, launchd, and systemd support.
-- Archived the standalone homeberry-relay repository now that zero-knowledge mailbox sync and presence live directly inside homeberry-sync and homeberry-hub.
+- Published homeberry-sync: four-crate Rust 2024 workspace with yrs CRDT merging, HBSYNC01 ChaCha20-Poly1305 envelopes, and embeddable Axum + SQLite zero-knowledge mailbox sync.
+- Published homeberry-hub: single-binary self-hosted household sync, live presence, and encrypted backup server.
+- Moved zero-knowledge mailbox sync and live presence into homeberry-sync and homeberry-hub, while keeping homeberry-relay active as the stateless, open-source blind TLS 1.3 forwarding relay (PRLY0001) for one-click Away-from-Home Hub access or self-hosted relay deployments.
 
-Privacy claims matter most when independent engineers can audit both the cryptography and the server binary directly. `homeberry-sync` and `homeberry-hub` are now publicly available under dual MIT / Apache-2.0 licenses, superseding the earlier archived `homeberry-relay` prototype.
+Privacy claims matter most when independent engineers can audit both the cryptography and the server binary directly. `homeberry-sync` and `homeberry-hub` are publicly available under dual MIT / Apache-2.0 licenses, consolidating zero-knowledge mailbox sync and live presence into the shared Rust CRDT workspace and Hub binary. Alongside them, [`homeberry-relay`](/open-works/homeberry-relay) remains actively maintained under MIT as the stateless blind TLS 1.3 forwarding relay enabling one-click Away-from-Home Hub access (or self-hosted relay deployments) without VPNs or router port forwarding.
 
 ---
 

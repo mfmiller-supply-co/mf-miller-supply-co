@@ -281,7 +281,17 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
 
         const sentinelMd = await request.get("/md/products/sentinel.md");
         expect(sentinelMd.status()).toBe(200);
-        expect(await sentinelMd.text()).toContain("github.com/mfmiller-supply-co/sentinel");
+        const sentinelMdText = await sentinelMd.text();
+        expect(sentinelMdText).toContain("github.com/mfmiller-supply-co/sentinel");
+        expect(sentinelMdText).toContain(".stwin");
+
+        const openWorksMd = await request.get("/md/open-works.md");
+        expect(openWorksMd.status()).toBe(200);
+        const openWorksMdText = await openWorksMd.text();
+        expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/faro");
+        expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/prism");
+        expect(openWorksMdText).toContain("github.com/homeberry-app/homeberry-relay");
+        expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel");
 
         const llmsFull = await request.get("/llms-full.txt");
         expect(llmsFull.status()).toBe(200);

@@ -2,7 +2,7 @@
 title: "homeberry-sync · Open Works"
 description: "End-to-end encrypted, local-first CRDT collaboration engine and zero-knowledge relay in Rust — powering live household collaboration and offline sync in Homeberry."
 url: "https://mfmillersupplyco.com/open-works/homeberry-sync"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 
 # homeberry-sync

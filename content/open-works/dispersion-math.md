@@ -20,7 +20,7 @@ highlights:
   - "Zero runtime dependencies in both Swift Package Manager and ESM TypeScript."
   - "Shared JSON numerical parity vectors verifying identical outputs across Apple and web runtimes."
   - "Implements Abramowitz & Stegun normal CDF, Gaussian target bands, short-side bias weighting, club ranking, and empirical shot sample dispersion."
-lastVerifiedAt: "2026-11-30"
+lastVerifiedAt: "2026-12-08"
 ---
 
 ## Why Publish the Core Math Openly?

@@ -21,7 +21,7 @@ highlights:
   - "Zero-knowledge HBSYNC01 binary envelopes using HKDF-SHA256 domain separation, ChaCha20-Poly1305 AEAD, SHA-256 capability channel IDs, and automatic key zeroization on drop."
   - "Offline-first block CRDT document engine built on yrs (Yjs v1 binary format) with ordered UUID blocks, character-level concurrent text merging, and state-vector diffs."
   - "Embeddable Axum + SQLite relay (or standalone self-hosted binary) with monotonic opaque mailboxes, long-poll /wait wakeups, and ephemeral 15-second TTL encrypted presence rooms."
-lastVerifiedAt: "2026-11-30"
+lastVerifiedAt: "2026-12-08"
 ---
 
 ## Architecture

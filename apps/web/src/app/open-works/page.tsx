@@ -9,7 +9,7 @@ import { getStudioContent } from "@/lib/studio-data";
 export const metadata: Metadata = {
     title: "Open Works",
     description:
-        "Open-source libraries, interoperable protocols, and JSON schemas published by M.F. Miller Supply Co.",
+        "Open-source tools, libraries, interoperable protocols, and JSON schemas published by M.F. Miller Supply Co.",
 };
 
 export default function OpenWorksPage() {
@@ -19,8 +19,8 @@ export default function OpenWorksPage() {
         <div className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14 space-y-12">
             <StudioPageHeader
                 sector="02 / Open Works"
-                title="Open-source libraries, schemas, and transport code."
-                description="Shared math, interoperable data formats, and zero-knowledge networking layers belong in the open under permissive licenses."
+                title="Open-source tools, libraries, protocols, and schemas."
+                description="Self-hosted infrastructure, developer tools, shared math, interoperable data formats, and zero-knowledge networking layers published under permissive licenses."
                 metaLabel="Open Source"
                 metaValue={`${openWorks.length} MIT / Apache-2.0 Repos`}
             />

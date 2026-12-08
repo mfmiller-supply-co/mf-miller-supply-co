@@ -26,31 +26,40 @@ URL: https://mfmillersupplyco.com/products/homeberry
 Website: https://homeberry.app
 Repo: homeberry-sync (MIT / Apache-2.0) — https://github.com/homeberry-app/homeberry-sync
 Repo: homeberry-hub (MIT / Apache-2.0) — https://github.com/homeberry-app/homeberry-hub
-Repo: homeberry-relay (Blind TLS 1.3 Relay) — https://github.com/homeberry-app/homeberry-relay
-Platforms: iPhone, iPad, Mac, Optional Self-Hosted Hub
-Licensing: Proprietary native Apple applications and core workspace; homeberry-sync and homeberry-hub (MIT OR Apache-2.0) are published as open source.
+Repo: homeberry-relay (MIT · Blind TLS 1.3 Relay) — https://github.com/homeberry-app/homeberry-relay
+Repo: homeberry-hub-releases (SHA-256 Verified Binaries) — https://github.com/homeberry-app/homeberry-hub-releases
+Platforms: iPhone, iPad, Mac, Optional Self-Hosted Hub (macOS, Linux, Windows), Optional Zero-Knowledge Cloud Hub
+Licensing: Proprietary native Apple applications (free personal workspace, Private iCloud Sync, encrypted backups, and invited-member access; creator-only one-time Family Upgrade eligible for Apple Family Sharing; optional Cloud Hub subscription). Open-source sync/hub/relay stack published under github.com/homeberry-app: homeberry-sync and homeberry-hub (MIT OR Apache-2.0), homeberry-relay (MIT), and SHA-256 verified binaries (homeberry-hub-releases).
 
-An offline-first, native Apple workspace for household planning, shared family pages, documents, and everyday coordination—without mandatory cloud accounts or vendor lock-in.
+An offline-first, native Apple workspace for household planning, shared family pages, Family Map, documents, and everyday coordination—with local SQLite ownership by default, optional end-to-end encrypted iCloud Sync, self-hosted Homeberry Hub, or optional zero-knowledge Cloud Hub.
 
-- **Today & Shared Family Spaces:** Move calmly between today's checklists, opt-in Apple Calendar and Reminders links, and durable family pages for routines, trips, meals, and household records.
-- **Pre-Device Child Profiles & Caregiver Sheets:** Keep birthdays, clothing sizes, allergies, routines, and pediatrician details in one shared place—and print a clean caregiver sheet whenever someone watches the kids.
-- **Universal Capture & Offline Vision OCR:** Save links from Safari or scan receipts, school flyers, and documents using on-device Apple Vision OCR straight into your private SQLite library.
-- **Private Ownership by Default:** Everything lives locally on your Apple devices with exact Markdown recovery, end-to-end encrypted household sync, and zero mandatory cloud accounts.
+- **Today, Shared Spaces, Connections Graph & Ask Homeberry:** Move calmly between today's checklists, auto-advancing recurring Calendar event and birthday links, and durable family pages. Explore how household pages relate in a full-screen Connections graph across iPhone, iPad, and Mac, and ask private on-device questions grounded in your own pages via Ask Homeberry.
+- **Family Map & Apple Maps Co-Pilot:** Opt-in, time-boxed or background low-power household location sharing and route suggestions over a paired Hub or encrypted iCloud Shared Sync—paired with on-device Saved Places and Mac map mirroring.
+- **Pre-Device Child Profiles, Guardian Policies & Caregiver Sheets:** Keep birthdays, clothing sizes, allergies, routines, and pediatrician details in one shared place with child and guardian access policies alongside printable caregiver PDFs whenever someone watches the kids.
+- **Universal Capture, Offline Vision OCR & .prismbackup Parity:** Save links from Safari or scan receipts, school flyers, and documents using on-device Apple Vision OCR into your local SQLite library, with exact Markdown recovery and AES-256-GCM .prismbackup parity across iPhone, iPad, and Mac.
+- **Multi-Transport End-to-End Encrypted Sync:** Converge seamlessly across Nearby Wi-Fi, optional end-to-end encrypted iCloud Sync (private spaces and CloudKit shared spaces encrypted on-device with the paired QR key), encrypted .hbupdate Messages/AirDrop snapshots, self-hosted Homeberry Hub, or optional zero-knowledge Cloud Hub.
+- **Honest Ownership & Creator-Only Family Upgrade:** Personal workspaces, Private iCloud Sync, encrypted local backups, and joining any shared space or Hub you are invited to are always free. Only the household or Hub creator needs a one-time Family Upgrade (Apple Family Sharing eligible, no mandatory subscription), with optional Cloud Hub available separately.
 
 ## Built for Real Households, Not Enterprise Teams
 
-Most workspace software assumes you are running a software company. Homeberry starts from a quieter, more durable premise: families need a dependable place for recipes, packing lists, pediatrician notes, school forms, home maintenance logs, and shared daily checklists—and those records belong to the family, not a third-party SaaS database.
+Most workspace software assumes you are running a software company. Homeberry starts from a quieter, more durable premise: families need a dependable place for recipes, packing lists, pediatrician notes, school forms, home maintenance logs, recurring events, and shared daily checklists—and those records belong to the family, not a third-party SaaS database.
 
-Homeberry keeps complexity out of the way. Open it on iPhone in the grocery aisle or on a Mac at the kitchen table and it behaves like a native Apple tool: fast launch, familiar typography, offline reliability, and zero account walls standing between you and your own notes.
+Homeberry opens immediately on iPhone, iPad, or Mac without creating an account or signing into a cloud portal. Move between today's lists, auto-advancing recurring Calendar links and birthdays, an interactive full-screen **Connections** graph of how your pages relate, private on-device **Ask Homeberry** lookups grounded in your own notes, and opt-in **Family Map & Apple Maps Co-Pilot** sharing with on-device Saved Places and Mac map mirroring.
 
-## Local-First Architecture Without Friction
+## Ownership & Pricing Without Rent Traps
 
-Underneath its calm interface sits a shared Rust document and storage layer paired with native Swift 6 interfaces across iPhone, iPad, and Mac:
+- **Always free for everyday use and invited members:** Personal workspaces, Private iCloud Sync, encrypted local backups, and **joining any shared space or Hub you are invited to** are free with no account wall.
+- **Creator-only one-time Family Upgrade:** Only the household or Hub creator needs a one-time Family Upgrade—eligible for Apple Family Sharing, with no mandatory recurring subscription.
+- **Optional zero-knowledge Cloud Hub:** For households that prefer not to keep always-on hardware running at home, an optional **Homeberry Cloud Hub** subscription uses Sign in with Apple and StoreKit 2 strictly for vault and member management while preserving the exact same on-device end-to-end encryption—keys never leave your devices.
 
-- **SQLite on every device:** Stable block identities, revision guards, conflict preservation, and clean Markdown export mean your family's history is never trapped in a proprietary format.
-- **Open-source E2EE CRDT sync:** Live collaboration across pages, Purchase Lists, Tables, and live links is powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT, `HBSYNC01` ChaCha20-Poly1305 envelopes, `#![forbid(unsafe_code)]`).
-- **Self-hosted zero-knowledge Hub & blind relay:** Devices synchronize over local Wi-Fi, through the open-source single-binary [homeberry-hub](/open-works/homeberry-hub) running on hardware you control (Mac mini, Raspberry Pi, NAS, or Docker) with encrypted backups and zero plaintext access, or remotely via [homeberry-relay](https://github.com/homeberry-app/homeberry-relay) (a stateless zero-knowledge blind TLS 1.3 relay).
-- **Native Apple capabilities first:** Apple Vision OCR runs offline on-device; Calendar, Reminders, Share extensions, and Safari capture integrate directly with the operating system rather than duplicating it.
+## Local-First Architecture & Multi-Transport Sync
+
+Underneath its native Swift 6 interface sits a shared Rust document, CRDT, and storage core:
+
+- **SQLite & `.prismbackup` parity on every device:** Stable block identities, revision guards, conflict preservation, exact Markdown export, and **AES-256-GCM `.prismbackup`** encrypted archives work identically across iPhone, iPad, and Mac.
+- **One CRDT across every transport:** Live collaboration converges cleanly across **Nearby Wi-Fi**, **optional end-to-end encrypted iCloud Sync** (both private spaces and CloudKit shared spaces encrypted on-device with the paired QR key), encrypted **`.hbupdate` Messages/AirDrop snapshots**, self-hosted **Homeberry Hub**, or optional **Cloud Hub**—all powered by our dual-licensed Rust [homeberry-sync](/open-works/homeberry-sync) workspace (`yrs` CRDT, `HBSYNC01` ChaCha20-Poly1305 envelopes, `#![forbid(unsafe_code)]`).
+- **Self-hosted native Hub & blind TLS 1.3 relay:** Run [homeberry-hub](/open-works/homeberry-hub) as a single native executable on macOS, Linux/Raspberry Pi, or Windows (no Docker required) with SHA-256 verified OTA updates via [homeberry-hub-releases](https://github.com/homeberry-app/homeberry-hub-releases), and enable one-click away-from-home access via [homeberry-relay](/open-works/homeberry-relay) (a stateless zero-knowledge blind TLS 1.3 tunnel requiring no VPN, dynamic DNS, or router port forwarding).
+- **Native Apple capabilities first:** On-device Apple Vision OCR, Apple Calendar and Reminders links, child/guardian access policies with printable caregiver PDFs, Safari capture, and Share extensions integrate directly with Apple platforms rather than duplicating them.
 
 ---
 
@@ -85,31 +94,39 @@ You can explore the underlying statistical geometry directly in the browser usin
 
 ### Sentinel (published)
 URL: https://mfmillersupplyco.com/products/sentinel
-Repo: mfmiller-supply-co/sentinel (Apache-2.0 · v0.1.0) — https://github.com/mfmiller-supply-co/sentinel
-Platforms: Self-Hosted Linux / macOS / Docker Binary, Installable PWA (iPhone, iPad, Desktop, Wall Tablet), Apple HomeKit Bridge (HAP-IP), CLI, REST API & MCP
-Licensing: Open source under the Apache-2.0 License (v0.1.0). Self-hosted on your own LAN with ChaCha20-Poly1305 encrypted secrets and zero mandatory vendor clouds.
+Repo: mfmiller-supply-co/sentinel (Apache-2.0 · v0.4.0) — https://github.com/mfmiller-supply-co/sentinel
+Platforms: Self-Hosted Linux / macOS / Docker Binary, Installable PWA (iPhone, iPad, Desktop, Wall Tablet), Interactive 3D Digital Twin (.stwin), Apple HomeKit Bridge (HAP-IP), CLI, OpenAPI 3.1 REST, WebSocket & MCP
+Licensing: Open-source core under the Apache-2.0 License (v0.4.0) at github.com/mfmiller-supply-co/sentinel; companion native macOS/iOS spatial authoring tooling and modular PoE weather hardware are developed alongside the open .stwin bundle format.
 
-A self-hosted, single-binary Rust and React household control plane—unifying local smart-home control, zero-transcode security cameras and doorbell intercoms, Apple HomeKit bridging, Winamp-style full-layout skins, a house operations registry, and a canonical command bus.
+A self-hosted, single-binary Rust and React 19 household control plane—combining an interactive 3D spatial digital twin (.stwin), zero-transcode security cameras and doorbell intercoms, local smart-home control, Apple HomeKit bridging, a house operations registry, full-layout skins, and one canonical command bus.
 
+- **Interactive 3D Spatial Digital Twin (.stwin):** Full interactive 3D house and property twin built directly into Sentinel—navigable rooms, floorplans, structural and utility overlays (including House X-Ray shutoffs and circuit tracing), live smart-home device state mapped onto physical spaces, dynamic 4-season exterior environments, solar/shadow simulation, Wi-Fi coverage heatmaps, and timed 3D seasonal event playback.
 - **Live Cameras & Full-Featured Doorbells:** Shared per-camera fMP4 live hub (-c:v copy H.264 + AAC over WebSocket) with dual-lens UniFi Protect doorbells, timeline scrubbing, MP4 clips, OLED LCD screen messages, Neural TTS, and live HTTPS two-way RTP microphone talkback.
-- **Local Smart-Home Control & Apple HomeKit Bridge:** Controls Philips Hue (local CLIP v2), cloud-free Ecobee thermostats over HomeKit HAP-IP, UniFi Network Wi-Fi presence and Guest Wi-Fi QR Pass, and appliances—while a pure-Rust HAP-IP bridge publishes non-native devices directly into Apple Home.
-- **Winamp-Style Full-Layout Skins & Installable PWA:** Switch across six full-layout skins (including Sentinel Studio, Winamp Classic 2.9, Command Deck HUD, and Field Instrument OP-1), customize with the zero-code Skin Studio, and run as an installable PWA with Face ID passkeys and an iPad Wall-Tablet View.
-- **House Operations Registry:** Relational equipment registry across Electrical, HVAC, Water, Septic, and Network systems—linking assets, two-pole panel circuit directories, full-text indexed PDF manuals, maintenance history, and lossless repeatable ZIP/JSON imports.
-- **Deterministic Automations & Offline Solar Windows:** One-tap smart-home recipes, per-device iOS-style timers, and a visual Flow Studio with dry-run testing, cooldowns, loop prevention, and built-in offline NOAA sunrise/sunset calculations.
-- **Canonical Command Bus, CLI & MCP Server:** Every state mutation and operational read routes through one typed application bus—driving the web dashboard, OpenAPI 3.1 REST API, real-time WebSocket event bus, operational CLI, and scoped stdio/Streamable HTTP MCP server.
+- **Local Smart-Home Control & Apple HomeKit Bridge:** Controls Philips Hue (local CLIP v2 HTTPS + SSE), LIFX LAN, cloud-free Ecobee thermostats over HomeKit HAP-IP, UniFi Network Wi-Fi presence and Guest Wi-Fi QR Pass, and appliances—while a pure-Rust HAP-IP bridge publishes non-native devices directly into Apple Home.
+- **House Operations Registry & Deterministic Automations:** Relational equipment registry across Electrical, HVAC, Water, Septic, and Network systems—linking assets, interactive two-pole breaker panel directories, full-text indexed PDF manuals, and maintenance logs alongside visual Flow Studio automations with offline NOAA sunrise/sunset windows, dry-run testing, cooldowns, and loop prevention.
+- **Full-Layout Skins, Installable PWA & Canonical Command Bus:** Switch across six Winamp-style full-layout skins plus a zero-code Skin Studio, install as a PWA with Face ID passkeys and Wall-Tablet View, and route every state mutation and query through one canonical Command Bus driving the web UI, OpenAPI 3.1 REST API, WebSocket event bus, CLI, and MCP server.
+- **Portable .stwin Companion Ecosystem:** Designed around portable .stwin spatial bundles that pair cleanly with native macOS Metal PBR twin-authoring and iOS LiDAR/blueprint capture tooling, alongside modular PoE outdoor weather hardware—while keeping the core self-hosted control plane open.
 
 ## Open-Source Household Infrastructure
 
-Sentinel started as real, single-binary software built to run an actual home reliably without mandatory vendor clouds—and is now published as open source under the **Apache-2.0 License** ([v0.1.0 on GitHub](https://github.com/mfmiller-supply-co/sentinel)).
+Sentinel started as real, single-binary software built to run an actual home reliably without mandatory vendor clouds—and its core control plane is published as open source under the **Apache-2.0 License** ([mfmiller-supply-co/sentinel on GitHub](https://github.com/mfmiller-supply-co/sentinel), also cataloged under [Open Works](/open-works/sentinel)).
 
-When software runs a household every day, architectural shortcuts reveal themselves quickly. Cloud polling adds latency and failure modes; fragile multi-container stacks turn simple updates into weekend chores; ad-hoc UI handlers drift out of sync with automations and APIs. Sentinel packs the entire Rust control plane and embedded React 19 SPA into one self-hosted binary backed by bundled SQLite in WAL mode.
+When software runs a household every day, architectural shortcuts reveal themselves quickly. Cloud polling adds latency and failure modes; fragile multi-container stacks turn simple updates into weekend chores; ad-hoc UI handlers drift out of sync with automations and APIs. Sentinel packs the Rust control plane and embedded React 19 SPA into one self-hosted binary backed by bundled SQLite in WAL mode, with local credentials encrypted at rest using ChaCha20-Poly1305.
+
+## Spatial Digital Twin & Companion Ecosystem
+
+Flat lists of device toggles lose context once a house has dozens of lights, sensors, circuits, shutoff valves, and cameras. Sentinel embeds an interactive Three.js PBR **3D Spatial Digital Twin** built around portable `.stwin` bundles:
+
+- **Live physical context:** Navigate rooms, isolate floors, inspect structural and utility overlays, trace electrical circuits and emergency shutoffs, and see real-time lighting, climate, presence, and Wi-Fi coverage heatmaps mapped onto the spaces they belong to.
+- **Environment & playback:** Dynamic 4-season exteriors, astronomical solar and shadow simulation, and timed 3D seasonal and camera event playback run directly in the browser without external map or cloud rendering services.
+- **Companion authoring & hardware:** Alongside the open-source Sentinel server, we build native macOS Metal PBR twin-authoring and iOS LiDAR/blueprint capture tooling that export portable `.stwin` bundles, plus modular PoE outdoor weather hardware that feeds local environmental data directly over LAN.
 
 ## Architectural Patterns Carried Across the Studio
 
 Several foundational patterns used throughout M.F. Miller Supply Co. originated directly in Sentinel:
 
 1. **Inward-only domain boundaries:** Core models, capabilities, commands, and events remain independent of database drivers, HTTP frameworks, and vendor SDKs.
-2. **One canonical command bus:** Navigation, shortcuts, command palettes, REST APIs, CLI commands, and MCP agent interfaces invoke the same typed command registry rather than duplicating logic across surfaces.
+2. **One canonical command bus:** Navigation, shortcuts, command palettes, OpenAPI 3.1 REST endpoints, WebSocket streams, CLI commands, and MCP agent interfaces invoke the same typed command registry rather than duplicating logic across surfaces.
 3. **Single-binary operational restraint:** Bundled SQLite in WAL mode, embedded migrations, and zero mandatory external services keep self-hosting calm and predictable on Docker, Linux/Proxmox, or macOS.
 4. **Honest privacy boundaries:** Device credentials are encrypted at rest with ChaCha20-Poly1305 and stay strictly inside your own LAN.
 
@@ -181,29 +198,96 @@ To explore correlated bivariate distributions, polygon hazards, and aim optimiza
 
 ---
 
+### faro (MIT)
+URL: https://mfmillersupplyco.com/open-works/faro
+Repository: https://github.com/mfmiller-supply-co/faro
+Languages: Rust
+
+Terminal-first browser debugging workbench in Rust 2024—capturing Chrome DevTools Protocol network, WebSocket, console, and storage observations into a durable local SQLite database for TUI, CLI, SQL, and MCP inspection.
+
+## Terminal-First Browser Debugging With a Durable Capture Database
+
+**Faro** is a terminal-first browser debugging workbench for frontend and full-stack development. Rather than embedding Chromium or attempting to render web pages in the terminal, Faro launches or attaches to a real Chromium-family browser over the Chrome DevTools Protocol (CDP) and records network traffic, WebSockets, console logs, page errors, storage snapshots, and mutations into a local SQLite database.
+
+```text
+Browser -> Chrome DevTools Protocol -> Faro capture -> SQLite -> TUI / CLI / MCP
+```
+
+Because observations are persisted locally in SQLite, debugging sessions outlive page reloads and browser restarts—and can be queried identically from the interactive TUI, command line, read-only SQL, or an MCP server.
+
+## Core Capabilities
+
+- **Network & Route Drilldown:** Structured network request tree with route drilldown, filter presets, headers, query parameters, request/response bodies, Server-Sent Events (SSE) parsing, inline image previews where supported, `curl` copy, and persisted `curl` replay history.
+- **WebSocket Frame Stream:** Live sent/received WebSocket traffic view with payload inspection and filtering.
+- **Console, Errors & `$EDITOR` Handoff:** Inspect console output and page errors, evaluate JavaScript scratch buffers in `$EDITOR`, edit replay payloads, and run read-only SQL queries directly from your editor.
+- **Storage & Cookies:** View captured storage and cookie snapshots alongside live mutation events.
+- **Agent-Ready Context Sharing:** Copy a redacted Markdown share bundle for any selected request, or connect coding agents directly through Faro's CLI and MCP server for capture, inspection, replay, and read-only SQL.
+
+## Quickstart
+
+Requires Rust stable (Edition 2024), a Chromium-family browser, and `curl` for request replay:
+
+```sh
+git clone https://github.com/mfmiller-supply-co/faro.git
+cd faro
+cargo install --path crates/app
+
+# Launch the TUI against a local app (press `o` to launch browser & capture)
+faro http://localhost:5173
+```
+
+---
+
 ### homeberry-hub (MIT OR Apache-2.0)
 URL: https://mfmillersupplyco.com/open-works/homeberry-hub
 Repository: https://github.com/homeberry-app/homeberry-hub
 Languages: Rust
 
-Self-hosted, zero-knowledge household sync, encrypted backups, and live presence hub for Homeberry in a single Rust binary.
+Self-hosted, zero-knowledge household sync, encrypted backups, live presence, and certificate-pinned dashboard for Homeberry in a single native executable (macOS, Linux/Raspberry Pi, Windows—no Docker required).
 
-## Self-Hosted Household Sync Without a Cloud Account
+## Self-Hosted Household Sync in a Single Native Executable
 
-**Homeberry Hub** is the optional, self-hosted companion server for [Homeberry](/products/homeberry). Run it on a Mac mini, Raspberry Pi, NAS, or Linux box you control so your family's iPhone, iPad, and Mac devices stay in sync—without a Homeberry account or third-party cloud.
+**Homeberry Hub** is the optional, self-hosted companion server for [Homeberry](/products/homeberry). Run it on a Mac, Windows PC, Linux box, or Raspberry Pi so your family's iPhone, iPad, and Mac devices stay synchronized—without Docker, a Homeberry account, or third-party cloud. (Households that prefer not to run always-on hardware can alternatively pair Homeberry's optional zero-knowledge Cloud Hub using the exact same on-device encryption keys.)
 
 > **Zero-knowledge by design:** Homeberry Hub only ever stores and relays end-to-end encrypted blobs and ephemeral presence ciphertexts. It never holds your decryption keys and cannot read your pages, photos, lists, or locations.
 
 ## Architecture & Capabilities
 
 - **Zero-Knowledge Sync Relay:** Powered by [homeberry-sync](/open-works/homeberry-sync), holding encrypted latest-state mailboxes with monotonic sequence guards, HKDF capability verification, and long-poll wakeups.
-- **Live Presence:** Ephemeral 15-second TTL `PresenceHub` so family members see who is viewing or editing a shared page in real time without storing presence history.
-- **Encrypted Household Backups:** Bounded, retention-managed encrypted recovery snapshots stored locally in SQLite.
-- **Two Isolated Listeners:** A password-protected local admin dashboard (`127.0.0.1:8787` by default) for QR pairing, storage quotas, and SHA-256 verified updates, plus a certificate-pinned HTTPS device gateway (`0.0.0.0:8789`) for LAN or private tunnel (Tailscale / WireGuard) sync.
+- **In-App Hub Dashboard & LAN HTTPS PWA:** Pair automatically over Bonjour/mDNS and manage devices, storage quotas, retention, and backups directly inside Homeberry's certificate-pinned **in-app Hub Dashboard** or via the embedded local (`127.0.0.1:8787`) and LAN HTTPS (`0.0.0.0:8789`) PWA dashboard.
+- **One-Click Away-from-Home Access:** Enable remote household sync in one click over [homeberry-relay](/open-works/homeberry-relay)—a stateless, open-source blind TLS 1.3 forwarding tunnel (`PRLY0001`) requiring no VPN, dynamic DNS, or router port forwarding (or point it at your own self-hosted relay).
+- **One-Click SHA-256 Self-Updates & Synced Hub Pause:** Verify and apply signed release updates from [homeberry-hub-releases](https://github.com/homeberry-app/homeberry-hub-releases) with one click (or `homeberry-hub update`), and pause or resume Hub sync cleanly across paired household devices with **cross-device synced Hub pause**.
+- **Live Presence & Encrypted Household Backups:** Ephemeral 15-second TTL `PresenceHub` for real-time page presence plus bounded, retention-managed encrypted recovery snapshots stored locally in SQLite.
 
-## Quickstart
+## Quickstart (Native Executable — Recommended, No Docker Required)
 
-Run via multi-arch Docker (`amd64` / `arm64`):
+### macOS (Menu Bar `.dmg` or One-Line CLI)
+
+Download `Homeberry-Hub-macos-arm64.dmg` from [GitHub Releases](https://github.com/homeberry-app/homeberry-hub/releases/latest) and drag **Homeberry Hub.app** to Applications, or run the SHA-256-verified installer:
+
+```sh
+curl -fsSL https://github.com/homeberry-app/homeberry-hub/releases/latest/download/install.sh | sh
+```
+
+### Linux & Raspberry Pi (One-Line `systemd` Installer or `.deb`)
+
+```sh
+curl -fsSL https://github.com/homeberry-app/homeberry-hub/releases/latest/download/install.sh | sudo sh
+```
+
+Or install the Debian / Ubuntu / Raspberry Pi OS `.deb` package:
+
+```sh
+sudo apt install ./homeberry-hub_*_arm64.deb   # or amd64.deb
+```
+
+### Windows (PowerShell One-Liner)
+
+```powershell
+irm https://github.com/homeberry-app/homeberry-hub/releases/latest/download/install.ps1 | iex
+```
+
+### Alternative: Multi-Arch Docker or Build From Source
 
 ```sh
 docker run -d \
@@ -215,14 +299,52 @@ docker run -d \
   ghcr.io/homeberry-app/homeberry-hub:latest
 ```
 
-Or build and install directly from source on macOS (`launchd`) or Linux (`systemd`):
+Or compile directly with Cargo:
 
 ```sh
 git clone https://github.com/homeberry-app/homeberry-hub.git
 cd homeberry-hub
 cargo build --release --locked
-./target/release/homeberry-hub serve-household ./hub-data 127.0.0.1:8787
+./target/release/homeberry-hub install --open
 ```
+
+---
+
+### homeberry-relay (MIT)
+URL: https://mfmillersupplyco.com/open-works/homeberry-relay
+Repository: https://github.com/homeberry-app/homeberry-relay
+Languages: Rust
+
+Stateless, zero-knowledge blind TLS 1.3 rendezvous relay (PRLY0001) in Rust enabling one-click away-from-home Homeberry Hub access with no VPN, dynamic DNS, or router port forwarding.
+
+## Away-From-Home Hub Access Without Opening Your Router
+
+Self-hosting a household server is straightforward on local Wi-Fi, but reaching it reliably from cellular networks usually forces families to configure router port forwarding, dynamic DNS, or a personal VPN. **Homeberry Relay** solves that with a minimal, auditable blind TLS 1.3 rendezvous tunnel (`PRLY0001`) paired with [homeberry-hub](/open-works/homeberry-hub).
+
+## Zero-Knowledge Security Model
+
+- **Double-wrapped encryption:** Homeberry Relay establishes a raw TCP + outer TLS 1.3 stream between an outbound household Hub connector and an authorized Homeberry client. Homeberry then runs its existing certificate-pinned Hub TLS session **inside** that stream, with all household pages, live presence, Family Map updates, and backups end-to-end encrypted inside the inner session.
+- **No plaintext visibility:** The relay never holds decryption keys, never terminates inner Hub TLS, and cannot inspect or alter household content.
+- **Hash-only route state:** Enrolling a Hub stores only an opaque route ID and SHA-256 token hashes—no accounts, document models, or private application dependencies.
+
+## Self-Hosting & Verification
+
+Run your own private relay with Docker (or deploy directly to Railway via the bundled `Dockerfile` and `railway.json`):
+
+```sh
+git clone https://github.com/homeberry-app/homeberry-relay.git
+cd homeberry-relay
+docker build -t homeberry-relay .
+docker run -d --name homeberry-relay \
+  -p 8080:8080 -p 8443:8443 \
+  -v homeberry-relay-data:/data \
+  -e RELAY_PUBLIC_HOST=relay.example.com \
+  -e RELAY_PUBLIC_PORT=8443 \
+  -e RELAY_ENROLLMENT_TOKEN=choose-a-strong-secret \
+  homeberry-relay
+```
+
+Paste your relay's HTTPS URL and enrollment token directly into **Homeberry Hub → Settings → Remote Access**. Full wire bounds and threat model documentation live in [`PROTOCOL.md`](https://github.com/homeberry-app/homeberry-relay/blob/main/PROTOCOL.md).
 
 ---
 
@@ -265,6 +387,71 @@ cargo run --release -p homeberry-sync-relay -- --bind 0.0.0.0:8787 --db ./relay.
 ```
 
 For an interactive browser-side introduction to local-first causal clocks and conflict handling, explore the illustrative [Local-First Sync & Conflict Simulator](/lab/local-first-sync) in the Interactive Lab.
+
+---
+
+### prism (MIT)
+URL: https://mfmillersupplyco.com/open-works/prism
+Repository: https://github.com/mfmiller-supply-co/prism
+Languages: TypeScript, Rust, Lua
+
+Fast, minimal, keyboard-driven desktop markdown vault reader built with Tauri 2, React, and Rust—running as an always-on-top sidebar for existing Obsidian, Logseq, or plain-markdown vaults.
+
+## A Calm, Read-First Sidebar for Existing Markdown Vaults
+
+**Prism** is a fast, minimal desktop application for reading and navigating local markdown vaults. Built with Tauri 2, React, and Rust, it sits out of the way as an always-on-top sidebar summoned with a configurable global hotkey (`Ctrl+Space` by default) and reads your existing Obsidian, Logseq, or plain-markdown directory without rewriting files unless you explicitly ask.
+
+## Core Capabilities
+
+- **Keyboard-Driven Reading:** Vim-style movement (`j`/`k`, `gg`/`G`, `/`), a `Ctrl+K` command palette, ranked fuzzy search (`Ctrl+F`), full-text vault search with line-number context (`Ctrl+S`), and one-key `$EDITOR` handoff (`n`) with automatic reload on save.
+- **Wiki Links, Transclusion & Graph:** Full `[[note]]`, `[[path/note]]`, `[[note|display]]`, and `[[note#heading]]` resolution with autocomplete, inline hover transclusion previews, frontmatter/inline `#tag` filtering, and a text-based link graph explorer.
+- **Daily Notes, Templates & Quick Capture:** Append timestamped bullets to your inbox (`Ctrl+.`), open daily notes, toggle todos, and instantiate templates with `{{date}}` and `{{title}}` variables.
+- **Lua Plugins & TOML Configuration:** Extend Prism with Lua scripts and React UI extensions, choose from 14 built-in light/dark themes or custom `~/.config/prism/themes/*.toml` palettes, and override shortcuts globally or per vault via `.prism.toml`.
+
+## Install or Build From Source
+
+Prebuilt installers (`.dmg`, `.msi`, `.deb`, `.AppImage`) are published on [GitHub Releases](https://github.com/mfmiller-supply-co/prism/releases/latest), or build directly from source with Rust stable and Node.js 18+:
+
+```sh
+git clone https://github.com/mfmiller-supply-co/prism.git
+cd prism
+npm install
+npm run tauri build
+```
+
+---
+
+### sentinel (Apache-2.0)
+URL: https://mfmillersupplyco.com/open-works/sentinel
+Repository: https://github.com/mfmiller-supply-co/sentinel
+Languages: Rust, TypeScript
+
+Open-source single-binary Rust + React 19 self-hosted household control plane (Apache-2.0, v0.4.0)—featuring an interactive 3D spatial digital twin (.stwin), zero-transcode camera hub, pure-Rust Apple HomeKit HAP-IP bridge, House Operations Registry, Flow Studio, and MCP server.
+
+## Self-Hosted Household Infrastructure in One Binary
+
+**Sentinel** is M.F. Miller Supply Co.'s open-source household control plane (also featured in full under [Products](/products/sentinel)). It compiles a multi-crate Rust 2024 backend and an embedded React 19 + Three.js frontend into a single self-hosted binary backed by bundled SQLite in WAL mode—requiring zero external databases and zero mandatory vendor clouds.
+
+## Workspace Architecture
+
+- **`crates/core` & `crates/application`:** Inward-only domain model, canonical typed Command Bus, scoped auth, lossless House importer, and PDF manual indexing.
+- **`crates/storage`:** Diesel + bundled SQLite WAL with ChaCha20-Poly1305 encrypted local device credentials.
+- **`crates/integrations`, `crates/integration-protect` & `crates/homekit`:** Local Philips Hue (CLIP v2), LIFX LAN, cloud-free Ecobee HAP-IP, UniFi Network/Protect (zero-transcode fMP4 camera hub, clips, OLED, RTP doorbell talkback), and a pure-Rust Apple HomeKit HAP-IP bridge.
+- **`crates/automation`, `crates/api`, `crates/cli` & `crates/mcp`:** Deterministic rule engine with offline NOAA sunrise/sunset calculations, Axum HTTP/WebSocket/SSE server, operational CLI, and scoped stdio/Streamable HTTP MCP server.
+- **`dashboard/`:** Embedded React 19 SPA with the Three.js PBR 3D Spatial Digital Twin (`.stwin`), House X-Ray Mode, interactive two-pole breaker panel, Flow Studio, and six Winamp-style full-layout skins.
+
+## Quickstart
+
+Self-host via Docker Compose, Linux `systemd`, or macOS:
+
+```sh
+git clone https://github.com/mfmiller-supply-co/sentinel.git
+cd sentinel
+cp .env.example .env
+docker compose up -d
+```
+
+See [docs/getting-started.md](https://github.com/mfmiller-supply-co/sentinel/blob/main/docs/getting-started.md) for Docker, Linux/Proxmox, macOS, Tailscale Serve HTTPS, and iPhone PWA installation notes.
 
 ---
 
@@ -443,11 +630,25 @@ The foundational probability functions are published under the MIT license in [`
 ---
 
 ## Releases & Changelog
+### Homeberry Build 242: Encrypted iCloud Shared Sync, Optional Cloud Hub, Family Map & Native Hub Installers (Build 242 · 2026-12-08)
+Shipped Build 242 across iPhone, iPad, and Mac—adding optional zero-knowledge Cloud Hub, end-to-end encrypted iCloud Shared Sync, Family Map background sharing & Co-Pilot, full-screen Connections graph, recurring Calendar links, native Hub installers, and a creator-only one-time Family Upgrade.
+- Optional zero-knowledge Cloud Hub: Sign in with Apple and StoreKit 2 handle vault/member management for households without always-on home hardware, using the exact same on-device encryption keys.
+- Multi-transport E2EE sync: Added optional end-to-end encrypted iCloud Sync (private spaces and CloudKit shared spaces encrypted on-device with the paired QR key) and encrypted .hbupdate Messages/AirDrop snapshots alongside Nearby Wi-Fi and Homeberry Hub.
+- Family Map & Apple Maps Co-Pilot: Opt-in time-boxed or low-power background location sharing and route suggestions over a paired Hub or encrypted iCloud Shared Sync, with on-device Saved Places and Mac map mirroring.
+- Connections graph, recurring Calendar links & Ask Homeberry: Full-screen interactive Connections graph across iPhone, iPad, and Mac, auto-advancing recurring event/birthday links, private on-device Ask Homeberry, AES-256-GCM .prismbackup parity, and child/guardian access policies.
+- Native single-executable Homeberry Hub & creator-only pricing: One-line SHA-256-verified Hub installers for macOS (plus Menu Bar .dmg), Linux/Raspberry Pi (.deb), and Windows (PowerShell), in-app certificate-pinned Hub Dashboard, one-click homeberry-relay Away-from-Home Access, synced Hub pause, and a creator-only one-time Family Upgrade where personal use and invited members remain free.
+
+### GitHub Organization Consolidation, Sentinel 3D Digital Twin (v0.4.0) & Open Works Expansion (0.4.0 · 2026-12-08)
+Consolidated M.F. Miller Supply Co.'s verified GitHub organizations (mfmiller-supply-co, homeberry-app, dispersion-app), updated Sentinel with its interactive 3D spatial digital twin (.stwin), and added Faro, Prism, Homeberry Relay, and Sentinel to Open Works.
+- Consolidated and domain-verified three GitHub organizations: mfmiller-supply-co (studio, website, Sentinel, Faro, Prism), homeberry-app (sync, hub, blind TLS 1.3 relay, SHA-256 releases), and dispersion-app (dispersion-math, course-atlas-spec).
+- Updated Sentinel's canonical dossier to v0.4.0, documenting its built-in Three.js PBR 3D spatial digital twin (.stwin), House X-Ray shutoff and circuit overlays, solar/shadow simulation, Wi-Fi heatmaps, and companion ecosystem.
+- Expanded Open Works from 4 to 8 public repositories by adding Faro (Rust CDP browser debugging workbench), Prism (Tauri 2 keyboard-driven markdown vault reader), Homeberry Relay (PRLY0001 blind TLS 1.3 tunnel), and Sentinel (Apache-2.0).
+
 ### Open-Sourced homeberry-sync and homeberry-hub (0.1.5 · 2026-11-30)
-Published Homeberry's Rust E2EE CRDT sync workspace (homeberry-sync) and single-binary self-hosted household server (homeberry-hub) under dual MIT / Apache-2.0 licenses, superseding the archived homeberry-relay.
-- Published homeberry-sync: four-crate Rust 2024 workspace with yrs CRDT merging, HBSYNC01 ChaCha20-Poly1305 envelopes, and embeddable Axum + SQLite zero-knowledge relay.
-- Published homeberry-hub: single-binary self-hosted household sync, live presence, and encrypted backup server with Docker, launchd, and systemd support.
-- Archived the standalone homeberry-relay repository now that zero-knowledge mailbox sync and presence live directly inside homeberry-sync and homeberry-hub.
+Published Homeberry's Rust E2EE CRDT sync workspace (homeberry-sync) and single-binary self-hosted household server (homeberry-hub) under dual MIT / Apache-2.0 licenses, alongside the active blind TLS 1.3 homeberry-relay.
+- Published homeberry-sync: four-crate Rust 2024 workspace with yrs CRDT merging, HBSYNC01 ChaCha20-Poly1305 envelopes, and embeddable Axum + SQLite zero-knowledge mailbox sync.
+- Published homeberry-hub: single-binary self-hosted household sync, live presence, and encrypted backup server.
+- Moved zero-knowledge mailbox sync and live presence into homeberry-sync and homeberry-hub, while keeping homeberry-relay active as the stateless, open-source blind TLS 1.3 forwarding relay (PRLY0001) for one-click Away-from-Home Hub access or self-hosted relay deployments.
 
 ### M.F. Miller Supply Co. Studio Foundation & Interactive Lab (0.1.0 · 2026-11-30)
 Initial public foundation for M.F. Miller Supply Co., uniting product records, Open Works, Field Notes, a canonical command architecture, and the Rust/WASM Shot Dispersion Explorer.

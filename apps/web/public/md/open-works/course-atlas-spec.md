@@ -2,7 +2,7 @@
 title: "course-atlas-spec · Open Works"
 description: "Open JSON Schemas for versioned golf course GeoJSON bundles (v1 & v2), incremental course patches, and an open BLE club grip sensor advertising protocol."
 url: "https://mfmillersupplyco.com/open-works/course-atlas-spec"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 
 # course-atlas-spec

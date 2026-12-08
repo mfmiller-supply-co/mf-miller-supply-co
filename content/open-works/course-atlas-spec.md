@@ -21,7 +21,7 @@ highlights:
   - "Open Course Atlas Bundle Schema v2 with globally stable ULIDs (crs_, rtg_, hol_, tee_, ftr_), multi-routing 9–36 hole layouts, interior polygon cutouts, 14 golf surface types, and mandatory per-feature provenance."
   - "Incremental Patch Schema v2 for atomic feature and routing deltas against a baseRevision."
   - "Open BLE Club Grip Sensor Protocol v1 (Service UUID D15P0001-0000-4000-8000-00805F9B34FB) for DIY ESP32-C3, nRF52840, and STM32WB club tags."
-lastVerifiedAt: "2026-11-30"
+lastVerifiedAt: "2026-12-08"
 ---
 
 ## Interoperable Course & Hardware Standards

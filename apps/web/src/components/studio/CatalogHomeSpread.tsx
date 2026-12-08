@@ -37,9 +37,9 @@ const CATALOG_COPY: Record<
         lotNo: "NO. 26M-001",
         department: "DOMESTIC",
         subtitle: "Family Workspace · iPhone, iPad & Mac",
-        price: "Private Beta · $0 Cloud Rent",
-        spec: "Local SQLite · Swift 6 & Rust",
-        blurb: "Offline household pages, grocery aisles, recipes, and caregiver sheets — end-to-end encrypted with an optional self-hosted Hub.",
+        price: "Free Personal · One-Time Family",
+        spec: "Local SQLite · E2EE Sync · Swift 6 & Rust",
+        blurb: "Offline family pages, Family Map, Connections graph, and caregiver PDFs — encrypted over iCloud, Wi-Fi, native Hub, or optional Cloud Hub.",
     },
     dispersion: {
         lotNo: "NO. 26M-002",
@@ -54,8 +54,8 @@ const CATALOG_COPY: Record<
         department: "TELEGRAPH",
         subtitle: "Household Control Plane · Linux & macOS",
         price: "Open Source · Apache 2.0",
-        spec: "Single Rust Binary · v0.1.0",
-        blurb: "Local smart-home control, zero-transcode doorbell cameras, Apple HomeKit bridging, and a house registry over your own LAN.",
+        spec: "Single Rust Binary · 3D Twin · v0.4.0",
+        blurb: "Interactive 3D spatial house twin (.stwin), local smart-home & doorbell cameras, Apple HomeKit bridging, and a house registry on your LAN.",
     },
 };
 
@@ -448,8 +448,8 @@ export function CatalogHomeSpread({
                                         ✦ Open-Source Parts (Gratis)
                                     </h2>
                                     <ul className="divide-y divide-dashed divide-[var(--cat-rule)]/45 border-y border-[var(--cat-rule)]">
-                                        {openWorks.map(({ frontmatter: w }) => (
-                                            <li key={w.slug} className="py-2">
+                                        {openWorks.slice(0, 5).map(({ frontmatter: w }) => (
+                                            <li key={w.slug} className="py-1.5">
                                                 <Link
                                                     href={`/open-works/${w.slug}`}
                                                     className="flex items-center justify-between gap-2 font-mono text-xs font-bold text-[var(--cat-ink)]"
@@ -462,6 +462,14 @@ export function CatalogHomeSpread({
                                             </li>
                                         ))}
                                     </ul>
+                                    {openWorks.length > 5 ? (
+                                        <Link
+                                            href="/open-works"
+                                            className="inline-block font-mono text-[0.64rem] font-bold uppercase tracking-[0.1em] text-[var(--cat-crimson)] underline underline-offset-4"
+                                        >
+                                            All {openWorks.length} Open Parts →
+                                        </Link>
+                                    ) : null}
                                 </div>
 
                                 <div className="space-y-2">
