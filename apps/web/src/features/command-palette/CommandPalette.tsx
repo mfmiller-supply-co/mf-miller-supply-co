@@ -439,7 +439,9 @@ export function CommandPalette() {
                                                     </span>
                                                 </div>
                                                 {shortcut ? (
-                                                    <Kbd>{formatShortcutLabel(String(shortcut))}</Kbd>
+                                                    <Kbd className="hidden md:inline-flex">
+                                                        {formatShortcutLabel(String(shortcut))}
+                                                    </Kbd>
                                                 ) : null}
                                             </Command.Item>
                                         );
@@ -518,7 +520,9 @@ export function CommandPalette() {
                                                     </div>
                                                 </div>
                                                 {shortcut ? (
-                                                    <Kbd>{formatShortcutLabel(String(shortcut))}</Kbd>
+                                                    <Kbd className="hidden md:inline-flex">
+                                                        {formatShortcutLabel(String(shortcut))}
+                                                    </Kbd>
                                                 ) : null}
                                             </Command.Item>
                                         );
@@ -529,7 +533,7 @@ export function CommandPalette() {
 
                         <div className="flex items-center justify-between border-t border-border bg-bg/60 px-3.5 py-2 text-[0.72rem] text-ink-muted">
                             <span className="font-mono">Canonical Command Bus · Local Search</span>
-                            <div className="hidden items-center gap-3 sm:flex">
+                            <div className="hidden items-center gap-3 md:flex">
                                 <span className="inline-flex items-center gap-1.5">
                                     <Kbd size="sm">↑↓</Kbd>
                                     <span>Navigate</span>

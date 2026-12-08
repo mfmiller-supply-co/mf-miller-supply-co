@@ -250,9 +250,12 @@ export function StudioEasterEggs() {
                                         "On"
                                     ) : (
                                         <span className="inline-flex items-center gap-1">
-                                            <span>Muted (</span>
-                                            <Kbd size="sm">⌘K</Kbd>
-                                            <span>→ audio)</span>
+                                            <span>Muted</span>
+                                            <span className="hidden items-center gap-1 md:inline-flex">
+                                                <span>(</span>
+                                                <Kbd size="sm">⌘K</Kbd>
+                                                <span>→ audio)</span>
+                                            </span>
                                         </span>
                                     )}
                                 </dd>

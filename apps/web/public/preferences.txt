@@ -98,6 +98,9 @@ Quick-check NEVER list:
     pixel-aligned 16x16 vector SVGs for modifier/arrow glyphs and accessible
     `sr-only` / `aria-label` text — NEVER plain inline text (`Cmd+K`, `⌘K`,
     `Alt+G`) or raw fallback unicode dumped in a single `<kbd>`.
+  - MUST hide interactive keyboard shortcut badges, hotkey legends, and
+    shortcut-sheet triggers on mobile/touch viewports (`< md` / coarse pointer)
+    so phone users never see irrelevant desktop key hints.
 - Motion & mobile ergonomics (MUST / SHOULD):
   - Primary easing: `cubic-bezier(0.22, 1, 0.36, 1)` (crisp, physical, no bounce).
   - Clicking Home or the active nav item SHOULD smoothly scroll to top.

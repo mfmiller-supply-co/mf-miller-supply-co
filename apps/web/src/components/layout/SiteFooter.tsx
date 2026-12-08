@@ -301,7 +301,7 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                         onClick={() => {
                                             void executeCommand("shortcuts.open");
                                         }}
-                                        className="inline-flex min-h-[40px] items-center gap-1.5 px-2 font-mono text-ink-muted hover:text-ink cursor-pointer sm:min-h-0 sm:px-0"
+                                        className="hidden items-center gap-1.5 font-mono text-ink-muted hover:text-ink cursor-pointer md:inline-flex"
                                     >
                                         <span>Shortcuts</span>
                                         <Kbd size="sm">?</Kbd>

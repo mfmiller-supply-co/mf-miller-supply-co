@@ -160,7 +160,9 @@ export function SupplyCraftGrid({ openWorksCount }: { openWorksCount: number }) 
                         className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors hover:text-ink cursor-pointer"
                     >
                         <span>Open Command Bus</span>
-                        <Kbd size="sm">⌘K</Kbd>
+                        <Kbd size="sm" className="hidden md:inline-flex">
+                            ⌘K
+                        </Kbd>
                     </button>
                     <Link
                         href="/about"

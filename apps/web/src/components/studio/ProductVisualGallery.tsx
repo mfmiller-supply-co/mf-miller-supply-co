@@ -350,7 +350,7 @@ export function ProductVisualGallery({
                               className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-surface/95 px-4 py-3 text-xs leading-relaxed text-ink-secondary sm:px-6"
                           >
                               <span className="max-w-4xl">{activeLightbox.caption}</span>
-                              <span className="hidden items-center gap-3 font-mono text-[0.68rem] text-ink-muted sm:inline-flex">
+                              <span className="hidden items-center gap-3 font-mono text-[0.68rem] text-ink-muted md:inline-flex">
                                   <span className="inline-flex items-center gap-1">
                                       <Kbd size="sm">←</Kbd>
                                       <Kbd size="sm">→</Kbd>
