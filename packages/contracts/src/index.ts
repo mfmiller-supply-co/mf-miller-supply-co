@@ -70,6 +70,10 @@ export const ProductAssetSlotSchema = z.object({
     kind: z.enum(["architecture-diagram", "verified-screenshot", "interactive-preview"]),
     status: z.enum(["implemented-diagram", "awaiting-verified-asset"]),
     path: z.string().optional(),
+    alt: z.string().min(1).optional(),
+    width: z.number().int().positive().optional(),
+    height: z.number().int().positive().optional(),
+    group: z.string().min(1).optional(),
 });
 
 export const ProductFrontmatterSchema = z.object({
@@ -107,9 +111,19 @@ export const OpenWorkKindSchema = z.enum([
     "protocol",
     "dataset",
     "tool",
+    "hardware",
     "research",
 ]);
 export type OpenWorkKind = z.infer<typeof OpenWorkKindSchema>;
+
+export const OpenWorkVisualSchema = z.object({
+    src: z.string().min(1),
+    alt: z.string().min(1),
+    caption: z.string().min(1),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+});
+export type OpenWorkVisual = z.infer<typeof OpenWorkVisualSchema>;
 
 export const OpenWorkFrontmatterSchema = z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -127,6 +141,7 @@ export const OpenWorkFrontmatterSchema = z.object({
     relatedExperiments: z.array(z.string()).default([]),
     relatedArticles: z.array(z.string()).default([]),
     highlights: z.array(z.string().min(1)).min(1),
+    visuals: z.array(OpenWorkVisualSchema).default([]),
     lastVerifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 export type OpenWorkFrontmatter = z.infer<typeof OpenWorkFrontmatterSchema>;

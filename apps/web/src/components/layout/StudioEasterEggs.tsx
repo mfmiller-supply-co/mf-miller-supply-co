@@ -4,6 +4,7 @@ import { STUDIO_WASM_BUILD_ID } from "@studio/wasm";
 import { StudioMark } from "@studio/ui";
 import { Volume2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Kbd } from "@/components/ui/primitives";
 import { isDetentAudioEnabled, playDetentClick, toggleDetentAudio } from "@/lib/detent-audio";
 
 /**
@@ -245,7 +246,15 @@ export function StudioEasterEggs() {
                             <div className="flex items-baseline justify-between gap-4">
                                 <dt className="uppercase tracking-[0.1em] text-[#6d7167]">Tactile Audio</dt>
                                 <dd className="font-semibold text-[#181b16]">
-                                    {isDetentAudioEnabled() ? "On" : "Muted (⌘K → audio)"}
+                                    {isDetentAudioEnabled() ? (
+                                        "On"
+                                    ) : (
+                                        <span className="inline-flex items-center gap-1">
+                                            <span>Muted (</span>
+                                            <Kbd size="sm">⌘K</Kbd>
+                                            <span>→ audio)</span>
+                                        </span>
+                                    )}
                                 </dd>
                             </div>
                         </dl>

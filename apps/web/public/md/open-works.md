@@ -79,4 +79,22 @@ Fast, minimal, keyboard-driven desktop markdown vault reader built with Tauri 2,
 - Repository: https://github.com/mfmiller-supply-co/sentinel
 - Details: https://mfmillersupplyco.com/open-works/sentinel
 
-Open-source single-binary Rust + React 19 self-hosted household control plane (Apache-2.0, v0.4.0)—featuring an interactive 3D spatial digital twin (.stwin), zero-transcode camera hub, pure-Rust Apple HomeKit HAP-IP bridge, House Operations Registry, Flow Studio, and MCP server.
+Open-source single-binary Rust + React 19 PWA self-hosted household control plane (Apache-2.0, v0.4.0)—featuring an interactive 3D spatial digital twin (.stwin v1.2.0) with MEP systems and Service Pages, House Operations Registry with interactive SPAN breaker panel, zero-transcode camera hub, pure-Rust Apple HomeKit HAP-IP bridge, Flow Studio automations, live skins, CLI, OpenAPI REST, MCP server, and a self-contained Alder Ridge House local demo sandbox.
+
+## sentinel-studio
+
+- Kind: `tool` · License: `Apache-2.0` · Status: `published`
+- Languages: Rust, Swift, Python
+- Repository: https://github.com/mfmiller-supply-co/sentinel-studio
+- Details: https://mfmillersupplyco.com/open-works/sentinel-studio
+
+Native macOS GPUI + Metal PBR 3D digital twin authoring suite, declarative AI rigging CLI & 18-tool MCP server (sentinel-twin), headless Blender 4.1 parametric twin pipeline, and Swift 6 iOS LiDAR/RoomPlan/VisionKit capture app (SentinelCapture) for Sentinel.
+
+## sentinel-weather-station
+
+- Kind: `hardware` · License: `Apache-2.0` · Status: `published`
+- Languages: Python, build123d, KiCad, Rust
+- Repository: https://github.com/mfmiller-supply-co/sentinel-weather-station
+- Details: https://mfmillersupplyco.com/open-works/sentinel-weather-station
+
+Open-hardware modular IEEE 802.3af PoE outdoor weather station designed for Pennsylvania four-season operation and local Ethernet integration with Sentinel—complete with parametric build123d CAD, KiCad schematic/PCB, 1:1 drilling templates, BOM, STEP/STL/GLB exports, 17-step assembly manual, and automated OpenCascade B-Rep clearance tests.

@@ -3,7 +3,7 @@ Founder & Engineer: Matt Miller (@thesandybridge)
 Studio: M.F. Miller Supply Co.
 Location: Lehigh Valley, Pennsylvania, USA
 Site: https://mfmillersupplyco.com
-Contact: matt@sandybridge.io
+Contact: matt@mfmillersupplyco.com
 Source: https://github.com/mfmiller-supply-co/mf-miller-supply-co
 
 /* PHILOSOPHY */

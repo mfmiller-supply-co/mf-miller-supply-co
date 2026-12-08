@@ -113,6 +113,52 @@ export default async function OpenWorkDetailPage({ params }: { params: Promise<{
                 </aside>
             </header>
 
+            {w.visuals.length > 0 ? (
+                <section aria-label="Verified captures" className="mt-10 space-y-4">
+                    <h2 className="section-kicker">Verified Captures</h2>
+                    <div
+                        className={`grid gap-6 ${
+                            w.visuals.some((v) => v.height > v.width) ? "md:grid-cols-2" : "md:grid-cols-2"
+                        }`}
+                    >
+                        {w.visuals.map((visual) => {
+                            const isPortrait = visual.height > visual.width;
+                            return (
+                                <figure
+                                    key={visual.src}
+                                    className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface"
+                                >
+                                    <div
+                                        className={
+                                            isPortrait
+                                                ? "flex flex-1 items-center justify-center bg-surface-subtle p-4"
+                                                : "flex flex-1 items-center justify-center bg-surface-subtle"
+                                        }
+                                    >
+                                        <img
+                                            src={visual.src}
+                                            alt={visual.alt}
+                                            width={visual.width}
+                                            height={visual.height}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className={
+                                                isPortrait
+                                                    ? "block h-auto w-full max-w-[230px] rounded-[20px] border border-border-strong shadow-[var(--shadow-device)]"
+                                                    : "block h-full w-full object-cover"
+                                            }
+                                        />
+                                    </div>
+                                    <figcaption className="border-t border-border px-4 py-3 text-xs leading-relaxed text-ink-secondary">
+                                        {visual.caption}
+                                    </figcaption>
+                                </figure>
+                            );
+                        })}
+                    </div>
+                </section>
+            ) : null}
+
             <div className="mt-10 grid gap-10 lg:grid-cols-12">
                 <div className="studio-prose lg:col-span-8" dangerouslySetInnerHTML={{ __html: doc.html }} />
 

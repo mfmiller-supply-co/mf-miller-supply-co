@@ -15,6 +15,7 @@ Fast, minimal, keyboard-driven desktop markdown vault reader built with Tauri 2,
 - **Languages:** TypeScript, Rust, Lua
 - **Repository:** https://github.com/mfmiller-supply-co/prism
 
+
 ---
 
 ## A Calm, Read-First Sidebar for Existing Markdown Vaults

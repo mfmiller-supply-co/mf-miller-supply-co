@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PRODUCT_PACKAGE_META } from "@/components/studio/package-meta";
 import { ProductArtifact } from "@/components/studio/ProductArtifact";
 import { ProductExhibit, ProductMark } from "@/components/studio/ProductExhibits";
+import { ProductVisualGallery } from "@/components/studio/ProductVisualGallery";
 import { ProductQrPlate } from "@/components/studio/QrCode";
 import {
     buildProductJsonLd,
@@ -129,9 +130,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-ink"
                             >
-                                {p.documentationUrl.includes("getting-started")
-                                    ? "Self-hosting guide"
-                                    : "How it works"}
+                                {p.documentationUrl.includes("demo/README")
+                                    ? "Local demo guide"
+                                    : p.documentationUrl.includes("getting-started")
+                                      ? "Self-hosting guide"
+                                      : "How it works"}
                                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                         ) : null}
@@ -253,6 +256,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     ))}
                 </dl>
             </section>
+
+            <ProductVisualGallery slots={p.assetSlots} productName={p.name} />
 
             <section className="grid gap-12 py-12 lg:grid-cols-12">
                 <div className="studio-prose lg:col-span-8" dangerouslySetInnerHTML={{ __html: doc.html }} />

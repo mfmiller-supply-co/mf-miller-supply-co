@@ -21,6 +21,8 @@ const REQUIRED_FILES = [
     "open-works/faro.html",
     "open-works/prism.html",
     "open-works/sentinel.html",
+    "open-works/sentinel-studio.html",
+    "open-works/sentinel-weather-station.html",
     "lab.html",
     "lab/shot-dispersion-explorer.html",
     "lab/local-first-sync.html",
@@ -77,9 +79,18 @@ const REQUIRED_FILES = [
     "og/open-works-faro.png",
     "og/open-works-prism.png",
     "og/open-works-sentinel.png",
+    "og/open-works-sentinel-studio.png",
+    "og/open-works-sentinel-weather-station.png",
     "products/dispersion/pebble-hole7-caddie.webp",
     "products/dispersion/app-calculator.webp",
     "products/dispersion/app-range.webp",
+    "products/sentinel/core-dashboard.webp",
+    "products/sentinel/core-twin-exterior.webp",
+    "products/sentinel/core-twin-cutaway.webp",
+    "products/sentinel/core-mobile-twin.webp",
+    "products/sentinel/studio-viewport.webp",
+    "products/sentinel/ios-sessions.webp",
+    "products/sentinel/weather-station-assembled.webp",
 ];
 
 function walkBytes(dir: string): { totalFiles: number; totalBytes: number } {

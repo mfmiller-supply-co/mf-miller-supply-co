@@ -12,7 +12,6 @@ updated: "2026-12-08"
 An offline-first, native Apple workspace for household planning, shared family pages, Family Map, documents, and everyday coordination—with local SQLite ownership by default, optional end-to-end encrypted iCloud Sync, self-hosted Homeberry Hub, or optional zero-knowledge Cloud Hub.
 
 ## Specifications
-
 - **Status:** private-beta — In active development and daily household use across iPhone, iPad, and Mac (Build 242) ahead of public release.
 - **Platforms:** iPhone · iPad · Mac · Optional Self-Hosted Hub (macOS, Linux, Windows) · Optional Zero-Knowledge Cloud Hub
 - **Licensing:** Proprietary native Apple applications (free personal workspace, Private iCloud Sync, encrypted backups, and invited-member access; creator-only one-time Family Upgrade eligible for Apple Family Sharing; optional Cloud Hub subscription). Open-source sync/hub/relay stack published under github.com/homeberry-app: homeberry-sync and homeberry-hub (MIT OR Apache-2.0), homeberry-relay (MIT), and SHA-256 verified binaries (homeberry-hub-releases).
@@ -20,26 +19,21 @@ An offline-first, native Apple workspace for household planning, shared family p
 - **Documentation:** https://homeberry.app/how-it-works
 
 ### Public Repositories
-
 - homeberry-sync (MIT / Apache-2.0): https://github.com/homeberry-app/homeberry-sync
 - homeberry-hub (MIT / Apache-2.0): https://github.com/homeberry-app/homeberry-hub
 - homeberry-relay (MIT · Blind TLS 1.3 Relay): https://github.com/homeberry-app/homeberry-relay
 - homeberry-hub-releases (SHA-256 Verified Binaries): https://github.com/homeberry-app/homeberry-hub-releases
 
 ## Problem
-
 Everyday family information ends up fractured across messaging threads, cloud note apps built for corporate teams, paper packets on the counter, and services that hold personal history behind accounts and monthly fees.
 
 ## Audience
-
 Families and individuals who want a calm, dependable home for notes, checklists, documents, routines, and shared household context without surrendering ownership to a subscription cloud.
 
 ## Engineering
-
 Built natively in Swift 6 across SwiftUI, UIKit, AppKit, and TextKit on top of a shared Rust document, Markdown, CRDT (yrs), and SQLite core. Sync converges cleanly across Nearby Wi-Fi, optional end-to-end encrypted iCloud Sync (private and CloudKit shared spaces), encrypted .hbupdate Messages/AirDrop snapshots, self-hosted Homeberry Hub (+ blind TLS 1.3 homeberry-relay), or optional zero-knowledge Cloud Hub—all using the same on-device encryption keys.
 
 ## Capabilities
-
 - **Today, Shared Spaces, Connections Graph & Ask Homeberry:** Move calmly between today's checklists, auto-advancing recurring Calendar event and birthday links, and durable family pages. Explore how household pages relate in a full-screen Connections graph across iPhone, iPad, and Mac, and ask private on-device questions grounded in your own pages via Ask Homeberry.
 - **Family Map & Apple Maps Co-Pilot:** Opt-in, time-boxed or background low-power household location sharing and route suggestions over a paired Hub or encrypted iCloud Shared Sync—paired with on-device Saved Places and Mac map mirroring.
 - **Pre-Device Child Profiles, Guardian Policies & Caregiver Sheets:** Keep birthdays, clothing sizes, allergies, routines, and pediatrician details in one shared place with child and guardian access policies alongside printable caregiver PDFs whenever someone watches the kids.

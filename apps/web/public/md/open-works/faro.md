@@ -15,6 +15,7 @@ Terminal-first browser debugging workbench in Rust 2024—capturing Chrome DevTo
 - **Languages:** Rust
 - **Repository:** https://github.com/mfmiller-supply-co/faro
 
+
 ---
 
 ## Terminal-First Browser Debugging With a Durable Capture Database

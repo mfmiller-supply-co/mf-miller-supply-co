@@ -283,7 +283,10 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         expect(sentinelMd.status()).toBe(200);
         const sentinelMdText = await sentinelMd.text();
         expect(sentinelMdText).toContain("github.com/mfmiller-supply-co/sentinel");
+        expect(sentinelMdText).toContain("github.com/mfmiller-supply-co/sentinel-studio");
+        expect(sentinelMdText).toContain("github.com/mfmiller-supply-co/sentinel-weather-station");
         expect(sentinelMdText).toContain(".stwin");
+        expect(sentinelMdText).toContain("Alder Ridge House");
 
         const openWorksMd = await request.get("/md/open-works.md");
         expect(openWorksMd.status()).toBe(200);
@@ -292,6 +295,8 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/prism");
         expect(openWorksMdText).toContain("github.com/homeberry-app/homeberry-relay");
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel");
+        expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel-studio");
+        expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel-weather-station");
 
         const nowMd = await request.get("/md/now.md");
         expect(nowMd.status()).toBe(200);

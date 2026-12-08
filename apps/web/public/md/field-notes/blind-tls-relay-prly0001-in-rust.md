@@ -47,18 +47,18 @@ Every connection carries **two nested layers of TLS plus application-layer encry
 2. **Inner certificate-pinned Hub TLS:** Immediately after the relay splices the two sockets, Homeberry performs its exact same pinned TLS handshake directly against the household Hub, validating the Hub's saved hostname and exact leaf certificate.
 3. **End-to-end encrypted payloads:** Inside that inner TLS session, [homeberry-sync](/open-works/homeberry-sync) transfers `HBSYNC01` ChaCha20-Poly1305 envelopes whose keys never leave household devices.
 
-Even a completely compromised relay server cannot impersonate a household Hub, read pages, inspect live presence, or inject forged writes. A relay capability token authorizes _rendezvous only_—never Hub access.
+Even a completely compromised relay server cannot impersonate a household Hub, read pages, inspect live presence, or inject forged writes. A relay capability token authorizes *rendezvous only*—never Hub access.
 
 ## The Exact 73-Byte Wire Preface (`PRLY0001`)
 
 We deliberately avoided HTTP upgrades, WebSockets, JSON headers, or discovery protocols on the data path. Keeping the wire framing tiny shrinks the attack surface and makes the entire protocol auditable in one sitting:
 
-| Offset | Length     | Field                                     |
-| :----- | :--------- | :---------------------------------------- |
-| `0`    | `8` bytes  | ASCII magic & version `PRLY0001`          |
-| `8`    | `1` byte   | Role: Hub connector (`1`) or client (`2`) |
-| `9`    | `32` bytes | Raw opaque route identifier               |
-| `41`   | `32` bytes | Raw role capability secret                |
+| Offset | Length | Field |
+| :--- | :--- | :--- |
+| `0` | `8` bytes | ASCII magic & version `PRLY0001` |
+| `8` | `1` byte | Role: Hub connector (`1`) or client (`2`) |
+| `9` | `32` bytes | Raw opaque route identifier |
+| `41` | `32` bytes | Raw role capability secret |
 
 When a socket connects over outer TLS 1.3, the relay reads those exact 73 bytes within a strict 5-second deadline, looks up the route, and **constant-time compares** `SHA-256(capability)` against the stored hash for that role. Invalid magic, unknown routes, bad roles, or mismatched hashes simply close the socket with zero descriptive error messages.
 

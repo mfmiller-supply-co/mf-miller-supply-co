@@ -803,7 +803,7 @@ export function ProductArtifact({
                                     }}
                                     style={{ cursor: "pointer" }}
                                 >
-                                    <title>Toggle {sw.label} hardware switch</title>
+                                    <title>{`Toggle ${sw.label} hardware switch`}</title>
                                     {/* Recessed tactile switch housing */}
                                     <rect
                                         x="-18"

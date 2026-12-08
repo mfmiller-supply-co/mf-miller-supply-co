@@ -418,9 +418,9 @@ A dated snapshot of active work at ${company.name} in ${company.location.display
 
 ## Active Focus
 - **Homeberry (Build 242):** Polishing encrypted iCloud Shared Sync, optional zero-knowledge Cloud Hub, Family Map & Apple Maps Co-Pilot, and single-executable native Hub installers ahead of wider release.
-- **Sentinel (v0.4.0 + .stwin Ecosystem):** Expanding the open-source single-binary Rust control plane, Three.js PBR 3D digital twin and House X-Ray mode, alongside companion macOS/iOS authoring tooling and modular PoE weather hardware.
+- **Sentinel (v0.4.0 + Apache-2.0 Ecosystem):** All three repositories (\`sentinel\`, \`sentinel-studio\`, and \`sentinel-weather-station\`) are now public under Apache-2.0, paired with the zero-PII Alder Ridge House \`.stwin\` v1.2.0 local demo sandbox.
 - **Dispersion:** Iterating on native iOS & Apple Watch caddie workflows built on MIT-licensed \`dispersion-math\` and Open Course Atlas v2 specifications.
-- **Open Works & Field Notes:** Maintaining our 8 public repositories (including \`faro\` and \`prism\`) and writing systems engineering notes.
+- **Open Works & Field Notes:** Maintaining our ${content.openWorks.length} public repositories (including \`sentinel\`, \`sentinel-studio\`, \`sentinel-weather-station\`, \`faro\`, and \`prism\`) and writing systems engineering notes.
 
 ## Recently Shipped
 ${content.releases

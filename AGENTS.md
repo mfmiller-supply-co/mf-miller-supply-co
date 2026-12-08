@@ -44,6 +44,7 @@ Never duplicate state across these layers:
 - Every meaningful application action (`navigation.*`, `product.*`, `article.*`, `theme.*`, `preferences.*`, `shortcuts.*`, `demo.*`, `system.*`) MUST be declared once in `packages/commands/src/index.ts`.
 - Header buttons, mobile actions, the `Mod+K` Command Palette, keyboard shortcuts, and Lab action buttons MUST delegate to `executeCommand(...)` via `CommandBus`.
 - Keyboard shortcuts MUST flow exclusively through `apps/web/src/hooks/useStudioHotkeys.ts` (isolated adapter over `@tanstack/react-hotkeys`). Never attach ad-hoc global `window.addEventListener("keydown", ...)` handlers.
+- Every keyboard shortcut displayed anywhere in rendered UI, prose, colophons, tooltips, or empty states MUST use the sculpted `<Kbd>` component (discrete physical keycaps with vector modifier glyphs) rather than plain text (`⌘K`, `Cmd+K`, `Alt+G`).
 
 ---
 

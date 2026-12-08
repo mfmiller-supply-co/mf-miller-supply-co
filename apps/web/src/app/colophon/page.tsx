@@ -1,8 +1,10 @@
 import { STUDIO_WASM_BUILD_ID } from "@studio/wasm";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { StudioPageHeader } from "@/components/layout/StudioPageHeader";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
+import { Kbd } from "@/components/ui/primitives";
 import { getStudioContent } from "@/lib/studio-data";
 
 export const metadata: Metadata = {
@@ -11,7 +13,12 @@ export const metadata: Metadata = {
         "How mfmillersupplyco.com is engineered: static Next.js 16 export, Rust/WebAssembly Web Workers, canonical command bus, custom optical icons, zero trackers, and Agent-Ready Markdown negotiation.",
 };
 
-const ARCHITECTURE_SPECS = [
+const ARCHITECTURE_SPECS: ReadonlyArray<{
+    code: string;
+    title: string;
+    body: ReactNode;
+    spec: string;
+}> = [
     {
         code: "01 // STATIC EXPORT & EDGE",
         title: "Zero Origin Server, Zero Trackers",
@@ -27,7 +34,20 @@ const ARCHITECTURE_SPECS = [
     {
         code: "03 // CANONICAL COMMAND BUS",
         title: "One Registry Across Every Surface",
-        body: "Every navigation jump, theme switch, catalog edition toggle, bookmark, and lab action is declared once in @studio/commands. Header controls, the ⌘K palette, keyboard shortcuts (@tanstack/react-hotkeys), and the machine-readable /data/capabilities.json manifest all derive from that single React-free contract.",
+        body: (
+            <>
+                Every navigation jump, theme switch, catalog edition toggle, bookmark, and lab action is
+                declared once in <code className="font-mono text-xs text-ink">@studio/commands</code>. Header
+                controls, the{" "}
+                <Kbd size="sm" className="mx-0.5 align-middle">
+                    ⌘K
+                </Kbd>{" "}
+                command palette, keyboard shortcuts (
+                <code className="font-mono text-xs text-ink">@tanstack/react-hotkeys</code>), and the
+                machine-readable <code className="font-mono text-xs text-ink">/data/capabilities.json</code>{" "}
+                manifest all derive from that single React-free contract.
+            </>
+        ),
         spec: "CANONICAL COMMAND BUS · /DATA/CAPABILITIES.JSON",
     },
     {
@@ -36,7 +56,7 @@ const ARCHITECTURE_SPECS = [
         body: "A lightweight Cloudflare Pages Function inspects Accept: text/markdown requests and serves build-time deterministic Markdown twins (/md/*) with Vary: Accept and Content-Signal headers (search=yes, ai-input=yes, ai-train=no), paired with /llms.txt, /llms-full.txt, RFC 9727 /.well-known/api-catalog, and /.well-known/agent-skills.",
         spec: "ACCEPT: TEXT/MARKDOWN · RFC 9727 · LLMS-FULL.TXT",
     },
-] as const;
+];
 
 export default function ColophonPage() {
     const { company, products, openWorks, articles, releases, experiments } = getStudioContent();
@@ -99,9 +119,14 @@ export default function ColophonPage() {
                                 Iconography
                             </dt>
                             <dd className="text-ink-secondary sm:col-span-8">
-                                Custom 20×20 optical SVG icon kit (`1.5px` stroke weight) and discrete vector
-                                keyboard keycaps for modifier glyphs, plus bespoke SVG hardware artifacts and
-                                woodcut plates.
+                                Custom 20×20 optical SVG icon kit (
+                                <code className="font-mono text-xs text-ink">1.5px</code> stroke weight) and
+                                discrete sculpted{" "}
+                                <Kbd size="sm" className="mx-0.5 align-middle">
+                                    ⌘K
+                                </Kbd>{" "}
+                                keyboard keycaps for every shortcut reference, plus bespoke SVG hardware
+                                artifacts and woodcut plates.
                             </dd>
                         </div>
                         <div className="grid gap-1 py-3 sm:grid-cols-12">
@@ -112,7 +137,10 @@ export default function ColophonPage() {
                                 Dark Oiled Charcoal and Light Archival Paper in primary Studio view, plus the
                                 1897 Mail-Order Catalog edition (Sunlit Newsprint &amp; Gaslight Walnut
                                 Ledger, toggleable via header or{" "}
-                                <span className="font-mono text-ink">Alt+G</span>).
+                                <Kbd size="sm" className="mx-0.5 align-middle">
+                                    ⌥G
+                                </Kbd>
+                                ).
                             </dd>
                         </div>
                         <div className="grid gap-1 py-3 sm:grid-cols-12">
@@ -130,7 +158,9 @@ export default function ColophonPage() {
                                 Verification Gate
                             </dt>
                             <dd className="text-ink-secondary sm:col-span-8">
-                                Oxfmt, Oxlint, strict TypeScript, Rust `fmt` + `clippy -D warnings` + unit
+                                Oxfmt, Oxlint, strict TypeScript, Rust{" "}
+                                <code className="font-mono text-xs text-ink">fmt</code> +{" "}
+                                <code className="font-mono text-xs text-ink">clippy -D warnings</code> + unit
                                 tests, Zod content/draft-isolation checks, Vitest, export verification, and
                                 Playwright desktop &amp; mobile E2E tests.
                             </dd>

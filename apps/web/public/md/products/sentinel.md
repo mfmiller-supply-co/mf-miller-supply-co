@@ -1,6 +1,6 @@
 ---
 title: "Sentinel — Your home. Your infrastructure."
-description: "A self-hosted, single-binary Rust and React 19 household control plane—combining an interactive 3D spatial digital twin (.stwin), zero-transcode security cameras and doorbell intercoms, local smart-home control, Apple HomeKit bridging, a house operations registry, full-layout skins, and one canonical command bus."
+description: "An open-source Apache-2.0 household infrastructure suite—combining a single-binary Rust and React 19 PWA control plane, an interactive 3D spatial digital twin (.stwin v1.2.0) with MEP systems and Service Pages, a House Operations Registry with interactive SPAN breaker panels, deterministic Flow Studio automations, live community skins, a native macOS Metal PBR authoring studio with Swift 6 iOS LiDAR capture, and open-hardware PoE weather telemetry."
 url: "https://mfmillersupplyco.com/products/sentinel"
 updated: "2026-12-08"
 ---
@@ -9,56 +9,60 @@ updated: "2026-12-08"
 
 > Your home. Your infrastructure.
 
-A self-hosted, single-binary Rust and React 19 household control plane—combining an interactive 3D spatial digital twin (.stwin), zero-transcode security cameras and doorbell intercoms, local smart-home control, Apple HomeKit bridging, a house operations registry, full-layout skins, and one canonical command bus.
+An open-source Apache-2.0 household infrastructure suite—combining a single-binary Rust and React 19 PWA control plane, an interactive 3D spatial digital twin (.stwin v1.2.0) with MEP systems and Service Pages, a House Operations Registry with interactive SPAN breaker panels, deterministic Flow Studio automations, live community skins, a native macOS Metal PBR authoring studio with Swift 6 iOS LiDAR capture, and open-hardware PoE weather telemetry.
 
 ## Specifications
+- **Status:** published — All three repositories—Sentinel Core (v0.4.0), Sentinel Studio + SentinelCapture iOS, and Sentinel PoE Weather Station—are public under Apache-2.0. Try Sentinel locally with zero hardware using the built-in Alder Ridge House sandbox (SENTINEL_DEMO_MODE=1 or docker compose -f compose.demo.yaml up --build).
+- **Platforms:** Self-Hosted Linux / macOS / Docker Binary · Installable PWA (iPhone, iPad, Desktop, Wall Tablet) · Native macOS Studio (GPUI + Metal PBR) · iPhone Pro Companion (Swift 6 · RoomPlan / LiDAR) · Open-Hardware IEEE 802.3af PoE Weather Station · Apple HomeKit Bridge, CLI, OpenAPI 3.1 & MCP
+- **Licensing:** Full three-repository ecosystem published openly under the Apache-2.0 License: mfmiller-supply-co/sentinel (control plane, v0.4.0), mfmiller-supply-co/sentinel-studio (macOS Metal PBR studio + Swift 6 iOS capture app), and mfmiller-supply-co/sentinel-weather-station (open-hardware PoE CAD/KiCad package).
 
-- **Status:** published — Open-source core published under Apache-2.0 (v0.4.0). Self-hostable as a single Rust binary via Docker, Linux/Proxmox, or macOS, with optional companion spatial authoring and PoE weather tooling.
-- **Platforms:** Self-Hosted Linux / macOS / Docker Binary · Installable PWA (iPhone, iPad, Desktop, Wall Tablet) · Interactive 3D Digital Twin (.stwin) · Apple HomeKit Bridge (HAP-IP) · CLI, OpenAPI 3.1 REST, WebSocket & MCP
-- **Licensing:** Open-source core under the Apache-2.0 License (v0.4.0) at github.com/mfmiller-supply-co/sentinel; companion native macOS/iOS spatial authoring tooling and modular PoE weather hardware are developed alongside the open .stwin bundle format.
-
-- **Documentation:** https://github.com/mfmiller-supply-co/sentinel/blob/main/docs/getting-started.md
+- **Documentation:** https://github.com/mfmiller-supply-co/sentinel/blob/main/demo/README.md
 
 ### Public Repositories
-
 - mfmiller-supply-co/sentinel (Apache-2.0 · v0.4.0): https://github.com/mfmiller-supply-co/sentinel
+- mfmiller-supply-co/sentinel-studio (Apache-2.0): https://github.com/mfmiller-supply-co/sentinel-studio
+- mfmiller-supply-co/sentinel-weather-station (Apache-2.0): https://github.com/mfmiller-supply-co/sentinel-weather-station
 
 ## Problem
-
-Modern connected homes scatter lighting, climate, security cameras, network telemetry, appliance manuals, and automations across a dozen vendor clouds that break when servers go down or policies change—while offering flat lists of toggles detached from the physical rooms and systems they control.
+Modern connected homes scatter lighting, climate, security cameras, network telemetry, appliance manuals, and automations across a dozen vendor clouds that break when servers go down or policies change—while offering flat lists of toggles detached from the physical rooms and utility runs they control.
 
 ## Audience
-
-Self-hosters, builders, and households who want one fast, local-first control plane for their physical home—unifying spatial 3D visibility, smart-home devices, security cameras, Apple HomeKit bridging, automations, and house records without mandatory vendor clouds.
+Self-hosters, builders, and households who want one fast, local-first control plane for their physical home—unifying spatial 3D visibility, smart-home devices, security cameras, Apple HomeKit bridging, automations, outdoor weather telemetry, and house records without mandatory vendor clouds.
 
 ## Engineering
-
-Single-binary Rust workspace (Edition 2024, bundled SQLite WAL via Diesel, ChaCha20-Poly1305 encrypted local credentials, pure-Rust HomeKit HAP-IP bridge, zero-transcode fMP4 camera hub + RTP doorbell talkback) paired with an embedded React 19 + Three.js PBR 3D Digital Twin interface and one canonical typed Command Bus driving UI, OpenAPI 3.1 REST, WebSocket events, CLI, and MCP.
+Single-binary Rust workspace (Edition 2024, bundled SQLite WAL via Diesel, ChaCha20-Poly1305 encrypted local credentials, pure-Rust HomeKit HAP-IP bridge, zero-transcode fMP4 camera hub + RTP doorbell talkback) paired with an embedded React 19 PWA + Three.js PBR .stwin v1.2.0 digital twin (4.6 MB Alder Ridge House bundle with 5 floors, 17 rooms, 70 assets, 22 MEP runs, and 4 seasonal events), native macOS GPUI + Metal PBR studio, Swift 6 iOS LiDAR capture app, and parametric build123d + KiCad PoE hardware—all published under Apache-2.0.
 
 ## Capabilities
-
-- **Interactive 3D Spatial Digital Twin (.stwin):** Full interactive 3D house and property twin built directly into Sentinel—navigable rooms, floorplans, structural and utility overlays (including House X-Ray shutoffs and circuit tracing), live smart-home device state mapped onto physical spaces, dynamic 4-season exterior environments, solar/shadow simulation, Wi-Fi coverage heatmaps, and timed 3D seasonal event playback.
-- **Live Cameras & Full-Featured Doorbells:** Shared per-camera fMP4 live hub (-c:v copy H.264 + AAC over WebSocket) with dual-lens UniFi Protect doorbells, timeline scrubbing, MP4 clips, OLED LCD screen messages, Neural TTS, and live HTTPS two-way RTP microphone talkback.
-- **Local Smart-Home Control & Apple HomeKit Bridge:** Controls Philips Hue (local CLIP v2 HTTPS + SSE), LIFX LAN, cloud-free Ecobee thermostats over HomeKit HAP-IP, UniFi Network Wi-Fi presence and Guest Wi-Fi QR Pass, and appliances—while a pure-Rust HAP-IP bridge publishes non-native devices directly into Apple Home.
-- **House Operations Registry & Deterministic Automations:** Relational equipment registry across Electrical, HVAC, Water, Septic, and Network systems—linking assets, interactive two-pole breaker panel directories, full-text indexed PDF manuals, and maintenance logs alongside visual Flow Studio automations with offline NOAA sunrise/sunset windows, dry-run testing, cooldowns, and loop prevention.
-- **Full-Layout Skins, Installable PWA & Canonical Command Bus:** Switch across six Winamp-style full-layout skins plus a zero-code Skin Studio, install as a PWA with Face ID passkeys and Wall-Tablet View, and route every state mutation and query through one canonical Command Bus driving the web UI, OpenAPI 3.1 REST API, WebSocket event bus, CLI, and MCP server.
-- **Portable .stwin Companion Ecosystem:** Designed around portable .stwin spatial bundles that pair cleanly with native macOS Metal PBR twin-authoring and iOS LiDAR/blueprint capture tooling, alongside modular PoE outdoor weather hardware—while keeping the core self-hosted control plane open.
+- **Interactive 3D Digital Twin (.stwin v1.2.0) & Service Pages:** Explore your home in a browser-native Three.js PBR 3D twin—floor isolation (Site, Frame, 1st Floor, 2nd Floor, Ext), live Wi-Fi 7 and camera overlays, 3D MEP conduit runs with clickable Equipment Service Page drawers, outage and water-shutoff blast-radius simulation, astronomical sun/weather, and timed seasonal event playback with clip recording.
+- **House Operations Registry & Interactive SPAN Breaker Panel:** Relational equipment registry spanning Electrical, HVAC, Water, Septic, and Network infrastructure—featuring an interactive two-pole SPAN 200A breaker panel directory (32/32 spaces mapped with live draw and load-shedding priorities), full-text indexed PDF manuals, and scheduled household maintenance logs.
+- **Deterministic Flow Studio & Natural-Language Automations:** Build reliable local automations via plain-English compilation or visual Flow Studio—supporting offline NOAA sunrise/sunset windows, SPAN grid-outage load shedding, Moen Flo leak shutoff rules, dry-run testing, cooldowns, and loop prevention without cloud round-trips.
+- **Live Cameras, Doorbells & Pure-Rust Apple HomeKit Bridge:** Shared per-camera fMP4 live hub (-c:v copy H.264 + AAC over WebSocket) with dual-lens UniFi Protect doorbells, timeline scrubbing, MP4 clips, OLED messages, Neural TTS, and live HTTPS two-way RTP talkback—plus local Hue, LIFX, cloud-free Ecobee HAP-IP, UniFi Network, and a pure-Rust Apple HomeKit HAP-IP bridge.
+- **Live Full-Layout Skins, Installable PWA & Canonical Command Bus:** Switch entire layouts and chrome on the fly across six Winamp-style skins (including Sentinel Studio and Winamp Classic 2.9) plus a zero-code Skin Studio, install as a 390×844 mobile PWA with bottom dock and Face ID passkeys, and drive the web UI, OpenAPI 3.1 REST API, WebSocket bus, CLI, and MCP server from one canonical typed Command Bus.
+- **Native macOS Metal PBR Studio, Swift 6 iOS Capture & PoE Hardware:** Author .stwin v1.2.0 bundles in Sentinel Studio (GPUI + Metal PBR, 18-tool sentinel-twin MCP server, headless Blender 4.1 pipeline), scan rooms and yards on iPhone Pro with SentinelCapture (Swift 6, RoomPlan, RealityKit, VisionKit), and feed local Ethernet environmental telemetry from the open-hardware IEEE 802.3af PoE Weather Station.
 
 ---
 
-## Open-Source Household Infrastructure
+## Three Public Repositories, One Local-First Stack
 
-Sentinel started as real, single-binary software built to run an actual home reliably without mandatory vendor clouds—and its core control plane is published as open source under the **Apache-2.0 License** ([mfmiller-supply-co/sentinel on GitHub](https://github.com/mfmiller-supply-co/sentinel), also cataloged under [Open Works](/open-works/sentinel)).
+Sentinel started as real, single-binary software built to run an actual home reliably without mandatory vendor clouds. Today the complete three-part stack is public under the **Apache-2.0 License**:
 
-When software runs a household every day, architectural shortcuts reveal themselves quickly. Cloud polling adds latency and failure modes; fragile multi-container stacks turn simple updates into weekend chores; ad-hoc UI handlers drift out of sync with automations and APIs. Sentinel packs the Rust control plane and embedded React 19 SPA into one self-hosted binary backed by bundled SQLite in WAL mode, with local credentials encrypted at rest using ChaCha20-Poly1305.
+1. **[sentinel](/open-works/sentinel)** ([mfmiller-supply-co/sentinel](https://github.com/mfmiller-supply-co/sentinel)) — The self-hosted single-binary Rust + React 19 PWA control plane (`v0.4.0`), combining an interactive Three.js PBR `.stwin` v1.2.0 digital twin viewer with MEP systems and Equipment Service Pages, zero-transcode camera/doorbell NVR, local Hue/Ecobee HAP-IP/UniFi control, a pure-Rust Apple HomeKit bridge, House Operations Registry (SPAN breaker panel + maintenance log), deterministic Flow Studio automations, live full-layout skins, CLI, OpenAPI 3.1 REST API, and MCP server.
+2. **[sentinel-studio](/open-works/sentinel-studio)** ([mfmiller-supply-co/sentinel-studio](https://github.com/mfmiller-supply-co/sentinel-studio)) — The native macOS **GPUI + wgpu Metal PBR** digital twin authoring suite, declarative AI rigging CLI and 18-tool `sentinel-twin` MCP server, headless Blender 4.1 parametric twin pipeline, 3D outage and water-shutoff graph simulations, and the native **Swift 6** iOS LiDAR / RoomPlan / VisionKit companion app (`SentinelCapture`).
+3. **[sentinel-weather-station](/open-works/sentinel-weather-station)** ([mfmiller-supply-co/sentinel-weather-station](https://github.com/mfmiller-supply-co/sentinel-weather-station)) — The open-hardware modular **IEEE 802.3af PoE** outdoor weather station engineered for Pennsylvania four-season operation: parametric `build123d` CAD, KiCad schematic and carrier PCB, true 1:1 printable drilling templates, BOM, STEP/STL/GLB exports, a 17-step illustrated assembly manual, and automated OpenCascade B-Rep clearance tests.
 
-## Spatial Digital Twin & Companion Ecosystem
+## Try the Local Sandbox: Alder Ridge House (`.stwin` v1.2.0)
 
-Flat lists of device toggles lose context once a house has dozens of lights, sensors, circuits, shutoff valves, and cameras. Sentinel embeds an interactive Three.js PBR **3D Spatial Digital Twin** built around portable `.stwin` bundles:
+We do not run a hosted cloud demo for Sentinel—it is local-first software meant to run on your own machine. Instead, the public repository ships with a self-contained, zero-PII local sandbox featuring **Alder Ridge House**, a fictional Pacific Northwest residence authored in Sentinel Studio and bundled as a verified **`.stwin` v1.2.0** archive (`4.6 MB`, 5 floors, 17 rooms, 70 clickable equipment assets, 22 3D MEP wire routes, and 4 animated seasonal events).
 
-- **Live physical context:** Navigate rooms, isolate floors, inspect structural and utility overlays, trace electrical circuits and emergency shutoffs, and see real-time lighting, climate, presence, and Wi-Fi coverage heatmaps mapped onto the spaces they belong to.
-- **Environment & playback:** Dynamic 4-season exteriors, astronomical solar and shadow simulation, and timed 3D seasonal and camera event playback run directly in the browser without external map or cloud rendering services.
-- **Companion authoring & hardware:** Alongside the open-source Sentinel server, we build native macOS Metal PBR twin-authoring and iOS LiDAR/blueprint capture tooling that export portable `.stwin` bundles, plus modular PoE outdoor weather hardware that feeds local environmental data directly over LAN.
+Boot the full control plane locally in one command—complete with simulated lights, climate, UniFi network telemetry, a 32-space SPAN 200A breaker panel, 4 active Flow Studio rules, skins, and the interactive 3D digital twin:
+
+```sh
+git clone https://github.com/mfmiller-supply-co/sentinel.git
+cd sentinel
+docker compose -f compose.demo.yaml up --build
+```
+
+Or run the compiled Rust binary directly with `SENTINEL_DEMO_MODE=1`. Full local sandbox instructions live in [`demo/README.md`](https://github.com/mfmiller-supply-co/sentinel/blob/main/demo/README.md).
 
 ## Architectural Patterns Carried Across the Studio
 
@@ -67,4 +71,4 @@ Several foundational patterns used throughout M.F. Miller Supply Co. originated 
 1. **Inward-only domain boundaries:** Core models, capabilities, commands, and events remain independent of database drivers, HTTP frameworks, and vendor SDKs.
 2. **One canonical command bus:** Navigation, shortcuts, command palettes, OpenAPI 3.1 REST endpoints, WebSocket streams, CLI commands, and MCP agent interfaces invoke the same typed command registry rather than duplicating logic across surfaces.
 3. **Single-binary operational restraint:** Bundled SQLite in WAL mode, embedded migrations, and zero mandatory external services keep self-hosting calm and predictable on Docker, Linux/Proxmox, or macOS.
-4. **Honest privacy boundaries:** Device credentials are encrypted at rest with ChaCha20-Poly1305 and stay strictly inside your own LAN.
+4. **Honest privacy & provenance boundaries:** Device credentials stay encrypted at rest with ChaCha20-Poly1305 inside your own LAN, and every spatial asset tracks explicit provenance (`measured`, `documented`, `inferred`, or `unknown`).

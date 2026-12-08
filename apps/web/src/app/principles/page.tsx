@@ -28,7 +28,7 @@ const PRINCIPLES = [
         title: "Open Source What We Can",
         thesis: "Shared knowledge, interoperable protocols, open datasets, and reusable infrastructure benefit everyone. Commercial success does not require artificially restricting collectively useful information.",
         practice:
-            "Sentinel ships as an Apache-2.0 single-binary household control plane. Faro and Prism ship under MIT. Dispersion publishes dispersion-math and course-atlas-spec under MIT, and Homeberry publishes homeberry-sync, homeberry-hub (MIT / Apache-2.0), and homeberry-relay (MIT) so anyone can audit the sync, hub, and blind-relay stack directly.",
+            "Sentinel ships all three repositories—sentinel, sentinel-studio, and sentinel-weather-station—under Apache-2.0. Faro and Prism ship under MIT. Dispersion publishes dispersion-math and course-atlas-spec under MIT, and Homeberry publishes homeberry-sync, homeberry-hub (MIT / Apache-2.0), and homeberry-relay (MIT) so anyone can audit the sync, hub, and blind-relay stack directly.",
     },
     {
         number: "04",

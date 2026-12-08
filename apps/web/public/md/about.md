@@ -12,7 +12,7 @@ An independent software studio building thoughtful, enduring tools for everyday 
 - **Founder:** Matt Miller (`@thesandybridge`), Founder & Principal Software Engineer
 - **Location:** Lehigh Valley, Pennsylvania
 - **Established:** 2026
-- **Direct Email:** `matt@sandybridge.io`
+- **Direct Email:** `matt@mfmillersupplyco.com`
 - **Studio GitHub:** https://github.com/mfmiller-supply-co
 - **Founder GitHub:** https://github.com/thesandybridge
 - **Personal Site:** https://sandybridge.io

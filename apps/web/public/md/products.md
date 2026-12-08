@@ -37,10 +37,12 @@ An open, probability-first golf companion combining straightforward on-course GP
 
 ## Sentinel — Your home. Your infrastructure.
 
-- Status: `published` — Open-source core published under Apache-2.0 (v0.4.0). Self-hostable as a single Rust binary via Docker, Linux/Proxmox, or macOS, with optional companion spatial authoring and PoE weather tooling.
-- Platforms: Self-Hosted Linux / macOS / Docker Binary, Installable PWA (iPhone, iPad, Desktop, Wall Tablet), Interactive 3D Digital Twin (.stwin), Apple HomeKit Bridge (HAP-IP), CLI, OpenAPI 3.1 REST, WebSocket & MCP
-- Licensing: Open-source core under the Apache-2.0 License (v0.4.0) at github.com/mfmiller-supply-co/sentinel; companion native macOS/iOS spatial authoring tooling and modular PoE weather hardware are developed alongside the open .stwin bundle format.
+- Status: `published` — All three repositories—Sentinel Core (v0.4.0), Sentinel Studio + SentinelCapture iOS, and Sentinel PoE Weather Station—are public under Apache-2.0. Try Sentinel locally with zero hardware using the built-in Alder Ridge House sandbox (SENTINEL_DEMO_MODE=1 or docker compose -f compose.demo.yaml up --build).
+- Platforms: Self-Hosted Linux / macOS / Docker Binary, Installable PWA (iPhone, iPad, Desktop, Wall Tablet), Native macOS Studio (GPUI + Metal PBR), iPhone Pro Companion (Swift 6 · RoomPlan / LiDAR), Open-Hardware IEEE 802.3af PoE Weather Station, Apple HomeKit Bridge, CLI, OpenAPI 3.1 & MCP
+- Licensing: Full three-repository ecosystem published openly under the Apache-2.0 License: mfmiller-supply-co/sentinel (control plane, v0.4.0), mfmiller-supply-co/sentinel-studio (macOS Metal PBR studio + Swift 6 iOS capture app), and mfmiller-supply-co/sentinel-weather-station (open-hardware PoE CAD/KiCad package).
 - Dossier: https://mfmillersupplyco.com/products/sentinel
 - Repo (mfmiller-supply-co/sentinel (Apache-2.0 · v0.4.0)): https://github.com/mfmiller-supply-co/sentinel
+- Repo (mfmiller-supply-co/sentinel-studio (Apache-2.0)): https://github.com/mfmiller-supply-co/sentinel-studio
+- Repo (mfmiller-supply-co/sentinel-weather-station (Apache-2.0)): https://github.com/mfmiller-supply-co/sentinel-weather-station
 
-A self-hosted, single-binary Rust and React 19 household control plane—combining an interactive 3D spatial digital twin (.stwin), zero-transcode security cameras and doorbell intercoms, local smart-home control, Apple HomeKit bridging, a house operations registry, full-layout skins, and one canonical command bus.
+An open-source Apache-2.0 household infrastructure suite—combining a single-binary Rust and React 19 PWA control plane, an interactive 3D spatial digital twin (.stwin v1.2.0) with MEP systems and Service Pages, a House Operations Registry with interactive SPAN breaker panels, deterministic Flow Studio automations, live community skins, a native macOS Metal PBR authoring studio with Swift 6 iOS LiDAR capture, and open-hardware PoE weather telemetry.

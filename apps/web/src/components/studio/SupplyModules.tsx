@@ -7,7 +7,7 @@ import Link from "next/link";
  * Features left-edge keying notch, laser-etched serial number, language silk-screen, and gold contact pins.
  */
 export function OpenWorkChipCard({ work, index }: { work: OpenWorkFrontmatter; index: number }) {
-    const serial = `OW-0${index + 1}`;
+    const serial = `OW-${String(index + 1).padStart(2, "0")}`;
     const accent = index % 2 === 0 ? "#74a988" : "#cf9754";
 
     return (

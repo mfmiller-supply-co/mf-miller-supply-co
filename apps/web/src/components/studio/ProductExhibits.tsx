@@ -23,7 +23,7 @@ export function ProductMark({
  * Product-native visual exhibits.
  * - Homeberry: Authentic macOS and iPhone application captures that adapt to light/dark appearance.
  * - Dispersion: Precision links-course yardage & bivariate dispersion rangefinder plate.
- * - Sentinel: Sanitized Gruvbox dark control-plane telemetry plate.
+ * - Sentinel: Verified Alder Ridge House control-plane desktop + mobile PWA 3D twin captures.
  */
 export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatter["accentTheme"] }) {
     if (accentTheme === "homeberry") {
@@ -126,69 +126,35 @@ export function ProductExhibit({ accentTheme }: { accentTheme: ProductFrontmatte
     }
 
     return (
-        <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#141615] text-[#ebdbb2] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),var(--shadow-device)]">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3c3836] px-4 py-3 font-mono text-[0.7rem] text-[#a89984] sm:px-5">
-                <div className="flex items-center gap-2">
-                    <img src="/products/sentinel/symbol.svg" alt="Sentinel crest" width={18} height={18} />
-                    <span className="tracking-wider text-[#ebdbb2]">SENTINEL · LOCAL CONTROL PLANE</span>
-                </div>
-                <span className="text-[#b8bb26]">APACHE-2.0 · V0.1.0</span>
-            </div>
-
-            <div className="grid gap-px bg-[#3c3836] sm:grid-cols-2">
-                <div className="bg-[#1d2021] p-4 space-y-3 sm:p-5">
-                    <div className="font-mono text-[0.68rem] uppercase tracking-wider text-[#a89984]">
-                        Transport Surfaces
-                    </div>
-                    <ul className="space-y-2 font-mono text-xs text-[#ebdbb2]">
-                        <li className="flex justify-between">
-                            <span>Web &amp; iPad Wall View</span>
-                            <span className="text-[#83a598]">React 19</span>
-                        </li>
-                        <li className="flex justify-between">
-                            <span>Apple Home Bridge</span>
-                            <span className="text-[#83a598]">Rust HAP-IP</span>
-                        </li>
-                        <li className="flex justify-between">
-                            <span>CLI &amp; Automation Engine</span>
-                            <span className="text-[#83a598]">Typed Bus</span>
-                        </li>
-                        <li className="flex justify-between">
-                            <span>Agent Interface</span>
-                            <span className="text-[#83a598]">Scoped MCP</span>
-                        </li>
-                    </ul>
+        <figure className="relative overflow-hidden rounded-2xl border border-border bg-surface-subtle p-4 pb-5 shadow-[inset_0_1px_0_var(--glass-highlight),var(--shadow-device)] sm:p-6">
+            <div className="relative mx-auto max-w-[38rem]">
+                {/* Verified Sentinel Core desktop control plane capture */}
+                <div className="overflow-hidden rounded-xl border border-border-strong bg-bg shadow-[var(--shadow-device)]">
+                    <img
+                        src="/products/sentinel/core-dashboard.webp"
+                        alt="Sentinel desktop household control plane overview for Alder Ridge House displaying live weather, climate, lighting, cameras, UniFi network telemetry, automations, daily briefing, and maintenance"
+                        width={1600}
+                        height={1000}
+                        className="block h-auto w-full"
+                    />
                 </div>
 
-                <div className="bg-[#1d2021] p-4 space-y-3 sm:p-5">
-                    <div className="font-mono text-[0.68rem] uppercase tracking-wider text-[#a89984]">
-                        Local Integrations
-                    </div>
-                    <ul className="space-y-2 font-mono text-xs text-[#ebdbb2]">
-                        <li className="flex justify-between">
-                            <span>Lighting</span>
-                            <span className="text-[#fabd2f]">CLIP v2 SSE</span>
-                        </li>
-                        <li className="flex justify-between">
-                            <span>Climate</span>
-                            <span className="text-[#fabd2f]">Local HAP-IP</span>
-                        </li>
-                        <li className="flex justify-between">
-                            <span>Cameras &amp; Doorbell</span>
-                            <span className="text-[#fabd2f]">fMP4 Copy</span>
-                        </li>
-                        <li className="flex justify-between">
-                            <span>House Registry</span>
-                            <span className="text-[#fabd2f]">SQLite WAL</span>
-                        </li>
-                    </ul>
+                {/* Verified Sentinel mobile PWA 3D Digital Twin tucked at lower right */}
+                <div className="absolute -bottom-3 -right-2 w-[26%] min-w-[92px] overflow-hidden rounded-[14px] border border-border-strong bg-bg shadow-[var(--shadow-device)] sm:-bottom-4 sm:-right-3">
+                    <img
+                        src="/products/sentinel/core-mobile-twin.webp"
+                        alt="Sentinel mobile PWA 3D Digital Twin for Alder Ridge House showing touch floor isolation bar, quick-action rail, and camera view presets"
+                        width={540}
+                        height={1169}
+                        className="block h-auto w-full"
+                    />
                 </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#3c3836] bg-[#282828] px-5 py-3 font-mono text-[0.7rem] text-[#a89984]">
-                <span>Single Rust binary · Zero mandatory clouds</span>
-                <span className="text-[#d5c4a1]">Self-hosted · Open source</span>
-            </div>
+            <figcaption className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-ink-muted">
+                <span>Verified Captures · Alder Ridge House Sandbox</span>
+                <span className="text-copper">Rust Binary · React 19 PWA · .stwin v1.2.0</span>
+            </figcaption>
         </figure>
     );
 }

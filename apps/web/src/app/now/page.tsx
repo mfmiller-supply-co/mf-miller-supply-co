@@ -22,11 +22,12 @@ const ACTIVE_BENCH = [
     },
     {
         code: "02 // ACTIVE",
-        title: "Sentinel — 3D Spatial Digital Twin (.stwin) & Companion Ecosystem",
-        body: "Advancing the open-source single-binary Rust control plane (v0.4.0), its interactive Three.js PBR 3D house twin and House X-Ray mode, alongside native macOS/iOS twin-authoring tooling and modular PoE outdoor weather hardware.",
+        title: "Sentinel — Open-Source Control Plane, 3D Studio & PoE Weather",
+        body: "All three Sentinel repositories (sentinel, sentinel-studio, and sentinel-weather-station) are now public under Apache-2.0, paired with the zero-PII Alder Ridge House .stwin v1.2.0 local demo sandbox.",
         links: [
             { href: "/products/sentinel", label: "Product dossier" },
-            { href: "/open-works/sentinel", label: "Open Works entry" },
+            { href: "/open-works/sentinel-studio", label: "Sentinel Studio" },
+            { href: "/open-works/sentinel-weather-station", label: "PoE Weather Station" },
         ],
     },
     {
