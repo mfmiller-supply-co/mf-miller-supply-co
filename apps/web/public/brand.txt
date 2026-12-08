@@ -1,0 +1,184 @@
+# M.F. MILLER SUPPLY CO. — BRAND & VISUAL SYSTEM GUIDE
+# Canonical Text Guide (unlisted, noindex): https://mfmillersupplyco.com/brand.txt
+# Interactive Kitchen Sink & Downloads:     https://mfmillersupplyco.com/brand
+# Machine-Readable Tokens JSON:             https://mfmillersupplyco.com/brand/tokens.json
+# Companion Engineering Spec:               https://mfmillersupplyco.com/preferences.txt
+# Version: 1.0.0 (2026-12-08) · Owner: Matt Miller · Lehigh Valley, Pennsylvania
+# ==============================================================================
+
+## 0. HOW AGENTS SHOULD USE THIS GUIDE
+- Fetch this file (and/or `/brand/tokens.json`) before designing or coding any
+  M.F. Miller Supply Co. page, slide, graphic, README, or studio tool.
+- Never guess hex colors, font families, border radii, icon weights, or logo
+  geometry. Pull exact tokens and downloadable vector assets listed below.
+- Independent child products (Homeberry, Dispersion, Sentinel) keep their own
+  brand palettes and symbols while inheriting all structural, accessibility,
+  compositor-safety, and editorial guardrails from this system.
+
+---
+
+## 1. IDENTITY, VOICE & POSITIONING
+- Legal / Display Name: M.F. Miller Supply Co. (always include periods in M.F.
+  and Co.; never abbreviate to "MFMSC" in public copy).
+- Primary Tagline:      Software for the things that matter.
+- Secondary Tagline:    Independent by design. Built to endure.
+- Location:             Lehigh Valley, Pennsylvania
+- Direct Contact:       matt@mfmillersupplyco.com
+- GitHub Organizations: github.com/mfmiller-supply-co (studio & Sentinel),
+                        github.com/homeberry-app, github.com/dispersion-app
+- Aesthetic Character:  Filson / Leica / Braun / Teenage Engineering meets
+                        Linear & VoidZero restraint — oiled charcoal, field
+                        pine, heritage brass, archival paper, 1px machined
+                        hairlines, tactile physical metaphors, zero SaaS hype.
+- Editorial Voice:      Calm, direct, concrete, factual. Name exact crates,
+                        protocols, licenses, and constraints. NEVER use
+                        "revolutionize", "supercharge", "seamless", "unlock",
+                        or fabricated traction/download counts.
+
+---
+
+## 2. LOGOS, MARKS & CLEARSPACE RULES
+
+### 2.1 Studio Maker's Mark (`StudioMark`)
+- Engineered on a `32x32` square geometric stamp grid (`rx="2"` outer frame,
+  `rx="1"` inner rule at 45% opacity, square-cap `M` monogram with central
+  workshop plumb line, and a centered brass/ink registration dot at `(16, 8.5)`).
+- Holds clarity from `16px` favicons to hardware plates and printed stationery.
+- Minimum size: `16px` digital (`20px–28px` preferred in headers/footers).
+- Clearspace: Maintain at least `0.25×` mark width on all four sides.
+- Do NOT skew, stretch, add neon drop-shadows, rotate, or recolor outside the
+  approved studio ink/pine/brass combinations.
+
+### 2.2 Direct Asset Downloads (SVG & High-Res PNG)
+Studio Marks & Lockups:
+- Dark-surface mark (Ivory + Brass, SVG):  https://mfmillersupplyco.com/brand/assets/mfm-mark-dark.svg
+- Light-surface mark (Charcoal + Bronze):  https://mfmillersupplyco.com/brand/assets/mfm-mark-light.svg
+- Field Pine mark (SVG):                   https://mfmillersupplyco.com/brand/assets/mfm-mark-pine.svg
+- Archival Paper Stamp / Favicon (SVG):    https://mfmillersupplyco.com/brand/assets/mfm-stamp-paper.svg
+- Horizontal Lockup — Dark Surface (SVG):  https://mfmillersupplyco.com/brand/assets/mfm-lockup-dark.svg
+- Horizontal Lockup — Light Surface (SVG): https://mfmillersupplyco.com/brand/assets/mfm-lockup-light.svg
+- Dark Mark Tile (1024x1024 PNG):          https://mfmillersupplyco.com/brand/assets/mfm-mark-dark-1024.png
+- Light Mark Tile (1024x1024 PNG):         https://mfmillersupplyco.com/brand/assets/mfm-mark-light-1024.png
+- Archival Paper Stamp (1024x1024 PNG):    https://mfmillersupplyco.com/brand/assets/mfm-stamp-paper-1024.png
+
+Child Product Marks (SKU-indexed):
+- Homeberry  (MFM-001) SVG / 512 PNG:
+  https://mfmillersupplyco.com/brand/assets/homeberry-symbol.svg
+  https://mfmillersupplyco.com/brand/assets/homeberry-symbol-512.png
+- Dispersion (MFM-002) SVG / 512 PNG:
+  https://mfmillersupplyco.com/brand/assets/dispersion-symbol.svg
+  https://mfmillersupplyco.com/brand/assets/dispersion-symbol-512.png
+- Sentinel   (MFM-003) SVG / 512 PNG:
+  https://mfmillersupplyco.com/brand/assets/sentinel-symbol.svg
+  https://mfmillersupplyco.com/brand/assets/sentinel-symbol-512.png
+
+---
+
+## 3. SEMANTIC COLOR SYSTEM (ZERO HARDCODED HEX IN JSX)
+Always reference CSS custom properties (`var(--token)`) or Tailwind v4 theme
+utilities (`bg-bg`, `bg-surface`, `text-ink`, `text-accent`, `text-copper`).
+
+### 3.1 Dark Mode (Default — "Oiled Charcoal, Field Pine & Heritage Brass")
+  --bg:             #080a09   (canvas)
+  --surface:        #0f1210   (cards, panels)
+  --surface-subtle: #151a17   (inset controls, hover surfaces)
+  --ink:            #ede9df   (headings, primary text)
+  --ink-secondary:  #9fa39b   (body copy)
+  --ink-muted:      #6e736b   (metadata, timestamps, captions)
+  --accent:         #74a988   (Field Pine — links, active indicators)
+  --accent-fill:    #1b4330   (primary CTA background)
+  --accent-border:  rgba(116, 169, 136, 0.40)
+  --accent-ink:     #f2eee5   (text over --accent-fill)
+  --accent-soft:    rgba(39, 94, 67, 0.24)
+  --copper:         #cf9754   (Heritage Brass — SKUs, lot stamps, kickers)
+  --copper-border:  rgba(207, 151, 84, 0.36)
+  --copper-soft:    rgba(207, 151, 84, 0.12)
+  --border:         rgba(237, 233, 223, 0.085)  (1px structural hairline)
+  --border-strong:  rgba(237, 233, 223, 0.16)   (interactive borders)
+  --focus-ring:     #74a988
+
+### 3.2 Light Mode ("Archival Field Paper, Deep Heritage Pine & Aged Bronze")
+  --bg:             #f2eee5   (archival paper canvas)
+  --surface:        #faf7f0   (cards, panels)
+  --surface-subtle: #e9e3d5   (inset controls, hover surfaces)
+  --ink:            #151815   (headings, primary text)
+  --ink-secondary:  #434942   (body copy)
+  --ink-muted:      #686d64   (metadata, timestamps, captions)
+  --accent:         #1d4d35   (Deep Heritage Pine)
+  --accent-fill:    #1b4630   (primary CTA background)
+  --accent-border:  rgba(27, 70, 48, 0.55)
+  --accent-ink:     #faf7f0
+  --accent-soft:    rgba(29, 77, 53, 0.095)
+  --copper:         #9b6327   (Aged Bronze)
+  --copper-border:  rgba(155, 99, 39, 0.34)
+  --copper-soft:    rgba(155, 99, 39, 0.09)
+  --border:         rgba(21, 24, 21, 0.10)
+  --border-strong:  rgba(21, 24, 21, 0.18)
+  --focus-ring:     #1d4d35
+
+### 3.3 Data Visualization & Child Product Accents
+- Dark Viz:  green `#74a988` · amber `#cf9754` · water `#5a93b5` · danger `#cc726c`
+- Light Viz: green `#1d4d35` · amber `#a87534` · water `#255c7a` · danger `#a33e38`
+- Products:  Homeberry `#d86e8f` (light `#b81d4c`) · Dispersion `#74a988`
+             (light `#1d4d35`) · Sentinel `#cf9754` (light `#3c3836`)
+
+---
+
+## 4. TYPOGRAPHY & EDITORIAL HIERARCHY
+- Self-hosted variable fonts via `@fontsource-variable/*` (zero external CDN):
+  - UI & Display Sans (`--font-sans`): `Geist Variable`
+  - Technical Mono (`--font-mono`):    `Geist Mono Variable`
+  - Editorial / Print (`Newsreader Variable`, used in prose & 1897 Catalog mode)
+- Base Root Size: `17px` on mobile, `16px` at `>= 768px`, line-height `1.62`.
+- Display Headings (`.font-editorial`): Tight tracking `-0.025em` to `-0.032em`.
+- Section Kickers (`.section-kicker`): Uppercase `Geist Mono`, `0.72rem`,
+  `letter-spacing: 0.11em`, color `var(--accent)`.
+- Sector Labels (page headers): `01 / Products`, `02 / Open Works` in
+  `text-copper` preceded by a `6px` dot.
+- Numbers: Always apply `tabular-nums` (`font-variant-numeric: tabular-nums`)
+  on counters, SKUs, specs, prices, and table columns.
+- Reading Measure: `66ch` standard (`78ch` wide preference).
+
+---
+
+## 5. SURFACES, GEOMETRY & COMPOSITOR RULES
+- Container Width: `--studio-max-width: 76rem` (`1216px`), horizontal padding
+  `px-4 sm:px-6`.
+- Machined Radii:  `--radius-xs: 4px` · `--radius-sm: 6px` · `--radius-md: 10px`
+                   `--radius-lg: 12px` · bento shells `rounded-2xl` (`16px`).
+- Structural Bento (`.heritage-bento` + `.heritage-cell`): 1px hairline grid
+  using `gap-px` over `var(--border)` with subtle top radial matte wash.
+- Matte Cards (`.glass-panel`): `var(--glass-bg)` + `1px solid var(--glass-border)`
+  + top 1px `var(--glass-highlight)` inset edge — NEVER `backdrop-filter`.
+- Frosted Chrome (`.glass-bar`, `.glass-sheet`): Reserve `backdrop-filter: blur`
+  strictly for sticky header, mobile bottom dock, and modal sheets.
+- Motion: Crisp physical ease `cubic-bezier(0.22, 1, 0.36, 1)` (`140ms` fast,
+  `220ms` normal, `340ms` slow). Always honor `prefers-reduced-motion`.
+
+---
+
+## 6. COMPONENT PATTERNS & ICONOGRAPHY
+- Buttons (`Button` primitive):
+  - `primary`: `bg-accent-fill text-accent-ink border-accent-border` + top 1px
+    specular highlight + `hover:brightness-115 active:scale-[0.985]`.
+  - `secondary`: `.glass-panel text-ink hover:border-border-strong`.
+  - `subtle`: `bg-surface-subtle text-ink border-border`.
+  - `ghost`: `text-ink-secondary hover:text-ink hover:bg-surface-subtle`.
+  - Touch ergonomics: `min-h-[44px]` to `52px` on mobile, `h-8`–`h-10` on `sm:`.
+- Badges (`Badge` primitive): Rounded-full uppercase `Geist Mono` in 4 tones:
+  `neutral`, `accent`, `copper`, `outline`.
+- Sculpted Keycaps (`<Kbd>`):
+  - EVERY keyboard shortcut mention (UI, prose, colophons, docs, tooltips) MUST
+    render as discrete sculpted `<kbd>` keycaps using 16x16 vector SVGs for
+    `⌘ ⇧ ⌥ ⌃ ↵ ↑ ↓` (`aria-label` + `sr-only`), never raw inline text.
+  - Interactive shortcut badges, hotkey legends, and shortcut triggers MUST be
+    hidden on mobile viewports (`hidden md:inline-flex` / `hidden md:flex`).
+- Optical Icon Kit (`apps/web/src/components/ui/icons.tsx`):
+  - Custom `20x20` SVGs at `1.5px` stroke weight with subtle `0.08–0.12` fill.
+  - Remaining Lucide icons inherit global `svg.lucide { stroke-width: 1.6; }`.
+- Focus & Accessibility: `2px solid var(--focus-ring)` with `2px` offset on
+  `:focus-visible`; WCAG 2.2 AA contrast in both Dark and Light themes; zero
+  horizontal overflow at `375px` mobile width.
+
+---
+# END OF BRAND & VISUAL SYSTEM GUIDE (v1.0.0)

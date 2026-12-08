@@ -1,5 +1,6 @@
 # M.F. MILLER SUPPLY CO. — STUDIO ENGINEERING & DESIGN PREFERENCES
 # Canonical URL (public-safe, noindex): https://mfmillersupplyco.com/preferences.txt
+# Brand & Visual Guide / Kitchen Sink:  https://mfmillersupplyco.com/brand.txt · /brand · /brand/tokens.json
 # Owner: Matt Miller (@thesandybridge) · Lehigh Valley, Pennsylvania
 # Version: 1.1.0 (2026-12-08)
 # Policy: Public-safe documentation only (no secrets, private repo names, or
@@ -110,6 +111,8 @@ Quick-check NEVER list:
     locks; adapt dense desktop layouts into tactile mobile views.
 
 ### 2.2 Studio Brand System (DEFAULT for M.F. Miller Supply Co. & Unbranded Tools)
+Full brand guide, downloadable SVG/PNG logos, live kitchen sink, and JSON tokens:
+`https://mfmillersupplyco.com/brand.txt` · `/brand` · `/brand/tokens.json`.
 Independent child products (e.g., Homeberry, Dispersion, Sentinel) keep their
 own palette and typography via project `branding/` or `AGENTS.md` while
 inheriting §2.1 guardrails.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+    <title>M.F. Miller Supply Co. — Maker's Mark (Field Pine)</title>
+    <rect x="1.5" y="1.5" width="29" height="29" rx="2" stroke="#74A988" stroke-width="1.75" />
+    <rect x="4.5" y="4.5" width="23" height="23" rx="1" stroke="#74A988" stroke-width="0.9" stroke-opacity="0.45" />
+    <path d="M8.5 23V9.5L16 17.25L23.5 9.5V23" stroke="#74A988" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" />
+    <line x1="16" y1="17.25" x2="16" y2="23.5" stroke="#74A988" stroke-width="1.4" stroke-linecap="square" />
+    <circle cx="16" cy="8.5" r="1.15" fill="#CF9754" />
+</svg>
