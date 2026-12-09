@@ -633,6 +633,8 @@ description: Read M.F. Miller Supply Co. products, open-source works, Rust/WASM 
    - Releases: \`${siteUrl}/data/releases.json\`
    - Command Capabilities: \`${siteUrl}/data/capabilities.json\`
    - Search Index: \`${siteUrl}/data/search-index.json\`
+5. **In-Browser WebMCP (\`navigator.modelContext\`):**
+   Browser agents with WebMCP support automatically receive typed tools mapped 1:1 from \`@studio/commands\` (navigation, product/article opening, theme/catalog toggles, and active lab actions) without scraping the DOM.
 
 ## Content Policy
 

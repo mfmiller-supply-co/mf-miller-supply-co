@@ -43,12 +43,14 @@ const ARCHITECTURE_SPECS: ReadonlyArray<{
                     ⌘K
                 </Kbd>{" "}
                 command palette, keyboard shortcuts (
-                <code className="font-mono text-xs text-ink">@tanstack/react-hotkeys</code>), and the
+                <code className="font-mono text-xs text-ink">@tanstack/react-hotkeys</code>), the
                 machine-readable <code className="font-mono text-xs text-ink">/data/capabilities.json</code>{" "}
-                manifest all derive from that single React-free contract.
+                manifest, and our WebMCP (
+                <code className="font-mono text-xs text-ink">navigator.modelContext</code>) browser-agent
+                adapter all derive from that single React-free contract.
             </>
         ),
-        spec: "CANONICAL COMMAND BUS · /DATA/CAPABILITIES.JSON",
+        spec: "CANONICAL COMMAND BUS · WEBMCP · /DATA/CAPABILITIES.JSON",
     },
     {
         code: "04 // AGENT-READY WEB",

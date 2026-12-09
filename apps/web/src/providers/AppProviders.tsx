@@ -22,6 +22,7 @@ import {
     useState,
 } from "react";
 import { resolveCommandHotkey, useStudioHotkey } from "@/hooks/useStudioHotkeys";
+import { registerStudioWebMcp } from "@/lib/webmcp";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
 
 export interface DemoHandlers {
@@ -228,6 +229,26 @@ function GlobalHotkeyBindings() {
     return null;
 }
 
+function WebMcpBridge() {
+    const { registry, executeCommand } = useStudioCommands();
+    const executeRef = useRef(executeCommand);
+
+    useEffect(() => {
+        executeRef.current = executeCommand;
+    }, [executeCommand]);
+
+    useEffect(() => {
+        if (typeof navigator === "undefined" || !navigator.modelContext) {
+            return;
+        }
+        return registerStudioWebMcp(navigator.modelContext, registry, (commandId, input) =>
+            executeRef.current(commandId, input),
+        );
+    }, [registry]);
+
+    return null;
+}
+
 export function AppProviders({ children }: { children: ReactNode }) {
     const router = useRouter();
     const pathname = usePathname() || "/";
@@ -271,7 +292,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         const prefs = usePreferencesStore.getState();
         return {
             pathname,
-            origin: typeof window !== "undefined" ? window.location.origin : "https://mfmillersupply.com",
+            origin: typeof window !== "undefined" ? window.location.origin : "https://mfmillersupplyco.com",
             navigate: (href) => {
                 if (typeof window !== "undefined") {
                     const nextPath = href.replace(/\/$/, "") || "/";
@@ -364,6 +385,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
                 <StudioCommandContext.Provider value={value}>
                     <ThemeAndPreferenceSynchronizer />
                     <GlobalHotkeyBindings />
+                    <WebMcpBridge />
                     {children}
                     {toastMessage ? (
                         <div
