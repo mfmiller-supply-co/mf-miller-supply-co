@@ -60,20 +60,24 @@
 /preferences.txt
   Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Signal
   Content-Signal: search=no, ai-input=yes, ai-train=no
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /brand.txt
   Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Signal
   Content-Signal: search=no, ai-input=yes, ai-train=no
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /brand
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Signal
   Content-Signal: search=no, ai-input=yes, ai-train=no
 
 /brand/*
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Signal
   Content-Signal: search=no, ai-input=yes, ai-train=no
   Cache-Control: public, max-age=300, stale-while-revalidate=3600

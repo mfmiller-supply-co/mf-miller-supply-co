@@ -311,6 +311,21 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         const llmsFullText = await llmsFull.text();
         expect(llmsFullText).toContain("M.F. Miller Supply Co.");
         expect(llmsFullText).not.toContain("draft-local-first-sync-notes");
+
+        const brandTxt = await request.get("/brand.txt");
+        expect(brandTxt.status()).toBe(200);
+        const brandTxtBody = await brandTxt.text();
+        expect(brandTxtBody).toContain("# M.F. MILLER SUPPLY CO. — BRAND & VISUAL SYSTEM GUIDE");
+        expect(brandTxtBody).not.toContain("/_next/static/chunks/");
+
+        const brandTokens = await request.get("/brand/tokens.json");
+        expect(brandTokens.status()).toBe(200);
+        const brandTokensJson = (await brandTokens.json()) as { brand: { name: string } };
+        expect(brandTokensJson.brand.name).toBe("M.F. Miller Supply Co.");
+
+        const preferencesTxt = await request.get("/preferences.txt");
+        expect(preferencesTxt.status()).toBe(200);
+        expect(await preferencesTxt.text()).toContain("M.F. MILLER SUPPLY CO.");
     });
 
     test("contact form validates via TanStack Form and submits to /api/contact", async ({ page }) => {

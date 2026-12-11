@@ -182,6 +182,59 @@ function main(): number {
         }
     }
 
+    // Verify brand.txt was not clobbered by Next.js App Router RSC payload (`out/brand/__next._full.txt`)
+    const publicBrandTxtPath = path.join(REPO_ROOT, "apps", "web", "public", "brand.txt");
+    const outBrandTxtPath = path.join(OUT_DIR, "brand.txt");
+    const outBrandRscPath = path.join(OUT_DIR, "brand", "__next._full.txt");
+    if (fs.existsSync(outBrandTxtPath)) {
+        const outBrandTxt = fs.readFileSync(outBrandTxtPath, "utf8");
+        if (!outBrandTxt.startsWith("# M.F. MILLER SUPPLY CO.")) {
+            errors.push("out/brand.txt does not start with the canonical Brand & Visual System Guide header");
+        }
+        if (outBrandTxt.includes("/_next/static/chunks/")) {
+            errors.push(
+                "out/brand.txt contains Next.js RSC flight data instead of the plain-text brand guide",
+            );
+        }
+        if (fs.existsSync(publicBrandTxtPath)) {
+            const publicBrandTxt = fs.readFileSync(publicBrandTxtPath, "utf8");
+            if (outBrandTxt !== publicBrandTxt) {
+                errors.push("out/brand.txt does not match apps/web/public/brand.txt");
+            }
+        }
+    }
+    if (!fs.existsSync(outBrandRscPath)) {
+        errors.push("Missing exported Next.js RSC fallback artifact: brand/__next._full.txt");
+    }
+
+    // Verify Cloudflare Pages _headers detaches global Content-Signal before route-level overrides
+    const headersPath = path.join(OUT_DIR, "_headers");
+    if (fs.existsSync(headersPath)) {
+        const lines = fs.readFileSync(headersPath, "utf8").split(/\r?\n/);
+        let currentRoute = "";
+        let detachedContentSignal = false;
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith("#")) {
+                continue;
+            }
+            if (!rawLine.startsWith(" ") && !rawLine.startsWith("\t")) {
+                currentRoute = line;
+                detachedContentSignal = false;
+                continue;
+            }
+            if (currentRoute !== "/*") {
+                if (/^!\s*content-signal$/i.test(line)) {
+                    detachedContentSignal = true;
+                } else if (/^content-signal\s*:/i.test(line) && !detachedContentSignal) {
+                    errors.push(
+                        `_headers route "${currentRoute}" sets Content-Signal without detaching global header via "! Content-Signal" first`,
+                    );
+                }
+            }
+        }
+    }
+
     // Verify WASM cache-busting build ID matches the exported studio_wasm.js + studio_wasm_bg.wasm bytes
     const wasmJsPath = path.join(OUT_DIR, "wasm", "studio_wasm.js");
     const wasmBinPath = path.join(OUT_DIR, "wasm", "studio_wasm_bg.wasm");

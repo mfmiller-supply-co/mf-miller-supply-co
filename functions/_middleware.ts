@@ -123,6 +123,14 @@ export async function onRequest(context: MiddlewareContext): Promise<Response> {
         return context.next();
     }
 
+    // Next.js App Router client navigation may request `/brand.txt` with `RSC: 1`, while
+    // `out/brand.txt` holds the canonical plain-text Brand & Visual System Guide.
+    // Route RSC flight requests to Next.js's intact `/brand/__next._full.txt` payload.
+    if (pathname === "/brand.txt" && context.request.headers.get("RSC") === "1") {
+        const rscUrl = new URL("/brand/__next._full.txt", url.origin);
+        return context.env.ASSETS.fetch(new Request(rscUrl.toString(), { method }));
+    }
+
     // Skip other static asset extensions (.xml, .txt, .svg, .png, .ico, .js, .css, etc.)
     if (STATIC_EXT_REGEX.test(pathname)) {
         return context.next();
