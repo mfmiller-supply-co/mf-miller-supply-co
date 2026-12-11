@@ -7,7 +7,7 @@
             "type": "skill-md",
             "description": "Read M.F. Miller Supply Co. products, open works, Rust/WASM lab demos, and Field Notes via Markdown content negotiation and typed JSON manifests.",
             "url": "https://mfmillersupplyco.com/.well-known/agent-skills/studio-discovery/SKILL.md",
-            "digest": "sha256:90f8a3e3b0760be3390ddeb7a336cc765bbb6a552a2957d5854ead9709ee8be9"
+            "digest": "sha256:96f08fd329abe40456d2ecc114cfde29cfa64cf9d514a1790a24d61946f2c497"
         }
     ]
 }

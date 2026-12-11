@@ -5,6 +5,7 @@ const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 const PUBLIC_BRAND_TXT = path.join(REPO_ROOT, "apps", "web", "public", "brand.txt");
 const OUT_DIR = path.join(REPO_ROOT, "apps", "web", "out");
 const OUT_BRAND_TXT = path.join(OUT_DIR, "brand.txt");
+const OUT_BRAND_RSC_FALLBACK = path.join(OUT_DIR, "brand", "__next._full.txt");
 
 function main(): number {
     if (!fs.existsSync(OUT_DIR)) {
@@ -26,9 +27,21 @@ function main(): number {
     }
 
     // Next.js static export (`output: "export"`, `trailingSlash: false`) emits an App Router RSC
-    // flight payload at `out/brand.txt` alongside `out/brand/__next._full.txt`, overwriting the
-    // copied `public/brand.txt` guide. Restore the canonical plain-text guide while preserving
-    // `out/brand/__next._full.txt` for RSC requests handled by `functions/_middleware.ts`.
+    // flight payload at `out/brand.txt`, overwriting the copied `public/brand.txt` guide.
+    // Next.js 16.5+ no longer emits a duplicate `out/brand/__next._full.txt`, so preserve the
+    // generated RSC flight payload at `out/brand/__next._full.txt` before restoring `brand.txt`
+    // for RSC requests handled by `functions/_middleware.ts`.
+    if (fs.existsSync(OUT_BRAND_TXT) && !fs.existsSync(OUT_BRAND_RSC_FALLBACK)) {
+        const exportedBrandTxt = fs.readFileSync(OUT_BRAND_TXT, "utf8");
+        if (!exportedBrandTxt.startsWith("# M.F. MILLER SUPPLY CO.")) {
+            fs.mkdirSync(path.dirname(OUT_BRAND_RSC_FALLBACK), { recursive: true });
+            fs.copyFileSync(OUT_BRAND_TXT, OUT_BRAND_RSC_FALLBACK);
+            console.log(
+                `Preserved Next.js RSC flight payload (${exportedBrandTxt.length} bytes) at apps/web/out/brand/__next._full.txt.`,
+            );
+        }
+    }
+
     fs.copyFileSync(PUBLIC_BRAND_TXT, OUT_BRAND_TXT);
     console.log(
         `Restored canonical public/brand.txt (${brandText.length} bytes) over Next.js RSC flight file in apps/web/out/brand.txt.`,
