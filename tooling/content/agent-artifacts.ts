@@ -407,6 +407,42 @@ ${company.links.map((l) => `  - ${l.label}: ${l.url}`).join("\n")}
 `,
     });
 
+    emitPage("privacy.md", {
+        title: `Privacy Policy · ${company.name}`,
+        description:
+            "Plain-English privacy disclosure for mfmillersupplyco.com: zero analytics, zero third-party cookies, local-only preferences, and minimal contact-form storage.",
+        url: `${siteUrl}/privacy`,
+        updated: updatedDate,
+        body: `# Privacy Policy
+
+Effective: December 15, 2026 · ${company.legalDisplayName} (${company.location.display})
+
+- **Zero Trackers & Zero Third-Party Cookies:** \`mfmillersupplyco.com\` runs no analytics scripts, advertising pixels, or third-party cookies. Fonts are self-hosted and Rust/WASM lab demos run locally in your browser.
+- **Browser Preferences:** Theme, reading width, font scale, 1897 Catalog edition, shortcut overrides, and bookmarks are stored only in your browser's \`localStorage\`.
+- **Contact Form (\`/api/contact\`):** Stores only the name, email, topic, and message you submit, plus a one-way cryptographic IP hash for rate-limiting, validated by Cloudflare Turnstile and delivered via Cloudflare Email Sending. Never sold or shared.
+- **Product Policies:** Homeberry (\`https://homeberry.app/privacy\`), Dispersion (\`https://dispersion.mfmillersupplyco.com/privacy\`), and self-hosted open-source tools (Sentinel) maintain dedicated product privacy practices.
+- **Deletion Requests:** Email \`${company.contactEmail}\` or \`privacy@mfmillersupplyco.com\` to request access or deletion of any submitted correspondence.
+`,
+    });
+
+    emitPage("terms.md", {
+        title: `Terms of Service · ${company.name}`,
+        description:
+            "Plain-English Terms of Service governing mfmillersupplyco.com, interactive demonstrations, open-source repositories, and studio trademarks.",
+        url: `${siteUrl}/terms`,
+        updated: updatedDate,
+        body: `# Terms of Service
+
+Effective: December 15, 2026 · ${company.legalDisplayName} (${company.location.display})
+
+- **Scope:** Governs use of \`mfmillersupplyco.com\`, Field Notes, interactive Rust/WASM demos, machine-readable endpoints, and \`/api/contact\`.
+- **Open-Source Licenses:** Published repositories remain governed by their respective MIT or Apache-2.0 licenses.
+- **Intellectual Property:** Studio name, crest, product marks (Homeberry, Dispersion, Sentinel), and original editorial content remain the property of ${company.legalDisplayName.replace(/\.$/, "")}.
+- **Acceptable Use & Automated Agents:** Public Markdown twins and JSON manifests may be accessed under our published \`Content-Signal\` policy (\`search=yes, ai-input=yes, ai-train=no\`). Do not abuse or flood \`/api/contact\`.
+- **Disclaimer & Governing Law:** Provided "as is" without warranty; governed by the laws of the Commonwealth of Pennsylvania. Contact: \`${company.contactEmail}\`.
+`,
+    });
+
     emitPage("now.md", {
         title: `Now (On the Bench) · ${company.name}`,
         description: `What ${company.founder.name} and ${company.name} are actively building right now.`,

@@ -326,7 +326,15 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                         &copy; {company.establishedYear} {company.legalDisplayName} ·{" "}
                         {company.location.display}
                     </p>
-                    <p>{company.secondaryPositioning}</p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <Link href="/privacy" className="transition-colors hover:text-ink">
+                            Privacy
+                        </Link>
+                        <Link href="/terms" className="transition-colors hover:text-ink">
+                            Terms
+                        </Link>
+                        <span>{company.secondaryPositioning}</span>
+                    </div>
                 </div>
             </div>
         </footer>

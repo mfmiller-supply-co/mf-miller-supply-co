@@ -328,6 +328,8 @@ ${feedItems
         { path: "/about", lastmod: deterministicDate },
         { path: "/now", lastmod: deterministicDate },
         { path: "/colophon", lastmod: deterministicDate },
+        { path: "/privacy", lastmod: deterministicDate },
+        { path: "/terms", lastmod: deterministicDate },
         { path: "/principles", lastmod: deterministicDate },
         { path: "/contact", lastmod: deterministicDate },
         ...content.products.map((p) => ({
