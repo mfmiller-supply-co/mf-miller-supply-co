@@ -74,7 +74,7 @@ describe("ArticleActionsBar & ArticleShareMenu", () => {
         expect(screen.queryByTestId("article-header-share-menu")).not.toBeInTheDocument();
     });
 
-    it("clamps the portaled share menu inside narrow 375px mobile viewports", () => {
+    it("opens a full-width native bottom sheet on mobile viewports instead of a floating dropdown", () => {
         const originalInnerWidth = window.innerWidth;
         const originalInnerHeight = window.innerHeight;
         Object.defineProperty(window, "innerWidth", { value: 375, configurable: true });
@@ -88,13 +88,47 @@ describe("ArticleActionsBar & ArticleShareMenu", () => {
                 />,
             );
             const shareTrigger = screen.getByTestId("article-header-share-trigger");
-            vi.spyOn(shareTrigger, "getBoundingClientRect").mockReturnValue(new DOMRect(190, 260, 96, 44));
+            fireEvent.click(shareTrigger);
+
+            const sheet = screen.getByTestId("article-header-share-menu");
+            expect(sheet).toHaveAttribute("data-layout", "sheet");
+            expect(sheet.className).toContain("inset-x-0");
+            expect(sheet.className).toContain("bottom-0");
+            expect(screen.getByText("Share Field Note")).toBeInTheDocument();
+            expect(screen.getByTestId("article-header-share-copy-link")).toBeInTheDocument();
+            expect(screen.getByTestId("article-header-share-channel-x")).toBeInTheDocument();
+
+            fireEvent.keyDown(sheet, { key: "Escape" });
+            expect(screen.queryByTestId("article-header-share-menu")).not.toBeInTheDocument();
+        } finally {
+            Object.defineProperty(window, "innerWidth", { value: originalInnerWidth, configurable: true });
+            Object.defineProperty(window, "innerHeight", { value: originalInnerHeight, configurable: true });
+        }
+    });
+
+    it("clamps the portaled desktop share popover inside viewport edges", () => {
+        const originalInnerWidth = window.innerWidth;
+        const originalInnerHeight = window.innerHeight;
+        Object.defineProperty(window, "innerWidth", { value: 1280, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        Object.defineProperty(document.documentElement, "clientWidth", { value: 1280, configurable: true });
+        try {
+            render(
+                <ArticleActionsBar
+                    slug="concentric-reach-sync-architecture"
+                    title="Concentric-Reach Sync"
+                    summary="Four nested rings for local-first sync."
+                />,
+            );
+            const shareTrigger = screen.getByTestId("article-header-share-trigger");
+            vi.spyOn(shareTrigger, "getBoundingClientRect").mockReturnValue(new DOMRect(1180, 260, 88, 40));
             fireEvent.click(shareTrigger);
 
             const menu = screen.getByTestId("article-header-share-menu");
+            expect(menu).toHaveAttribute("data-layout", "popover");
             const left = Number.parseFloat(menu.style.left);
             expect(left).toBeGreaterThanOrEqual(12);
-            expect(left + 240).toBeLessThanOrEqual(375 - 12);
+            expect(left + 256).toBeLessThanOrEqual(1280 - 12);
         } finally {
             Object.defineProperty(window, "innerWidth", { value: originalInnerWidth, configurable: true });
             Object.defineProperty(window, "innerHeight", { value: originalInnerHeight, configurable: true });
