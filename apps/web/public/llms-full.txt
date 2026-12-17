@@ -3,7 +3,7 @@
 > An independent software studio building thoughtful, enduring tools for everyday life. Software for the things that matter.
 > Canonical URL: https://mfmillersupplyco.com
 > Content-Signal: search=yes, ai-input=yes, ai-train=no
-> Generated: 2026-12-16T12:00:00.000Z
+> Generated: 2026-12-17T12:00:00.000Z
 
 ---
 
@@ -582,6 +582,84 @@ Rather than relying on rough circular approximations, the compiled Rust WebAssem
 ---
 
 ## Field Notes
+### From Rough Chats to Shipped Software: How We Work With AI Without Losing Taste (2026-12-17)
+URL: https://mfmillersupplyco.com/field-notes/from-rough-chats-to-shipped-software
+Category: intelligence · Tags: ai, workflow, studio, craft, independence
+
+A plain-English look at how M.F. Miller Supply Co. uses conversational chatbots to shape rough ideas, turns them into crisp handoff briefs for coding agents, and relies on simple guardrails and a compact stack to keep software feeling authored.
+
+## The Trap of Asking an Agent to Think and Build at the Same Time
+
+Most frustration with AI coding tools starts in the exact same place. You open a coding agent, type a loose two-sentence wish, let it run for five minutes, and come back to something that technically works yet feels bloated, generic, or subtly off-mark.
+
+That failure is rarely about how smart the model is. It happens because **figuring out what you actually want to build** and **building it cleanly** are two completely different kinds of work. When you collapse them into one step, the agent starts inventing product decisions on the fly while writing code—filling every gap in your thinking with average internet defaults.
+
+At M.F. Miller Supply Co., we split those two jobs cleanly apart. Ideas start as messy, unhurried conversations with regular chatbots. Only after an idea has been argued down to its essentials does it turn into a tight, written brief handed off to a coding agent.
+
+```text
+Rough idea -> Chat exploration -> Distilled prompt -> Coding agent + Studio guardrails -> Human review & ship
+```
+
+## Phase One: Thinking Out Loud With Chatbots
+
+Every new feature, design change, or studio tool begins in a plain chat window—nowhere near a codebase.
+
+The value of a conversational chatbot at this stage is not that it hands down finished genius. It is that it gives a solo founder a tireless sparring partner with zero ego. You can bring a half-baked hunch at seven in the morning and poke at it from six angles before a single file exists:
+
+- **Challenge the premise:** Does this feature actually solve a daily annoyance, or am I just inventing complexity because it sounds clever?
+- **Compare shapes:** What would the simplest version of this look like? What breaks if someone uses it on a phone with one thumb, or on a plane with no signal?
+- **Cut scope early:** Half the value of a good brainstorming chat is discovering the three parts you do *not* need to build.
+
+Throwing away a bad idea in chat costs thirty seconds. Throwing away a bad idea after an agent has touched forty files costs an afternoon. Keeping thinking cheap and fluid is what lets a small studio stay picky.
+
+## Phase Two: Turning Messy Chats Into Crisp Handoff Prompts
+
+Once an idea survives back-and-forth scrutiny, the most important step in our whole workflow takes about two minutes: **compressing the conversation into a clear handoff prompt.**
+
+Never paste a sprawling, contradictory chat transcript straight into a coding agent and hope it guesses which turn you settled on. Instead, we ask the chatbot—or write directly—to distill the final decision into a tight brief covering four things:
+
+1. **The concrete goal:** What specific problem is being solved and who feels the improvement.
+2. **Explicit boundaries:** What is *out of scope* so the agent does not wander off rewriting unrelated parts of the app.
+3. **The non-negotiables:** Constraints that cannot bend—offline behavior, mobile ergonomics, privacy rules, or keeping copy plain and factual.
+4. **What "done" looks like:** How the change should look, behave, and be verified before the agent hands it back.
+
+The difference is immediate. A vague wish produces a noisy guess. A crisp brief turns a coding agent into a focused craftsperson working inside clear walls.
+
+## Phase Three: Guardrails That Preserve Taste
+
+Even with great prompts, nobody wants to repeat their brand rules, layout standards, and safety habits every single morning. Taste disappears quickly when you rely on memory alone.
+
+To keep everything feeling like it came from the same workshop—even when multiple agents are working across different projects in parallel—we encode our standards once in three lightweight layers:
+
+- **Standing studio rules:** A short, plain-text baseline every agent reads automatically. It spells out our visual design tokens, typography, accessibility bar, zero-tracker policy, and plain-spoken editorial voice so nothing drifts toward generic SaaS templates.
+- **Reusable skills:** Focused playbooks for recurring work—applying the studio visual system, configuring cloud infrastructure, or drafting a Field Note in this exact voice. When a new task fits a skill, the agent loads the exact recipe instead of improvising.
+- **Automated checks and a human finish line:** Agents have wide room to edit, run tests, take desktop and mobile screenshots, and verify their own output locally. What stays firmly human is taste, editorial judgment, and pressing the button to publish, deploy, or ship to real people.
+
+## The Studio Stack, at 30,000 Feet
+
+We keep our technology choices intentionally compact and boring. A sprawling stack full of fragile glue services confuses humans and AI agents alike; a small, legible set of tools lets both move quickly with fewer surprises.
+
+| Layer | What We Use | Why It Fits a Small Studio |
+| :--- | :--- | :--- |
+| **Thinking & Shaping** | Conversational chatbots | Fast back-and-forth to stress-test ideas, cut scope, and draft clear briefs before touching code |
+| **Execution** | Coding agents + studio rules & skills | Parallel building, refactoring, and automated verification while keeping consistent taste across repos |
+| **Planning & Source** | Linear + GitHub | One calm source of truth for issues, history, reviews, and releases |
+| **Core Products** | Native Apple platforms + Rust | Fast, reliable software that runs directly on the user's own device without mandatory servers |
+| **Web & Operations** | Static sites + Cloudflare | Fast pages, tiny edge workers, and lightweight databases with almost zero overhead to babysit |
+| **Writing & Knowledge** | Plain Markdown in Git | Articles, documentation, and our internal company handbook stay readable, portable, and versioned forever |
+
+Notice what is missing from that table: heavy enterprise portals, ad trackers, bloated middleware, and a dozen overlapping SaaS subscriptions. Every piece does one clear job, and most of it can be understood from plain text files.
+
+## Leverage Still Needs an Owner
+
+AI tools do not create taste, restraint, or care on their own. They amplify whatever clarity—or confusion—you bring into the room. If your thinking is rushed, agents will happily help you ship the wrong thing ten times faster.
+
+When you slow down long enough to argue an idea through in chat, sharpen it into a clean brief, back it with honest guardrails, and review the finished piece with your own eyes, the math changes completely. One accountable person in the Lehigh Valley can quietly build, document, and maintain a whole catalog of enduring software—without losing the feeling that a human actually cared about how it turned out.
+
+You can read the rules that guide these decisions on our [Operating Principles](/principles) page, learn why we started the studio in [Software for the Things That Matter](/field-notes/software-for-the-things-that-matter), or browse what this workflow is currently producing under [Products](/products).
+
+---
+
 ### Concentric-Reach Sync: Designing Graceful Shedding for Local-First Software (2026-12-16)
 URL: https://mfmillersupplyco.com/field-notes/concentric-reach-sync-architecture
 Category: engineering · Tags: architecture, local-first, crdt, rust, cryptography, homeberry

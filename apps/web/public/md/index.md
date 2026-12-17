@@ -2,7 +2,7 @@
 title: "M.F. Miller Supply Co. — Software for the things that matter."
 description: "An independent software studio building thoughtful, enduring tools for everyday life."
 url: "https://mfmillersupplyco.com/"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 
 # M.F. Miller Supply Co.
@@ -33,6 +33,7 @@ An independent software studio building thoughtful, enduring tools for everyday 
 - **[Shot Dispersion Explorer](https://mfmillersupplyco.com/lab/shot-dispersion-explorer)** — Correlated bivariate Gaussian dispersion, polygon hazard integration, and tactical aim optimization in Rust & WebAssembly.
 
 ## Field Notes
+- **[From Rough Chats to Shipped Software: How We Work With AI Without Losing Taste](https://mfmillersupplyco.com/field-notes/from-rough-chats-to-shipped-software)** (2026-12-17) — A plain-English look at how M.F. Miller Supply Co. uses conversational chatbots to shape rough ideas, turns them into crisp handoff briefs for coding agents, and relies on simple guardrails and a compact stack to keep software feeling authored.
 - **[Concentric-Reach Sync: Designing Graceful Shedding for Local-First Software](https://mfmillersupplyco.com/field-notes/concentric-reach-sync-architecture)** (2026-12-16) — A systems walkthrough of Homeberry's concentric-reach sync topology: four nested transport rings, zero-knowledge client-bridged multi-Hub failover, one unified DeviceStateSync command API, and single-scan device onboarding.
 - **[Designing a Stateless Zero-Knowledge Blind TLS 1.3 Relay (PRLY0001) in Rust](https://mfmillersupplyco.com/field-notes/blind-tls-relay-prly0001-in-rust)** (2026-12-08) — Why Homeberry Relay uses a fixed 73-byte preface over outer TLS 1.3 to splice raw bytes between an outbound Hub connector and a client—while keeping certificate-pinned inner TLS and end-to-end encryption strictly between household devices.
 - **[Why We Built a Terminal-First CDP Browser Debugger Backed by SQLite](https://mfmillersupplyco.com/field-notes/terminal-first-cdp-debugging-with-sqlite)** (2026-12-08) — How Faro separates browser control from observation persistence—streaming Chrome DevTools Protocol traffic into a local SQLite database so humans and MCP agents share one debugging substrate.

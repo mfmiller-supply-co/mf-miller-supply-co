@@ -4,7 +4,7 @@ slug: "from-rough-chats-to-shipped-software"
 title: "From Rough Chats to Shipped Software: How We Work With AI Without Losing Taste"
 subtitle: "Why we separate messy thinking in chat from structured execution with coding agents—and the lightweight stack that keeps a one-person studio moving cleanly."
 summary: "A plain-English look at how M.F. Miller Supply Co. uses conversational chatbots to shape rough ideas, turns them into crisp handoff briefs for coding agents, and relies on simple guardrails and a compact stack to keep software feeling authored."
-status: "draft"
+status: "published"
 category: "intelligence"
 tags:
   - "ai"

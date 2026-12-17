@@ -2,12 +2,20 @@
 title: "Field Notes · M.F. Miller Supply Co."
 description: "Engineering essays, design rationales, and systems architecture notes."
 url: "https://mfmillersupplyco.com/field-notes"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 
 # Field Notes
 
 Engineering essays and technical architecture notes from M.F. Miller Supply Co..
+
+## From Rough Chats to Shipped Software: How We Work With AI Without Losing Taste
+
+- Published: 2026-12-17 · Category: `intelligence` · Reading time: 5 min
+- URL: https://mfmillersupplyco.com/field-notes/from-rough-chats-to-shipped-software
+- Tags: ai, workflow, studio, craft, independence
+
+A plain-English look at how M.F. Miller Supply Co. uses conversational chatbots to shape rough ideas, turns them into crisp handoff briefs for coding agents, and relies on simple guardrails and a compact stack to keep software feeling authored.
 
 ## Concentric-Reach Sync: Designing Graceful Shedding for Local-First Software
 

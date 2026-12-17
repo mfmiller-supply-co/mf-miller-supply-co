@@ -2,7 +2,7 @@
 title: "Privacy Policy · M.F. Miller Supply Co."
 description: "Plain-English privacy disclosure for mfmillersupplyco.com: zero analytics, zero third-party cookies, local-only preferences, and minimal contact-form storage."
 url: "https://mfmillersupplyco.com/privacy"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 
 # Privacy Policy

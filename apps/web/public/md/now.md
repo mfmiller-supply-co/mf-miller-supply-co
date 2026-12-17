@@ -2,7 +2,7 @@
 title: "Now (On the Bench) · M.F. Miller Supply Co."
 description: "What Matt Miller and M.F. Miller Supply Co. are actively building right now."
 url: "https://mfmillersupplyco.com/now"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 
 # On the Bench (Now)

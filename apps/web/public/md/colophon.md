@@ -2,7 +2,7 @@
 title: "Colophon · M.F. Miller Supply Co."
 description: "How mfmillersupplyco.com is engineered: static export, Rust/WASM, Command Bus, zero trackers, and Agent-Ready Markdown."
 url: "https://mfmillersupplyco.com/colophon"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 
 # Colophon — How M.F. Miller Supply Co. Is Built
