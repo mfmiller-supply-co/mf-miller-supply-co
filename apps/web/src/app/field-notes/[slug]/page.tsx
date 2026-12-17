@@ -136,6 +136,7 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
 
             <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-12 lg:gap-12">
                 <div
+                    data-article-body="true"
                     className="studio-prose min-w-0 lg:col-span-8"
                     dangerouslySetInnerHTML={{ __html: doc.html }}
                 />

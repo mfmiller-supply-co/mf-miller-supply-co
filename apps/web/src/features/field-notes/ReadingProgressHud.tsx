@@ -3,6 +3,7 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ArticleShareMenu } from "@/features/field-notes/ArticleShareMenu";
+import { measureArticleScrollProgress } from "@/features/field-notes/article-scroll-progress";
 
 export interface ReadingProgressHudProps {
     slug: string;
@@ -36,15 +37,9 @@ export function ReadingProgressHud({ slug, title, summary, readingTimeMinutes }:
 
         const update = () => {
             rafId = null;
-            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-            if (scrollable <= 0) {
-                setPercent(0);
-                setVisible(false);
-                return;
-            }
-            const next = Math.min(100, Math.max(0, Math.round((window.scrollY / scrollable) * 100)));
+            const { percent: next, scrollY } = measureArticleScrollProgress();
             setPercent(next);
-            setVisible(window.scrollY > 180 || next > 4);
+            setVisible(scrollY > 180 || next > 4);
         };
 
         const handleScroll = () => {

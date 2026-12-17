@@ -3,6 +3,7 @@
 import type { TocHeading } from "@studio/contracts";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { measureArticleScrollProgress } from "@/features/field-notes/article-scroll-progress";
 
 export interface ReferencedWorkLink {
     href: string;
@@ -45,11 +46,7 @@ export function ArticleContentsRail({
 
         const update = () => {
             rafId = null;
-            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-            const nextPercent =
-                scrollable <= 0
-                    ? 0
-                    : Math.min(100, Math.max(0, Math.round((window.scrollY / scrollable) * 100)));
+            const { percent: nextPercent } = measureArticleScrollProgress();
             setPercent(nextPercent);
 
             let currentId: string | null = headings[0]?.id ?? null;
