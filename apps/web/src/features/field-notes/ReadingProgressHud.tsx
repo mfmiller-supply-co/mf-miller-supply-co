@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import type { ThemePreference } from "@studio/commands";
 import type { TocHeading } from "@studio/contracts";
 import { ArrowUp, Bookmark, BookmarkCheck, List, Monitor, Moon, Printer, Sun, Type } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { CloseIcon } from "@/components/ui/icons";
 import { ArticleShareMenu } from "@/features/field-notes/ArticleShareMenu";
@@ -30,6 +30,9 @@ type DockPanel = "toc" | "display" | null;
 const MOBILE_BREAKPOINT_PX = 768;
 const RING_RADIUS = 9;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const noopSubscribe = () => () => {};
+const getIsClient = () => true;
+const getServerIsClient = () => false;
 
 const FONT_SCALES: ReadonlyArray<{ id: FontScalePreference; label: string }> = [
     { id: "default", label: "Default" },
@@ -93,6 +96,7 @@ export function ReadingProgressHud({
     const [mobileSheet, setMobileSheet] = useState(false);
     const [desktopPopoverRight, setDesktopPopoverRight] = useState(20);
     const [desktopPopoverBottom, setDesktopPopoverBottom] = useState(72);
+    const isClient = useSyncExternalStore(noopSubscribe, getIsClient, getServerIsClient);
 
     const dockRef = useRef<HTMLDivElement>(null);
     const popoverRef = useRef<HTMLDivElement>(null);
@@ -487,154 +491,165 @@ export function ReadingProgressHud({
             </Dialog.Root>
         ) : null;
 
+    const fixedChromeNode =
+        isClient && typeof document !== "undefined"
+            ? createPortal(
+                  <>
+                      <div
+                          role="progressbar"
+                          aria-label={`Page length reading progress for ${title}`}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={percent}
+                          data-no-print="true"
+                          data-testid="article-scroll-track"
+                          className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-[3px] bg-border/50"
+                      >
+                          <div
+                              style={{ transform: `scaleX(${percent / 100})` }}
+                              className="h-full w-full origin-left bg-gradient-to-r from-accent-fill via-accent to-copper transition-transform duration-100 ease-out"
+                          />
+                      </div>
+
+                      {visible ? (
+                          <div
+                              ref={dockRef}
+                              role="region"
+                              aria-label={`Article controls for ${title}`}
+                              data-no-print="true"
+                              data-testid="article-floating-dock"
+                              className="fixed right-3 bottom-24 z-40 inline-flex items-center rounded-full border border-border-strong bg-surface shadow-[var(--shadow-panel)] transition-[bottom] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [[data-mobile-nav-hidden='true']_&]:bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-5 md:bottom-5 md:[[data-mobile-nav-hidden='true']_&]:bottom-5"
+                          >
+                              <button
+                                  type="button"
+                                  onClick={scrollToTop}
+                                  aria-label={`Jump to top (${percent}% read, ${remainingLabel})`}
+                                  data-testid="article-jump-top-btn"
+                                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-l-full px-3 py-1.5 font-mono text-[0.72rem] tracking-[0.04em] text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:gap-2 sm:px-3.5 cursor-pointer"
+                              >
+                                  <span className="relative inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center">
+                                      <svg
+                                          viewBox="0 0 22 22"
+                                          className="h-[22px] w-[22px] -rotate-90"
+                                          aria-hidden="true"
+                                      >
+                                          <circle
+                                              cx="11"
+                                              cy="11"
+                                              r={RING_RADIUS}
+                                              fill="none"
+                                              stroke="currentColor"
+                                              strokeWidth="1.75"
+                                              className="text-border-strong"
+                                          />
+                                          <circle
+                                              cx="11"
+                                              cy="11"
+                                              r={RING_RADIUS}
+                                              fill="none"
+                                              stroke="currentColor"
+                                              strokeWidth="1.75"
+                                              strokeLinecap="round"
+                                              strokeDasharray={RING_CIRCUMFERENCE}
+                                              strokeDashoffset={ringOffset}
+                                              className="text-accent transition-[stroke-dashoffset] duration-100 ease-out"
+                                          />
+                                      </svg>
+                                      <ArrowUp
+                                          className="absolute h-3 w-3 text-ink"
+                                          strokeWidth={1.8}
+                                          aria-hidden="true"
+                                      />
+                                  </span>
+                                  <span className="tabular-nums font-medium text-ink">
+                                      {String(percent).padStart(2, "0")}%
+                                  </span>
+                                  <span className="hidden text-ink-muted sm:inline" aria-hidden="true">
+                                      ·
+                                  </span>
+                                  <span className="hidden tabular-nums text-ink-muted sm:inline">
+                                      {remainingLabel}
+                                  </span>
+                              </button>
+
+                              {headings.length > 0 ? (
+                                  <>
+                                      <span className="h-4 w-px bg-border" aria-hidden="true" />
+                                      <button
+                                          type="button"
+                                          onClick={() => togglePanel("toc")}
+                                          aria-expanded={openPanel === "toc"}
+                                          aria-haspopup="dialog"
+                                          aria-label={`Article contents (${headings.length} sections)`}
+                                          data-testid="article-dock-toc-trigger"
+                                          className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
+                                              openPanel === "toc" ? "text-accent" : "text-ink-secondary"
+                                          }`}
+                                      >
+                                          <List className="h-3.5 w-3.5" aria-hidden="true" />
+                                          <span className="hidden md:inline">Contents</span>
+                                      </button>
+                                  </>
+                              ) : null}
+
+                              <span className="h-4 w-px bg-border" aria-hidden="true" />
+
+                              <button
+                                  type="button"
+                                  onClick={() => {
+                                      void executeCommand("article.bookmark");
+                                  }}
+                                  aria-pressed={isBookmarked}
+                                  aria-label={isBookmarked ? "Remove saved bookmark" : "Save article locally"}
+                                  data-testid="article-dock-bookmark-btn"
+                                  className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center px-2.5 py-1.5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
+                                      isBookmarked ? "text-accent" : "text-ink-secondary hover:text-ink"
+                                  }`}
+                              >
+                                  {isBookmarked ? (
+                                      <BookmarkCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                  ) : (
+                                      <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                                  )}
+                              </button>
+
+                              <span className="h-4 w-px bg-border" aria-hidden="true" />
+
+                              <button
+                                  type="button"
+                                  onClick={() => togglePanel("display")}
+                                  aria-expanded={openPanel === "display"}
+                                  aria-haspopup="dialog"
+                                  aria-label="Reader display settings"
+                                  data-testid="article-dock-display-trigger"
+                                  className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center px-2.5 py-1.5 transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
+                                      openPanel === "display" ? "text-accent" : "text-ink-secondary"
+                                  }`}
+                              >
+                                  <Type className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+
+                              <span className="h-4 w-px bg-border" aria-hidden="true" />
+
+                              <ArticleShareMenu
+                                  slug={slug}
+                                  title={title}
+                                  summary={summary}
+                                  align="right"
+                                  placement="top"
+                                  variant="dock"
+                                  testIdPrefix="article-dock-share"
+                              />
+                          </div>
+                      ) : null}
+                  </>,
+                  document.body,
+              )
+            : null;
+
     return (
         <>
-            <div
-                role="progressbar"
-                aria-label={`Page length reading progress for ${title}`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={percent}
-                data-no-print="true"
-                data-testid="article-scroll-track"
-                className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-[3px] bg-border/50"
-            >
-                <div
-                    style={{ transform: `scaleX(${percent / 100})` }}
-                    className="h-full w-full origin-left bg-gradient-to-r from-accent-fill via-accent to-copper transition-transform duration-100 ease-out"
-                />
-            </div>
-
-            {visible ? (
-                <div
-                    ref={dockRef}
-                    role="region"
-                    aria-label={`Article controls for ${title}`}
-                    data-no-print="true"
-                    data-testid="article-floating-dock"
-                    className="fixed right-3 bottom-24 z-40 inline-flex items-center rounded-full border border-border-strong bg-surface shadow-[var(--shadow-panel)] transition-[bottom] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [[data-mobile-nav-hidden='true']_&]:bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-5 md:bottom-5 md:[[data-mobile-nav-hidden='true']_&]:bottom-5"
-                >
-                    <button
-                        type="button"
-                        onClick={scrollToTop}
-                        aria-label={`Jump to top (${percent}% read, ${remainingLabel})`}
-                        data-testid="article-jump-top-btn"
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-l-full px-3 py-1.5 font-mono text-[0.72rem] tracking-[0.04em] text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:gap-2 sm:px-3.5 cursor-pointer"
-                    >
-                        <span className="relative inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center">
-                            <svg
-                                viewBox="0 0 22 22"
-                                className="h-[22px] w-[22px] -rotate-90"
-                                aria-hidden="true"
-                            >
-                                <circle
-                                    cx="11"
-                                    cy="11"
-                                    r={RING_RADIUS}
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.75"
-                                    className="text-border-strong"
-                                />
-                                <circle
-                                    cx="11"
-                                    cy="11"
-                                    r={RING_RADIUS}
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.75"
-                                    strokeLinecap="round"
-                                    strokeDasharray={RING_CIRCUMFERENCE}
-                                    strokeDashoffset={ringOffset}
-                                    className="text-accent transition-[stroke-dashoffset] duration-100 ease-out"
-                                />
-                            </svg>
-                            <ArrowUp
-                                className="absolute h-3 w-3 text-ink"
-                                strokeWidth={1.8}
-                                aria-hidden="true"
-                            />
-                        </span>
-                        <span className="tabular-nums font-medium text-ink">
-                            {String(percent).padStart(2, "0")}%
-                        </span>
-                        <span className="hidden text-ink-muted sm:inline" aria-hidden="true">
-                            ·
-                        </span>
-                        <span className="hidden tabular-nums text-ink-muted sm:inline">{remainingLabel}</span>
-                    </button>
-
-                    {headings.length > 0 ? (
-                        <>
-                            <span className="h-4 w-px bg-border" aria-hidden="true" />
-                            <button
-                                type="button"
-                                onClick={() => togglePanel("toc")}
-                                aria-expanded={openPanel === "toc"}
-                                aria-haspopup="dialog"
-                                aria-label={`Article contents (${headings.length} sections)`}
-                                data-testid="article-dock-toc-trigger"
-                                className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
-                                    openPanel === "toc" ? "text-accent" : "text-ink-secondary"
-                                }`}
-                            >
-                                <List className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span className="hidden md:inline">Contents</span>
-                            </button>
-                        </>
-                    ) : null}
-
-                    <span className="h-4 w-px bg-border" aria-hidden="true" />
-
-                    <button
-                        type="button"
-                        onClick={() => {
-                            void executeCommand("article.bookmark");
-                        }}
-                        aria-pressed={isBookmarked}
-                        aria-label={isBookmarked ? "Remove saved bookmark" : "Save article locally"}
-                        data-testid="article-dock-bookmark-btn"
-                        className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center px-2.5 py-1.5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
-                            isBookmarked ? "text-accent" : "text-ink-secondary hover:text-ink"
-                        }`}
-                    >
-                        {isBookmarked ? (
-                            <BookmarkCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                            <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                    </button>
-
-                    <span className="h-4 w-px bg-border" aria-hidden="true" />
-
-                    <button
-                        type="button"
-                        onClick={() => togglePanel("display")}
-                        aria-expanded={openPanel === "display"}
-                        aria-haspopup="dialog"
-                        aria-label="Reader display settings"
-                        data-testid="article-dock-display-trigger"
-                        className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center px-2.5 py-1.5 transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
-                            openPanel === "display" ? "text-accent" : "text-ink-secondary"
-                        }`}
-                    >
-                        <Type className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-
-                    <span className="h-4 w-px bg-border" aria-hidden="true" />
-
-                    <ArticleShareMenu
-                        slug={slug}
-                        title={title}
-                        summary={summary}
-                        align="right"
-                        placement="top"
-                        variant="dock"
-                        testIdPrefix="article-dock-share"
-                    />
-                </div>
-            ) : null}
-
+            {fixedChromeNode}
             {desktopPopoverNode}
             {mobileSheetNode}
         </>

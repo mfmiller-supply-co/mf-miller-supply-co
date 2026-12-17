@@ -6,6 +6,10 @@ import { usePreferencesStore } from "@/stores/preferences-store";
 
 const mockExecuteCommand = vi.fn();
 
+vi.mock("next/navigation", () => ({
+    usePathname: () => "/field-notes/concentric-reach-sync-architecture",
+}));
+
 vi.mock("@/providers/AppProviders", () => ({
     useStudioCommands: () => ({
         executeCommand: mockExecuteCommand,
@@ -123,7 +127,10 @@ describe("ReadingProgressHud thumb dock QoL controls", () => {
                 />,
             );
 
-            expect(screen.getByTestId("article-floating-dock")).toBeInTheDocument();
+            const dock = screen.getByTestId("article-floating-dock");
+            expect(dock).toBeInTheDocument();
+            // Portaled directly to document.body so route-transition transforms never trap fixed positioning
+            expect(dock.parentElement).toBe(document.body);
 
             // Bookmark delegates to canonical command
             fireEvent.click(screen.getByTestId("article-dock-bookmark-btn"));

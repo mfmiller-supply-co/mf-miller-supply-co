@@ -79,13 +79,14 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
     return (
         <article className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14">
             <ReadingProgressHud
+                key={`hud-${a.slug}`}
                 slug={a.slug}
                 title={a.title}
                 summary={a.summary}
                 readingTimeMinutes={doc.readingTimeMinutes}
                 headings={doc.headings}
             />
-            <ArticleImageLightbox />
+            <ArticleImageLightbox key={`lightbox-${a.slug}`} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <Link
