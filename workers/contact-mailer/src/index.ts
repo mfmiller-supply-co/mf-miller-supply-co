@@ -30,7 +30,7 @@ interface ContactNotificationPayload {
     origin?: string | null;
 }
 
-const DESTINATION_EMAIL = "mattmillerf@pm.me";
+const DESTINATION_EMAIL = "hello@mfmillersupplyco.com";
 const SENDER: EmailAddress = {
     email: "contact@notify.mfmillersupplyco.com",
     name: "M.F. Miller Supply Co.",

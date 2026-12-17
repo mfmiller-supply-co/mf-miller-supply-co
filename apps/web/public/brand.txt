@@ -23,7 +23,7 @@
 - Primary Tagline:      Software for the things that matter.
 - Secondary Tagline:    Independent by design. Built to endure.
 - Location:             Lehigh Valley, Pennsylvania
-- Direct Contact:       matt@mfmillersupplyco.com
+- Direct Contact:       hello@mfmillersupplyco.com
 - GitHub Organizations: github.com/mfmiller-supply-co (studio & Sentinel),
                         github.com/homeberry-app, github.com/dispersion-app
 - Aesthetic Character:  Filson / Leica / Braun / Teenage Engineering meets

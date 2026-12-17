@@ -11,7 +11,7 @@
 - Name: M.F. Miller Supply Co.
 - Founder: Matt Miller (@thesandybridge) — Founder & Principal Software Engineer
 - Location: Lehigh Valley, Pennsylvania
-- Contact: matt@mfmillersupplyco.com · https://mfmillersupplyco.com/contact
+- Contact: hello@mfmillersupplyco.com · https://mfmillersupplyco.com/contact
 - Studio GitHub: https://github.com/mfmiller-supply-co
 - Founder GitHub: https://github.com/thesandybridge
 - Personal Site: https://sandybridge.io

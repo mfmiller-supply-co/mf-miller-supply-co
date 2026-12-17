@@ -17,6 +17,8 @@ import {
 export function SiteFooter({ company }: { company: CompanyInfo }) {
     const pathname = usePathname() || "/";
     const studioGithubUrl = company.links.find((l) => l.label === "GitHub")?.url ?? company.founder.githubUrl;
+    const statusUrl =
+        company.links.find((l) => l.label === "Status")?.url ?? "https://status.mfmillersupplyco.com";
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const viewMode = usePreferencesStore((s) => s.viewMode);
@@ -148,6 +150,18 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     >
                                         Contact
                                     </Link>
+                                </li>
+                                <li>
+                                    <a
+                                        href={statusUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        data-testid="footer-status-link"
+                                        className="inline-flex min-h-[40px] items-center gap-1.5 hover:text-ink sm:min-h-0"
+                                    >
+                                        Status
+                                        <ArrowUpRightIcon className="h-3 w-3 text-ink-muted" />
+                                    </a>
                                 </li>
                                 <li>
                                     <a

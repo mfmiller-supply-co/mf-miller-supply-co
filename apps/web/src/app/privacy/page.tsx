@@ -38,7 +38,7 @@ const PRIVACY_SECTIONS = [
     {
         code: "06 // YOUR RIGHTS & DELETION",
         title: "Access or Delete Your Messages",
-        body: "You may request a copy of or permanent deletion of any correspondence you submitted through mfmillersupplyco.com at any time by emailing matt@mfmillersupplyco.com (or privacy@mfmillersupplyco.com). We respond directly without automated ticket loops.",
+        body: "You may request a copy of or permanent deletion of any correspondence you submitted through mfmillersupplyco.com at any time by emailing hello@mfmillersupplyco.com (or privacy@mfmillersupplyco.com). We respond directly without automated ticket loops.",
     },
 ] as const;
 

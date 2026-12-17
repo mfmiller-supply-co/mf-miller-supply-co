@@ -633,7 +633,7 @@ export function BrandKitchenSink() {
                                 <input
                                     type="text"
                                     readOnly
-                                    value="matt@mfmillersupplyco.com"
+                                    value="hello@mfmillersupplyco.com"
                                     className="w-full rounded-[var(--radius-sm)] border border-border-strong bg-bg px-3 py-2 font-mono text-sm text-ink focus:border-accent"
                                 />
                             </label>

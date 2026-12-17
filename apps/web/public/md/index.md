@@ -42,7 +42,7 @@ An independent software studio building thoughtful, enduring tools for everyday 
 - **[Why Single-Number Golf Averages Lie](https://mfmillersupplyco.com/field-notes/why-golf-averages-lie)** (2026-11-24) — A mathematical look at two-dimensional golf shot patterns, covariance ellipses, and asymmetric hazards—backed by open-source math and an interactive Rust/WASM demonstration.
 
 ## Contact & Feeds
-- Direct Email: `matt@mfmillersupplyco.com`
+- Direct Email: `hello@mfmillersupplyco.com`
 - Correspondence Form: https://mfmillersupplyco.com/contact
 - GitHub: https://github.com/mfmiller-supply-co
 - Full LLM Compendium: https://mfmillersupplyco.com/llms-full.txt

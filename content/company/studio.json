@@ -20,9 +20,14 @@
         "githubUrl": "https://github.com/thesandybridge"
     },
     "siteUrl": "https://mfmillersupplyco.com",
-    "contactEmail": "matt@mfmillersupplyco.com",
+    "contactEmail": "hello@mfmillersupplyco.com",
     "establishedYear": 2026,
     "links": [
+        {
+            "label": "Status",
+            "url": "https://status.mfmillersupplyco.com",
+            "kind": "website"
+        },
         {
             "label": "GitHub",
             "url": "https://github.com/mfmiller-supply-co",

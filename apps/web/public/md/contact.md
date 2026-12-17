@@ -9,10 +9,11 @@ updated: "2026-12-08"
 
 Messages go directly to Matt Miller in Lehigh Valley, Pennsylvania.
 
-- **Direct Email:** `matt@mfmillersupplyco.com`
+- **Direct Email:** `hello@mfmillersupplyco.com`
 - **Web Form:** https://mfmillersupplyco.com/contact
 - **Beta Requests:** https://mfmillersupplyco.com/contact?topic=homeberry&intent=beta · https://mfmillersupplyco.com/contact?topic=dispersion&intent=beta
 - **Verified Links:**
+  - Status: https://status.mfmillersupplyco.com
   - GitHub: https://github.com/mfmiller-supply-co
   - sandybridge.io: https://sandybridge.io
   - Homeberry: https://homeberry.app
