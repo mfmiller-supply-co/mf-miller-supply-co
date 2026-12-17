@@ -87,7 +87,7 @@ export function ArticleContentsRail({
     return (
         <nav
             aria-label="Table of contents and reading progress"
-            className="sticky top-24 rounded-[var(--radius-md)] border border-border bg-surface p-5"
+            className="sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto rounded-[var(--radius-md)] border border-border bg-surface p-5"
         >
             <div
                 className="mb-5 border-b border-border pb-4"

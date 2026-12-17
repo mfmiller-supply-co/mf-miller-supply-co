@@ -98,23 +98,63 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                 Back to Field Notes
             </Link>
 
-            <header className="glass-panel mt-4 max-w-4xl space-y-4 rounded-2xl p-6 sm:mt-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
-                    <Badge tone="neutral">{a.category}</Badge>
-                    <time dateTime={a.publishedAt}>{formatDateLong(a.publishedAt)}</time>
-                    <span>·</span>
-                    <span>{a.author}</span>
-                    <span>·</span>
-                    <span>{doc.readingTimeMinutes} min read</span>
-                </div>
+            <header className="glass-panel mt-4 rounded-2xl p-6 sm:mt-6 sm:p-8">
+                <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+                    <div className="space-y-4 lg:col-span-8">
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
+                            <Badge tone="neutral">{a.category}</Badge>
+                            <time dateTime={a.publishedAt}>{formatDateLong(a.publishedAt)}</time>
+                            <span>·</span>
+                            <span>{a.author}</span>
+                            <span>·</span>
+                            <span>{doc.readingTimeMinutes} min read</span>
+                        </div>
 
-                <h1 className="font-editorial text-3xl font-medium leading-tight tracking-tight text-ink sm:text-[2.75rem]">
-                    {a.title}
-                </h1>
-                <p className="font-editorial text-lg italic text-ink-secondary sm:text-xl">{a.subtitle}</p>
+                        <h1 className="font-editorial text-3xl font-medium leading-tight tracking-tight text-ink sm:text-[2.75rem]">
+                            {a.title}
+                        </h1>
+                        <p className="font-editorial text-lg italic text-ink-secondary sm:text-xl">
+                            {a.subtitle}
+                        </p>
 
-                <div className="pt-2">
-                    <ArticleActionsBar slug={a.slug} title={a.title} summary={a.summary} />
+                        <div className="pt-2">
+                            <ArticleActionsBar slug={a.slug} title={a.title} summary={a.summary} />
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col gap-3 border-t border-border/80 pt-4 lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
+                        <div className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-copper">
+                            Field Note Dossier
+                        </div>
+                        <dl className="grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-xs">
+                            <div>
+                                <dt className="text-[0.65rem] uppercase tracking-wider text-ink-muted">
+                                    Length
+                                </dt>
+                                <dd className="mt-0.5 tabular-nums text-ink">
+                                    {doc.wordCount.toLocaleString("en-US")} words
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="text-[0.65rem] uppercase tracking-wider text-ink-muted">
+                                    Sections
+                                </dt>
+                                <dd className="mt-0.5 tabular-nums text-ink">{doc.headings.length}</dd>
+                            </div>
+                        </dl>
+                        {a.tags.length > 0 ? (
+                            <div className="flex flex-wrap gap-1.5 pt-1">
+                                {a.tags.map((tag) => (
+                                    <span
+                                        key={tag}
+                                        className="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[0.65rem] text-ink-muted"
+                                    >
+                                        #{tag}
+                                    </span>
+                                ))}
+                            </div>
+                        ) : null}
+                    </div>
                 </div>
             </header>
 
@@ -147,9 +187,27 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                         dangerouslySetInnerHTML={{ __html: doc.html }}
                     />
                     <ArticleReactions key={`reactions-${a.slug}`} slug={a.slug} />
+
+                    {referencedWorks.length > 0 ? (
+                        <div className="mt-8 rounded-2xl border border-border bg-surface p-5 lg:hidden">
+                            <h2 className="section-kicker mb-3">Referenced Works</h2>
+                            <ul className="space-y-2 text-sm">
+                                {referencedWorks.map((work) => (
+                                    <li key={work.href}>
+                                        <Link
+                                            href={work.href}
+                                            className="font-medium text-accent hover:underline"
+                                        >
+                                            {work.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ) : null}
                 </div>
 
-                <aside className="min-w-0 space-y-6 lg:col-span-4">
+                <aside className="hidden min-w-0 lg:block lg:col-span-4">
                     <ArticleContentsRail
                         headings={doc.headings}
                         wordCount={doc.wordCount}
