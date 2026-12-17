@@ -8,14 +8,26 @@ export interface ReadingProgressHudProps {
     slug: string;
     title: string;
     summary: string;
+    readingTimeMinutes: number;
+}
+
+const RING_RADIUS = 9;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+function formatRemainingShort(readingTimeMinutes: number, percent: number): string {
+    if (percent >= 98) {
+        return "Done";
+    }
+    const remaining = Math.max(1, Math.ceil((readingTimeMinutes * (100 - percent)) / 100));
+    return `${remaining}m left`;
 }
 
 /**
- * Reading telemetry hairline + floating sticky Jump-to-Top and Share dock for Field Notes articles.
+ * Full-width page-length scroll rail + floating sticky Jump-to-Top and Share dock for Field Notes.
  * Appears once scrolled into the article, stays clear of MobileBottomNav on phones, and uses a
  * solid hairline surface (zero static backdrop-filter) for crisp cross-browser scrolling.
  */
-export function ReadingProgressHud({ slug, title, summary }: ReadingProgressHudProps) {
+export function ReadingProgressHud({ slug, title, summary, readingTimeMinutes }: ReadingProgressHudProps) {
     const [percent, setPercent] = useState(0);
     const [visible, setVisible] = useState(false);
 
@@ -60,11 +72,20 @@ export function ReadingProgressHud({ slug, title, summary }: ReadingProgressHudP
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     };
 
+    const ringOffset = RING_CIRCUMFERENCE * (1 - percent / 100);
+    const remainingLabel = formatRemainingShort(readingTimeMinutes, percent);
+
     return (
         <>
             <div
-                aria-hidden="true"
-                className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-[2px] bg-transparent"
+                role="progressbar"
+                aria-label={`Page length reading progress for ${title}`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={percent}
+                data-no-print="true"
+                data-testid="article-scroll-track"
+                className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-[3px] bg-border/50"
             >
                 <div
                     style={{ transform: `scaleX(${percent / 100})` }}
@@ -83,12 +104,51 @@ export function ReadingProgressHud({ slug, title, summary }: ReadingProgressHudP
                     <button
                         type="button"
                         onClick={scrollToTop}
-                        aria-label={`Jump to top (${percent}% read)`}
+                        aria-label={`Jump to top (${percent}% read, ${remainingLabel})`}
                         data-testid="article-jump-top-btn"
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-l-full px-3 py-1.5 font-mono text-[0.72rem] tracking-[0.06em] text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:px-3.5"
+                        className="inline-flex min-h-[40px] items-center gap-2 rounded-l-full px-3 py-1.5 font-mono text-[0.72rem] tracking-[0.04em] text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:px-3.5"
                     >
-                        <ArrowUp className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                        <span className="tabular-nums text-ink">{String(percent).padStart(2, "0")}%</span>
+                        <span className="relative inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center">
+                            <svg
+                                viewBox="0 0 22 22"
+                                className="h-[22px] w-[22px] -rotate-90"
+                                aria-hidden="true"
+                            >
+                                <circle
+                                    cx="11"
+                                    cy="11"
+                                    r={RING_RADIUS}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.75"
+                                    className="text-border-strong"
+                                />
+                                <circle
+                                    cx="11"
+                                    cy="11"
+                                    r={RING_RADIUS}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.75"
+                                    strokeLinecap="round"
+                                    strokeDasharray={RING_CIRCUMFERENCE}
+                                    strokeDashoffset={ringOffset}
+                                    className="text-accent transition-[stroke-dashoffset] duration-100 ease-out"
+                                />
+                            </svg>
+                            <ArrowUp
+                                className="absolute h-3 w-3 text-ink"
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                            />
+                        </span>
+                        <span className="tabular-nums font-medium text-ink">
+                            {String(percent).padStart(2, "0")}%
+                        </span>
+                        <span className="hidden text-ink-muted sm:inline" aria-hidden="true">
+                            ·
+                        </span>
+                        <span className="hidden tabular-nums text-ink-muted sm:inline">{remainingLabel}</span>
                     </button>
 
                     <span className="h-4 w-px bg-border" aria-hidden="true" />

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/primitives";
 import { ArticleActionsBar } from "@/features/field-notes/ArticleActionsBar";
+import { ArticleContentsRail, type ReferencedWorkLink } from "@/features/field-notes/ArticleContentsRail";
 import { ReadingProgressHud } from "@/features/field-notes/ReadingProgressHud";
 import { buildArticleJsonLd, formatDateLong, getStudioContent } from "@/lib/studio-data";
 
@@ -62,11 +63,26 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
     const relatedExperiments = content.experiments.filter((e) =>
         a.relatedExperiments.includes(e.frontmatter.slug),
     );
+    const referencedWorks: ReferencedWorkLink[] = [
+        ...relatedProducts.map((p) => ({
+            href: `/products/${p.frontmatter.slug}`,
+            label: `Product: ${p.frontmatter.name}`,
+        })),
+        ...relatedExperiments.map((e) => ({
+            href: `/lab/${e.frontmatter.slug}`,
+            label: `Lab: ${e.frontmatter.title}`,
+        })),
+    ];
     const jsonLd = buildArticleJsonLd(a);
 
     return (
         <article className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14">
-            <ReadingProgressHud slug={a.slug} title={a.title} summary={a.summary} />
+            <ReadingProgressHud
+                slug={a.slug}
+                title={a.title}
+                summary={a.summary}
+                readingTimeMinutes={doc.readingTimeMinutes}
+            />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <Link
@@ -125,54 +141,12 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                 />
 
                 <aside className="min-w-0 space-y-6 lg:col-span-4">
-                    {doc.headings.length > 0 ? (
-                        <nav
-                            aria-label="Table of contents"
-                            className="sticky top-24 rounded-[var(--radius-md)] border border-border bg-surface p-5"
-                        >
-                            <h2 className="section-kicker mb-3">Contents</h2>
-                            <ol className="space-y-2 text-xs">
-                                {doc.headings.map((h) => (
-                                    <li key={h.id} className={h.depth === 3 ? "pl-3" : ""}>
-                                        <a
-                                            href={`#${h.id}`}
-                                            className="text-ink-secondary hover:text-accent hover:underline"
-                                        >
-                                            {h.text}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ol>
-
-                            {relatedProducts.length > 0 || relatedExperiments.length > 0 ? (
-                                <div className="mt-5 border-t border-border pt-4 space-y-2">
-                                    <h3 className="section-kicker">Referenced Works</h3>
-                                    <ul className="space-y-1.5 text-xs">
-                                        {relatedProducts.map((p) => (
-                                            <li key={p.frontmatter.slug}>
-                                                <Link
-                                                    href={`/products/${p.frontmatter.slug}`}
-                                                    className="font-medium text-accent hover:underline"
-                                                >
-                                                    Product: {p.frontmatter.name}
-                                                </Link>
-                                            </li>
-                                        ))}
-                                        {relatedExperiments.map((e) => (
-                                            <li key={e.frontmatter.slug}>
-                                                <Link
-                                                    href={`/lab/${e.frontmatter.slug}`}
-                                                    className="font-medium text-accent hover:underline"
-                                                >
-                                                    Lab: {e.frontmatter.title}
-                                                </Link>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ) : null}
-                        </nav>
-                    ) : null}
+                    <ArticleContentsRail
+                        headings={doc.headings}
+                        wordCount={doc.wordCount}
+                        readingTimeMinutes={doc.readingTimeMinutes}
+                        referencedWorks={referencedWorks}
+                    />
                 </aside>
             </div>
         </article>
