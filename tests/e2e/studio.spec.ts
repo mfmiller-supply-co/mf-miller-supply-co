@@ -419,7 +419,11 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
                 expect(bleedCount, `elements bleeding viewport on / with ${slug} unboxed`).toBe(0);
             }
 
-            await expect(page.getByTestId("mobile-bottom-nav")).toBeVisible();
+            // Scroll back to top so Safari-style scroll-hide nav reveals before opening the More sheet
+            await page.evaluate(() => window.scrollTo(0, 0));
+            const mobileNav = page.getByTestId("mobile-bottom-nav");
+            await expect(mobileNav).toBeVisible();
+            await expect(mobileNav).toHaveAttribute("data-scroll-hidden", "false");
             await page.getByTestId("mobile-more-nav-btn").click();
             await expect(page.getByTestId("mobile-more-sheet")).toBeVisible();
 
