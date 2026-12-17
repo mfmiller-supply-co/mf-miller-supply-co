@@ -29,10 +29,28 @@ jobs:
           cache: pnpm
           registry-url: "https://npm.pkg.github.com"
 
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust -> target
+
+      - name: Install wasm-pack
+        uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: "v0.15.1"
+
       - name: Install workspace dependencies
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm install --frozen-lockfile
+
+      - name: Compile Rust/WASM bundle
+        run: pnpm wasm:build
 
       - name: Validate studio content
         run: pnpm content:validate
