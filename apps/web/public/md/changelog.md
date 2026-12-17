@@ -7,6 +7,20 @@ updated: "2026-12-17"
 
 # Changelog
 
+## Studio Preferences v1.3.0, Cookie-Free Field Notes Reactions & Public Status Page (2026.12.17 · 2026-12-17)
+
+Published version 1.3.0 of our engineering preferences specification, shipped cookie-free D1-backed Field Notes reactions and reader controls, launched the public live uptime page at status.mfmillersupplyco.com, and consolidated public studio email onto hello@mfmillersupplyco.com.
+
+- Published preferences.txt v1.3.0 with updated studio engineering invariants, WCAG 2.2 AA accessibility guardrails, and zero-tracker web defaults.
+- Added cookie-free, Cloudflare D1-backed Field Notes emoji reactions (/api/reactions) with batched reaction count pills on the Field Notes index.
+- Shipped a click-to-zoom image lightbox, centered bottom desktop reader controls dock, and Safari-style scroll-hide mobile navigation across Field Notes.
+- Launched the public live uptime page at https://status.mfmillersupplyco.com and linked it directly from the studio footer.
+- Consolidated public studio correspondence onto hello@mfmillersupplyco.com across the website, contact pipeline, and machine-readable manifests.
+
+This release rounds out our public web platform and reading experience across [mfmillersupplyco.com](/). The studio engineering specification at [`/preferences.txt`](/preferences.txt) is now at `v1.3.0`, [Field Notes](/field-notes) supports stateless, cookie-free article reactions backed by Cloudflare D1 alongside a click-to-zoom lightbox and centered desktop reader dock, public infrastructure uptime is live at [status.mfmillersupplyco.com](https://status.mfmillersupplyco.com), and all public studio correspondence now routes through [`hello@mfmillersupplyco.com`](/contact).
+
+---
+
 ## Homeberry Build 242: Encrypted iCloud Shared Sync, Optional Cloud Hub, Family Map & Native Hub Installers (Build 242 · 2026-12-08)
 
 Shipped Build 242 across iPhone, iPad, and Mac—adding optional zero-knowledge Cloud Hub, end-to-end encrypted iCloud Shared Sync, Family Map background sharing & Co-Pilot, full-screen Connections graph, recurring Calendar links, native Hub installers, and a creator-only one-time Family Upgrade.

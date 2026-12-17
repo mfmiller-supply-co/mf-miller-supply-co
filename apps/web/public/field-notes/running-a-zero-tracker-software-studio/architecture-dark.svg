@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ede9df" stroke-opacity="0.03" stroke-width="1" />
+    </pattern>
+
+    <marker id="arrow-pine-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#74a988" />
+    </marker>
+    <marker id="arrow-brass-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#cf9754" />
+    </marker>
+    <marker id="arrow-steel-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5a93b5" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1600" height="960" fill="#080a09" />
+  <rect width="1600" height="960" fill="url(#grid-dark)" />
+  <rect x="20" y="20" width="1560" height="920" rx="14" fill="none" stroke="#ede9df" stroke-opacity="0.1" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="48" y="60" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2.2" fill="#cf9754">M.F. MILLER SUPPLY CO. · PUBLIC WEB &amp; MAIL ARCHITECTURE</text>
+  <text x="48" y="96" font-size="28" font-weight="600" letter-spacing="-0.6" fill="#ede9df">Zero-Tracker Studio Stack on Cloudflare Pages, D1 &amp; Split-Domain Email</text>
+
+  <!-- Top-Right Invariant Pills -->
+  <g font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+    <rect x="1146" y="48" width="126" height="30" rx="6" fill="#151a17" stroke="#74a988" stroke-opacity="0.45" />
+    <text x="1209" y="67" text-anchor="middle" fill="#74a988">X-Trackers: 0</text>
+
+    <rect x="1284" y="48" width="114" height="30" rx="6" fill="#151a17" stroke="#74a988" stroke-opacity="0.45" />
+    <text x="1341" y="67" text-anchor="middle" fill="#74a988">Cookies: 0</text>
+
+    <rect x="1410" y="48" width="142" height="30" rx="6" fill="#151a17" stroke="#cf9754" stroke-opacity="0.45" />
+    <text x="1481" y="67" text-anchor="middle" fill="#cf9754">Local Fonts Only</text>
+  </g>
+
+  <line x1="48" y1="118" x2="1552" y2="118" stroke="#ede9df" stroke-opacity="0.1" stroke-width="1" />
+
+  <!-- Column Containers -->
+  <!-- Column 1: Client & Static Export -->
+  <g>
+    <rect x="48" y="138" width="432" height="596" rx="12" fill="#0f1210" stroke="#ede9df" stroke-opacity="0.1" />
+    <text x="72" y="168" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.8" fill="#74a988">01 / CLIENT &amp; STATIC EXPORT</text>
+    <line x1="72" y1="180" x2="456" y2="180" stroke="#ede9df" stroke-opacity="0.085" />
+
+    <!-- 1A: Browser -->
+    <rect x="72" y="198" width="384" height="172" rx="10" fill="#151a17" stroke="#74a988" stroke-opacity="0.4" />
+    <text x="92" y="226" font-size="16" font-weight="600" fill="#ede9df">Browser (Zero Trackers)</text>
+    <text x="92" y="250" font-size="13" fill="#9fa39b">Self-hosted @fontsource-variable/* fonts</text>
+    <text x="92" y="272" font-size="13" fill="#9fa39b">Theme, width &amp; bookmarks in localStorage only</text>
+    <text x="92" y="294" font-size="13" fill="#9fa39b">Rust/WASM lab sims run inside local Web Worker</text>
+    <text x="92" y="316" font-size="13" fill="#9fa39b">Pre-paint script sets data-theme with zero FOUC</text>
+    <text x="92" y="346" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#74a988">CSP: default-src 'self' + Turnstile only</text>
+
+    <!-- 1B: Static Export -->
+    <rect x="72" y="388" width="384" height="168" rx="10" fill="#151a17" stroke="#ede9df" stroke-opacity="0.14" />
+    <text x="92" y="416" font-size="16" font-weight="600" fill="#ede9df">Next.js Static Export (apps/web/out)</text>
+    <text x="92" y="440" font-size="13" fill="#9fa39b">output: "export" · readable without JavaScript</text>
+    <text x="92" y="462" font-size="13" fill="#9fa39b">Generated /md/*.md twins, RSS/Atom, llms.txt</text>
+    <text x="92" y="484" font-size="13" fill="#9fa39b">post-export.ts preserves brand/__next._full.txt</text>
+    <text x="92" y="506" font-size="13" fill="#9fa39b">verify-export.ts blocks draft routes &amp; checks WASM</text>
+    <text x="92" y="534" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6e736b">Direct Upload -> Cloudflare Pages (mfm-supply-co)</text>
+
+    <!-- 1C: _headers -->
+    <rect x="72" y="574" width="384" height="136" rx="10" fill="#151a17" stroke="#ede9df" stroke-opacity="0.14" />
+    <text x="92" y="602" font-size="16" font-weight="600" fill="#ede9df">Edge Policy (public/_headers)</text>
+    <text x="92" y="626" font-size="13" fill="#9fa39b">Global X-Trackers: 0 · HSTS · strict CSP</text>
+    <text x="92" y="648" font-size="13" fill="#9fa39b">Content-Signal: search=yes, ai-train=no</text>
+    <text x="92" y="670" font-size="13" fill="#9fa39b">Detaches via ! Content-Signal on noindex specs</text>
+    <text x="92" y="694" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cf9754">/preferences.txt · /brand.txt · /brand/*</text>
+  </g>
+
+  <!-- Column 2: Cloudflare Pages Functions -->
+  <g>
+    <rect x="550" y="138" width="480" height="596" rx="12" fill="#0f1210" stroke="#ede9df" stroke-opacity="0.1" />
+    <text x="574" y="168" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.8" fill="#5a93b5">02 / MINIMAL EDGE FUNCTIONS (CLOUDFLARE PAGES)</text>
+    <line x1="574" y1="180" x2="1006" y2="180" stroke="#ede9df" stroke-opacity="0.085" />
+
+    <!-- 2A: Middleware -->
+    <rect x="574" y="198" width="432" height="148" rx="10" fill="#151a17" stroke="#5a93b5" stroke-opacity="0.45" />
+    <text x="594" y="226" font-size="16" font-weight="600" fill="#ede9df">functions/_middleware.ts</text>
+    <text x="594" y="250" font-size="13" fill="#9fa39b">Serves /md/*.md when Accept prefers text/markdown</text>
+    <text x="594" y="272" font-size="13" fill="#9fa39b">Sets Vary: Accept and x-markdown-tokens header</text>
+    <text x="594" y="294" font-size="13" fill="#9fa39b">Routes RSC: 1 /brand.txt -> /brand/__next._full.txt</text>
+    <text x="594" y="324" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#5a93b5">Zero runtime HTML rendering · static ASSETS passthrough</text>
+
+    <!-- 2B: Reactions API -->
+    <rect x="574" y="366" width="432" height="168" rx="10" fill="#151a17" stroke="#74a988" stroke-opacity="0.45" />
+    <text x="594" y="394" font-size="16" font-weight="600" fill="#ede9df">functions/api/reactions.ts</text>
+    <text x="594" y="418" font-size="13" fill="#9fa39b">GET ?slug= and batched GET ?slugs= (up to 50)</text>
+    <text x="594" y="440" font-size="13" fill="#9fa39b">POST toggles helpful, insightful, craft, fire</text>
+    <text x="594" y="462" font-size="13" fill="#9fa39b">Voter ID: SHA-256(salt + ":reactions:" + IP)</text>
+    <text x="594" y="484" font-size="13" fill="#9fa39b">Origin allowlist · 1 KiB body cap · 60/hr limit</text>
+    <text x="594" y="512" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#74a988">Stateless toggle · Cache-Control: no-store</text>
+
+    <!-- 2C: Contact API -->
+    <rect x="574" y="554" width="432" height="156" rx="10" fill="#151a17" stroke="#cf9754" stroke-opacity="0.45" />
+    <text x="594" y="580" font-size="16" font-weight="600" fill="#ede9df">functions/api/contact.ts</text>
+    <text x="594" y="602" font-size="13" fill="#9fa39b">Silent honeypot trap + 16 KiB payload limit</text>
+    <text x="594" y="623" font-size="13" fill="#9fa39b">Fail-closed Turnstile siteverify (action: contact)</text>
+    <text x="594" y="644" font-size="13" fill="#9fa39b">5/hr rate limit via salted SHA-256 IP hash</text>
+    <text x="594" y="665" font-size="13" fill="#9fa39b">Inserts D1 row, then waitUntil() mailer dispatch</text>
+    <text x="594" y="691" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cf9754">POST /api/contact -> 201 Created</text>
+  </g>
+
+  <!-- Column 3: Storage & Isolated Mail -->
+  <g>
+    <rect x="1100" y="138" width="452" height="596" rx="12" fill="#0f1210" stroke="#ede9df" stroke-opacity="0.1" />
+    <text x="1124" y="168" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.8" fill="#cf9754">03 / D1 STORAGE &amp; SPLIT-DOMAIN MAIL</text>
+    <line x1="1124" y1="180" x2="1528" y2="180" stroke="#ede9df" stroke-opacity="0.085" />
+
+    <!-- 3A: D1 -->
+    <rect x="1124" y="198" width="404" height="172" rx="10" fill="#151a17" stroke="#74a988" stroke-opacity="0.45" />
+    <text x="1144" y="226" font-size="16" font-weight="600" fill="#ede9df">Cloudflare D1 (CONTACT_DB)</text>
+    <text x="1144" y="250" font-size="13" fill="#9fa39b">contact_messages: id, topic, note, ip_hash</text>
+    <text x="1144" y="272" font-size="13" fill="#9fa39b">article_reaction_votes: (slug, reaction, voter)</text>
+    <text x="1144" y="294" font-size="13" fill="#9fa39b">Forward-only SQL migrations (0001, 0002)</text>
+    <text x="1144" y="316" font-size="13" fill="#9fa39b">Zero raw IPs, zero sessions, zero PII tables</text>
+    <text x="1144" y="346" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#74a988">mf-miller-supply-contact (SQLite at edge)</text>
+
+    <!-- 3B: Contact Mailer Worker -->
+    <rect x="1124" y="390" width="404" height="148" rx="10" fill="#151a17" stroke="#cf9754" stroke-opacity="0.45" />
+    <text x="1144" y="418" font-size="16" font-weight="600" fill="#ede9df">Service Binding: CONTACT_MAILER</text>
+    <text x="1144" y="442" font-size="13" fill="#9fa39b">Worker mf-miller-contact-mailer (no workers.dev)</text>
+    <text x="1144" y="464" font-size="13" fill="#9fa39b">Cloudflare Email Sending via private RPC fetch</text>
+    <text x="1144" y="486" font-size="13" fill="#9fa39b">From: contact@notify.mfmillersupplyco.com</text>
+    <text x="1144" y="516" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cf9754">Reply-To set to visitor · To: hello@</text>
+
+    <!-- 3C: Split-Domain Mail -->
+    <rect x="1124" y="558" width="404" height="152" rx="10" fill="#151a17" stroke="#ede9df" stroke-opacity="0.16" />
+    <text x="1144" y="586" font-size="16" font-weight="600" fill="#ede9df">Split-Domain DNS &amp; Mail Boundaries</text>
+    <text x="1144" y="610" font-size="13" fill="#9fa39b">Apex MX -> Proton Mail (hello@ studio inbox)</text>
+    <text x="1144" y="632" font-size="13" fill="#9fa39b">notify.* -> verified outbound Cloudflare Sending</text>
+    <text x="1144" y="654" font-size="13" fill="#9fa39b">Dedicated triage subdomain for inbound Workers</text>
+    <text x="1144" y="684" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6e736b">Apex MX untouched by automated Workers</text>
+  </g>
+
+  <!-- Connectors (drawn beneath pill labels) -->
+  <path d="M 456 268 L 570 268" fill="none" stroke="#5a93b5" stroke-width="2" marker-end="url(#arrow-steel-dark)" />
+  <path d="M 456 306 L 516 306 L 516 448 L 570 448" fill="none" stroke="#74a988" stroke-width="2" marker-end="url(#arrow-pine-dark)" />
+  <path d="M 456 334 L 498 334 L 498 628 L 570 628" fill="none" stroke="#cf9754" stroke-width="2" marker-end="url(#arrow-brass-dark)" />
+  <path d="M 1006 438 L 1052 438 L 1052 272 L 1120 272" fill="none" stroke="#74a988" stroke-width="2" marker-end="url(#arrow-pine-dark)" />
+  <path d="M 1006 604 L 1068 604 L 1068 318 L 1120 318" fill="none" stroke="#74a988" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#arrow-pine-dark)" />
+  <path d="M 1006 646 L 1084 646 L 1084 464 L 1120 464" fill="none" stroke="#cf9754" stroke-width="2" marker-end="url(#arrow-brass-dark)" />
+  <path d="M 1326 538 L 1326 554" fill="none" stroke="#cf9754" stroke-width="2" marker-end="url(#arrow-brass-dark)" />
+
+  <!-- Connector Pill Labels (drawn above paths) -->
+  <g font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="middle">
+    <rect x="493" y="241" width="44" height="20" rx="4" fill="#080a09" stroke="#5a93b5" stroke-opacity="0.45" />
+    <text x="515" y="255" fill="#5a93b5">GET</text>
+
+    <rect x="488" y="368" width="56" height="20" rx="4" fill="#080a09" stroke="#74a988" stroke-opacity="0.45" />
+    <text x="516" y="382" fill="#74a988">REACT</text>
+
+    <rect x="486" y="544" width="56" height="20" rx="4" fill="#080a09" stroke="#cf9754" stroke-opacity="0.45" />
+    <text x="514" y="558" fill="#cf9754">NOTE</text>
+
+    <rect x="1038" y="334" width="54" height="20" rx="4" fill="#080a09" stroke="#74a988" stroke-opacity="0.45" />
+    <text x="1065" y="348" fill="#74a988">D1 SQL</text>
+
+    <rect x="1044" y="534" width="46" height="20" rx="4" fill="#080a09" stroke="#cf9754" stroke-opacity="0.45" />
+    <text x="1067" y="548" fill="#cf9754">RPC</text>
+  </g>
+
+  <!-- Bottom Invariant Strip -->
+  <rect x="48" y="758" width="1504" height="156" rx="12" fill="#0f1210" stroke="#ede9df" stroke-opacity="0.1" />
+  <line x1="550" y1="780" x2="550" y2="892" stroke="#ede9df" stroke-opacity="0.085" />
+  <line x1="1050" y1="780" x2="1050" y2="892" stroke="#ede9df" stroke-opacity="0.085" />
+
+  <g>
+    <text x="76" y="792" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.6" fill="#74a988">01 · STATIC-FIRST COST FLOOR</text>
+    <text x="76" y="820" font-size="13.5" fill="#ede9df">HTML, CSS, fonts, and WASM ship as static files.</text>
+    <text x="76" y="844" font-size="13" fill="#9fa39b">Edge code runs only for /api/reactions, /api/contact,</text>
+    <text x="76" y="866" font-size="13" fill="#9fa39b">and Markdown negotiation—no idle origin server to patch.</text>
+  </g>
+
+  <g>
+    <text x="578" y="792" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.6" fill="#5a93b5">02 · DETERMINISTIC SHIP GATE</text>
+    <text x="578" y="820" font-size="13.5" fill="#ede9df">Every build verifies export integrity before upload.</text>
+    <text x="578" y="844" font-size="13" fill="#9fa39b">verify-export.ts blocks draft routes, checks WASM hashes,</text>
+    <text x="578" y="866" font-size="13" fill="#9fa39b">and confirms brand.txt was not overwritten by RSC flight.</text>
+  </g>
+
+  <g>
+    <text x="1078" y="792" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.6" fill="#cf9754">03 · ISOLATED MAIL SUBDOMAINS</text>
+    <text x="1078" y="820" font-size="13.5" fill="#ede9df">Proton Mail owns apex MX; Workers stay on subdomains.</text>
+    <text x="1078" y="844" font-size="13" fill="#9fa39b">Transactional outbound mail sends from notify.*, while</text>
+    <text x="1078" y="866" font-size="13" fill="#9fa39b">inbound automation stays off the human studio inbox.</text>
+  </g>
+</svg>
