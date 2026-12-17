@@ -64,6 +64,16 @@ To keep everything feeling like it came from the same workshop—even when multi
 - **Reusable skills:** Focused playbooks for recurring work—applying the studio visual system, configuring cloud infrastructure, or drafting a Field Note in this exact voice. When a new task fits a skill, the agent loads the exact recipe instead of improvising.
 - **Automated checks and a human finish line:** Agents have wide room to edit, run tests, take desktop and mobile screenshots, and verify their own output locally. What stays firmly human is taste, editorial judgment, and pressing the button to publish, deploy, or ship to real people.
 
+## Phase Four: Linear and Tight Triage Loops
+
+Running multiple coding agents across several products creates a quiet risk: work moves so fast that half-finished threads, stray bugs, and stale ideas pile up in chat windows where nobody can see the whole board.
+
+To keep momentum honest, **Linear serves as our single source of record** across the entire studio, paired with short, regular triage loops:
+
+- **One visible queue:** Ideas that survive a chat session get captured in Linear with clear scope and priority before execution starts—never buried inside an old transcript.
+- **No silent scope creep:** When an agent spots an unrelated bug or follow-up cleanup mid-task, it logs a clean follow-up issue in Linear instead of drifting off course, then finishes the job it was handed.
+- **Factual closure and routine pruning:** Completed work is closed with a brief, factual record of what actually changed and how it was verified. Just as important, regular triage passes aggressively cut or archive work that no longer earns its keep, keeping the board small enough to hold in your head.
+
 ## The Studio Stack, at 30,000 Feet
 
 We keep our technology choices intentionally compact and boring. A sprawling stack full of fragile glue services confuses humans and AI agents alike; a small, legible set of tools lets both move quickly with fewer surprises.
@@ -72,7 +82,7 @@ We keep our technology choices intentionally compact and boring. A sprawling sta
 | :--- | :--- | :--- |
 | **Thinking & Shaping** | Conversational chatbots | Fast back-and-forth to stress-test ideas, cut scope, and draft clear briefs before touching code |
 | **Execution** | Coding agents + `preferences.txt`, capabilities & skills | Parallel building, refactoring, and automated verification grounded in one canonical set of rules and manifests |
-| **Planning & Source** | Linear + GitHub | One calm source of truth for issues, history, reviews, and releases |
+| **Planning & Triage** | Linear + GitHub | Single source of record for issues, triage loops, history, reviews, and releases |
 | **Core Products** | Native Apple platforms + Rust | Fast, reliable software that runs directly on the user's own device without mandatory servers |
 | **Web & Operations** | Static sites + Cloudflare | Fast pages, tiny edge workers, and lightweight databases with almost zero overhead to babysit |
 | **Writing & Knowledge** | Plain Markdown in Git | Articles, documentation, and our internal company handbook stay readable, portable, and versioned forever |
