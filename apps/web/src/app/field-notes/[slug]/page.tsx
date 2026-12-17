@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/primitives";
 import { ArticleActionsBar } from "@/features/field-notes/ArticleActionsBar";
 import { ArticleContentsRail, type ReferencedWorkLink } from "@/features/field-notes/ArticleContentsRail";
+import { ArticleImageLightbox } from "@/features/field-notes/ArticleImageLightbox";
 import { ReadingProgressHud } from "@/features/field-notes/ReadingProgressHud";
 import { buildArticleJsonLd, formatDateLong, getStudioContent } from "@/lib/studio-data";
 
@@ -82,7 +83,9 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                 title={a.title}
                 summary={a.summary}
                 readingTimeMinutes={doc.readingTimeMinutes}
+                headings={doc.headings}
             />
+            <ArticleImageLightbox />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <Link
