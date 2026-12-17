@@ -12,7 +12,7 @@ import {
     resolveCommandHotkey,
     useHotkeyRecorder,
 } from "@/hooks/useStudioHotkeys";
-import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
+import { useSwipeToDismiss } from "@mfmiller-supply-co/ui/hooks";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { usePreferencesStore } from "@/stores/preferences-store";
 

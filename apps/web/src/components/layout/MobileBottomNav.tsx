@@ -1,10 +1,11 @@
 "use client";
 
+import { useScrollHideNav, useSwipeToDismiss, useSwipeUpToOpen } from "@mfmiller-supply-co/ui/hooks";
 import * as Dialog from "@radix-ui/react-dialog";
 import type { ThemePreference } from "@studio/commands";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
     ArrowRightIcon,
     CatalogBookIcon,
@@ -20,7 +21,6 @@ import {
     ProductsStackIcon,
     SearchIcon,
 } from "@/components/ui/icons";
-import { useSwipeToDismiss, useSwipeUpToOpen } from "@/hooks/useSwipeToDismiss";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { type FontScalePreference, usePreferencesStore } from "@/stores/preferences-store";
 
@@ -79,7 +79,6 @@ const MORE_LINKS = [
 export function MobileBottomNav() {
     const pathname = usePathname() || "/";
     const [sheetOpen, setSheetOpen] = useState(false);
-    const [hiddenAtPath, setHiddenAtPath] = useState<string | null>(null);
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const viewMode = usePreferencesStore((s) => s.viewMode);
@@ -87,74 +86,10 @@ export function MobileBottomNav() {
     const fontScale = usePreferencesStore((s) => s.fontScale);
     const setFontScale = usePreferencesStore((s) => s.setFontScale);
 
-    const navHidden = !sheetOpen && hiddenAtPath === pathname;
-
-    useEffect(() => {
-        document.documentElement.dataset.mobileNavHidden = navHidden ? "true" : "false";
-        return () => {
-            delete document.documentElement.dataset.mobileNavHidden;
-        };
-    }, [navHidden]);
-
-    useEffect(() => {
-        let rafId: number | null = null;
-        let lastY = Math.max(0, window.scrollY || 0);
-        let downDelta = 0;
-        let upDelta = 0;
-
-        const evaluate = () => {
-            rafId = null;
-            const docHeight = document.documentElement.scrollHeight;
-            const viewHeight = window.visualViewport?.height ?? window.innerHeight;
-            const maxScroll = Math.max(0, docHeight - viewHeight);
-            // Clamp to [0, maxScroll] so iOS rubber-band overscroll never flickers the bar
-            const y = Math.max(0, Math.min(window.scrollY || 0, maxScroll));
-            const delta = y - lastY;
-            lastY = y;
-
-            if (y <= 48 || (maxScroll > 120 && maxScroll - y <= 64)) {
-                downDelta = 0;
-                upDelta = 0;
-                setHiddenAtPath(null);
-                return;
-            }
-
-            if (delta > 0) {
-                downDelta += delta;
-                upDelta = 0;
-                if (y > 80 && downDelta >= 28) {
-                    setHiddenAtPath(pathname);
-                    downDelta = 0;
-                }
-            } else if (delta < 0) {
-                upDelta += Math.abs(delta);
-                downDelta = 0;
-                if (upDelta >= 16) {
-                    setHiddenAtPath(null);
-                    upDelta = 0;
-                }
-            }
-        };
-
-        const handleScroll = () => {
-            if (rafId !== null) {
-                return;
-            }
-            rafId = -1;
-            const id = window.requestAnimationFrame(evaluate);
-            if (rafId === -1) {
-                rafId = id;
-            }
-        };
-
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-            if (rafId !== null) {
-                window.cancelAnimationFrame(rafId);
-            }
-        };
-    }, [pathname]);
+    const navHidden = useScrollHideNav({
+        pathname,
+        forceVisible: sheetOpen,
+    });
 
     const openSheet = useCallback(() => setSheetOpen(true), []);
     const closeSheet = useCallback(() => setSheetOpen(false), []);

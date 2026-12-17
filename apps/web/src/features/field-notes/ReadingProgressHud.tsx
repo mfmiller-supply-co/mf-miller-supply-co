@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 import { CloseIcon } from "@/components/ui/icons";
 import { ArticleShareMenu } from "@/features/field-notes/ArticleShareMenu";
 import { measureArticleScrollProgress } from "@/features/field-notes/article-scroll-progress";
-import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
+import { useSwipeToDismiss } from "@mfmiller-supply-co/ui/hooks";
 import { useStudioCommands } from "@/providers/AppProviders";
 import {
     type FontScalePreference,

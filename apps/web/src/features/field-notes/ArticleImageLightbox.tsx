@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, ZoomIn, ZoomOut } from "lucide
 import { useCallback, useEffect, useState } from "react";
 import { CloseIcon } from "@/components/ui/icons";
 import { Kbd } from "@/components/ui/primitives";
-import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
+import { useSwipeToDismiss } from "@mfmiller-supply-co/ui/hooks";
 
 interface LightboxImageItem {
     src: string;

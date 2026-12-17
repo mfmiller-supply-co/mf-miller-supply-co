@@ -27,7 +27,7 @@ import {
 import { IndeterminateBar, SkeletonBlock, StudioSpinner } from "@/components/ui/loaders";
 import { Kbd } from "@/components/ui/primitives";
 import { formatShortcutLabel, resolveCommandHotkey } from "@/hooks/useStudioHotkeys";
-import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
+import { useSwipeToDismiss } from "@mfmiller-supply-co/ui/hooks";
 import { useStudioCommands } from "@/providers/AppProviders";
 import { usePreferencesStore } from "@/stores/preferences-store";
 

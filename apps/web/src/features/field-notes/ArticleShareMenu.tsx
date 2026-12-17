@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore }
 import { createPortal } from "react-dom";
 import { CloseIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/primitives";
-import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
+import { useSwipeToDismiss } from "@mfmiller-supply-co/ui/hooks";
 import { useStudioCommands } from "@/providers/AppProviders";
 
 const noopSubscribe = () => () => {};
