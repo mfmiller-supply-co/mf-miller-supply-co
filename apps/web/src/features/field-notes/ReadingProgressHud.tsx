@@ -28,6 +28,7 @@ export interface ReadingProgressHudProps {
 type DockPanel = "toc" | "display" | null;
 
 const MOBILE_BREAKPOINT_PX = 768;
+const DESKTOP_POPOVER_WIDTH_PX = 288;
 const RING_RADIUS = 9;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 const noopSubscribe = () => () => {};
@@ -94,7 +95,7 @@ export function ReadingProgressHud({
     const [activeHeadingId, setActiveHeadingId] = useState<string | null>(headings[0]?.id ?? null);
     const [openPanel, setOpenPanel] = useState<DockPanel>(null);
     const [mobileSheet, setMobileSheet] = useState(false);
-    const [desktopPopoverRight, setDesktopPopoverRight] = useState(20);
+    const [desktopPopoverLeft, setDesktopPopoverLeft] = useState(12);
     const [desktopPopoverBottom, setDesktopPopoverBottom] = useState(72);
     const isClient = useSyncExternalStore(noopSubscribe, getIsClient, getServerIsClient);
 
@@ -124,7 +125,9 @@ export function ReadingProgressHud({
         const rect = dockRef.current.getBoundingClientRect();
         const vw = document.documentElement.clientWidth || window.innerWidth;
         const vh = window.visualViewport?.height ?? window.innerHeight;
-        setDesktopPopoverRight(Math.max(12, Math.round(vw - rect.right)));
+        const popoverWidth = Math.min(DESKTOP_POPOVER_WIDTH_PX, Math.max(200, vw - 24));
+        const centeredLeft = rect.left + rect.width / 2 - popoverWidth / 2;
+        setDesktopPopoverLeft(Math.max(12, Math.min(vw - popoverWidth - 12, Math.round(centeredLeft))));
         setDesktopPopoverBottom(Math.max(12, Math.round(vh - rect.top + 8)));
     }, []);
 
@@ -386,7 +389,7 @@ export function ReadingProgressHud({
                       data-layout="popover"
                       data-no-print="true"
                       style={{
-                          right: `${desktopPopoverRight}px`,
+                          left: `${desktopPopoverLeft}px`,
                           bottom: `${desktopPopoverBottom}px`,
                       }}
                       onKeyDown={(event) => {
@@ -518,7 +521,7 @@ export function ReadingProgressHud({
                               aria-label={`Article controls for ${title}`}
                               data-no-print="true"
                               data-testid="article-floating-dock"
-                              className="fixed right-3 bottom-24 z-40 inline-flex items-center rounded-full border border-border-strong bg-surface shadow-[var(--shadow-panel)] transition-[bottom] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [[data-mobile-nav-hidden='true']_&]:bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-5 md:bottom-5 md:[[data-mobile-nav-hidden='true']_&]:bottom-5"
+                              className="fixed right-3 bottom-24 z-40 inline-flex items-center rounded-full border border-border-strong bg-surface shadow-[var(--shadow-panel)] transition-[bottom] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [[data-mobile-nav-hidden='true']_&]:bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-auto md:left-1/2 md:-translate-x-1/2 md:bottom-5 md:[[data-mobile-nav-hidden='true']_&]:bottom-5"
                           >
                               <button
                                   type="button"

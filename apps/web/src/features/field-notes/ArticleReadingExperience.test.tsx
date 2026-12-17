@@ -162,4 +162,45 @@ describe("ReadingProgressHud thumb dock QoL controls", () => {
             Object.defineProperty(window, "scrollY", { value: originalScrollY, configurable: true });
         }
     });
+
+    it("centers the floating dock and its popovers at the bottom on desktop viewports", () => {
+        const originalInnerWidth = window.innerWidth;
+        const originalInnerHeight = window.innerHeight;
+        const originalScrollY = window.scrollY;
+        Object.defineProperty(window, "innerWidth", { value: 1280, configurable: true });
+        Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
+        Object.defineProperty(document.documentElement, "clientWidth", { value: 1280, configurable: true });
+        Object.defineProperty(window, "scrollY", { value: 420, configurable: true });
+
+        try {
+            render(
+                <ReadingProgressHud
+                    slug="concentric-reach-sync-architecture"
+                    title="Concentric-Reach Sync"
+                    summary="Four nested rings for local-first sync."
+                    readingTimeMinutes={8}
+                    headings={[{ id: "rings", text: "Four Concentric Rings", depth: 2 }]}
+                />,
+            );
+
+            const dock = screen.getByTestId("article-floating-dock");
+            expect(dock.className).toContain("md:left-1/2");
+            expect(dock.className).toContain("md:-translate-x-1/2");
+            expect(dock.className).toContain("md:right-auto");
+            expect(dock.className).toContain("md:bottom-5");
+
+            vi.spyOn(dock, "getBoundingClientRect").mockReturnValue(new DOMRect(460, 740, 360, 40));
+            fireEvent.click(screen.getByTestId("article-dock-toc-trigger"));
+
+            const popover = screen.getByTestId("article-dock-toc-panel");
+            expect(popover).toHaveAttribute("data-layout", "popover");
+            // Dock center is 640px; 288px popover centers at left = 496px
+            expect(popover.style.left).toBe("496px");
+            expect(popover.style.bottom).toBe("68px");
+        } finally {
+            Object.defineProperty(window, "innerWidth", { value: originalInnerWidth, configurable: true });
+            Object.defineProperty(window, "innerHeight", { value: originalInnerHeight, configurable: true });
+            Object.defineProperty(window, "scrollY", { value: originalScrollY, configurable: true });
+        }
+    });
 });
