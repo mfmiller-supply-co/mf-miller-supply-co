@@ -1,11 +1,17 @@
 "use client";
 
-import type { ArticleFrontmatter, SearchDocument } from "@studio/contracts";
+import {
+    ARTICLE_REACTIONS,
+    type ArticleFrontmatter,
+    type ArticleReactionCounts,
+    type ArticleReactionsBatchApiResponse,
+    type SearchDocument,
+} from "@studio/contracts";
 import { searchDocuments } from "@studio/search";
 import { useDebouncedValue } from "@tanstack/react-pacer";
 import { Bookmark, Search } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/primitives";
 import { usePreferencesStore } from "@/stores/preferences-store";
 
@@ -20,8 +26,33 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
     const [debouncedQuery] = useDebouncedValue(rawQuery, { wait: 100 });
     const [selectedCategory, setSelectedCategory] = useState<string>("all");
     const [onlyBookmarked, setOnlyBookmarked] = useState(false);
+    const [reactionsBySlug, setReactionsBySlug] = useState<Record<string, ArticleReactionCounts>>({});
 
     const bookmarkedSlugs = usePreferencesStore((s) => s.bookmarkedArticleSlugs);
+
+    const slugsParam = useMemo(() => articles.map((a) => a.frontmatter.slug).join(","), [articles]);
+
+    useEffect(() => {
+        if (!slugsParam || typeof fetch !== "function") {
+            return;
+        }
+        const controller = new AbortController();
+        void fetch(`/api/reactions?slugs=${encodeURIComponent(slugsParam)}`, {
+            headers: { Accept: "application/json" },
+            signal: controller.signal,
+        })
+            .then((res) => (res.ok ? (res.json() as Promise<ArticleReactionsBatchApiResponse>) : null))
+            .then((payload) => {
+                if (payload?.ok && payload.bySlug) {
+                    setReactionsBySlug(payload.bySlug);
+                }
+            })
+            .catch(() => {
+                // Non-critical enhancement; ignore network or abort failures
+            });
+
+        return () => controller.abort();
+    }, [slugsParam]);
 
     const categories = useMemo(
         () => ["all", ...Array.from(new Set(articles.map((a) => a.frontmatter.category))).sort()],
@@ -126,10 +157,20 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                 <div className="divide-y divide-border border-y border-border">
                     {filteredArticles.map(({ frontmatter, readingTimeMinutes, formattedDate }) => {
                         const isSaved = bookmarkedSlugs.includes(frontmatter.slug);
+                        const counts = reactionsBySlug[frontmatter.slug];
+                        const activeReactions = counts
+                            ? ARTICLE_REACTIONS.filter((item) => (counts[item.key] ?? 0) > 0)
+                            : [];
                         return (
                             <article key={frontmatter.slug} className="py-7">
                                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
                                     <time dateTime={frontmatter.publishedAt}>{formattedDate}</time>
+                                    {frontmatter.updatedAt ? (
+                                        <>
+                                            <span>·</span>
+                                            <span className="text-copper">Edited</span>
+                                        </>
+                                    ) : null}
                                     <span>·</span>
                                     <span>{readingTimeMinutes} min read</span>
                                     <Badge tone="neutral">{frontmatter.category}</Badge>
@@ -146,12 +187,38 @@ export function FieldNotesBrowser({ articles }: { articles: ArticleSummaryItem[]
                                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
                                     {frontmatter.summary}
                                 </p>
-                                <div className="mt-3 flex flex-wrap items-center gap-2">
-                                    {frontmatter.tags.map((tag) => (
-                                        <span key={tag} className="font-mono text-[0.7rem] text-ink-muted">
-                                            #{tag}
-                                        </span>
-                                    ))}
+                                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {frontmatter.tags.map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="font-mono text-[0.7rem] text-ink-muted"
+                                            >
+                                                #{tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    {activeReactions.length > 0 && counts ? (
+                                        <Link
+                                            href={`/field-notes/${frontmatter.slug}#reactions`}
+                                            aria-label={`Reactions for ${frontmatter.title}`}
+                                            data-testid={`listing-reactions-${frontmatter.slug}`}
+                                            className="inline-flex flex-wrap items-center gap-1.5"
+                                        >
+                                            {activeReactions.map((item) => (
+                                                <span
+                                                    key={item.key}
+                                                    title={item.label}
+                                                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-2 py-0.5 font-mono text-[0.7rem] text-ink-secondary tabular-nums transition-colors hover:border-border-strong hover:text-ink"
+                                                >
+                                                    <span aria-hidden="true" className="text-xs leading-none">
+                                                        {item.emoji}
+                                                    </span>
+                                                    <span>{counts[item.key]}</span>
+                                                </span>
+                                            ))}
+                                        </Link>
+                                    ) : null}
                                 </div>
                             </article>
                         );

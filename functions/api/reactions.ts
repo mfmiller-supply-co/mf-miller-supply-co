@@ -25,6 +25,7 @@ type ReactionKey = "helpful" | "insightful" | "craft" | "fire";
 const VALID_REACTIONS: readonly ReactionKey[] = ["helpful", "insightful", "craft", "fire"] as const;
 const VALID_REACTION_SET = new Set<string>(VALID_REACTIONS);
 const SLUG_REGEX = /^[a-z0-9-]{1,120}$/;
+const MAX_BATCH_SLUGS = 50;
 const MAX_BODY_BYTES = 1_024;
 const RATE_LIMIT_PER_HOUR = 60;
 
@@ -122,9 +123,74 @@ async function readArticleReactions(
     return { counts, viewerReactions };
 }
 
+async function readBatchArticleReactions(
+    db: D1Database,
+    slugs: string[],
+): Promise<Record<string, Record<ReactionKey, number>>> {
+    const bySlug: Record<string, Record<ReactionKey, number>> = {};
+    for (const slug of slugs) {
+        bySlug[slug] = emptyCounts();
+    }
+    if (slugs.length === 0) {
+        return bySlug;
+    }
+
+    const placeholders = slugs.map((_, idx) => `?${idx + 1}`).join(", ");
+    const result = await db
+        .prepare(
+            `SELECT slug, reaction, COUNT(*) AS count FROM article_reaction_votes WHERE slug IN (${placeholders}) GROUP BY slug, reaction`,
+        )
+        .bind(...slugs)
+        .all<{ slug: string; reaction: string; count: number }>();
+
+    for (const row of result.results ?? []) {
+        const entry = bySlug[row.slug];
+        if (entry && VALID_REACTION_SET.has(row.reaction)) {
+            entry[row.reaction as ReactionKey] = Number(row.count) || 0;
+        }
+    }
+
+    return bySlug;
+}
+
 export async function onRequestGet(context: PagesContext): Promise<Response> {
     const { request, env } = context;
     const url = new URL(request.url);
+    const rawSlugs = url.searchParams.get("slugs");
+
+    if (rawSlugs !== null) {
+        const slugs = Array.from(
+            new Set(
+                rawSlugs
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter((s) => SLUG_REGEX.test(s)),
+            ),
+        ).slice(0, MAX_BATCH_SLUGS);
+
+        if (slugs.length === 0) {
+            return jsonResponse({ ok: false, message: "At least one valid article slug is required." }, 400);
+        }
+
+        if (!env.CONTACT_DB) {
+            const bySlug: Record<string, Record<ReactionKey, number>> = {};
+            for (const slug of slugs) {
+                bySlug[slug] = emptyCounts();
+            }
+            return jsonResponse({ ok: true, bySlug, storageConfigured: false }, 200);
+        }
+
+        try {
+            const bySlug = await readBatchArticleReactions(env.CONTACT_DB, slugs);
+            return jsonResponse({ ok: true, bySlug, storageConfigured: true }, 200);
+        } catch {
+            return jsonResponse(
+                { ok: false, bySlug: {}, message: "Reactions are temporarily unavailable." },
+                503,
+            );
+        }
+    }
+
     const slug = (url.searchParams.get("slug") ?? "").trim();
 
     if (!SLUG_REGEX.test(slug)) {

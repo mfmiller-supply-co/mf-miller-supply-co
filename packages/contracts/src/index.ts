@@ -570,3 +570,10 @@ export interface ArticleReactionsApiResponse {
     storageConfigured?: boolean;
     message?: string;
 }
+
+export interface ArticleReactionsBatchApiResponse {
+    ok: boolean;
+    bySlug: Record<string, ArticleReactionCounts>;
+    storageConfigured?: boolean;
+    message?: string;
+}

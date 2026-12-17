@@ -133,10 +133,11 @@ export function ArticleReactions({ slug }: { slug: string }) {
 
     return (
         <section
+            id="reactions"
             aria-label="Article reactions"
             data-testid="article-reactions"
             data-no-print="true"
-            className="mt-12 border-t border-border pt-8"
+            className="mt-12 scroll-mt-24 border-t border-border pt-8"
         >
             <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

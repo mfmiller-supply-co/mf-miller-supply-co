@@ -30,6 +30,22 @@ function createFakeD1() {
                     return null;
                 },
                 async all<T = Record<string, unknown>>(): Promise<{ results?: T[] }> {
+                    if (query.includes("GROUP BY slug, reaction")) {
+                        const slugSet = new Set(bound as string[]);
+                        const grouped = new Map<string, number>();
+                        for (const r of rows) {
+                            if (slugSet.has(r.slug)) {
+                                const key = `${r.slug}::${r.reaction}`;
+                                grouped.set(key, (grouped.get(key) ?? 0) + 1);
+                            }
+                        }
+                        return {
+                            results: Array.from(grouped.entries()).map(([key, count]) => {
+                                const [slug, reaction] = key.split("::");
+                                return { slug, reaction, count };
+                            }) as unknown as T[],
+                        };
+                    }
                     if (query.includes("GROUP BY reaction")) {
                         const [slug] = bound as [string];
                         const grouped = new Map<string, number>();
@@ -207,5 +223,60 @@ describe("Cloudflare Pages Function: /api/reactions", () => {
             env: {},
         });
         expect(badReaction.status).toBe(400);
+    });
+
+    it("returns batched reaction counts across multiple slugs in one GET request", async () => {
+        const db = createFakeD1();
+        const env = { CONTACT_DB: db, CONTACT_HASH_SALT: "test-salt" };
+
+        await onRequestPost({
+            request: new Request("https://mfmillersupplyco.com/api/reactions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Origin: "https://mfmillersupplyco.com",
+                    "CF-Connecting-IP": "203.0.113.10",
+                },
+                body: JSON.stringify({ slug: "why-golf-averages-lie", reaction: "helpful", action: "add" }),
+            }),
+            env,
+        });
+        await onRequestPost({
+            request: new Request("https://mfmillersupplyco.com/api/reactions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Origin: "https://mfmillersupplyco.com",
+                    "CF-Connecting-IP": "203.0.113.11",
+                },
+                body: JSON.stringify({ slug: "why-golf-averages-lie", reaction: "helpful", action: "add" }),
+            }),
+            env,
+        });
+
+        const batchRes = await onRequestGet({
+            request: new Request(
+                "https://mfmillersupplyco.com/api/reactions?slugs=why-golf-averages-lie,software-for-the-things-that-matter",
+            ),
+            env,
+        });
+        expect(batchRes.status).toBe(200);
+        const batchBody = (await batchRes.json()) as {
+            ok: boolean;
+            bySlug: Record<string, Record<string, number>>;
+        };
+        expect(batchBody.ok).toBe(true);
+        expect(batchBody.bySlug["why-golf-averages-lie"]).toEqual({
+            helpful: 2,
+            insightful: 0,
+            craft: 0,
+            fire: 0,
+        });
+        expect(batchBody.bySlug["software-for-the-things-that-matter"]).toEqual({
+            helpful: 0,
+            insightful: 0,
+            craft: 0,
+            fire: 0,
+        });
     });
 });
