@@ -105,6 +105,8 @@ ${content.articles
 ## Contact & Feeds
 - Direct Email: \`${company.contactEmail}\`
 - Correspondence Form: ${siteUrl}/contact
+- Product Support: ${siteUrl}/support
+- Security Disclosure (RFC 9116): ${siteUrl}/.well-known/security.txt
 - GitHub: ${studioGithubUrl}
 - Full LLM Compendium: ${siteUrl}/llms-full.txt
 - API Catalog (RFC 9727): ${siteUrl}/.well-known/api-catalog
@@ -404,6 +406,39 @@ Messages go directly to ${company.founder.name} in ${company.location.display}.
 - **Beta Requests:** ${siteUrl}/contact?topic=homeberry&intent=beta · ${siteUrl}/contact?topic=dispersion&intent=beta
 - **Verified Links:**
 ${company.links.map((l) => `  - ${l.label}: ${l.url}`).join("\n")}
+`,
+    });
+
+    const statusUrl =
+        company.links.find((l) => l.label === "Status")?.url ?? "https://status.mfmillersupplyco.com";
+
+    emitPage("support.md", {
+        title: `Support · ${company.name}`,
+        description:
+            "Direct product support for Homeberry, Dispersion, Sentinel, and M.F. Miller Supply Co. open works—plus live service status, response cadence, and security disclosure.",
+        url: `${siteUrl}/support`,
+        updated: updatedDate,
+        body: `# Product Support
+
+Direct help from ${company.founder.name} at ${company.legalDisplayName} (${company.location.display}). No automated ticket portals, chatbots, or tracking telemetry.
+
+## Direct Support & Live Service Health
+- **Direct Email:** \`${company.contactEmail}\`
+- **Correspondence Form:** ${siteUrl}/contact
+- **Live Service Status:** ${statusUrl}
+
+## Support by Product
+- **Homeberry** (iPhone, iPad, Mac, Self-Hosted Hub, Optional Cloud Hub): Email \`${company.contactEmail}\` or use ${siteUrl}/contact?topic=homeberry for App Store, iCloud Sync, Family Upgrade, and Hub questions. Open-source component issues: https://github.com/homeberry-app/homeberry-sync/issues · https://github.com/homeberry-app/homeberry-hub/issues · https://github.com/homeberry-app/homeberry-relay/issues
+- **Dispersion** (iPhone, iPad, Apple Watch): Email \`${company.contactEmail}\` or use ${siteUrl}/contact?topic=dispersion for on-course GPS, Watch sync, and calibration support. Open-source issues: https://github.com/dispersion-app/dispersion-math/issues · https://github.com/dispersion-app/course-atlas-spec/issues
+- **Sentinel** (Self-Hosted Apache-2.0): File public issues on https://github.com/mfmiller-supply-co/sentinel/issues, https://github.com/mfmiller-supply-co/sentinel-studio/issues, or https://github.com/mfmiller-supply-co/sentinel-weather-station/issues
+- **Open Works:** Browse ${siteUrl}/open-works or ${studioGithubUrl} for public MIT and Apache-2.0 repository issue trackers.
+
+## Response Cadence & Privacy Pledge
+- **Response Cadence:** Typically within 1–2 business days (Eastern Time), prioritizing security disclosures, data-integrity bugs, and App Store purchase issues first.
+- **Privacy Pledge:** We never collect background analytics or tracking telemetry, and we will never ask for your passwords, Apple Account credentials, Homeberry private recovery or sync keys, or encryption passphrases.
+
+## Security Vulnerability Reporting
+Please report suspected security vulnerabilities privately to \`${company.contactEmail}\` rather than opening a public GitHub issue. Machine-readable RFC 9116 disclosure metadata is published at ${siteUrl}/.well-known/security.txt.
 `,
     });
 

@@ -4,8 +4,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes, HTMLAttributes, Ref } from "react";
 
 export {
+    BentoCell,
+    BentoGrid,
     Kbd,
     type KbdProps,
+    SectionKicker,
     StatusNotice,
     type StatusNoticeProps,
     type StatusNoticeTone,

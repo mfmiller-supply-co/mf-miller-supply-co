@@ -306,6 +306,24 @@ export function createStudioCommandRegistry(): CommandRegistry {
             keywords: ["contact", "email", "github", "links"],
             icon: "mail",
         },
+        {
+            id: "navigation.support",
+            label: "Go to Support",
+            description: "Product support for Homeberry, Dispersion, Sentinel, service status, and security",
+            href: "/support",
+            keywords: [
+                "support",
+                "help",
+                "bug",
+                "issues",
+                "status",
+                "security",
+                "homeberry",
+                "dispersion",
+                "sentinel",
+            ],
+            icon: "mail",
+        },
     ];
 
     for (const item of navCommands) {

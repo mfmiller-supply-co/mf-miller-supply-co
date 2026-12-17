@@ -152,6 +152,15 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     </Link>
                                 </li>
                                 <li>
+                                    <Link
+                                        href="/support"
+                                        data-testid="footer-support-link"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
+                                        Support
+                                    </Link>
+                                </li>
+                                <li>
                                     <a
                                         href={statusUrl}
                                         target="_blank"
@@ -341,6 +350,9 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                         {company.location.display}
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <Link href="/support" className="transition-colors hover:text-ink">
+                            Support
+                        </Link>
                         <Link href="/privacy" className="transition-colors hover:text-ink">
                             Privacy
                         </Link>

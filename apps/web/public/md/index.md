@@ -46,6 +46,8 @@ An independent software studio building thoughtful, enduring tools for everyday 
 ## Contact & Feeds
 - Direct Email: `hello@mfmillersupplyco.com`
 - Correspondence Form: https://mfmillersupplyco.com/contact
+- Product Support: https://mfmillersupplyco.com/support
+- Security Disclosure (RFC 9116): https://mfmillersupplyco.com/.well-known/security.txt
 - GitHub: https://github.com/mfmiller-supply-co
 - Full LLM Compendium: https://mfmillersupplyco.com/llms-full.txt
 - API Catalog (RFC 9727): https://mfmillersupplyco.com/.well-known/api-catalog

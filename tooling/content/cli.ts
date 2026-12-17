@@ -159,6 +159,27 @@ async function cmdBuild(): Promise<number> {
             href: "/contact",
             keywords: ["contact", "email", "github", "links"],
         },
+        {
+            id: "page:support",
+            kind: "page",
+            title: "Product Support",
+            subtitle: "Direct studio help, product issue trackers, live status, and security disclosure",
+            summary:
+                "Direct support for Homeberry, Dispersion, Sentinel, and M.F. Miller Supply Co. open works, plus live service status and /.well-known/security.txt.",
+            href: "/support",
+            keywords: [
+                "support",
+                "help",
+                "homeberry",
+                "dispersion",
+                "sentinel",
+                "issues",
+                "status",
+                "security",
+            ],
+            category: "studio",
+            date: deterministicDate,
+        },
         ...content.products.map((p): SearchDocument => ({
             id: `product:${p.frontmatter.slug}`,
             kind: "product",
@@ -330,6 +351,7 @@ ${feedItems
         { path: "/colophon", lastmod: deterministicDate },
         { path: "/privacy", lastmod: deterministicDate },
         { path: "/terms", lastmod: deterministicDate },
+        { path: "/support", lastmod: deterministicDate },
         { path: "/principles", lastmod: deterministicDate },
         { path: "/contact", lastmod: deterministicDate },
         ...content.products.map((p) => ({
@@ -398,6 +420,9 @@ ${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes
 - [Operating Principles](${siteUrl}/principles): Six engineering constraints
 - [Changelog](${siteUrl}/changelog): Published cross-product releases
 - [Contact](${siteUrl}/contact): Direct correspondence form and email
+- [Support](${siteUrl}/support): Product support, issue trackers, service status, and security disclosure
+- [Privacy Policy](${siteUrl}/privacy): Zero trackers, local-only preferences, minimal contact storage
+- [Terms of Service](${siteUrl}/terms): Website terms, open-source licenses, and studio marks
 
 ## Agent Discovery & Machine-Readable Manifests
 - [Complete Markdown Compendium (llms-full.txt)](${siteUrl}/llms-full.txt)
@@ -438,6 +463,12 @@ function cmdAudit(): number {
         "/colophon",
         "/principles",
         "/contact",
+        "/support",
+        "/privacy",
+        "/terms",
+        "/brand",
+        "/brand.txt",
+        "/preferences.txt",
         "/feed.xml",
         "/atom.xml",
         "/sitemap.xml",
@@ -445,6 +476,7 @@ function cmdAudit(): number {
         "/llms-full.txt",
         "/.well-known/api-catalog",
         "/.well-known/agent-skills/index.json",
+        "/.well-known/security.txt",
         "/data/company.json",
         "/data/products.json",
         "/data/open-works.json",
@@ -482,6 +514,7 @@ function cmdAudit(): number {
         path.join(PUBLIC_DIR, "wasm", "studio_wasm_bg.wasm"),
         path.join(PUBLIC_DIR, "favicon.svg"),
         path.join(PUBLIC_DIR, "_headers"),
+        path.join(PUBLIC_DIR, ".well-known", "security.txt"),
     ];
     for (const asset of requiredAssets) {
         if (!fs.existsSync(asset)) {

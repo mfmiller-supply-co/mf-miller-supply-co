@@ -1,0 +1,6 @@
+Contact: mailto:hello@mfmillersupplyco.com
+Contact: https://mfmillersupplyco.com/contact
+Expires: 2027-12-17T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://mfmillersupplyco.com/.well-known/security.txt
+Policy: https://mfmillersupplyco.com/support#security

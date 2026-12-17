@@ -36,6 +36,7 @@ const REQUIRED_FILES = [
     "colophon.html",
     "privacy.html",
     "terms.html",
+    "support.html",
     "brand.html",
     "brand.txt",
     "brand/tokens.json",
@@ -59,6 +60,7 @@ const REQUIRED_FILES = [
     "md/colophon.md",
     "md/privacy.md",
     "md/terms.md",
+    "md/support.md",
     "md/products.md",
     "md/products/homeberry.md",
     "md/products/dispersion.md",
@@ -67,6 +69,7 @@ const REQUIRED_FILES = [
     ".well-known/api-catalog",
     ".well-known/agent-skills/index.json",
     ".well-known/agent-skills/studio-discovery/SKILL.md",
+    ".well-known/security.txt",
     "data/company.json",
     "data/products.json",
     "data/open-works.json",
@@ -209,6 +212,21 @@ function main(): number {
     }
     if (!fs.existsSync(outBrandRscPath)) {
         errors.push("Missing exported Next.js RSC fallback artifact: brand/__next._full.txt");
+    }
+
+    // Verify RFC 9116 /.well-known/security.txt contains canonical contact and policy directives
+    const outSecurityTxtPath = path.join(OUT_DIR, ".well-known", "security.txt");
+    if (fs.existsSync(outSecurityTxtPath)) {
+        const securityTxt = fs.readFileSync(outSecurityTxtPath, "utf8");
+        for (const requiredDirective of [
+            "Contact: mailto:hello@mfmillersupplyco.com",
+            "Canonical: https://mfmillersupplyco.com/.well-known/security.txt",
+            "Policy: https://mfmillersupplyco.com/support#security",
+        ]) {
+            if (!securityTxt.includes(requiredDirective)) {
+                errors.push(`out/.well-known/security.txt is missing "${requiredDirective}"`);
+            }
+        }
     }
 
     // Verify Cloudflare Pages _headers detaches global Content-Signal before route-level overrides
