@@ -2,7 +2,7 @@
 # Canonical URL (public-safe, noindex): https://mfmillersupplyco.com/preferences.txt
 # Brand & Visual Guide / Kitchen Sink:  https://mfmillersupplyco.com/brand.txt · /brand · /brand/tokens.json
 # Owner: Matt Miller (@thesandybridge) · Lehigh Valley, Pennsylvania
-# Version: 1.2.0 (2026-12-08)
+# Version: 1.3.0 (2026-12-17)
 # Policy: Public-safe documentation only (no secrets, private repo names, or
 #         internal LAN details). Kept concise (<300 lines) for full-context load.
 # ==============================================================================
@@ -158,7 +158,10 @@ onto Tier 1 static sites.
 
 ### 3.2 Profile A — Public Static, Editorial & Marketing Sites
 - DEFAULT: Static HTML export (Next.js `output: "export"` or Vite) on Cloudflare
-  Pages, readable without JS. Minimal Pages Functions only for contact/forms.
+  Pages, readable without JS. Minimal Pages Functions only for contact/reactions
+  (`/api/contact`, `/api/reactions`, D1-backed, zero cookies/raw IPs).
+- Public contact alias: `hello@mfmillersupplyco.com`. Edited published articles
+  set `updatedAt` + optional `revisionNote` for reader transparency.
 - Keep zero state libraries or CommandBus unless the site is genuinely interactive.
 - Zero-Cost Agent-Ready Web Standard (SHOULD on public marketing/docs sites):
   - Generate static Markdown twins (`/md/*.md`) from canonical content; serve
@@ -176,6 +179,10 @@ onto Tier 1 static sites.
   React 19, Tailwind CSS v4, Radix UI / Base UI, VoidZero (`Oxfmt`, `Oxlint`,
   `Vitest`) via `pnpm`. Greenfield formatting: 4 spaces, semicolons, double quotes
   (in existing repos, obey `.oxfmtrc.json` / local config).
+- Shared Studio UI (SHOULD in M.F. Miller Supply Co. web apps): consume
+  `@mfmiller-supply-co/ui` (GitHub Packages) for `StudioMark`, `Kbd`, `BottomSheet`,
+  `ResponsiveMenu`, `ImageLightbox`, `useScrollHideNav`, and `useSwipeToDismiss`
+  with Tailwind v4 `@source` and scope-only repo `.npmrc` (never commit `_authToken`).
 - Canonical Command Bus (SHOULD when exposing >=2 invocation surfaces): declare
   every meaningful action once in a React-free `CommandRegistry`/`CommandBus`;
   wire header, `⌘K` (`cmdk`), shortcuts (`@tanstack/react-hotkeys` adapter —
@@ -242,8 +249,9 @@ onto Tier 1 static sites.
     and routine Linear triage/status/comment reconciliation.
   - Per task / `AGENTS.md`: `git commit`, flipping `status: "draft"` -> `"published"`.
   - Explicit human approval required: `git push`, remote production deploys,
-    App Store / TestFlight uploads, domain registration, and DNS changes.
-- Versioning: SemVer (`1.2.0`). Updating this document does NOT authorize
+    remote D1 migrations, Wrangler secret mutations, package publishes, App Store /
+    TestFlight uploads, domain registration, and DNS changes.
+- Versioning: SemVer (`1.3.0`). Updating this document does NOT authorize
   retroactive refactoring of existing repositories unless explicitly requested.
 
 ### 4.5 Agentic Hygiene, Deterministic Hooks & Portable Skills (SHOULD)
@@ -265,4 +273,4 @@ onto Tier 1 static sites.
   inspection outperforms plain text output.
 
 ---
-# END OF STUDIO PREFERENCES SPECIFICATION (v1.2.0)
+# END OF STUDIO PREFERENCES SPECIFICATION (v1.3.0)
