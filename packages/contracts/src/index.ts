@@ -191,6 +191,7 @@ export const ArticleFrontmatterSchema = z.object({
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/)
         .optional(),
+    revisionNote: z.string().min(1).optional(),
     relatedProducts: z.array(z.string()).default([]),
     relatedOpenWorks: z.array(z.string()).default([]),
     relatedExperiments: z.array(z.string()).default([]),

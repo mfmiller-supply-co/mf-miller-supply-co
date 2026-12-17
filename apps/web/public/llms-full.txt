@@ -629,9 +629,10 @@ The difference is immediate. A vague wish produces a noisy guess. A crisp brief 
 
 Even with great prompts, nobody wants to repeat their brand rules, layout standards, and safety habits every single morning. Taste disappears quickly when you rely on memory alone.
 
-To keep everything feeling like it came from the same workshop—even when multiple agents are working across different projects in parallel—we encode our standards once in three lightweight layers:
+To keep everything feeling like it came from the same workshop—even when multiple agents are working across different projects in parallel—we encode our standards once in four lightweight layers:
 
-- **Standing studio rules:** A short, plain-text baseline every agent reads automatically. It spells out our visual design tokens, typography, accessibility bar, zero-tracker policy, and plain-spoken editorial voice so nothing drifts toward generic SaaS templates.
+- **Hosted studio preferences (`preferences.txt` and `brand.txt`):** We publish our standing engineering rules, visual design tokens, accessibility bar, zero-tracker policy, and plain-spoken editorial voice as simple plain-text files directly on our own domain (kept unlisted from search engines, written to be read by humans and AI tools alike). Instead of pasting paragraphs of instructions into every new chat or repository, any chatbot or coding agent can fetch the exact same source of truth in one step.
+- **Machine-readable capabilities and clean text views:** Rather than making AI tools guess how our site works by scraping messy webpage markup, we publish a structured list of what the site can do (`/data/capabilities.json`), plain-text studio compendiums (`/llms.txt` and `/llms-full.txt`), and clean Markdown versions of every page. Chatbots can read our context accurately in seconds, and coding agents know what already exists before writing anything new.
 - **Reusable skills:** Focused playbooks for recurring work—applying the studio visual system, configuring cloud infrastructure, or drafting a Field Note in this exact voice. When a new task fits a skill, the agent loads the exact recipe instead of improvising.
 - **Automated checks and a human finish line:** Agents have wide room to edit, run tests, take desktop and mobile screenshots, and verify their own output locally. What stays firmly human is taste, editorial judgment, and pressing the button to publish, deploy, or ship to real people.
 
@@ -642,7 +643,7 @@ We keep our technology choices intentionally compact and boring. A sprawling sta
 | Layer | What We Use | Why It Fits a Small Studio |
 | :--- | :--- | :--- |
 | **Thinking & Shaping** | Conversational chatbots | Fast back-and-forth to stress-test ideas, cut scope, and draft clear briefs before touching code |
-| **Execution** | Coding agents + studio rules & skills | Parallel building, refactoring, and automated verification while keeping consistent taste across repos |
+| **Execution** | Coding agents + `preferences.txt`, capabilities & skills | Parallel building, refactoring, and automated verification grounded in one canonical set of rules and manifests |
 | **Planning & Source** | Linear + GitHub | One calm source of truth for issues, history, reviews, and releases |
 | **Core Products** | Native Apple platforms + Rust | Fast, reliable software that runs directly on the user's own device without mandatory servers |
 | **Web & Operations** | Static sites + Cloudflare | Fast pages, tiny edge workers, and lightweight databases with almost zero overhead to babysit |

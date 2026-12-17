@@ -11,7 +11,7 @@ Engineering essays and technical architecture notes from M.F. Miller Supply Co..
 
 ## From Rough Chats to Shipped Software: How We Work With AI Without Losing Taste
 
-- Published: 2026-12-17 · Category: `intelligence` · Reading time: 5 min
+- Published: 2026-12-17 · Category: `intelligence` · Reading time: 6 min
 - URL: https://mfmillersupplyco.com/field-notes/from-rough-chats-to-shipped-software
 - Tags: ai, workflow, studio, craft, independence
 

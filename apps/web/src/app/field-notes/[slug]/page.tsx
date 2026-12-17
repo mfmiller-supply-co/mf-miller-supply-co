@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title: doc.frontmatter.title,
             description: doc.frontmatter.summary,
             publishedTime: doc.frontmatter.publishedAt,
+            ...(doc.frontmatter.updatedAt ? { modifiedTime: doc.frontmatter.updatedAt } : {}),
             authors: [doc.frontmatter.author],
             images: [
                 {
@@ -104,6 +105,15 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                         <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
                             <Badge tone="neutral">{a.category}</Badge>
                             <time dateTime={a.publishedAt}>{formatDateLong(a.publishedAt)}</time>
+                            {a.updatedAt ? (
+                                <>
+                                    <span>·</span>
+                                    <span className="text-copper" data-testid="article-updated-badge">
+                                        Edited{" "}
+                                        <time dateTime={a.updatedAt}>{formatDateLong(a.updatedAt)}</time>
+                                    </span>
+                                </>
+                            ) : null}
                             <span>·</span>
                             <span>{a.author}</span>
                             <span>·</span>
@@ -142,6 +152,17 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                                 <dd className="mt-0.5 tabular-nums text-ink">{doc.headings.length}</dd>
                             </div>
                         </dl>
+                        {a.updatedAt && a.revisionNote ? (
+                            <p
+                                data-testid="article-revision-note"
+                                className="border-t border-border/70 pt-2.5 text-xs leading-relaxed text-ink-secondary"
+                            >
+                                <span className="font-mono text-[0.65rem] uppercase tracking-wider text-copper">
+                                    Revision ·{" "}
+                                </span>
+                                {a.revisionNote}
+                            </p>
+                        ) : null}
                         {a.tags.length > 0 ? (
                             <div className="flex flex-wrap gap-1.5 pt-1">
                                 {a.tags.map((tag) => (
