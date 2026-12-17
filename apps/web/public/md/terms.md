@@ -2,7 +2,7 @@
 title: "Terms of Service · M.F. Miller Supply Co."
 description: "Plain-English Terms of Service governing mfmillersupplyco.com, interactive demonstrations, open-source repositories, and studio trademarks."
 url: "https://mfmillersupplyco.com/terms"
-updated: "2026-12-08"
+updated: "2026-12-16"
 ---
 
 # Terms of Service

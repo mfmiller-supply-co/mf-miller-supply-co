@@ -2,12 +2,20 @@
 title: "Field Notes · M.F. Miller Supply Co."
 description: "Engineering essays, design rationales, and systems architecture notes."
 url: "https://mfmillersupplyco.com/field-notes"
-updated: "2026-12-08"
+updated: "2026-12-16"
 ---
 
 # Field Notes
 
 Engineering essays and technical architecture notes from M.F. Miller Supply Co..
+
+## Concentric-Reach Sync: Designing Graceful Shedding for Local-First Software
+
+- Published: 2026-12-16 · Category: `engineering` · Reading time: 10 min
+- URL: https://mfmillersupplyco.com/field-notes/concentric-reach-sync-architecture
+- Tags: architecture, local-first, crdt, rust, cryptography, homeberry
+
+A systems walkthrough of Homeberry's concentric-reach sync topology: four nested transport rings, zero-knowledge client-bridged multi-Hub failover, one unified DeviceStateSync command API, and single-scan device onboarding.
 
 ## Designing a Stateless Zero-Knowledge Blind TLS 1.3 Relay (PRLY0001) in Rust
 

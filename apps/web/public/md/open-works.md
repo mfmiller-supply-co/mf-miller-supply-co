@@ -2,7 +2,7 @@
 title: "Open Works · M.F. Miller Supply Co."
 description: "Open-source libraries, self-hosted hubs, protocols, and specifications."
 url: "https://mfmillersupplyco.com/open-works"
-updated: "2026-12-08"
+updated: "2026-12-16"
 ---
 
 # Open Works
