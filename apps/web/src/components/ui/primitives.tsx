@@ -1,7 +1,7 @@
 import { Slot } from "@radix-ui/react-slot";
 import { cn } from "@studio/ui";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode, Ref } from "react";
 import {
     ArrowDownGlyph,
     ArrowUpGlyph,
@@ -41,6 +41,7 @@ const buttonVariants = cva(
 export interface ButtonProps
     extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
     asChild?: boolean;
+    ref?: Ref<HTMLButtonElement>;
 }
 
 export function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {

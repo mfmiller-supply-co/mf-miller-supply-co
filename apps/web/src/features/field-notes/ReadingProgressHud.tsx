@@ -1,13 +1,23 @@
 "use client";
 
+import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ArticleShareMenu } from "@/features/field-notes/ArticleShareMenu";
+
+export interface ReadingProgressHudProps {
+    slug: string;
+    title: string;
+    summary: string;
+}
 
 /**
- * Live futuristic dispatch scroll telemetry indicator for long-form Field Notes articles.
- * Displays a 2px pine-to-brass progress hairline and a subtle live % readout in the bottom corner on desktop.
+ * Reading telemetry hairline + floating sticky Jump-to-Top and Share dock for Field Notes articles.
+ * Appears once scrolled into the article, stays clear of MobileBottomNav on phones, and uses a
+ * solid hairline surface (zero static backdrop-filter) for crisp cross-browser scrolling.
  */
-export function ReadingProgressHud({ title }: { title: string }) {
+export function ReadingProgressHud({ slug, title, summary }: ReadingProgressHudProps) {
     const [percent, setPercent] = useState(0);
+    const [visible, setVisible] = useState(false);
 
     useEffect(() => {
         let rafId: number | null = null;
@@ -17,10 +27,12 @@ export function ReadingProgressHud({ title }: { title: string }) {
             const scrollable = document.documentElement.scrollHeight - window.innerHeight;
             if (scrollable <= 0) {
                 setPercent(0);
+                setVisible(false);
                 return;
             }
             const next = Math.min(100, Math.max(0, Math.round((window.scrollY / scrollable) * 100)));
             setPercent(next);
+            setVisible(window.scrollY > 180 || next > 4);
         };
 
         const handleScroll = () => {
@@ -41,6 +53,13 @@ export function ReadingProgressHud({ title }: { title: string }) {
         };
     }, []);
 
+    const scrollToTop = () => {
+        const reduced =
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.dataset.reducedMotion === "reduce";
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    };
+
     return (
         <>
             <div
@@ -53,13 +72,36 @@ export function ReadingProgressHud({ title }: { title: string }) {
                 />
             </div>
 
-            {percent > 4 ? (
+            {visible ? (
                 <div
-                    aria-label={`Reading progress for ${title}: ${percent} percent`}
-                    className="glass-bar pointer-events-none fixed right-5 bottom-5 z-40 hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-ink-secondary md:inline-flex"
+                    role="region"
+                    aria-label={`Article controls for ${title}`}
+                    data-no-print="true"
+                    data-testid="article-floating-dock"
+                    className="fixed right-3 bottom-24 z-40 inline-flex items-center rounded-full border border-border-strong bg-surface shadow-[var(--shadow-panel)] md:right-5 md:bottom-5"
                 >
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                    <span className="tabular-nums text-ink">{String(percent).padStart(2, "0")}%</span>
+                    <button
+                        type="button"
+                        onClick={scrollToTop}
+                        aria-label={`Jump to top (${percent}% read)`}
+                        data-testid="article-jump-top-btn"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-l-full px-3 py-1.5 font-mono text-[0.72rem] tracking-[0.06em] text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:px-3.5"
+                    >
+                        <ArrowUp className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                        <span className="tabular-nums text-ink">{String(percent).padStart(2, "0")}%</span>
+                    </button>
+
+                    <span className="h-4 w-px bg-border" aria-hidden="true" />
+
+                    <ArticleShareMenu
+                        slug={slug}
+                        title={title}
+                        summary={summary}
+                        align="right"
+                        placement="top"
+                        variant="dock"
+                        testIdPrefix="article-dock-share"
+                    />
                 </div>
             ) : null}
         </>

@@ -17,6 +17,7 @@ export interface CommandExecutionContext {
     navigate: (href: string) => void;
     openExternal: (url: string) => void;
     copyText: (text: string) => Promise<void>;
+    fetchArticleMarkdown?: (slug: string) => Promise<string>;
     setTheme: (theme: ThemePreference) => void;
     toggleTheme: () => ThemePreference;
     setViewMode?: (mode: ViewModePreference) => void;
@@ -405,6 +406,37 @@ export function createStudioCommandRegistry(): CommandRegistry {
                 await ctx.copyText(url);
                 ctx.notify("Copied article URL to clipboard.");
                 return { ok: true, commandId: "article.copy-link", message: "Copied article URL." };
+            },
+        })
+        .register({
+            id: "article.copy-markdown",
+            label: "Copy Article as Markdown",
+            description: "Fetch and copy the canonical Markdown twin of the current article to the clipboard",
+            category: "content",
+            keywords: ["copy", "markdown", "md", "share", "agent", "llm", "article"],
+            icon: "file-text",
+            sideEffect: "clipboard",
+            isAvailable: (ctx) => Boolean(ctx.activeArticleSlug),
+            execute: async (ctx) => {
+                if (!ctx.activeArticleSlug) {
+                    return { ok: false, commandId: "article.copy-markdown", errorCode: "UNAVAILABLE" };
+                }
+                if (!ctx.fetchArticleMarkdown) {
+                    return {
+                        ok: false,
+                        commandId: "article.copy-markdown",
+                        errorCode: "UNAVAILABLE",
+                        message: "Markdown copy is unavailable in this environment.",
+                    };
+                }
+                const markdown = await ctx.fetchArticleMarkdown(ctx.activeArticleSlug);
+                await ctx.copyText(markdown);
+                ctx.notify("Copied article as Markdown.");
+                return {
+                    ok: true,
+                    commandId: "article.copy-markdown",
+                    message: "Copied article as Markdown.",
+                };
             },
         })
         .register({

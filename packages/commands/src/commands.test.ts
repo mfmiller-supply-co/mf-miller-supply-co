@@ -77,4 +77,25 @@ describe("@studio/commands", () => {
         expect(good.ok).toBe(true);
         expect(ctx.setTheme).toHaveBeenCalledWith("dark");
     });
+
+    it("fetches and copies canonical article Markdown via article.copy-markdown", async () => {
+        const registry = createStudioCommandRegistry();
+        const bus = new CommandBus(registry);
+
+        const homeCtx = createMockContext();
+        const unavailable = await bus.execute("article.copy-markdown", homeCtx);
+        expect(unavailable.ok).toBe(false);
+        expect(unavailable.errorCode).toBe("UNAVAILABLE");
+
+        const fetchArticleMarkdown = vi.fn().mockResolvedValue("# Concentric-Reach Sync\n\nBody copy.");
+        const articleCtx = createMockContext({
+            activeArticleSlug: "concentric-reach-sync-architecture",
+            fetchArticleMarkdown,
+        });
+        const ok = await bus.execute("article.copy-markdown", articleCtx);
+        expect(ok.ok).toBe(true);
+        expect(fetchArticleMarkdown).toHaveBeenCalledWith("concentric-reach-sync-architecture");
+        expect(articleCtx.copyText).toHaveBeenCalledWith("# Concentric-Reach Sync\n\nBody copy.");
+        expect(articleCtx.notify).toHaveBeenCalledWith("Copied article as Markdown.");
+    });
 });

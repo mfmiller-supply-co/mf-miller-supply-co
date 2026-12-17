@@ -317,6 +317,15 @@ export function AppProviders({ children }: { children: ReactNode }) {
                     await navigator.clipboard.writeText(text);
                 }
             },
+            fetchArticleMarkdown: async (slug) => {
+                const response = await fetch(`/md/field-notes/${encodeURIComponent(slug)}.md`, {
+                    headers: { Accept: "text/markdown, text/plain;q=0.9" },
+                });
+                if (!response.ok) {
+                    throw new Error(`Could not load Markdown (${response.status}).`);
+                }
+                return response.text();
+            },
             setTheme: prefs.setTheme,
             toggleTheme: prefs.toggleTheme,
             setViewMode: prefs.setViewMode,

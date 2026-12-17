@@ -66,7 +66,7 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
 
     return (
         <article className="mx-auto max-w-[var(--studio-max-width)] px-4 py-10 sm:px-6 sm:py-14">
-            <ReadingProgressHud title={a.title} />
+            <ReadingProgressHud slug={a.slug} title={a.title} summary={a.summary} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <Link
@@ -93,7 +93,7 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
                 <p className="font-editorial text-lg italic text-ink-secondary sm:text-xl">{a.subtitle}</p>
 
                 <div className="pt-2">
-                    <ArticleActionsBar slug={a.slug} />
+                    <ArticleActionsBar slug={a.slug} title={a.title} summary={a.summary} />
                 </div>
             </header>
 
