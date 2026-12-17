@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/primitives";
 import { ArticleActionsBar } from "@/features/field-notes/ArticleActionsBar";
 import { ArticleContentsRail, type ReferencedWorkLink } from "@/features/field-notes/ArticleContentsRail";
 import { ArticleImageLightbox } from "@/features/field-notes/ArticleImageLightbox";
+import { ArticleReactions } from "@/features/field-notes/ArticleReactions";
 import { ReadingProgressHud } from "@/features/field-notes/ReadingProgressHud";
 import { buildArticleJsonLd, formatDateLong, getStudioContent } from "@/lib/studio-data";
 
@@ -139,11 +140,14 @@ export default async function FieldNoteArticlePage({ params }: { params: Promise
             ) : null}
 
             <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-12 lg:gap-12">
-                <div
-                    data-article-body="true"
-                    className="studio-prose min-w-0 lg:col-span-8"
-                    dangerouslySetInnerHTML={{ __html: doc.html }}
-                />
+                <div className="min-w-0 lg:col-span-8">
+                    <div
+                        data-article-body="true"
+                        className="studio-prose min-w-0"
+                        dangerouslySetInnerHTML={{ __html: doc.html }}
+                    />
+                    <ArticleReactions key={`reactions-${a.slug}`} slug={a.slug} />
+                </div>
 
                 <aside className="min-w-0 space-y-6 lg:col-span-4">
                     <ArticleContentsRail

@@ -532,3 +532,40 @@ export interface ContactApiResponse {
     message: string;
     fieldErrors?: Partial<Record<"name" | "email" | "topic" | "message", string>>;
 }
+
+export const ArticleReactionKeySchema = z.enum(["helpful", "insightful", "craft", "fire"]);
+export type ArticleReactionKey = z.infer<typeof ArticleReactionKeySchema>;
+
+export const ARTICLE_REACTIONS: ReadonlyArray<{
+    key: ArticleReactionKey;
+    emoji: string;
+    label: string;
+}> = [
+    { key: "helpful", emoji: "👍", label: "Helpful" },
+    { key: "insightful", emoji: "💡", label: "Insightful" },
+    { key: "craft", emoji: "🛠️", label: "Craft" },
+    { key: "fire", emoji: "🔥", label: "Great read" },
+] as const;
+
+export type ArticleReactionCounts = Record<ArticleReactionKey, number>;
+
+export const ArticleReactionMutationSchema = z.object({
+    slug: z
+        .string()
+        .trim()
+        .min(1)
+        .max(120)
+        .regex(/^[a-z0-9-]+$/),
+    reaction: ArticleReactionKeySchema,
+    action: z.enum(["add", "remove"]),
+});
+export type ArticleReactionMutation = z.infer<typeof ArticleReactionMutationSchema>;
+
+export interface ArticleReactionsApiResponse {
+    ok: boolean;
+    slug: string;
+    counts: ArticleReactionCounts;
+    viewerReactions: ArticleReactionKey[];
+    storageConfigured?: boolean;
+    message?: string;
+}

@@ -21,9 +21,9 @@ const PRIVACY_SECTIONS = [
         body: "When you change appearance theme, reading width, font scale, 1897 Catalog edition, custom keyboard shortcuts, or article bookmarks, those preferences are saved strictly in your browser's localStorage. They are never transmitted to our servers and can be cleared anytime from your browser settings or via the Command Palette.",
     },
     {
-        code: "03 // CONTACT FORM (/API/CONTACT)",
-        title: "Direct Correspondence Only",
-        body: "If you submit a note through the contact form, we collect only the name, email address, topic, and message you enter, plus a one-way cryptographic hash of your IP address for rate-limiting and abuse prevention. Submissions are validated with Cloudflare Turnstile (anti-bot verification), stored in our studio Cloudflare D1 database, and forwarded to Matt Miller via Cloudflare Email Sending so we can reply. We never sell, rent, or share your contact details with third parties or marketing lists.",
+        code: "03 // CONTACT FORM & REACTIONS",
+        title: "Minimal Edge Storage Only",
+        body: "If you submit a note through /api/contact, we collect only the name, email address, topic, and message you enter, plus a one-way cryptographic hash of your IP address for rate-limiting and abuse prevention. Submissions are validated with Cloudflare Turnstile, stored in our studio Cloudflare D1 database, and forwarded to hello@mfmillersupplyco.com via Cloudflare Email Sending so we can reply. If you tap an article reaction (/api/reactions), we store only the article slug, reaction type, and a salted one-way IP hash so you can toggle reactions and we can prevent automated spam—with zero cookies, zero accounts, and zero raw IP storage. We never sell, rent, or share any submitted data with third parties or marketing lists.",
     },
     {
         code: "04 // INFRASTRUCTURE LOGS",
