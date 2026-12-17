@@ -21,6 +21,10 @@
     --border-strong: rgba(237, 233, 223, 0.16);
     --focus-ring: #74a988;
 
+    --status-ok: #74a988;
+    --status-warn: #cf9754;
+    --status-err: #cc726c;
+
     /* Optical smoked-glass & matte anodized surfaces */
     --glass-bg: rgba(15, 18, 16, 0.88);
     --glass-bg-strong: rgba(10, 12, 11, 0.94);
@@ -85,6 +89,10 @@
     --border: rgba(21, 24, 21, 0.1);
     --border-strong: rgba(21, 24, 21, 0.18);
     --focus-ring: #1d4d35;
+
+    --status-ok: #1d4d35;
+    --status-warn: #9b6327;
+    --status-err: #a33e38;
 
     /* Archival matte & frosted tokens */
     --glass-bg: rgba(250, 247, 240, 0.9);

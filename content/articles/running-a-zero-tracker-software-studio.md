@@ -4,7 +4,7 @@ slug: "running-a-zero-tracker-software-studio"
 title: "Running a One-Person Software Studio with Zero Trackers"
 subtitle: "How M.F. Miller Supply Co. pairs a static Cloudflare Pages export, self-hosted typography, stateless D1 reactions, and split-domain email—with zero analytics scripts, zero cookies, and zero SaaS embeds."
 summary: "An architectural walkthrough of M.F. Miller Supply Co.'s zero-tracker web and email stack: Next.js static export on Cloudflare Pages, self-hosted variable fonts, salted-hash D1 reactions, fail-closed Turnstile contact delivery, and isolated Proton Mail and Worker subdomains."
-status: "draft"
+status: "published"
 category: "engineering"
 tags:
   - "architecture"

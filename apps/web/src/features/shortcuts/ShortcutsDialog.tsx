@@ -5,7 +5,7 @@ import type { CommandDefinition } from "@studio/commands";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { CloseIcon, KeyboardIcon } from "@/components/ui/icons";
-import { Button, Kbd } from "@/components/ui/primitives";
+import { Button, Kbd, StatusNotice } from "@/components/ui/primitives";
 import {
     detectStudioShortcutConflicts,
     formatShortcutLabel,
@@ -148,23 +148,21 @@ export function ShortcutsDialog() {
                         className="min-h-0 flex-1 overscroll-contain overflow-y-auto px-4 pb-12 pt-4 space-y-5 sm:px-5 sm:pb-4"
                     >
                         {conflicts.length > 0 ? (
-                            <div
+                            <StatusNotice
+                                tone="warning"
                                 role="alert"
-                                className="flex items-start gap-2.5 rounded-[var(--radius-sm)] border border-copper-border bg-copper-soft px-3.5 py-2.5 text-xs text-copper"
+                                aria-live="assertive"
+                                icon={<AlertTriangle className="h-4 w-4" />}
+                                title="Shortcut conflict detected"
+                                className="rounded-[var(--radius-sm)] px-3.5 py-2.5 text-xs"
                             >
-                                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                                <div>
-                                    <p className="font-medium">Shortcut conflict detected</p>
-                                    <p className="mt-0.5">
-                                        {conflicts
-                                            .map(
-                                                (c) =>
-                                                    `${formatShortcutLabel(c.hotkey)} (${c.scope}): ${c.commandIds.join(", ")}`,
-                                            )
-                                            .join(" · ")}
-                                    </p>
-                                </div>
-                            </div>
+                                {conflicts
+                                    .map(
+                                        (c) =>
+                                            `${formatShortcutLabel(c.hotkey)} (${c.scope}): ${c.commandIds.join(", ")}`,
+                                    )
+                                    .join(" · ")}
+                            </StatusNotice>
                         ) : null}
 
                         {grouped.map((group) => (

@@ -14,138 +14,18 @@ const BASE = {
 
 /* ============================================================================
    OPTICAL KEYBOARD & KEYCAP GLYPHS (pixel-aligned 16x16 vector glyphs)
-   Replaces inconsistent/tiny system fallback unicode glyphs (⌘ ⇧ ⌥ ⌃ ↵ ↑ ↓)
+   Shared from @mfmiller-supply-co/ui/primitives
    ============================================================================ */
 
-export function CmdGlyph({ className, ...props }: StudioIconProps) {
-    return (
-        <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.55}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-            aria-hidden="true"
-            {...props}
-        >
-            <path d="M5.75 5.75V4.25a1.75 1.75 0 1 0-1.75 1.75h8a1.75 1.75 0 1 0-1.75-1.75v7.5a1.75 1.75 0 1 0 1.75-1.75H4a1.75 1.75 0 1 0 1.75 1.75v-6Z" />
-        </svg>
-    );
-}
-
-export function ShiftGlyph({ className, ...props }: StudioIconProps) {
-    return (
-        <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.55}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-            aria-hidden="true"
-            {...props}
-        >
-            <path d="M8 2.5 2.75 8.5h3v4.75h4.5V8.5h3L8 2.5Z" />
-        </svg>
-    );
-}
-
-export function OptionGlyph({ className, ...props }: StudioIconProps) {
-    return (
-        <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.55}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-            aria-hidden="true"
-            {...props}
-        >
-            <path d="M2.25 4.25h3.25l4.75 7.5h3.5" />
-            <path d="M9.75 4.25h4" />
-        </svg>
-    );
-}
-
-export function CtrlGlyph({ className, ...props }: StudioIconProps) {
-    return (
-        <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-            aria-hidden="true"
-            {...props}
-        >
-            <path d="M3.5 10.25 8 5.25l4.5 5" />
-        </svg>
-    );
-}
-
-export function ReturnGlyph({ className, ...props }: StudioIconProps) {
-    return (
-        <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.55}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-            aria-hidden="true"
-            {...props}
-        >
-            <path d="M12.75 3.75v4.5a1.5 1.5 0 0 1-1.5 1.5H3.5" />
-            <path d="M6.25 7 3.5 9.75 6.25 12.5" />
-        </svg>
-    );
-}
-
-export function ArrowUpGlyph({ className, ...props }: StudioIconProps) {
-    return (
-        <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-            aria-hidden="true"
-            {...props}
-        >
-            <path d="M8 12.75V3.5" />
-            <path d="M4.5 6.75 8 3.25l3.5 3.5" />
-        </svg>
-    );
-}
-
-export function ArrowDownGlyph({ className, ...props }: StudioIconProps) {
-    return (
-        <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-            aria-hidden="true"
-            {...props}
-        >
-            <path d="M8 3.25v9.25" />
-            <path d="M4.5 9.25 8 12.75l3.5-3.5" />
-        </svg>
-    );
-}
+export {
+    ArrowDownGlyph,
+    ArrowUpGlyph,
+    CmdGlyph,
+    CtrlGlyph,
+    OptionGlyph,
+    ReturnGlyph,
+    ShiftGlyph,
+} from "@mfmiller-supply-co/ui/primitives";
 
 /* ============================================================================
    BESPOKE STUDIO ARCHITECTURAL ICONS (20x20 optical grid, crisp 1.5px strokes)

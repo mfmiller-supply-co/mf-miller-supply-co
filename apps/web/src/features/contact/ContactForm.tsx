@@ -7,6 +7,7 @@ import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { StudioSpinner } from "@/components/ui/loaders";
+import { StatusNotice } from "@/components/ui/primitives";
 import { resolveEffectiveTheme, usePreferencesStore } from "@/stores/preferences-store";
 
 type TurnstileWidgetId = string;
@@ -278,20 +279,21 @@ export function ContactForm({
                 className="glass-panel space-y-7 rounded-2xl p-5 sm:p-7"
             >
                 {betaIntent ? (
-                    <div
+                    <StatusNotice
+                        tone="accent"
                         data-testid="contact-beta-banner"
-                        className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-xs leading-relaxed text-ink"
+                        className="rounded-xl text-xs"
+                        title={
+                            <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-accent">
+                                TestFlight / Beta Access ·{" "}
+                                {betaIntent === "homeberry" ? "Homeberry" : "Dispersion"}
+                            </span>
+                        }
                     >
-                        <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-accent">
-                            TestFlight / Beta Access ·{" "}
-                            {betaIntent === "homeberry" ? "Homeberry" : "Dispersion"}
-                        </p>
-                        <p className="mt-1 text-ink-secondary">
-                            {betaIntent === "homeberry"
-                                ? "Notes go directly to Matt (no third-party waitlist). Share which Apple devices you use (iPhone, iPad, Mac) and whether you plan to test iCloud Sync, self-hosted Hub, or Cloud Hub."
-                                : "Notes go directly to Matt (no third-party waitlist). Share your Apple devices (iPhone, Apple Watch) and a quick note on how you play."}
-                        </p>
-                    </div>
+                        {betaIntent === "homeberry"
+                            ? "Notes go directly to Matt (no third-party waitlist). Share which Apple devices you use (iPhone, iPad, Mac) and whether you plan to test iCloud Sync, self-hosted Hub, or Cloud Hub."
+                            : "Notes go directly to Matt (no third-party waitlist). Share your Apple devices (iPhone, Apple Watch) and a quick note on how you play."}
+                    </StatusNotice>
                 ) : null}
                 {/* Invisible honeypot field for automated spam filtering */}
                 <div className="sr-only" aria-hidden="true">
@@ -501,13 +503,15 @@ export function ContactForm({
                 ) : null}
 
                 {serverError ? (
-                    <div
+                    <StatusNotice
+                        tone="warning"
                         role="alert"
+                        aria-live="assertive"
                         data-testid="contact-server-error"
-                        className="border border-copper-border bg-copper-soft px-4 py-3 text-xs leading-relaxed text-copper"
+                        className="text-xs"
                     >
                         {serverError}
-                    </div>
+                    </StatusNotice>
                 ) : null}
 
                 <div className="flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">

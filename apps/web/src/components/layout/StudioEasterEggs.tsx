@@ -4,7 +4,7 @@ import { STUDIO_WASM_BUILD_ID } from "@studio/wasm";
 import { StudioMark } from "@studio/ui";
 import { Volume2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Kbd } from "@/components/ui/primitives";
+import { Kbd, StatusNotice } from "@/components/ui/primitives";
 import { isDetentAudioEnabled, playDetentClick, toggleDetentAudio } from "@/lib/detent-audio";
 
 /**
@@ -176,14 +176,12 @@ export function StudioEasterEggs() {
 
             {/* Quiet corner toast notice for Easter egg actions */}
             {notice ? (
-                <div
-                    role="status"
-                    aria-live="polite"
-                    className="studio-toast glass-bar fixed right-4 bottom-20 z-[70] flex max-w-sm items-center gap-2.5 rounded-xl border border-border-strong px-3.5 py-2.5 font-mono text-xs text-ink shadow-xl md:bottom-5"
+                <StatusNotice
+                    tone="warning"
+                    className="studio-toast glass-bar fixed right-4 bottom-20 z-[70] max-w-sm items-center rounded-xl border-border-strong px-3.5 py-2.5 font-mono text-xs shadow-xl md:bottom-5"
                 >
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-copper" aria-hidden="true" />
-                    <span>{notice}</span>
-                </div>
+                    <span className="text-ink">{notice}</span>
+                </StatusNotice>
             ) : null}
 
             {/* Filson-inspired Archival "Inspected By" Quality Control Pocket Slip */}

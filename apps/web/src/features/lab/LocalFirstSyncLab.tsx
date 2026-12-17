@@ -29,7 +29,7 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IndeterminateBar, StudioSpinner, SyncWorkbenchSkeleton } from "@/components/ui/loaders";
-import { Badge, Button } from "@/components/ui/primitives";
+import { Badge, Button, StatusNotice } from "@/components/ui/primitives";
 import { useStudioCommands } from "@/providers/AppProviders";
 
 const PRESET_OPTIONS: Array<{
@@ -685,12 +685,14 @@ export function LocalFirstSyncLab({ compact = false }: { compact?: boolean }) {
             <IndeterminateBar active={busy || !syncState} />
 
             {error ? (
-                <div
+                <StatusNotice
+                    tone="warning"
                     role="alert"
-                    className="border-b border-copper-border bg-copper-soft px-4 py-3 text-xs text-copper"
+                    aria-live="assertive"
+                    className="rounded-none border-x-0 border-t-0 text-xs"
                 >
                     {error}
-                </div>
+                </StatusNotice>
             ) : null}
 
             {/* Workbench body */}

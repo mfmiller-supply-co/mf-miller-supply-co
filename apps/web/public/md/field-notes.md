@@ -17,6 +17,14 @@ Engineering essays and technical architecture notes from M.F. Miller Supply Co..
 
 A plain-English look at how M.F. Miller Supply Co. uses conversational chatbots to shape rough ideas, turns them into crisp handoff briefs for coding agents, and relies on simple guardrails and a compact stack to keep software feeling authored.
 
+## Running a One-Person Software Studio with Zero Trackers
+
+- Published: 2026-12-17 · Category: `engineering` · Reading time: 10 min
+- URL: https://mfmillersupplyco.com/field-notes/running-a-zero-tracker-software-studio
+- Tags: architecture, privacy, cloudflare, web, independence, studio
+
+An architectural walkthrough of M.F. Miller Supply Co.'s zero-tracker web and email stack: Next.js static export on Cloudflare Pages, self-hosted variable fonts, salted-hash D1 reactions, fail-closed Turnstile contact delivery, and isolated Proton Mail and Worker subdomains.
+
 ## Concentric-Reach Sync: Designing Graceful Shedding for Local-First Software
 
 - Published: 2026-12-16 · Category: `engineering` · Reading time: 10 min

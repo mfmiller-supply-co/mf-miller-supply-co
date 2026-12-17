@@ -48,4 +48,4 @@ minimumReleaseAgeExclude:
     - "@tanstack/virtual-core@3.19.16"
     - oxfmt@0.81.0
     - oxlint@1.96.0
-    - "@mfmiller-supply-co/ui@0.1.0"
+    - "@mfmiller-supply-co/ui@0.1.0 || 0.2.0"

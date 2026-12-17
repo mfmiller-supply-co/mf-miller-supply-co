@@ -439,7 +439,7 @@ export function CommandPalette() {
                                                     </span>
                                                 </div>
                                                 {shortcut ? (
-                                                    <Kbd className="hidden md:inline-flex">
+                                                    <Kbd hideOnMobile>
                                                         {formatShortcutLabel(String(shortcut))}
                                                     </Kbd>
                                                 ) : null}
@@ -520,7 +520,7 @@ export function CommandPalette() {
                                                     </div>
                                                 </div>
                                                 {shortcut ? (
-                                                    <Kbd className="hidden md:inline-flex">
+                                                    <Kbd hideOnMobile>
                                                         {formatShortcutLabel(String(shortcut))}
                                                     </Kbd>
                                                 ) : null}
