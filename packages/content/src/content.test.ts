@@ -33,4 +33,11 @@ describe("@studio/content", () => {
         expect(rendered.html).toContain("katex");
         expect(rendered.readingTimeMinutes).toBeGreaterThanOrEqual(1);
     });
+
+    it("wraps Markdown tables in a scrollable hairline studio-table-wrap container", () => {
+        const rendered = renderMarkdown("| Ring | Transport |\n| :--- | :--- |\n| Core | SQLite WAL |\n");
+        expect(rendered.html).toContain('<div class="studio-table-wrap"');
+        expect(rendered.html).toContain("<table>");
+        expect(rendered.html).toContain("</table></div>");
+    });
 });

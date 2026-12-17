@@ -118,7 +118,11 @@ export function renderMarkdown(rawBody: string): {
     });
 
     const preprocessed = renderMathExpressions(rawBody);
-    const html = marked.parse(preprocessed) as string;
+    const parsedHtml = marked.parse(preprocessed) as string;
+    const html = parsedHtml.replace(
+        /<table(\b[^>]*)>([\s\S]*?)<\/table>/g,
+        '<div class="studio-table-wrap" role="region" aria-label="Scrollable data table" tabindex="0"><table$1>$2</table></div>',
+    );
     const stripped = rawBody
         .replace(/```[\s\S]*?```/g, " ")
         .replace(/[#*_`[\]()>-]/g, " ")
