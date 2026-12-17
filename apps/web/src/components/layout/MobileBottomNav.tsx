@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import type { ThemePreference } from "@studio/commands";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
     ArrowRightIcon,
     CatalogBookIcon,
@@ -79,12 +79,82 @@ const MORE_LINKS = [
 export function MobileBottomNav() {
     const pathname = usePathname() || "/";
     const [sheetOpen, setSheetOpen] = useState(false);
+    const [hiddenAtPath, setHiddenAtPath] = useState<string | null>(null);
     const { executeCommand } = useStudioCommands();
     const theme = usePreferencesStore((s) => s.theme);
     const viewMode = usePreferencesStore((s) => s.viewMode);
     const setViewMode = usePreferencesStore((s) => s.setViewMode);
     const fontScale = usePreferencesStore((s) => s.fontScale);
     const setFontScale = usePreferencesStore((s) => s.setFontScale);
+
+    const navHidden = !sheetOpen && hiddenAtPath === pathname;
+
+    useEffect(() => {
+        document.documentElement.dataset.mobileNavHidden = navHidden ? "true" : "false";
+        return () => {
+            delete document.documentElement.dataset.mobileNavHidden;
+        };
+    }, [navHidden]);
+
+    useEffect(() => {
+        let rafId: number | null = null;
+        let lastY = Math.max(0, window.scrollY || 0);
+        let downDelta = 0;
+        let upDelta = 0;
+
+        const evaluate = () => {
+            rafId = null;
+            const docHeight = document.documentElement.scrollHeight;
+            const viewHeight = window.visualViewport?.height ?? window.innerHeight;
+            const maxScroll = Math.max(0, docHeight - viewHeight);
+            // Clamp to [0, maxScroll] so iOS rubber-band overscroll never flickers the bar
+            const y = Math.max(0, Math.min(window.scrollY || 0, maxScroll));
+            const delta = y - lastY;
+            lastY = y;
+
+            if (y <= 48 || (maxScroll > 120 && maxScroll - y <= 64)) {
+                downDelta = 0;
+                upDelta = 0;
+                setHiddenAtPath(null);
+                return;
+            }
+
+            if (delta > 0) {
+                downDelta += delta;
+                upDelta = 0;
+                if (y > 80 && downDelta >= 28) {
+                    setHiddenAtPath(pathname);
+                    downDelta = 0;
+                }
+            } else if (delta < 0) {
+                upDelta += Math.abs(delta);
+                downDelta = 0;
+                if (upDelta >= 16) {
+                    setHiddenAtPath(null);
+                    upDelta = 0;
+                }
+            }
+        };
+
+        const handleScroll = () => {
+            if (rafId !== null) {
+                return;
+            }
+            rafId = -1;
+            const id = window.requestAnimationFrame(evaluate);
+            if (rafId === -1) {
+                rafId = id;
+            }
+        };
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+            }
+        };
+    }, [pathname]);
 
     const openSheet = useCallback(() => setSheetOpen(true), []);
     const closeSheet = useCallback(() => setSheetOpen(false), []);
@@ -98,7 +168,7 @@ export function MobileBottomNav() {
     });
     const dockSwipe = useSwipeUpToOpen({
         onOpen: openSheet,
-        enabled: !sheetOpen,
+        enabled: !sheetOpen && !navHidden,
     });
 
     const isMoreActive = MORE_LINKS.some(
@@ -113,12 +183,18 @@ export function MobileBottomNav() {
         <>
             <nav
                 aria-label="Mobile bottom navigation"
+                aria-hidden={navHidden || undefined}
                 data-testid="mobile-bottom-nav"
-                className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 pointer-events-none md:hidden"
+                data-scroll-hidden={navHidden ? "true" : "false"}
+                className={`fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 pointer-events-none transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform md:hidden ${
+                    navHidden ? "translate-y-[calc(100%+1.5rem)] opacity-0" : "translate-y-0 opacity-100"
+                }`}
             >
                 <div
                     ref={dockSwipe.dockRef}
-                    className="glass-bar pointer-events-auto grid grid-cols-5 rounded-2xl border border-[var(--glass-border)] p-1 shadow-[var(--shadow-panel)]"
+                    className={`glass-bar grid grid-cols-5 rounded-2xl border border-[var(--glass-border)] p-1 shadow-[var(--shadow-panel)] ${
+                        navHidden ? "pointer-events-none" : "pointer-events-auto"
+                    }`}
                 >
                     {PRIMARY_TABS.map((tab) => {
                         const Icon = tab.icon;

@@ -512,7 +512,7 @@ export function ReadingProgressHud({
                     aria-label={`Article controls for ${title}`}
                     data-no-print="true"
                     data-testid="article-floating-dock"
-                    className="fixed right-3 bottom-24 z-40 inline-flex items-center rounded-full border border-border-strong bg-surface shadow-[var(--shadow-panel)] md:right-5 md:bottom-5"
+                    className="fixed right-3 bottom-24 z-40 inline-flex items-center rounded-full border border-border-strong bg-surface shadow-[var(--shadow-panel)] transition-[bottom] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [[data-mobile-nav-hidden='true']_&]:bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-5 md:bottom-5 md:[[data-mobile-nav-hidden='true']_&]:bottom-5"
                 >
                     <button
                         type="button"
