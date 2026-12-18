@@ -432,7 +432,7 @@ Direct help from ${company.founder.name} at ${company.legalDisplayName} (${compa
 - **Live Service Status:** ${statusUrl}
 
 ## Support by Product
-- **Homeberry** (iPhone, iPad, Mac, Self-Hosted Hub, Optional Cloud Hub): Email \`${company.contactEmail}\` or use ${siteUrl}/contact?topic=homeberry for App Store, iCloud Sync, Family Upgrade, and Hub questions. Open-source component issues: https://github.com/homeberry-app/homeberry-sync/issues · https://github.com/homeberry-app/homeberry-hub/issues · https://github.com/homeberry-app/homeberry-relay/issues
+- **Homeberry** (iPhone, iPad, Mac, Self-Hosted Hub, Optional Cloud Hub): Email \`${company.contactEmail}\` or use ${siteUrl}/contact?topic=homeberry for App Store, iCloud Sync, Family Upgrade, and Hub questions. Open-source component issues: https://github.com/homeberry-app/homeberry-sync/issues · https://github.com/homeberry-app/homeberry-hub/issues
 - **Dispersion** (iPhone, iPad, Apple Watch): Email \`${company.contactEmail}\` or use ${siteUrl}/contact?topic=dispersion for on-course GPS, Watch sync, and calibration support. Open-source issues: https://github.com/dispersion-app/dispersion-math/issues · https://github.com/dispersion-app/course-atlas-spec/issues
 - **Sentinel** (Self-Hosted Apache-2.0): File public issues on https://github.com/mfmiller-supply-co/sentinel/issues, https://github.com/mfmiller-supply-co/sentinel-studio/issues, or https://github.com/mfmiller-supply-co/sentinel-weather-station/issues
 - **Open Works:** Browse ${siteUrl}/open-works or ${studioGithubUrl} for public MIT and Apache-2.0 repository issue trackers.

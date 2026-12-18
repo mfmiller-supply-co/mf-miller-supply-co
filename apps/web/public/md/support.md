@@ -2,7 +2,7 @@
 title: "Support · M.F. Miller Supply Co."
 description: "Direct product support for Homeberry, Dispersion, Sentinel, and M.F. Miller Supply Co. open works—plus live service status, response cadence, and security disclosure."
 url: "https://mfmillersupplyco.com/support"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 
 # Product Support
@@ -15,7 +15,7 @@ Direct help from Matt Miller at M.F. Miller Supply Co. (Lehigh Valley, Pennsylva
 - **Live Service Status:** https://status.mfmillersupplyco.com
 
 ## Support by Product
-- **Homeberry** (iPhone, iPad, Mac, Self-Hosted Hub, Optional Cloud Hub): Email `hello@mfmillersupplyco.com` or use https://mfmillersupplyco.com/contact?topic=homeberry for App Store, iCloud Sync, Family Upgrade, and Hub questions. Open-source component issues: https://github.com/homeberry-app/homeberry-sync/issues · https://github.com/homeberry-app/homeberry-hub/issues · https://github.com/homeberry-app/homeberry-relay/issues
+- **Homeberry** (iPhone, iPad, Mac, Self-Hosted Hub, Optional Cloud Hub): Email `hello@mfmillersupplyco.com` or use https://mfmillersupplyco.com/contact?topic=homeberry for App Store, iCloud Sync, Family Upgrade, and Hub questions. Open-source component issues: https://github.com/homeberry-app/homeberry-sync/issues · https://github.com/homeberry-app/homeberry-hub/issues
 - **Dispersion** (iPhone, iPad, Apple Watch): Email `hello@mfmillersupplyco.com` or use https://mfmillersupplyco.com/contact?topic=dispersion for on-course GPS, Watch sync, and calibration support. Open-source issues: https://github.com/dispersion-app/dispersion-math/issues · https://github.com/dispersion-app/course-atlas-spec/issues
 - **Sentinel** (Self-Hosted Apache-2.0): File public issues on https://github.com/mfmiller-supply-co/sentinel/issues, https://github.com/mfmiller-supply-co/sentinel-studio/issues, or https://github.com/mfmiller-supply-co/sentinel-weather-station/issues
 - **Open Works:** Browse https://mfmillersupplyco.com/open-works or https://github.com/mfmiller-supply-co for public MIT and Apache-2.0 repository issue trackers.

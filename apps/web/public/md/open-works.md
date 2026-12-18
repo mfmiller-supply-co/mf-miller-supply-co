@@ -2,7 +2,7 @@
 title: "Open Works · M.F. Miller Supply Co."
 description: "Open-source libraries, self-hosted hubs, protocols, and specifications."
 url: "https://mfmillersupplyco.com/open-works"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 
 # Open Works
@@ -49,7 +49,7 @@ Self-hosted, zero-knowledge household sync, encrypted backups, live presence, an
 
 - Kind: `protocol` · License: `MIT` · Status: `published`
 - Languages: Rust
-- Repository: https://github.com/homeberry-app/homeberry-relay
+- Repository: https://github.com/homeberry-app/homeberry-sync/tree/main/crates/homeberry-relay
 - Details: https://mfmillersupplyco.com/open-works/homeberry-relay
 
 Stateless, zero-knowledge blind TLS 1.3 rendezvous relay (PRLY0001) in Rust enabling one-click away-from-home Homeberry Hub access with no VPN, dynamic DNS, or router port forwarding.

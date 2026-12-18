@@ -9,8 +9,8 @@ lifecycleStatus: "published"
 license: "MIT"
 languages:
   - "Rust"
-repositoryUrl: "https://github.com/homeberry-app/homeberry-relay"
-documentationUrl: "https://github.com/homeberry-app/homeberry-relay/blob/main/PROTOCOL.md"
+repositoryUrl: "https://github.com/homeberry-app/homeberry-sync/tree/main/crates/homeberry-relay"
+documentationUrl: "https://github.com/homeberry-app/homeberry-sync/blob/main/crates/homeberry-relay/PROTOCOL.md"
 parentProduct: "homeberry"
 relatedExperiments:
   - "local-first-sync"
@@ -21,8 +21,8 @@ highlights:
   - "Blind outer TLS 1.3 rendezvous tunnel (PRLY0001) connecting an outbound household Homeberry Hub connector to authorized Homeberry clients without VPNs, dynamic DNS, or open router ports."
   - "Zero-knowledge transport: Homeberry runs its certificate-pinned inner Hub TLS session inside the tunnel—with all notes, presence, Family Map traffic, and backups end-to-end encrypted inside that."
   - "Stores only opaque route IDs and SHA-256 token hashes; never holds household decryption keys and never terminates inner Hub TLS."
-  - "Independently buildable with Cargo with zero private dependencies, supporting self-hosting via Docker, Railway, or static-config CLI mode."
-lastVerifiedAt: "2026-12-08"
+  - "Lives under crates/homeberry-relay in homeberry-sync (package/binary prism-relay) and builds independently with Cargo with zero private, SQLite, or CRDT dependencies—supporting Docker, Railway, or static-config CLI mode."
+lastVerifiedAt: "2026-12-18"
 ---
 
 ## Away-From-Home Hub Access Without Opening Your Router
@@ -37,12 +37,12 @@ Self-hosting a household server is straightforward on local Wi-Fi, but reaching 
 
 ## Self-Hosting & Verification
 
-Run your own private relay with Docker (or deploy directly to Railway via the bundled `Dockerfile` and `railway.json`):
+Run your own private relay with Docker from the [homeberry-sync](/open-works/homeberry-sync) repository root (or deploy directly to Railway with **Dockerfile Path** set to `crates/homeberry-relay/Dockerfile`):
 
 ```sh
-git clone https://github.com/homeberry-app/homeberry-relay.git
-cd homeberry-relay
-docker build -t homeberry-relay .
+git clone https://github.com/homeberry-app/homeberry-sync.git
+cd homeberry-sync
+docker build -f crates/homeberry-relay/Dockerfile -t homeberry-relay .
 docker run -d --name homeberry-relay \
   -p 8080:8080 -p 8443:8443 \
   -v homeberry-relay-data:/data \
@@ -52,4 +52,4 @@ docker run -d --name homeberry-relay \
   homeberry-relay
 ```
 
-Paste your relay's HTTPS URL and enrollment token directly into **Homeberry Hub → Settings → Remote Access**. Full wire bounds and threat model documentation live in [`PROTOCOL.md`](https://github.com/homeberry-app/homeberry-relay/blob/main/PROTOCOL.md).
+Paste your relay's HTTPS URL and enrollment token directly into **Homeberry Hub → Settings → Remote Access**. Full wire bounds and threat model documentation live in [`PROTOCOL.md`](https://github.com/homeberry-app/homeberry-sync/blob/main/crates/homeberry-relay/PROTOCOL.md).

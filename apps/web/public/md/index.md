@@ -2,7 +2,7 @@
 title: "M.F. Miller Supply Co. — Software for the things that matter."
 description: "An independent software studio building thoughtful, enduring tools for everyday life."
 url: "https://mfmillersupplyco.com/"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 
 # M.F. Miller Supply Co.

@@ -89,4 +89,4 @@ A public or self-hosted relay must survive abusive traffic, stalled cellular lin
 
 `homeberry-relay` compiles independently with Cargo using zero Homeberry application code or private dependencies. Households can use one-click Away-from-Home Access out of the box, or spin up their own private relay in Docker or Railway in two minutes and paste its HTTPS URL into **Homeberry Hub → Settings → Remote Access**.
 
-The full wire specification and threat model are open under MIT in [`homeberry-app/homeberry-relay`](https://github.com/homeberry-app/homeberry-relay/blob/main/PROTOCOL.md).
+The full wire specification and threat model are open under MIT in [`homeberry-app/homeberry-sync` (`crates/homeberry-relay/PROTOCOL.md`)](https://github.com/homeberry-app/homeberry-sync/blob/main/crates/homeberry-relay/PROTOCOL.md).

@@ -2,7 +2,7 @@
 title: "Homeberry — A private workspace for family life."
 description: "An offline-first, native Apple workspace for household planning, shared family pages, Family Map, documents, and everyday coordination—with local SQLite ownership by default, optional end-to-end encrypted iCloud Sync, self-hosted Homeberry Hub, or optional zero-knowledge Cloud Hub."
 url: "https://mfmillersupplyco.com/products/homeberry"
-updated: "2026-12-08"
+updated: "2026-12-18"
 ---
 
 # Homeberry
@@ -14,14 +14,14 @@ An offline-first, native Apple workspace for household planning, shared family p
 ## Specifications
 - **Status:** private-beta — In active development and daily household use across iPhone, iPad, and Mac (Build 242) ahead of public release.
 - **Platforms:** iPhone · iPad · Mac · Optional Self-Hosted Hub (macOS, Linux, Windows) · Optional Zero-Knowledge Cloud Hub
-- **Licensing:** Proprietary native Apple applications (free personal workspace, Private iCloud Sync, encrypted backups, and invited-member access; creator-only one-time Family Upgrade eligible for Apple Family Sharing; optional Cloud Hub subscription). Open-source sync/hub/relay stack published under github.com/homeberry-app: homeberry-sync and homeberry-hub (MIT OR Apache-2.0), homeberry-relay (MIT), and SHA-256 verified binaries (homeberry-hub-releases).
+- **Licensing:** Proprietary native Apple applications (free personal workspace, Private iCloud Sync, encrypted backups, and invited-member access; creator-only one-time Family Upgrade eligible for Apple Family Sharing; optional Cloud Hub subscription). Open-source sync/hub/relay stack published under github.com/homeberry-app: homeberry-sync (MIT OR Apache-2.0, including the MIT crates/homeberry-relay), homeberry-hub (MIT OR Apache-2.0), and SHA-256 verified binaries (homeberry-hub-releases).
 - **Website:** https://homeberry.app
 - **Documentation:** https://homeberry.app/how-it-works
 
 ### Public Repositories
 - homeberry-sync (MIT / Apache-2.0): https://github.com/homeberry-app/homeberry-sync
 - homeberry-hub (MIT / Apache-2.0): https://github.com/homeberry-app/homeberry-hub
-- homeberry-relay (MIT · Blind TLS 1.3 Relay): https://github.com/homeberry-app/homeberry-relay
+- homeberry-relay (MIT · in homeberry-sync): https://github.com/homeberry-app/homeberry-sync/tree/main/crates/homeberry-relay
 - homeberry-hub-releases (SHA-256 Verified Binaries): https://github.com/homeberry-app/homeberry-hub-releases
 
 ## Problem

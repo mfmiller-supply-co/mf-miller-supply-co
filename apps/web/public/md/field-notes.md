@@ -2,7 +2,7 @@
 title: "Field Notes · M.F. Miller Supply Co."
 description: "Engineering essays, design rationales, and systems architecture notes."
 url: "https://mfmillersupplyco.com/field-notes"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 
 # Field Notes

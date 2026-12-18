@@ -2,7 +2,7 @@
 title: "homeberry-sync · Open Works"
 description: "End-to-end encrypted, local-first CRDT collaboration engine and zero-knowledge relay in Rust — powering live household collaboration and offline sync in Homeberry."
 url: "https://mfmillersupplyco.com/open-works/homeberry-sync"
-updated: "2026-12-08"
+updated: "2026-12-18"
 ---
 
 # homeberry-sync
@@ -34,6 +34,7 @@ End-to-end encrypted, local-first CRDT collaboration engine and zero-knowledge r
 - **`homeberry-sync-crdt`:** Generic block-oriented CRDT document engine built on `yrs`.
 - **`homeberry-sync-relay`:** Embeddable Axum zero-knowledge relay, SQLite mailbox store, `PresenceHub`, and standalone CLI server.
 - **`homeberry-sync-client`:** Async Rust client for encrypted mailbox sync, long-poll wakeups, and live encrypted presence.
+- **`homeberry-relay` (`prism-relay`):** Stateless blind TLS 1.3 TCP rendezvous tunnel (`PRLY0001`, MIT) for away-from-home access to a self-hosted [homeberry-hub](/open-works/homeberry-hub) — see [`crates/homeberry-relay`](https://github.com/homeberry-app/homeberry-sync/tree/main/crates/homeberry-relay) and its [open-works entry](/open-works/homeberry-relay).
 
 ## Quickstart
 

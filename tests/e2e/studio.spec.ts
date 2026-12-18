@@ -342,7 +342,9 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         const openWorksMdText = await openWorksMd.text();
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/faro");
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/prism");
-        expect(openWorksMdText).toContain("github.com/homeberry-app/homeberry-relay");
+        expect(openWorksMdText).toContain(
+            "github.com/homeberry-app/homeberry-sync/tree/main/crates/homeberry-relay",
+        );
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel");
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel-studio");
         expect(openWorksMdText).toContain("github.com/mfmiller-supply-co/sentinel-weather-station");

@@ -28,8 +28,8 @@ publicRepositories:
   - label: "homeberry-hub (MIT / Apache-2.0)"
     url: "https://github.com/homeberry-app/homeberry-hub"
     kind: "repository"
-  - label: "homeberry-relay (MIT · Blind TLS 1.3 Relay)"
-    url: "https://github.com/homeberry-app/homeberry-relay"
+  - label: "homeberry-relay (MIT · in homeberry-sync)"
+    url: "https://github.com/homeberry-app/homeberry-sync/tree/main/crates/homeberry-relay"
     kind: "repository"
   - label: "homeberry-hub-releases (SHA-256 Verified Binaries)"
     url: "https://github.com/homeberry-app/homeberry-hub-releases"
@@ -63,8 +63,8 @@ relatedOpenWorks:
   - "homeberry-sync"
   - "homeberry-hub"
   - "homeberry-relay"
-licensing: "Proprietary native Apple applications (free personal workspace, Private iCloud Sync, encrypted backups, and invited-member access; creator-only one-time Family Upgrade eligible for Apple Family Sharing; optional Cloud Hub subscription). Open-source sync/hub/relay stack published under github.com/homeberry-app: homeberry-sync and homeberry-hub (MIT OR Apache-2.0), homeberry-relay (MIT), and SHA-256 verified binaries (homeberry-hub-releases)."
-lastVerifiedAt: "2026-12-08"
+licensing: "Proprietary native Apple applications (free personal workspace, Private iCloud Sync, encrypted backups, and invited-member access; creator-only one-time Family Upgrade eligible for Apple Family Sharing; optional Cloud Hub subscription). Open-source sync/hub/relay stack published under github.com/homeberry-app: homeberry-sync (MIT OR Apache-2.0, including the MIT crates/homeberry-relay), homeberry-hub (MIT OR Apache-2.0), and SHA-256 verified binaries (homeberry-hub-releases)."
+lastVerifiedAt: "2026-12-18"
 ---
 
 ## Built for Real Households, Not Enterprise Teams

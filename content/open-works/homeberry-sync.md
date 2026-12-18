@@ -17,11 +17,11 @@ relatedExperiments:
 relatedArticles:
   - "software-for-the-things-that-matter"
 highlights:
-  - "Four-crate Rust 2024 workspace with #![forbid(unsafe_code)]: homeberry-sync-core, homeberry-sync-crdt, homeberry-sync-relay (optional server feature), and homeberry-sync-client."
+  - "Five-crate Rust 2024 workspace with #![forbid(unsafe_code)]: homeberry-sync-core, homeberry-sync-crdt, homeberry-sync-relay (optional server feature), homeberry-sync-client, and homeberry-relay (prism-relay, PRLY0001 blind TLS 1.3 tunnel, MIT)."
   - "Zero-knowledge HBSYNC01 binary envelopes using HKDF-SHA256 domain separation, ChaCha20-Poly1305 AEAD, SHA-256 capability channel IDs, and automatic key zeroization on drop."
   - "Offline-first block CRDT document engine built on yrs (Yjs v1 binary format) with ordered UUID blocks, character-level concurrent text merging, and state-vector diffs."
   - "Embeddable Axum + SQLite relay (or standalone self-hosted binary) with monotonic opaque mailboxes, long-poll /wait wakeups, and ephemeral 15-second TTL encrypted presence rooms."
-lastVerifiedAt: "2026-12-08"
+lastVerifiedAt: "2026-12-18"
 ---
 
 ## Architecture
@@ -40,6 +40,7 @@ lastVerifiedAt: "2026-12-08"
 - **`homeberry-sync-crdt`:** Generic block-oriented CRDT document engine built on `yrs`.
 - **`homeberry-sync-relay`:** Embeddable Axum zero-knowledge relay, SQLite mailbox store, `PresenceHub`, and standalone CLI server.
 - **`homeberry-sync-client`:** Async Rust client for encrypted mailbox sync, long-poll wakeups, and live encrypted presence.
+- **`homeberry-relay` (`prism-relay`):** Stateless blind TLS 1.3 TCP rendezvous tunnel (`PRLY0001`, MIT) for away-from-home access to a self-hosted [homeberry-hub](/open-works/homeberry-hub) — see [`crates/homeberry-relay`](https://github.com/homeberry-app/homeberry-sync/tree/main/crates/homeberry-relay) and its [open-works entry](/open-works/homeberry-relay).
 
 ## Quickstart
 

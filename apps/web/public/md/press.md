@@ -2,7 +2,7 @@
 title: "Press & Media Kit · M.F. Miller Supply Co."
 description: "Official studio fact sheet, copyable boilerplate and founder bio, downloadable SVG/PNG marks, media contact, and tracker-free RSS and JSON feeds for M.F. Miller Supply Co."
 url: "https://mfmillersupplyco.com/press"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 
 # Press & Media Kit
