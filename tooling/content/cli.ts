@@ -180,6 +180,29 @@ async function cmdBuild(): Promise<number> {
             category: "studio",
             date: deterministicDate,
         },
+        {
+            id: "page:press",
+            kind: "page",
+            title: "Press & Media Kit",
+            subtitle: "Studio fact sheet, official boilerplate, founder bio, downloadable logos, and feeds",
+            summary:
+                "Verified studio background, copyable boilerplate and founder bio, downloadable SVG/PNG marks, press contact, and tracker-free RSS and JSON feeds for M.F. Miller Supply Co.",
+            href: "/press",
+            keywords: [
+                "press",
+                "media",
+                "kit",
+                "logos",
+                "boilerplate",
+                "bio",
+                "brand",
+                "assets",
+                "rss",
+                "feed",
+            ],
+            category: "studio",
+            date: deterministicDate,
+        },
         ...content.products.map((p): SearchDocument => ({
             id: `product:${p.frontmatter.slug}`,
             kind: "product",
@@ -338,6 +361,134 @@ ${feedItems
 `;
     fs.writeFileSync(path.join(PUBLIC_DIR, "atom.xml"), atomXml, "utf8");
 
+    // 4b. Dedicated Field Notes RSS 2.0 (/rss.xml)
+    const sortedArticles = [...content.articles].sort((a, b) =>
+        b.frontmatter.publishedAt.localeCompare(a.frontmatter.publishedAt),
+    );
+    const latestArticleDate = getLatestDate(
+        sortedArticles.map((a) => a.frontmatter.updatedAt ?? a.frontmatter.publishedAt),
+    );
+    const fieldNotesRssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>${escapeXml(`${content.company.name} — Field Notes`)}</title>
+        <link>${escapeXml(`${siteUrl}/field-notes`)}</link>
+        <description>${escapeXml(`Engineering essays, design rationales, and systems architecture notes from ${content.company.name}.`)}</description>
+        <language>en-us</language>
+        <lastBuildDate>${new Date(toIsoTimestamp(latestArticleDate)).toUTCString()}</lastBuildDate>
+        <atom:link href="${escapeXml(siteUrl)}/rss.xml" rel="self" type="application/rss+xml" />
+${sortedArticles
+    .map((a) => {
+        const canonical = `${siteUrl}/field-notes/${a.frontmatter.slug}`;
+        const categories = Array.from(new Set([a.frontmatter.category, ...a.frontmatter.tags]));
+        const categoryTags = categories
+            .map((cat) => `            <category>${escapeXml(cat)}</category>`)
+            .join("\n");
+        return `        <item>
+            <title>${escapeXml(a.frontmatter.title)}</title>
+            <link>${escapeXml(canonical)}</link>
+            <guid isPermaLink="true">${escapeXml(canonical)}</guid>
+            <pubDate>${new Date(toIsoTimestamp(a.frontmatter.publishedAt)).toUTCString()}</pubDate>
+${categoryTags}
+            <description>${escapeXml(a.frontmatter.summary)}</description>
+        </item>`;
+    })
+    .join("\n")}
+    </channel>
+</rss>
+`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, "rss.xml"), fieldNotesRssXml, "utf8");
+
+    // 4c. Dedicated Studio Changelog RSS 2.0 (/changelog/rss.xml)
+    const sortedReleases = [...content.releases].sort((a, b) =>
+        b.frontmatter.date.localeCompare(a.frontmatter.date),
+    );
+    const latestReleaseDate = getLatestDate(sortedReleases.map((r) => r.frontmatter.date));
+    const changelogRssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>${escapeXml(`${content.company.name} — Changelog`)}</title>
+        <link>${escapeXml(`${siteUrl}/changelog`)}</link>
+        <description>${escapeXml(`Published cross-product releases, open-source specifications, and studio milestones from ${content.company.name}.`)}</description>
+        <language>en-us</language>
+        <lastBuildDate>${new Date(toIsoTimestamp(latestReleaseDate)).toUTCString()}</lastBuildDate>
+        <atom:link href="${escapeXml(siteUrl)}/changelog/rss.xml" rel="self" type="application/rss+xml" />
+${sortedReleases
+    .map((r) => {
+        const canonical = `${siteUrl}/changelog#${r.frontmatter.slug}`;
+        const highlightsText =
+            r.frontmatter.highlights.length > 0 ? ` Highlights: ${r.frontmatter.highlights.join(" • ")}` : "";
+        return `        <item>
+            <title>${escapeXml(`[v${r.frontmatter.version}] ${r.frontmatter.title}`)}</title>
+            <link>${escapeXml(canonical)}</link>
+            <guid isPermaLink="true">${escapeXml(canonical)}</guid>
+            <pubDate>${new Date(toIsoTimestamp(r.frontmatter.date)).toUTCString()}</pubDate>
+            <category>${escapeXml(r.frontmatter.scope)}</category>
+            <description>${escapeXml(`${r.frontmatter.summary}${highlightsText}`)}</description>
+        </item>`;
+    })
+    .join("\n")}
+    </channel>
+</rss>
+`;
+    fs.mkdirSync(path.join(PUBLIC_DIR, "changelog"), { recursive: true });
+    fs.writeFileSync(path.join(PUBLIC_DIR, "changelog", "rss.xml"), changelogRssXml, "utf8");
+
+    // 4d. JSON Feed 1.1 (/feed.json) covering Field Notes + Changelog
+    const jsonFeedItems = [
+        ...sortedArticles.map((a) => ({
+            id: `${siteUrl}/field-notes/${a.frontmatter.slug}`,
+            url: `${siteUrl}/field-notes/${a.frontmatter.slug}`,
+            title: a.frontmatter.title,
+            summary: a.frontmatter.summary,
+            content_text: `${a.frontmatter.subtitle}\n\n${a.frontmatter.summary}`,
+            date_published: toIsoTimestamp(a.frontmatter.publishedAt),
+            ...(a.frontmatter.updatedAt ? { date_modified: toIsoTimestamp(a.frontmatter.updatedAt) } : {}),
+            tags: Array.from(new Set(["field-notes", a.frontmatter.category, ...a.frontmatter.tags])),
+            authors: [
+                {
+                    name: a.frontmatter.author,
+                    url: content.company.founder.personalSite,
+                },
+            ],
+        })),
+        ...sortedReleases.map((r) => ({
+            id: `${siteUrl}/changelog#${r.frontmatter.slug}`,
+            url: `${siteUrl}/changelog#${r.frontmatter.slug}`,
+            title: `[v${r.frontmatter.version}] ${r.frontmatter.title}`,
+            summary: r.frontmatter.summary,
+            content_text: [r.frontmatter.summary, ...r.frontmatter.highlights.map((h) => `- ${h}`)].join(
+                "\n",
+            ),
+            date_published: toIsoTimestamp(r.frontmatter.date),
+            tags: Array.from(new Set(["changelog", r.frontmatter.scope, r.frontmatter.version])),
+            authors: [
+                {
+                    name: content.company.founder.name,
+                    url: content.company.founder.personalSite,
+                },
+            ],
+        })),
+    ].sort((a, b) => b.date_published.localeCompare(a.date_published));
+
+    writeJson(path.join(PUBLIC_DIR, "feed.json"), {
+        version: "https://jsonfeed.org/version/1.1",
+        title: content.company.name,
+        home_page_url: `${siteUrl}/`,
+        feed_url: `${siteUrl}/feed.json`,
+        description: content.company.positioning,
+        icon: `${siteUrl}/brand/assets/mfm-stamp-paper-1024.png`,
+        favicon: `${siteUrl}/favicon.svg`,
+        language: "en-US",
+        authors: [
+            {
+                name: content.company.founder.name,
+                url: content.company.founder.personalSite,
+            },
+        ],
+        items: jsonFeedItems,
+    });
+
     // 5. Sitemap and robots.txt
     const routes: Array<{ path: string; lastmod: string }> = [
         { path: "/", lastmod: deterministicDate },
@@ -352,6 +503,7 @@ ${feedItems
         { path: "/privacy", lastmod: deterministicDate },
         { path: "/terms", lastmod: deterministicDate },
         { path: "/support", lastmod: deterministicDate },
+        { path: "/press", lastmod: deterministicDate },
         { path: "/principles", lastmod: deterministicDate },
         { path: "/contact", lastmod: deterministicDate },
         ...content.products.map((p) => ({
@@ -421,6 +573,7 @@ ${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes
 - [Changelog](${siteUrl}/changelog): Published cross-product releases
 - [Contact](${siteUrl}/contact): Direct correspondence form and email
 - [Support](${siteUrl}/support): Product support, issue trackers, service status, and security disclosure
+- [Press & Media Kit](${siteUrl}/press): Studio fact sheet, official boilerplate, founder bio, downloadable logos, and tracker-free feeds
 - [Privacy Policy](${siteUrl}/privacy): Zero trackers, local-only preferences, minimal contact storage
 - [Terms of Service](${siteUrl}/terms): Website terms, open-source licenses, and studio marks
 
@@ -434,7 +587,11 @@ ${content.articles.map((a) => `- [${a.frontmatter.title}](${siteUrl}/field-notes
 - [Experiments Registry](${siteUrl}/data/experiments.json)
 - [Releases Feed](${siteUrl}/data/releases.json)
 - [Command Capabilities](${siteUrl}/data/capabilities.json)
-- [RSS Feed](${siteUrl}/feed.xml)
+- [Field Notes RSS 2.0 Feed](${siteUrl}/rss.xml)
+- [Changelog RSS 2.0 Feed](${siteUrl}/changelog/rss.xml)
+- [JSON Feed 1.1](${siteUrl}/feed.json)
+- [Combined RSS Feed](${siteUrl}/feed.xml)
+- [Atom Feed](${siteUrl}/atom.xml)
 `;
     fs.writeFileSync(path.join(PUBLIC_DIR, "llms.txt"), llmsTxt, "utf8");
 
@@ -464,11 +621,15 @@ function cmdAudit(): number {
         "/principles",
         "/contact",
         "/support",
+        "/press",
         "/privacy",
         "/terms",
         "/brand",
         "/brand.txt",
         "/preferences.txt",
+        "/rss.xml",
+        "/changelog/rss.xml",
+        "/feed.json",
         "/feed.xml",
         "/atom.xml",
         "/sitemap.xml",

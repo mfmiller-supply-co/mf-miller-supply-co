@@ -37,6 +37,7 @@ const REQUIRED_FILES = [
     "privacy.html",
     "terms.html",
     "support.html",
+    "press.html",
     "brand.html",
     "brand.txt",
     "brand/tokens.json",
@@ -48,6 +49,9 @@ const REQUIRED_FILES = [
     "404.html",
     "_headers",
     "favicon.svg",
+    "rss.xml",
+    "changelog/rss.xml",
+    "feed.json",
     "feed.xml",
     "atom.xml",
     "sitemap.xml",
@@ -61,6 +65,7 @@ const REQUIRED_FILES = [
     "md/privacy.md",
     "md/terms.md",
     "md/support.md",
+    "md/press.md",
     "md/products.md",
     "md/products/homeberry.md",
     "md/products/dispersion.md",
@@ -156,6 +161,9 @@ function main(): number {
 
     for (const manifest of [
         "data/search-index.json",
+        "rss.xml",
+        "changelog/rss.xml",
+        "feed.json",
         "feed.xml",
         "atom.xml",
         "sitemap.xml",
@@ -163,6 +171,7 @@ function main(): number {
         "llms-full.txt",
         "md/index.md",
         "md/field-notes.md",
+        "md/press.md",
     ]) {
         const full = path.join(OUT_DIR, manifest);
         if (fs.existsSync(full)) {

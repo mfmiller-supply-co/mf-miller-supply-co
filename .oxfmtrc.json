@@ -12,6 +12,7 @@
         "rust/target",
         "apps/web/public/wasm",
         "apps/web/public/data",
+        "apps/web/public/feed.json",
         "apps/web/public/md",
         "apps/web/public/.well-known",
         "apps/web/public/brand",

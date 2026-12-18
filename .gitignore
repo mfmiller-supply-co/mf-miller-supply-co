@@ -12,6 +12,9 @@ dist/
 apps/web/public/data/
 apps/web/public/og/
 apps/web/public/wasm/
+apps/web/public/rss.xml
+apps/web/public/changelog/rss.xml
+apps/web/public/feed.json
 apps/web/public/feed.xml
 apps/web/public/atom.xml
 apps/web/public/sitemap.xml

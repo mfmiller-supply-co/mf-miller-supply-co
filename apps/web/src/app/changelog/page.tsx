@@ -18,7 +18,20 @@ export default function ChangelogPage() {
             <StudioPageHeader
                 sector="07 / Changelog"
                 title="Published releases."
-                description="A factual log of public releases across products, open specifications, and the studio platform."
+                description={
+                    <>
+                        A factual log of public releases across products, open specifications, and the studio
+                        platform. Subscribe via{" "}
+                        <a href="/changelog/rss.xml" className="text-accent underline underline-offset-3">
+                            Changelog RSS
+                        </a>{" "}
+                        or{" "}
+                        <a href="/feed.json" className="text-accent underline underline-offset-3">
+                            JSON Feed
+                        </a>
+                        .
+                    </>
+                }
                 metaLabel="Releases"
                 metaValue={`${releases.length} Published Releases`}
             />

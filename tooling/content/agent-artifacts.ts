@@ -106,7 +106,11 @@ ${content.articles
 - Direct Email: \`${company.contactEmail}\`
 - Correspondence Form: ${siteUrl}/contact
 - Product Support: ${siteUrl}/support
+- Press & Media Kit: ${siteUrl}/press
 - Security Disclosure (RFC 9116): ${siteUrl}/.well-known/security.txt
+- Field Notes RSS 2.0: ${siteUrl}/rss.xml
+- Changelog RSS 2.0: ${siteUrl}/changelog/rss.xml
+- JSON Feed 1.1: ${siteUrl}/feed.json
 - GitHub: ${studioGithubUrl}
 - Full LLM Compendium: ${siteUrl}/llms-full.txt
 - API Catalog (RFC 9727): ${siteUrl}/.well-known/api-catalog
@@ -439,6 +443,74 @@ Direct help from ${company.founder.name} at ${company.legalDisplayName} (${compa
 
 ## Security Vulnerability Reporting
 Please report suspected security vulnerabilities privately to \`${company.contactEmail}\` rather than opening a public GitHub issue. Machine-readable RFC 9116 disclosure metadata is published at ${siteUrl}/.well-known/security.txt.
+`,
+    });
+
+    emitPage("press.md", {
+        title: `Press & Media Kit · ${company.name}`,
+        description:
+            "Official studio fact sheet, copyable boilerplate and founder bio, downloadable SVG/PNG marks, media contact, and tracker-free RSS and JSON feeds for M.F. Miller Supply Co.",
+        url: `${siteUrl}/press`,
+        updated: updatedDate,
+        body: `# Press & Media Kit
+
+Verified studio facts, official boilerplate, founder bio, downloadable brand assets, and tracker-free syndication feeds for ${company.legalDisplayName}.
+
+## Studio Fact Sheet
+- **Studio Name:** ${company.legalDisplayName}
+- **Tagline:** ${company.tagline}
+- **Founded:** ${company.establishedYear}
+- **Location:** ${company.location.display}, ${company.location.country}
+- **Structure:** Independent, founder-operated software studio
+- **Founder:** ${company.founder.name} (\`@${company.founder.handle}\`) — ${company.founder.role}
+- **Philosophy:** Local-first software with zero trackers, zero third-party cookies, and zero mandatory user accounts
+- **Products & Open Works:**
+  - **Homeberry:** Private, offline-first Apple workspace for family life (iPhone, iPad, Mac, plus optional self-hosted or zero-knowledge Cloud Hub) — ${siteUrl}/products/homeberry
+  - **Dispersion:** Probability-first golf companion for iPhone, iPad, and Apple Watch, backed by MIT-licensed \`dispersion-math\` and Open Course Atlas specs — ${siteUrl}/products/dispersion
+  - **Sentinel:** Apache-2.0 open-source household infrastructure control plane, interactive 3D \`.stwin\` digital twin, native macOS authoring studio, and open-hardware PoE weather telemetry — ${siteUrl}/products/sentinel
+  - **Faro:** MIT-licensed terminal-first browser debugging workbench in Rust capturing Chrome DevTools Protocol telemetry into local SQLite — ${siteUrl}/open-works/faro
+  - **Prism:** MIT-licensed keyboard-driven desktop Markdown vault reader built with Tauri 2, React, and Rust — ${siteUrl}/open-works/prism
+- **Website:** ${siteUrl}
+- **Press & General Contact:** \`${company.contactEmail}\`
+
+## Official Boilerplate
+
+### Short Description
+${company.legalDisplayName} is an independent software studio founded by ${company.founder.name} in ${company.location.display}, building local-first native apps, open-source developer tools, and household infrastructure with zero trackers.
+
+### Medium Description
+Founded in ${company.establishedYear} in ${company.location.display} by software engineer ${company.founder.name}, ${company.legalDisplayName} is an independent, founder-operated software studio focused on durable, local-first tools for everyday life. The studio builds Homeberry (a private workspace for family life across Apple platforms), Dispersion (a probability-first golf companion with MIT-licensed dispersion math and open course specifications), and Sentinel (an Apache-2.0 self-hosted household infrastructure control plane and 3D digital twin suite), alongside open-source developer tools including Faro and Prism. Every product and website operated by the studio avoids tracking scripts, behavioral telemetry, and third-party cookies.
+
+### Founder Bio
+${company.founder.name} (\`@${company.founder.handle}\`) is the founder and principal software engineer of ${company.legalDisplayName}, based in ${company.location.display}. He builds end-to-end software across native Apple platforms (Swift, SwiftUI, AppKit, Metal), Rust systems, WebAssembly, and local-first infrastructure, publishing core protocols, math libraries, and developer tools under permissive open-source licenses. Personal site: ${company.founder.personalSite}.
+
+## Downloadable Brand Assets
+All marks are built on a 32x32 geometric grid. Maintain at least 0.25x mark width clearspace on all sides and never stretch, skew, or recolor outside studio tokens.
+
+- **Maker's Mark (Dark Surface):** ${siteUrl}/brand/assets/mfm-mark-dark.svg · ${siteUrl}/brand/assets/mfm-mark-dark-1024.png
+- **Maker's Mark (Light Surface):** ${siteUrl}/brand/assets/mfm-mark-light.svg · ${siteUrl}/brand/assets/mfm-mark-light-1024.png
+- **Maker's Mark (Field Pine):** ${siteUrl}/brand/assets/mfm-mark-pine.svg
+- **Archival Paper Stamp:** ${siteUrl}/brand/assets/mfm-stamp-paper.svg · ${siteUrl}/brand/assets/mfm-stamp-paper-1024.png
+- **Horizontal Lockup (Dark Surface):** ${siteUrl}/brand/assets/mfm-lockup-dark.svg
+- **Horizontal Lockup (Light Surface):** ${siteUrl}/brand/assets/mfm-lockup-light.svg
+- **Homeberry Symbol (MFM-001):** ${siteUrl}/brand/assets/homeberry-symbol.svg · ${siteUrl}/brand/assets/homeberry-symbol-512.png
+- **Dispersion Symbol (MFM-002):** ${siteUrl}/brand/assets/dispersion-symbol.svg · ${siteUrl}/brand/assets/dispersion-symbol-512.png
+- **Sentinel Symbol (MFM-003):** ${siteUrl}/brand/assets/sentinel-symbol.svg · ${siteUrl}/brand/assets/sentinel-symbol-512.png
+- **Full Design System & Tokens:** ${siteUrl}/brand · ${siteUrl}/brand.txt · ${siteUrl}/brand/tokens.json
+
+## Press & Media Contact
+- **Direct Email:** \`${company.contactEmail}\`
+- **Correspondence Form:** ${siteUrl}/contact
+- **Product Support:** ${siteUrl}/support
+- **Studio Changelog:** ${siteUrl}/changelog
+- **Field Notes:** ${siteUrl}/field-notes
+
+## Tracker-Free Syndication Feeds
+- **Field Notes RSS 2.0:** ${siteUrl}/rss.xml
+- **Studio Changelog RSS 2.0:** ${siteUrl}/changelog/rss.xml
+- **JSON Feed 1.1 (Field Notes + Changelog):** ${siteUrl}/feed.json
+- **Combined RSS 2.0:** ${siteUrl}/feed.xml
+- **Atom 1.0:** ${siteUrl}/atom.xml
 `,
     });
 

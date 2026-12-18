@@ -161,6 +161,15 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                     </Link>
                                 </li>
                                 <li>
+                                    <Link
+                                        href="/press"
+                                        data-testid="footer-press-link"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
+                                        Press &amp; Media Kit
+                                    </Link>
+                                </li>
+                                <li>
                                     <a
                                         href={statusUrl}
                                         target="_blank"
@@ -174,10 +183,18 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                                 </li>
                                 <li>
                                     <a
-                                        href="/feed.xml"
+                                        href="/rss.xml"
                                         className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
                                     >
                                         RSS
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="/feed.json"
+                                        className="inline-flex min-h-[40px] items-center hover:text-ink sm:min-h-0"
+                                    >
+                                        JSON Feed
                                     </a>
                                 </li>
                                 <li>
@@ -350,6 +367,9 @@ export function SiteFooter({ company }: { company: CompanyInfo }) {
                         {company.location.display}
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <Link href="/press" className="transition-colors hover:text-ink">
+                            Press
+                        </Link>
                         <Link href="/support" className="transition-colors hover:text-ink">
                             Support
                         </Link>

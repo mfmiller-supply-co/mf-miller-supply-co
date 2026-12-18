@@ -27,10 +27,14 @@ export default function FieldNotesPage() {
                     <>
                         Substantive notes from building independent products, native systems, and open
                         specifications. Subscribe via{" "}
-                        <a href="/feed.xml" className="text-accent underline underline-offset-3">
+                        <a href="/rss.xml" className="text-accent underline underline-offset-3">
                             RSS
-                        </a>{" "}
-                        or{" "}
+                        </a>
+                        ,{" "}
+                        <a href="/feed.json" className="text-accent underline underline-offset-3">
+                            JSON Feed
+                        </a>
+                        , or{" "}
                         <a href="/atom.xml" className="text-accent underline underline-offset-3">
                             Atom
                         </a>

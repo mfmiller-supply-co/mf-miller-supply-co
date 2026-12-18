@@ -30,6 +30,7 @@ describe("@studio/commands", () => {
         expect(manifest.studio).toBe("M.F. Miller Supply Co.");
         expect(manifest.commands.length).toBeGreaterThanOrEqual(18);
         expect(manifest.commands.some((c) => c.id === "navigation.products")).toBe(true);
+        expect(manifest.commands.some((c) => c.id === "navigation.press")).toBe(true);
         expect(manifest.commands.some((c) => c.id === "theme.toggle")).toBe(true);
         expect(manifest.commands.some((c) => c.id === "demo.export")).toBe(true);
     });

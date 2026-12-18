@@ -35,10 +35,6 @@ export function generateMetadata(): Metadata {
         },
         alternates: {
             canonical: siteUrl,
-            types: {
-                "application/rss+xml": `${siteUrl}/feed.xml`,
-                "application/atom+xml": `${siteUrl}/atom.xml`,
-            },
         },
         openGraph: {
             type: "website",
@@ -80,11 +76,42 @@ const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("mf-mill
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     const { company } = getStudioContent();
+    const siteUrl = getSiteUrl();
     const orgJsonLd = buildOrganizationJsonLd();
 
     return (
         <html lang="en" data-theme="dark" suppressHydrationWarning>
             <head>
+                <link
+                    rel="alternate"
+                    type="application/rss+xml"
+                    title={`${company.name} — Field Notes (RSS)`}
+                    href={`${siteUrl}/rss.xml`}
+                />
+                <link
+                    rel="alternate"
+                    type="application/rss+xml"
+                    title={`${company.name} — Changelog (RSS)`}
+                    href={`${siteUrl}/changelog/rss.xml`}
+                />
+                <link
+                    rel="alternate"
+                    type="application/rss+xml"
+                    title={`${company.name} — All Updates (RSS)`}
+                    href={`${siteUrl}/feed.xml`}
+                />
+                <link
+                    rel="alternate"
+                    type="application/atom+xml"
+                    title={`${company.name} — Atom Feed`}
+                    href={`${siteUrl}/atom.xml`}
+                />
+                <link
+                    rel="alternate"
+                    type="application/feed+json"
+                    title={`${company.name} — JSON Feed`}
+                    href={`${siteUrl}/feed.json`}
+                />
                 <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
                 <script
                     type="application/ld+json"

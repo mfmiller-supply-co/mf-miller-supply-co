@@ -324,6 +324,26 @@ export function createStudioCommandRegistry(): CommandRegistry {
             ],
             icon: "mail",
         },
+        {
+            id: "navigation.press",
+            label: "Go to Press & Media Kit",
+            description:
+                "Studio fact sheet, official boilerplate, founder bio, downloadable logos, and feeds",
+            href: "/press",
+            keywords: [
+                "press",
+                "media",
+                "kit",
+                "logos",
+                "boilerplate",
+                "bio",
+                "assets",
+                "brand",
+                "rss",
+                "feeds",
+            ],
+            icon: "file-text",
+        },
     ];
 
     for (const item of navCommands) {

@@ -262,6 +262,55 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         expect(feedText).toContain("M.F. Miller Supply Co.");
         expect(feedText).not.toContain("draft-local-first-sync-notes");
 
+        const fieldNotesRss = await request.get("/rss.xml");
+        expect(fieldNotesRss.status()).toBe(200);
+        const fieldNotesRssText = await fieldNotesRss.text();
+        expect(fieldNotesRssText).toMatch(/^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+        expect(fieldNotesRssText).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">');
+        expect(fieldNotesRssText).toContain(
+            '<atom:link href="https://mfmillersupplyco.com/rss.xml" rel="self" type="application/rss+xml" />',
+        );
+        expect(fieldNotesRssText).toContain("Why Single-Number Golf Averages Lie");
+        expect(fieldNotesRssText).toContain("<category>");
+        expect(fieldNotesRssText).not.toContain("draft-local-first-sync-notes");
+
+        const changelogRss = await request.get("/changelog/rss.xml");
+        expect(changelogRss.status()).toBe(200);
+        const changelogRssText = await changelogRss.text();
+        expect(changelogRssText).toMatch(/^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+        expect(changelogRssText).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">');
+        expect(changelogRssText).toContain(
+            '<atom:link href="https://mfmillersupplyco.com/changelog/rss.xml" rel="self" type="application/rss+xml" />',
+        );
+        expect(changelogRssText).toContain("/changelog#");
+        expect(changelogRssText).not.toContain("draft-local-first-sync-notes");
+
+        const jsonFeedRes = await request.get("/feed.json");
+        expect(jsonFeedRes.status()).toBe(200);
+        const jsonFeed = (await jsonFeedRes.json()) as {
+            version: string;
+            title: string;
+            home_page_url: string;
+            feed_url: string;
+            items: Array<{ id: string; url: string; title: string; date_published: string; tags?: string[] }>;
+        };
+        expect(jsonFeed.version).toBe("https://jsonfeed.org/version/1.1");
+        expect(jsonFeed.title).toBe("M.F. Miller Supply Co.");
+        expect(jsonFeed.feed_url).toBe("https://mfmillersupplyco.com/feed.json");
+        expect(jsonFeed.items.length).toBeGreaterThan(5);
+        expect(jsonFeed.items.some((item) => item.url.includes("/field-notes/"))).toBe(true);
+        expect(jsonFeed.items.some((item) => item.url.includes("/changelog#"))).toBe(true);
+        expect(JSON.stringify(jsonFeed)).not.toContain("draft-local-first-sync-notes");
+
+        const pressMd = await request.get("/md/press.md");
+        expect(pressMd.status()).toBe(200);
+        const pressMdText = await pressMd.text();
+        expect(pressMdText).toContain("# Press & Media Kit");
+        expect(pressMdText).toContain("hello@mfmillersupplyco.com");
+        expect(pressMdText).toContain("/brand/assets/mfm-mark-dark.svg");
+        expect(pressMdText).toContain("/rss.xml");
+        expect(pressMdText).toContain("/feed.json");
+
         const draftPage = await request.get("/field-notes/draft-local-first-sync-notes");
         expect(draftPage.status()).toBe(404);
 
@@ -328,6 +377,98 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
         expect(await preferencesTxt.text()).toContain("M.F. MILLER SUPPLY CO.");
     });
 
+    test("Press & Media Kit renders cleanly in Dark and Light themes, verifies all asset downloads, and exposes feed discovery links", async ({
+        page,
+        request,
+    }) => {
+        const consoleErrors: string[] = [];
+        page.on("console", (msg) => {
+            if (msg.type() === "error") {
+                consoleErrors.push(msg.text());
+            }
+        });
+
+        await page.goto("/press");
+        await expect(page.getByRole("heading", { level: 1, name: "Press & Media Kit" })).toBeVisible();
+        await expect(page.getByText("Lehigh Valley, Pennsylvania").first()).toBeVisible();
+        await expect(page.getByRole("link", { name: "Homeberry", exact: true })).toBeVisible();
+        await expect(page.getByRole("link", { name: "Dispersion", exact: true })).toBeVisible();
+        await expect(page.getByRole("link", { name: "Sentinel", exact: true })).toBeVisible();
+        await expect(page.getByRole("link", { name: "Faro", exact: true })).toBeVisible();
+        await expect(page.getByRole("link", { name: "Prism", exact: true })).toBeVisible();
+        await expect(page.getByTestId("press-brand-guide-link")).toHaveAttribute("href", "/brand");
+
+        // Verify <head> feed discovery links for RSS 2.0 and JSON Feed 1.1
+        const headFeeds = await page.evaluate(() =>
+            Array.from(document.querySelectorAll('head link[rel="alternate"]')).map((el) => ({
+                type: el.getAttribute("type"),
+                href: el.getAttribute("href"),
+            })),
+        );
+        expect(headFeeds).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({
+                    type: "application/rss+xml",
+                    href: "https://mfmillersupplyco.com/rss.xml",
+                }),
+                expect.objectContaining({
+                    type: "application/rss+xml",
+                    href: "https://mfmillersupplyco.com/changelog/rss.xml",
+                }),
+                expect.objectContaining({
+                    type: "application/feed+json",
+                    href: "https://mfmillersupplyco.com/feed.json",
+                }),
+            ]),
+        );
+
+        // Verify boilerplate & founder bio copy buttons respond cleanly
+        await page.getByTestId("copy-boilerplate-short").click();
+        await expect(page.getByTestId("copy-boilerplate-short")).toContainText("Copied");
+        await page.getByTestId("copy-founder-bio").click();
+        await expect(page.getByTestId("copy-founder-bio")).toContainText("Copied");
+
+        // Verify every download link on /press resolves to an existing non-empty file
+        const downloadHrefs = await page.evaluate(() =>
+            Array.from(document.querySelectorAll<HTMLAnchorElement>("main a[download]"))
+                .map((a) => a.getAttribute("href"))
+                .filter((href): href is string => Boolean(href)),
+        );
+        expect(downloadHrefs.length).toBeGreaterThanOrEqual(12);
+        for (const href of new Set(downloadHrefs)) {
+            const res = await request.get(href);
+            expect(res.status(), `Broken asset download link: ${href}`).toBe(200);
+            const body = await res.body();
+            expect(body.byteLength, `Empty asset download: ${href}`).toBeGreaterThan(0);
+        }
+
+        // Verify Dark mode rendering and toggle to Light mode with zero overflow
+        const darkTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+        expect(darkTheme).toBe("dark");
+        const darkOverflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(darkOverflow).toBeLessThanOrEqual(1);
+
+        await page.getByTestId("theme-toggle-btn").click();
+        const lightTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+        expect(lightTheme).toBe("light");
+        const lightOverflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(lightOverflow).toBeLessThanOrEqual(1);
+
+        // Verify Press & Media Kit is discoverable from Command Palette
+        await page.getByTestId("open-command-palette-btn").click();
+        const dialog = page.getByTestId("command-palette-dialog");
+        await expect(dialog).toBeVisible();
+        await page.getByTestId("command-palette-input").fill("Press");
+        await expect(dialog.getByText(/Press & Media Kit/i).first()).toBeVisible({ timeout: 5_000 });
+        await page.keyboard.press("Escape");
+
+        expect(consoleErrors).toEqual([]);
+    });
+
     test("contact form validates via TanStack Form and submits to /api/contact", async ({ page }) => {
         // Verify product beta deep-link pre-selects topic and displays TestFlight/Beta banner
         await page.goto("/products/homeberry");
@@ -363,6 +504,7 @@ test.describe("M.F. Miller Supply Co. exported production site", () => {
             "/field-notes/why-golf-averages-lie",
             "/now",
             "/colophon",
+            "/press",
             "/contact",
         ];
 
