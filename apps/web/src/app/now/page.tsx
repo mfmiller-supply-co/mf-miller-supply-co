@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const ACTIVE_BENCH = [
     {
         code: "01 // ACTIVE",
-        title: "Homeberry — Preparing Build 242 for Wider Release",
+        title: "Homeberry — Preparing Build 277 for Wider Release",
         body: "Polishing end-to-end encrypted iCloud Shared Sync, optional zero-knowledge Cloud Hub, Family Map & Apple Maps Co-Pilot, and single-executable Homeberry Hub native installers across iPhone, iPad, Mac, Linux, and Windows.",
         links: [
             { href: "/products/homeberry", label: "Product dossier" },

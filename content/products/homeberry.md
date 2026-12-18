@@ -6,7 +6,7 @@ tagline: "A private workspace for family life."
 description: "An offline-first, native Apple workspace for household planning, shared family pages, Family Map, documents, and everyday coordination—with local SQLite ownership by default, optional end-to-end encrypted iCloud Sync, self-hosted Homeberry Hub, or optional zero-knowledge Cloud Hub."
 category: "family-workspace"
 lifecycleStatus: "private-beta"
-lifecycleNote: "In active development and daily household use across iPhone, iPad, and Mac (Build 242) ahead of public release."
+lifecycleNote: "In active development and daily household use across iPhone, iPad, and Mac (Build 277) ahead of public release."
 status: "published"
 featuredOrder: 1
 accentTheme: "homeberry"

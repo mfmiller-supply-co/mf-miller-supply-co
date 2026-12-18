@@ -11,7 +11,7 @@ Independent software built by M.F. Miller Supply Co.. Each product keeps its own
 
 ## Homeberry — A private workspace for family life.
 
-- Status: `private-beta` — In active development and daily household use across iPhone, iPad, and Mac (Build 242) ahead of public release.
+- Status: `private-beta` — In active development and daily household use across iPhone, iPad, and Mac (Build 277) ahead of public release.
 - Platforms: iPhone, iPad, Mac, Optional Self-Hosted Hub (macOS, Linux, Windows), Optional Zero-Knowledge Cloud Hub
 - Licensing: Proprietary native Apple applications (free personal workspace, Private iCloud Sync, encrypted backups, and invited-member access; creator-only one-time Family Upgrade eligible for Apple Family Sharing; optional Cloud Hub subscription). Open-source sync/hub/relay stack published under github.com/homeberry-app: homeberry-sync (MIT OR Apache-2.0, including the MIT crates/homeberry-relay), homeberry-hub (MIT OR Apache-2.0), and SHA-256 verified binaries (homeberry-hub-releases).
 - Dossier: https://mfmillersupplyco.com/products/homeberry

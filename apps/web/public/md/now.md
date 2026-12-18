@@ -10,7 +10,7 @@ updated: "2026-12-18"
 A dated snapshot of active work at M.F. Miller Supply Co. in Lehigh Valley, Pennsylvania.
 
 ## Active Focus
-- **Homeberry (Build 242):** Polishing encrypted iCloud Shared Sync, optional zero-knowledge Cloud Hub, Family Map & Apple Maps Co-Pilot, and single-executable native Hub installers ahead of wider release.
+- **Homeberry (Build 277):** Polishing encrypted iCloud Shared Sync, optional zero-knowledge Cloud Hub, Family Map & Apple Maps Co-Pilot, and single-executable native Hub installers ahead of wider release.
 - **Sentinel (v0.4.0 + Apache-2.0 Ecosystem):** All three repositories (`sentinel`, `sentinel-studio`, and `sentinel-weather-station`) are now public under Apache-2.0, paired with the zero-PII Alder Ridge House `.stwin` v1.2.0 local demo sandbox.
 - **Dispersion:** Iterating on native iOS & Apple Watch caddie workflows built on MIT-licensed `dispersion-math` and Open Course Atlas v2 specifications.
 - **Open Works & Field Notes:** Maintaining our 10 public repositories (including `sentinel`, `sentinel-studio`, `sentinel-weather-station`, `faro`, and `prism`) and writing systems engineering notes.
