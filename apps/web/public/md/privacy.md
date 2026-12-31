@@ -7,7 +7,7 @@ updated: "2026-12-18"
 
 # Privacy Policy
 
-Effective: December 15, 2026 · M.F. Miller Supply Co. (Lehigh Valley, Pennsylvania)
+Effective: December 15, 2026 · M. F. Miller Supply Co (d/b/a M.F. Miller Supply Co.), a Pennsylvania limited liability company (Lehigh Valley, Pennsylvania)
 
 - **Zero Trackers & Zero Third-Party Cookies:** `mfmillersupplyco.com` runs no analytics scripts, advertising pixels, or third-party cookies. Fonts are self-hosted and Rust/WASM lab demos run locally in your browser.
 - **Browser Preferences:** Theme, reading width, font scale, 1897 Catalog edition, shortcut overrides, and bookmarks are stored only in your browser's `localStorage`.

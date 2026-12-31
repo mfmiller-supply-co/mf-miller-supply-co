@@ -58,6 +58,7 @@ export function buildOrganizationJsonLd() {
         "@context": "https://schema.org",
         "@type": "Organization",
         name: company.name,
+        legalName: "M. F. Miller Supply Co",
         url: siteUrl,
         description: company.positioning,
         foundingDate: String(company.establishedYear),

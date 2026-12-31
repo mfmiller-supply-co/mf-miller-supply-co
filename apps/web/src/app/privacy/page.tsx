@@ -84,7 +84,8 @@ export default function PrivacyPage() {
             <section className="glass-panel rounded-2xl p-6 space-y-3 text-sm text-ink-secondary">
                 <h2 className="section-kicker">Studio Contact</h2>
                 <p>
-                    {company.legalDisplayName} · {company.location.display}. Questions or deletion requests:{" "}
+                    M. F. Miller Supply Co (d/b/a {company.legalDisplayName}), a Pennsylvania limited
+                    liability company · {company.location.display}. Questions or deletion requests:{" "}
                     <a
                         href={`mailto:${company.contactEmail}`}
                         className="font-mono text-xs text-ink underline decoration-border-strong underline-offset-4 hover:text-accent"

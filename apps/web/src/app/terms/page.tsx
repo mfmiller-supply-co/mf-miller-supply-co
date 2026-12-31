@@ -13,7 +13,7 @@ const TERMS_SECTIONS = [
     {
         code: "01 // SCOPE",
         title: "Use of mfmillersupplyco.com",
-        body: "These Terms govern your access to mfmillersupplyco.com, its editorial Field Notes, interactive Rust/WebAssembly lab demonstrations, machine-readable endpoints, and contact form, operated by M.F. Miller Supply Co. in Pennsylvania, United States. Paid software products, App Store applications, or hosted services may include additional product-specific terms at the time of download or purchase.",
+        body: "These Terms govern your access to mfmillersupplyco.com, its editorial Field Notes, interactive Rust/WebAssembly lab demonstrations, machine-readable endpoints, and contact form, operated by M. F. Miller Supply Co (doing business as M.F. Miller Supply Co.), a Pennsylvania limited liability company. Paid software products, App Store applications, or hosted services may include additional product-specific terms at the time of download or purchase.",
     },
     {
         code: "02 // OPEN-SOURCE LICENSES",
@@ -38,7 +38,7 @@ const TERMS_SECTIONS = [
     {
         code: "06 // LIMITATION OF LIABILITY & GOVERNING LAW",
         title: "Pennsylvania Law",
-        body: "To the maximum extent permitted by applicable law, M.F. Miller Supply Co. shall not be liable for any indirect, incidental, consequential, or special damages arising out of your use of this website. These Terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to conflict-of-law principles.",
+        body: "To the maximum extent permitted by applicable law, M. F. Miller Supply Co (doing business as M.F. Miller Supply Co.) shall not be liable for any indirect, incidental, consequential, or special damages arising out of your use of this website. These Terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to conflict-of-law principles.",
     },
 ] as const;
 
@@ -84,7 +84,8 @@ export default function TermsPage() {
             <section className="glass-panel rounded-2xl p-6 space-y-3 text-sm text-ink-secondary">
                 <h2 className="section-kicker">Questions</h2>
                 <p>
-                    {company.legalDisplayName} · {company.location.display}. Reach us directly at{" "}
+                    M. F. Miller Supply Co (d/b/a {company.legalDisplayName}), a Pennsylvania limited
+                    liability company · {company.location.display}. Reach us directly at{" "}
                     <a
                         href={`mailto:${company.contactEmail}`}
                         className="font-mono text-xs text-ink underline decoration-border-strong underline-offset-4 hover:text-accent"

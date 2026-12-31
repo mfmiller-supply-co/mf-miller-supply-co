@@ -90,6 +90,17 @@ export default function AboutPage() {
                                 <dd className="mt-1 font-medium text-ink">{company.name}</dd>
                             </div>
                             <div className="py-3">
+                                <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">
+                                    Legal Entity
+                                </dt>
+                                <dd className="mt-1 text-ink">
+                                    M. F. Miller Supply Co{" "}
+                                    <span className="text-ink-secondary">
+                                        (Pennsylvania Limited Liability Company)
+                                    </span>
+                                </dd>
+                            </div>
+                            <div className="py-3">
                                 <dt className="font-mono text-[0.7rem] uppercase text-ink-muted">Founder</dt>
                                 <dd className="mt-1 text-ink">
                                     {company.founder.name} (
@@ -113,7 +124,7 @@ export default function AboutPage() {
                                     Structure
                                 </dt>
                                 <dd className="mt-1 text-ink-secondary">
-                                    Self-funded, founder-operated, product-led
+                                    Pennsylvania LLC · self-funded, founder-operated, product-led
                                 </dd>
                             </div>
                             <div className="py-3">

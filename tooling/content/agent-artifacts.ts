@@ -522,7 +522,7 @@ All marks are built on a 32x32 geometric grid. Maintain at least 0.25x mark widt
         updated: updatedDate,
         body: `# Privacy Policy
 
-Effective: December 15, 2026 · ${company.legalDisplayName} (${company.location.display})
+Effective: December 15, 2026 · M. F. Miller Supply Co (d/b/a ${company.legalDisplayName}), a Pennsylvania limited liability company (${company.location.display})
 
 - **Zero Trackers & Zero Third-Party Cookies:** \`mfmillersupplyco.com\` runs no analytics scripts, advertising pixels, or third-party cookies. Fonts are self-hosted and Rust/WASM lab demos run locally in your browser.
 - **Browser Preferences:** Theme, reading width, font scale, 1897 Catalog edition, shortcut overrides, and bookmarks are stored only in your browser's \`localStorage\`.
@@ -540,7 +540,7 @@ Effective: December 15, 2026 · ${company.legalDisplayName} (${company.location.
         updated: updatedDate,
         body: `# Terms of Service
 
-Effective: December 15, 2026 · ${company.legalDisplayName} (${company.location.display})
+Effective: December 15, 2026 · M. F. Miller Supply Co (d/b/a ${company.legalDisplayName}), a Pennsylvania limited liability company (${company.location.display})
 
 - **Scope:** Governs use of \`mfmillersupplyco.com\`, Field Notes, interactive Rust/WASM demos, machine-readable endpoints, and \`/api/contact\`.
 - **Open-Source Licenses:** Published repositories remain governed by their respective MIT or Apache-2.0 licenses.

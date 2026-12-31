@@ -7,7 +7,7 @@ updated: "2026-12-18"
 
 # Terms of Service
 
-Effective: December 15, 2026 · M.F. Miller Supply Co. (Lehigh Valley, Pennsylvania)
+Effective: December 15, 2026 · M. F. Miller Supply Co (d/b/a M.F. Miller Supply Co.), a Pennsylvania limited liability company (Lehigh Valley, Pennsylvania)
 
 - **Scope:** Governs use of `mfmillersupplyco.com`, Field Notes, interactive Rust/WASM demos, machine-readable endpoints, and `/api/contact`.
 - **Open-Source Licenses:** Published repositories remain governed by their respective MIT or Apache-2.0 licenses.
